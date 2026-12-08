@@ -14,6 +14,8 @@ An offline field guide for people coordinating, handling and storing imported go
 | Linux x86-64 | Installer archive for your user account, or a portable archive |
 | Android | Native Android app. Google Play availability is pending. |
 
+**Interested in testing the Android app?** Anyone who would like to take part can email [support@matteogelsomini.com](mailto:support@matteogelsomini.com?subject=Biosecurity%20Guide%20AU%20Android%20testing) and ask to join the Google Play test.
+
 Desktop downloads include Java. To update an installed copy, close the app and run the newer installer. For a portable edition, extract the new version into a fresh folder and follow the [profile transfer instructions](docs/USER_GUIDE.md). To run the desktop app from source on Linux, use `./dev.sh` after installing the [development prerequisites](docs/DEVELOPMENT.md).
 
 ## Inside the guide
