@@ -78,7 +78,7 @@ final class Html {
                     String kind = b.label.toLowerCase(Locale.ROOT);
                     if (!Arrays.asList("note", "important", "tip", "example").contains(kind)) kind = "note";
                     out.append("<div class='").append(kind).append("'><span class='").append(kind).append("'><b>").append(escape(b.label)).append("</b></span>")
-                        .append(blocks(b.children, terms, dark, Math.max(180,imageWidth-40))).append("</div>"); break;
+                        .append(blocks(b.children, terms, dark, Math.max(180,imageWidth-48))).append("</div>"); break;
             }
         }
         return out.toString();
@@ -87,7 +87,8 @@ final class Html {
         try {
             GuideMedia media = GuideMedia.load(); MediaAsset asset = media.find(block.target);
             if (asset == null) return "<p>Illustration unavailable: " + escape(block.text) + "</p>";
-            int width = Math.min(asset.width, Math.max(180, available - 38));
+            // The picture sits inside a box, so it gives up that box's padding, and a little more for the renderer's rounding.
+            int width = Math.min(asset.width, Math.max(180, available - 2 * GuideKit.BOX_PADDING - 4));
             int height = Math.max(1, Math.round((float) width * asset.height / asset.width));
             return "<div class='box'><p><a href='media:" + escape(asset.id) + "'><img src='" + escape(media.url(asset.id).toExternalForm())
                 + "' width='" + width + "' height='" + height + "' border='0' alt='" + escape(block.text) + "'></a></p>"

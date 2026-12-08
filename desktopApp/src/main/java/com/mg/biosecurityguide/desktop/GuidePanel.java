@@ -116,7 +116,7 @@ public final class GuidePanel extends JPanel {
         search.putClientProperty("JTextField.trailingComponent", clearSearch);
         main.add(toolbar, BorderLayout.NORTH); main.add(content, BorderLayout.CENTER); add(main, BorderLayout.CENTER);
         status.setBorder(BorderFactory.createEmptyBorder(6,12,6,12));status.setText(user.error());status.setVisible(user.error()!=null);main.add(status,BorderLayout.SOUTH);
-        reader.setEditable(false);reader.setContentType("text/html");reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
+        reader.setEditable(false);reader.setEditorKit(new GuideKit(() -> dark));reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
         reader.getAccessibleContext().setAccessibleName("Guide content");
         reader.addHyperlinkListener(e->{if(e.getEventType()==HyperlinkEvent.EventType.ACTIVATED)activate(e.getDescription());});
         scroll.setBorder(BorderFactory.createEmptyBorder());scroll.getVerticalScrollBar().setUnitIncrement(24);

@@ -63,7 +63,7 @@ final class GlossaryView extends JPanel {
         status.add(count,BorderLayout.CENTER);browse.putClientProperty("JButton.buttonType","borderless");browse.setForeground(Ui.accent(dark));browse.setFont(Ui.font(Font.BOLD,13));browse.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
         status.add(browse,BorderLayout.EAST);status.setMaximumSize(new Dimension(Integer.MAX_VALUE,36));Ui.add(header,status,10);
         add(header,BorderLayout.NORTH);add(body,BorderLayout.CENTER);
-        definitions.setEditable(false);definitions.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
+        definitions.setEditorKit(new GuideKit(() -> this.dark));definitions.setEditable(false);definitions.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
         definitions.getAccessibleContext().setAccessibleName("Glossary definitions and related guides");
         definitions.addHyperlinkListener(e->{if(e.getEventType()==HyperlinkEvent.EventType.ACTIVATED)open.accept(e.getDescription());});
         debounce=new javax.swing.Timer(100,e->{overview=false;render();});debounce.setRepeats(false);

@@ -206,6 +206,10 @@ rounded cards, and pill-shaped actions with one filled primary action per screen
 - Desktop tokens and shared components live in `desktop/Ui.java` (colours, fonts,
   `Pill`, `Surface`, `Page`, the vector brand mark). Guide pages are styled by the
   CSS in `PageRenderer.document`, limited to what Swing's HTML renderer honours.
+  That renderer has no rounded corners, so `GuideKit` paints the boxes and callouts
+  of a guide page itself. Lengths the two share are written in `pt`: Swing draws
+  one point as one pixel but enlarges `px` by 1.3, which once made illustrations
+  wider than their column.
 - Android tokens and shared controls live in `android/Skin.java`. Keep its colour
   values identical to `Ui.java` when either changes.
 - Desktop content sits in a centred column of at most 800 px (`Ui.CONTENT_WIDTH`);
@@ -216,7 +220,8 @@ rounded cards, and pill-shaped actions with one filled primary action per screen
   drawn as vectors in `GuideIcon`, so no new binary asset needs allowlisting.
 
 `VisualTourTest` renders every desktop screen in both appearances and at the
-window extremes into `desktopApp/screenshots` under the build directory. Review
+window extremes into `desktopApp/screenshots` under the build directory, and fails
+if any page is wider than its viewport. Review
 those images after any visual change; Android has no equivalent automated capture
 and is checked on a device or emulator.
 

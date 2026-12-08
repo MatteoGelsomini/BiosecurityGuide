@@ -124,7 +124,11 @@ final class Ui {
     static Insets columnInsets(Component page) {
         int own = page.getWidth() > 0 ? page.getWidth() : 880, full = own;
         Container parent = page.getParent();
-        if (parent instanceof JViewport && parent.getParent() != null) full = Math.max(own, parent.getParent().getWidth());
+        if (parent instanceof JViewport && parent.getParent() != null) {
+            // Measure the viewport, not the page: content that cannot shrink would otherwise widen its own margins.
+            if (parent.getWidth() > 0) own = parent.getWidth();
+            full = Math.max(own, parent.getParent().getWidth());
+        }
         Insets insets = pageInsets(full);
         insets.right = Math.max(12, insets.right - (full - own)); return insets;
     }

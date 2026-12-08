@@ -68,9 +68,10 @@ final class PageRenderer {
             + "p.over {font-size:11pt;font-weight:bold;color:" + accent + ";margin-top:0;margin-bottom:2px;}"
             + "p.lead {font-size:" + px(17, scale) + ";color:" + muted + ";margin-top:0;margin-bottom:14px;}"
             + "p.tight {margin-top:0;margin-bottom:4px;} p.gap {margin-top:0;margin-bottom:0;font-size:6pt;}"
-            + "div.box {border:1px solid " + line + ";background-color:" + Ui.hex(Ui.surface(dark)) + ";padding:14px 18px;margin-top:0;margin-bottom:0;}"
-            + callout("note", Ui.accent(dark), Ui.tint(dark)) + callout("tip", Ui.accent(dark), Ui.tint(dark))
-            + callout("important", Ui.amber(dark), Ui.amberTint(dark)) + callout("example", Ui.control(dark), Ui.surface(dark))
+            // Boxes and callouts are painted by GuideKit; the sheet gives them room only.
+            + "div.box {padding-top:18pt;padding-bottom:18pt;padding-left:" + GuideKit.BOX_PADDING + "pt;padding-right:" + GuideKit.BOX_PADDING + "pt;margin-top:0;margin-bottom:0;}"
+            + callout("note", Ui.accent(dark)) + callout("tip", Ui.accent(dark))
+            + callout("important", Ui.amber(dark)) + callout("example", Ui.muted(dark))
             + "th.c {border-bottom:2px solid " + Ui.hex(Ui.control(dark)) + ";text-align:left;color:" + muted + ";font-size:" + px(13, scale) + ";}"
             + "td.c {border-bottom:1px solid " + line + ";}"
             + "ul {margin-left:24px;} ol {margin-left:28px;} li {margin-bottom:6px;}"
@@ -78,8 +79,9 @@ final class PageRenderer {
             + "</style></head><body>" + body + "</body></html>";
     }
     private static String px(int size, float scale) { return Math.round(size * scale) + "pt"; }
-    private static String callout(String kind, java.awt.Color ink, java.awt.Color fill) {
-        return "div." + kind + " {border-left:4px solid " + Ui.hex(ink) + ";background-color:" + Ui.hex(fill) + ";padding:12px 16px;margin-top:12px;margin-bottom:12px;}"
+    private static String callout(String kind, java.awt.Color ink) {
+        return "div." + kind + " {padding-top:14pt;padding-bottom:14pt;padding-left:26pt;padding-right:22pt;margin-top:" + GuideKit.CALLOUT_MARGIN
+            + "pt;margin-bottom:" + GuideKit.CALLOUT_MARGIN + "pt;}"
             + "span." + kind + " {color:" + Ui.hex(ink) + ";}";
     }
     private void title(StringBuilder out, String title, String subtitle) { title(out, "BIOSECURITY GUIDE &nbsp;·&nbsp; OFFLINE REFERENCE", title, subtitle); }
