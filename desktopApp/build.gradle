@@ -9,6 +9,7 @@ tasks.named('run', JavaExec) {
 dependencies { implementation project(':shared'); implementation libs.flatlaf; testImplementation libs.junit }
 tasks.named('test') {
     useJUnit()
+    testLogging { exceptionFormat = 'full' }
     systemProperty 'java.awt.headless', 'true'
     systemProperty 'screenshots.dir', layout.buildDirectory.dir('screenshots').get().asFile.path
 }

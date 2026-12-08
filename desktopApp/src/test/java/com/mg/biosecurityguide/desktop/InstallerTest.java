@@ -75,7 +75,7 @@ public class InstallerTest {
     @Test public void invocationTreatsBundlePathAsOneLiteralArgument() throws Exception {
         Path root = bundle(); Path data = temp.getRoot().toPath().resolve("data");
         List<String> command = InstallerWindow.installCommand(inspect(root, data));
-        assertEquals(List.of("/bin/bash", root.resolve("install.sh").toString(), "--console", "--yes"), command);
+        assertEquals(List.of("/bin/bash", root.toRealPath().resolve("install.sh").toString(), "--console", "--yes"), command);
         assertFalse(command.contains("-c"));
         assertFalse(Files.exists(data));
     }

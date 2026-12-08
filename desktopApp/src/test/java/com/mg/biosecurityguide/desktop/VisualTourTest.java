@@ -136,7 +136,9 @@ public class VisualTourTest {
         for (Component c : root.getComponents()) {
             if (!c.isVisible()) continue;
             if (c instanceof JViewport && ((JViewport) c).getView() != null)
-                assertTrue(name + ": content overflows horizontally by " + (((JViewport) c).getView().getWidth() - c.getWidth()) + " px",
+                assertTrue(name + ": " + ((JViewport) c).getView().getClass().getName()
+                    + " content overflows horizontally by " + (((JViewport) c).getView().getWidth() - c.getWidth())
+                    + " px (view=" + ((JViewport) c).getView().getSize() + ", viewport=" + c.getSize() + ")",
                     ((JViewport) c).getView().getWidth() <= c.getWidth());
             if (c instanceof Container) assertFits((Container) c, name);
         }
@@ -151,11 +153,11 @@ public class VisualTourTest {
         Thread.sleep(260);
         SwingUtilities.invokeAndWait(() -> {
             for (int i = 0; i < 3; i++) layout(panel);
-            assertFits(panel, name);
             BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
             Graphics2D graphics = image.createGraphics(); panel.printAll(graphics); graphics.dispose();
             try { ImageIO.write(image, "png", directory.resolve(name + ".png").toFile()); }
             catch (java.io.IOException e) { throw new RuntimeException(e); }
+            assertFits(panel, name);
         });
         assertTrue(Files.size(directory.resolve(name + ".png")) > 10000);
     }
