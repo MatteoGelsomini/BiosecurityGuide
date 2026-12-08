@@ -4,11 +4,11 @@ Last updated: 8 December 2026
 
 1. About this policy
 
-Biosecurity Guide AU is an offline reference and learning app provided under the MatteoGelsomini brand. This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
+Biosecurity Guide AU is an offline reference and learning app provided under the Matteo Gelsomini brand. This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
 
 2. Offline use and information sent by the app
 
-You can read the bundled guides, search the glossary, save guides and complete practice quizzes without an account or an internet connection. The app does not request your name, email address, location, contacts, photographs or advertising identifier. It contains no advertising, analytics or crash-reporting service and does not send your reading activity, search terms, saved guides or quiz answers to MatteoGelsomini or an app-operated server.
+You can read the bundled guides, search the glossary, save guides and complete practice quizzes without an account or an internet connection. The app does not request your name, email address, location, contacts, photographs or advertising identifier. It contains no advertising, analytics or crash-reporting service and does not send your reading activity, search terms, saved guides or quiz answers to Matteo Gelsomini or an app-operated server.
 
 The app does not sell user data or offer account creation, cloud synchronisation or an app-operated online backup service.
 
@@ -22,7 +22,7 @@ Android can also retain the current screen, search text, navigation position and
 
 Saved guides and settings remain until you change them or remove the app's data. Recent-guide and recent-question lists are replaced as their respective limits are reached. Android manages the lifetime of saved session state.
 
-You can remove an individual saved guide from that guide's page, or clear the recently viewed list from the app's More menu. To remove all app-local preferences and history, use Android Settings to clear the app's storage. Uninstalling the app normally removes its private local data. These actions also remove your saved guides and settings. MatteoGelsomini cannot remotely access or delete information held only on your device.
+You can remove an individual saved guide from that guide's page, or clear the recently viewed list from the app's More menu. To remove all app-local preferences and history, use Android Settings to clear the app's storage. Uninstalling the app normally removes its private local data. These actions also remove your saved guides and settings. Matteo Gelsomini cannot remotely access or delete information held only on your device.
 
 The app requests that Android disable cloud backup and provides data-extraction rules. Backup, device migration and restoration services supplied by Android or your device manufacturer are separate platform features; their behaviour can depend on the device and system version. This policy does not promise that those services can never transfer or restore app data.
 

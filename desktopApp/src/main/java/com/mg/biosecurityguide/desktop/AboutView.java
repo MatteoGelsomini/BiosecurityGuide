@@ -33,7 +33,7 @@ final class AboutView extends FlowColumn implements Scrollable {
         brand.setIcon(new Ui.Mark(44));
         brand.setIconTextGap(14);
         identity.add(brand);
-        identity.add(copy("An independent Australian reference by MatteoGelsomini.", 14, true));
+        identity.add(copy("An independent Australian reference by Matteo Gelsomini.", 14, true));
         identity.add(copy("Version " + library.bundle.version + "  ·  Available offline", 13, true));
         identity.add(copy(library.bundle.topics.size() + " guides   /   " + library.bundle.glossary.size()
             + " glossary terms   /   " + library.bundle.categories.size() + " categories", 13, true));

@@ -170,7 +170,7 @@ final class PageRenderer {
         if (!results.glossary.isEmpty()) { out.append("<h2>Glossary matches</h2>"); for (GlossaryEntry e : results.glossary) glossaryCard(out, e); }
     }
     private void about(StringBuilder out) {
-        title(out, "About this guide", "An independent, offline reference by MatteoGelsomini.");
+        title(out, "About this guide", "An independent, offline reference by Matteo Gelsomini.");
         out.append("<p>Version ").append(Html.escape(library.bundle.version)).append(" · Content assembled ").append(Html.escape(library.bundle.snapshotDate))
             .append("<br>Build ").append(Html.escape(library.bundle.commit)).append("</p><p>").append(library.bundle.topics.size()).append(" topics · ")
             .append(library.bundle.glossary.size()).append(" glossary entries · ").append(library.bundle.categories.size()).append(" categories.</p>")

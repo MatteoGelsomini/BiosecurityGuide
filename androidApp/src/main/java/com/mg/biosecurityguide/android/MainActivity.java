@@ -449,7 +449,7 @@ public final class MainActivity extends Activity {
         eyebrow.setTextColor(primary); eyebrow.setLetterSpacing(0.12f);
         TextView title = text(content, "About this guide", 27, true);
         if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
-        TextView introduction = text(content, "An independent Australian biosecurity reference by MatteoGelsomini.", 15, false);
+        TextView introduction = text(content, "An independent Australian biosecurity reference by Matteo Gelsomini.", 15, false);
         introduction.setTextColor(muted); introduction.setPadding(0, dp(2), 0, dp(20));
 
         LinearLayout identity = informationCard("Biosecurity Guide AU", "mark");

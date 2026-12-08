@@ -22,7 +22,7 @@ public class LibraryTest {
     @Test public void licenceNoticesAreBundled() throws Exception {
         assertTrue(Library.notice("LICENSE.txt").contains("MIT"));
         assertTrue(Library.notice("CONTENT-LICENSE.txt").contains("4.0"));
-        assertTrue(Library.notice("THIRD_PARTY_NOTICES.txt").contains("MatteoGelsomini"));
+        assertTrue(Library.notice("THIRD_PARTY_NOTICES.txt").contains("Matteo Gelsomini"));
     }
     @Test public void topicGroupsStayTogetherWithoutChangingTheirFirstAppearanceOrder() {
         ContentBundle bundle = new ContentBundle();

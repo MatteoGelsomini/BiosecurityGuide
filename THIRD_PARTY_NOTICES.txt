@@ -1,7 +1,7 @@
 Biosecurity Guide AU
 
-Original code and icons: MatteoGelsomini, MIT (LICENSE.txt).
-Original guide content: MatteoGelsomini, CC BY 4.0 (content/LICENSE.txt).
+Original code and icons: Matteo Gelsomini, MIT (LICENSE.txt).
+Original guide content: Matteo Gelsomini, CC BY 4.0 (content/LICENSE.txt).
 
 Official source attribution is embedded in every guide page and available under
 About > All source documents. These notices identify the edition actually used.
@@ -20,10 +20,10 @@ Guide illustrations:
   Department of Agriculture, Fisheries and Forestry, Commonwealth of Australia,
   CC BY 4.0. Two diagram extracts retain the original labels and dimensions;
   surrounding page material was cropped. No government logo or Coat of Arms is used.
-- BRM field-group and treatment-document diagrams: original MatteoGelsomini
+- BRM field-group and treatment-document diagrams: original Matteo Gelsomini
   explanatory diagrams, CC BY 4.0, based on the individually cited source pages.
 - Risk-material examples: original illustration generated using OpenAI image
-  generation for MatteoGelsomini (2026), included with the original guide content
+  generation for Matteo Gelsomini (2026), included with the original guide content
   under CC BY 4.0 to the extent copyright applies. It is not an official photograph,
   species-identification reference, tolerance assessment or handling instruction.
 Individual source, page, caption, credit and licence metadata accompany each image

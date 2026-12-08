@@ -5,7 +5,7 @@ https://creativecommons.org/licenses/by/4.0/
 Full legal terms: https://creativecommons.org/licenses/by/4.0/legalcode
 
 Suggested attribution:
-Biosecurity Guide AU, MatteoGelsomini, [app version], CC BY 4.0.
+Biosecurity Guide AU, Matteo Gelsomini, [app version], CC BY 4.0.
 Indicate changes and retain the source attribution accompanying each page.
 
 Government and other third-party source material retains its own copyright and
