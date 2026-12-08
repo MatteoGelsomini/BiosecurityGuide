@@ -60,12 +60,11 @@ final class Skin {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(6); params.bottomMargin = dp(6);
         button.setLayoutParams(params); button.setOnClickListener(view -> action.run()); return button;
     }
-    /** The launcher icon's green tile and shield, drawn as vectors for the title bar and About. */
+    /** The launcher icon's green tile, shield and leaf, drawn as vectors for the title bar and About. */
     Drawable mark(int size) {
         GradientDrawable tile = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xff14705e, 0xff0c4a3e});
         tile.setCornerRadius(dp(size * 0.3f));
-        LayerDrawable layers = new LayerDrawable(new Drawable[]{tile, new GuideIcon("shield", 0xfff6f4ee, dp(size * 0.62f))});
-        int inset = dp(size * 0.19f); layers.setLayerInset(1, inset, inset, inset, inset); return layers;
+        return new LayerDrawable(new Drawable[]{tile, new BrandDrawable(dp(size))});
     }
     Drawable hero() {
         GradientDrawable drawable = new GradientDrawable(GradientDrawable.Orientation.TL_BR,

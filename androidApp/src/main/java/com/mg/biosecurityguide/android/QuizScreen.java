@@ -341,7 +341,9 @@ final class QuizScreen {
                 view.setSingleLine(false); view.setPadding(dp(8), dp(10), dp(8), dp(10)); view.setCompoundDrawablesWithIntrinsicBounds(null, null, new GuideIcon("down", primary, dp(18)), null); return view;
             }
             @Override public View getDropDownView(int position, View old, android.view.ViewGroup parent) {
-                TextView view = (TextView) super.getDropDownView(position, old, parent); view.setTextColor(foreground); view.setBackgroundColor(surface); view.setPadding(dp(12), dp(14), dp(12), dp(14)); return view;
+                TextView view = (TextView) super.getDropDownView(position, old, parent); view.setTextColor(foreground); view.setBackgroundColor(surface);
+                // The platform row has a fixed height: vertical padding would clip the text, so the row is made taller instead.
+                view.setPadding(dp(12), 0, dp(12), 0); if (view.getLayoutParams() != null) view.getLayoutParams().height = dp(52); return view;
             }
         };
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); spinner.setAdapter(adapter); return spinner;

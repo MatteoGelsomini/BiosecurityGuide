@@ -1,9 +1,11 @@
 package com.mg.biosecurityguide.desktop;
 
 import com.formdev.flatlaf.*;
+import com.mg.biosecurityguide.design.BrandMark;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.font.TextAttribute;
+import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -184,7 +186,7 @@ final class Ui {
         g.draw(new RoundRectangle2D.Float(inset, inset, w, h, arc, arc));
     }
 
-    /** The brand mark: the application icon's green tile and shield, drawn as vectors. */
+    /** The brand mark: the application icon's green tile, shield and leaf, drawn as vectors. */
     static final class Mark implements Icon {
         private final int size;
         Mark(int size) { this.size = size; }
@@ -194,11 +196,28 @@ final class Ui {
             Graphics2D g = smooth(graphics);
             g.setPaint(new GradientPaint(x, y, new Color(0x14705e), x, y + size, new Color(0x0c4a3e)));
             g.fill(new RoundRectangle2D.Float(x, y, size, size, size * 0.32f, size * 0.32f));
-            int inner = Math.round(size * 0.62f), offset = (size - inner) / 2;
-            new GuideIcon("shield", inner, new Color(0xf6f4ee)).paintIcon(c, g, x + offset, y + offset);
-            g.setColor(new Color(0xf3b766)); int dot = Math.max(4, size / 6);
-            g.fillOval(x + size - dot - size / 9, y + size / 9, dot, dot); g.dispose();
+            // The icon's margins suit a launcher; a small in-app tile fills more of itself and gets heavier veins.
+            boolean small = size < 64; float zoom = small ? 1.28f : 1f;
+            g.translate(x + size / 2f, y + size / 2f); g.scale(size * zoom / BrandMark.GRID, size * zoom / BrandMark.GRID);
+            g.translate(-BrandMark.GRID / 2, small ? -260 : -BrandMark.GRID / 2);
+            // The ring around the dot takes the tile's colour at that height.
+            BrandMark.draw(brush(g), BrandMark.PAPER, BrandMark.AMBER, 0xff0e5346, small ? 1.4f : 1f); g.dispose();
         }
+    }
+    /** Paints the shared brand mark with Java 2D on the mark's own grid. */
+    static BrandMark.Brush brush(Graphics2D g) {
+        return new BrandMark.Brush() {
+            private Path2D.Float path = new Path2D.Float(Path2D.WIND_EVEN_ODD);
+            public void move(float x, float y) { path.moveTo(x, y); }
+            public void line(float x, float y) { path.lineTo(x, y); }
+            public void curve(float x1, float y1, float x2, float y2, float x, float y) { path.curveTo(x1, y1, x2, y2, x, y); }
+            public void close() { path.closePath(); }
+            public void fill(int argb) { g.setColor(new Color(argb, true)); g.fill(path); path = new Path2D.Float(Path2D.WIND_EVEN_ODD); }
+            public void stroke(int argb, float width) {
+                g.setColor(new Color(argb, true)); g.setStroke(new BasicStroke(width, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                g.draw(path); path = new Path2D.Float(Path2D.WIND_EVEN_ODD);
+            }
+        };
     }
 
     /** Rounded content card whose children wrap at the card's width. */

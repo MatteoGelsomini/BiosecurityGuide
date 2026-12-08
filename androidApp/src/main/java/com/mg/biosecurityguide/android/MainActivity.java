@@ -351,7 +351,9 @@ public final class MainActivity extends Activity {
                     TextView view = (TextView) super.getView(position, convert, parent); view.setTextColor(fg); view.setTextSize(14 * user.scale()); view.setCompoundDrawablesWithIntrinsicBounds(null, null, new GuideIcon("down", primary, dp(18)), null); view.setCompoundDrawablePadding(dp(8)); return view;
                 }
                 @Override public View getDropDownView(int position, View convert, android.view.ViewGroup parent) {
-                    TextView view = (TextView) super.getDropDownView(position, convert, parent); view.setTextColor(fg); view.setBackgroundColor(surface); view.setPadding(dp(16), dp(16), dp(16), dp(16)); return view;
+                    TextView view = (TextView) super.getDropDownView(position, convert, parent); view.setTextColor(fg); view.setBackgroundColor(surface);
+                    // The platform row has a fixed height: vertical padding would clip the text, so the row is made taller instead.
+                    view.setPadding(dp(16), 0, dp(16), 0); if (view.getLayoutParams() != null) view.getLayoutParams().height = dp(52); return view;
                 }
             };
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); group.setAdapter(adapter);
