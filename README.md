@@ -6,7 +6,8 @@ with a bundled Java runtime. Shared Java code handles content, search and prefer
 telemetry, embedded browser or background update service is required.
 
 The guide includes live local search, category browsing, section search results,
-source attribution, a glossary, bookmarks, recently viewed pages, light/dark mode
+source attribution, a glossary grouped by category and topic with its own search,
+bookmarks, recently viewed pages, light/dark mode
 and adjustable text size. Desktop shortcuts: Ctrl+F or Ctrl+K for search, Escape or
 Alt+Left to go back.
 
@@ -28,6 +29,37 @@ date, not a claim that all rules were checked for current legal effect.
 
 The project remains local, with no GitHub remote or publication configured.
 
+## Before committing or publishing
+
+Install [Gitleaks 8.30.1](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1)
+on `PATH` (or set `GITLEAKS_BINARY` to its executable), then enable the local hooks
+in each checkout:
+
+```bash
+git config --local core.hooksPath .githooks
+python3 tools/check_public_repository.py --history --all-objects
+```
+
+The pre-commit hook scans the **complete staged snapshot**, including files forced
+past `.gitignore`. It rejects personal certificates, private configuration, keys,
+source-document attachments, runtime profiles, generated output, symlinks and
+unreviewed binaries. Only the reviewed Gradle wrapper and application icon hashes
+are accepted as binaries. The wrapper and distribution checksums are pinned to the
+official Gradle 9.9.3 artifacts. Review new binary assets and their metadata before
+updating the allowlist in `tools/check_public_repository.py`.
+
+The pre-push hook additionally scans all local history and Git objects, including
+commit/tag messages and unreachable objects. No remote is configured by these
+commands. Checks fail closed when the scanner is missing or fails. Scanner logs
+and source snapshots remain in temporary private storage and are removed after
+the check; terminal output contains finding locations, never matching values.
+Repository allowlists and inline `gitleaks:allow` comments cannot disable the scan.
+
+Hooks are local and can be bypassed; install them in each clone and rerun the full
+command before publication. A clean automated scan does not prove the absence of
+all unknown secrets or personal information. Review staged changes as well, and
+never add the personal `Certs` directory or signing material to Git.
+
 ## Build and run
 
 Requirements: JDK 25, the checked-in Gradle wrapper, Android SDK platform 37.2 and
@@ -46,8 +78,8 @@ For this shared workspace, isolate generated output from files owned by another 
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
-export GRADLE_USER_HOME=/work/tools/gradle-user-home
-export BIOSECURITY_BUILD_ROOT=/work/artifacts/biosecurity-java-build-20261208
+export GRADLE_USER_HOME="${XDG_CACHE_HOME:-$HOME/.cache}/BiosecurityGuide/gradle"
+export BIOSECURITY_BUILD_ROOT="/work/artifacts/biosecurity-dev-$(id -un)"
 ./gradlew :shared:test :desktopApp:test :androidApp:assembleRelease :desktopApp:createDistributable \
   --project-cache-dir "$BIOSECURITY_BUILD_ROOT/project-cache"
 ```
