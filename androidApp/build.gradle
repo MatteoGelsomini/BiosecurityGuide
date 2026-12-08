@@ -29,7 +29,9 @@ android {
             resValue 'string', 'app_name', 'Biosecurity Guide AU (Debug)'
         }
         release {
-            minifyEnabled = false
+            // AGP 9.3+ includes the Android default rules and resource shrinking.
+            // The release mapping is also embedded in the AAB by AGP.
+            optimization { enable = true }
             if (releaseKeystore.present) signingConfig = signingConfigs.production
         }
     }

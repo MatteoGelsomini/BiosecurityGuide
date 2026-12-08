@@ -1,0 +1,44 @@
+# Gson reads these exact JSON models reflectively, including their List<T> types.
+# Preserve their field names: they are the schema of the bundled offline files.
+# Keep constructors so R8 cannot make reflectively allocated classes abstract;
+# QuizQuestion and Choice currently use Gson's existing Unsafe allocation path.
+# Do not keep the whole data package or Gson: other code remains optimizable,
+# and Gson supplies its own consumer rules.
+-keepattributes Signature,InnerClasses,EnclosingMethod
+
+-keep class com.mg.biosecurityguide.data.ContentBundle {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.Category {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.Topic {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.Source {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.GlossaryEntry {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.MediaAsset {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.QuizQuestion {
+    public <fields>;
+    <init>(...);
+}
+-keep class com.mg.biosecurityguide.data.QuizQuestion$Choice {
+    public <fields>;
+    <init>(...);
+}
+
+# UserStore uses JsonObject with explicit keys and lists of strings, not model
+# reflection. Its existing preference keys and unknown-field preservation do not
+# require a keep rule; exercise upgrade/read/write in the minified release smoke.
