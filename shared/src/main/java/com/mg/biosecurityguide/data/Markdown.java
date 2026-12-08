@@ -6,10 +6,11 @@ import java.util.regex.*;
 /** Small, deterministic Markdown subset shared by Swing and native Android Views. */
 public final class Markdown {
     private Markdown() { }
-    public enum Kind { HEADING, PARAGRAPH, LIST, TABLE, CALLOUT }
+    public enum Kind { HEADING, PARAGRAPH, LIST, TABLE, CALLOUT, IMAGE }
     public static final class Block {
         public final Kind kind;
         public String text = "", label = "Note";
+        public String target = "";
         public int level = 2;
         public boolean ordered;
         public final List<Item> items = new ArrayList<>();
@@ -41,10 +42,11 @@ public final class Markdown {
         }
     }
     private static final Pattern ORDERED = Pattern.compile("^(\\d+)[.)]\\s+(.*)$");
+    private static final Pattern IMAGE = Pattern.compile("^!\\[([^\\]\\r\\n]+)\\]\\(media:([a-z0-9]+(?:-[a-z0-9]+)*)\\)$");
     private static final Pattern BULLET = Pattern.compile("^[-*•]\\s+(.*)$");
     private static final Pattern DIVIDER = Pattern.compile("^\\|?\\s*:?-{2,}:?\\s*(\\|\\s*:?-{2,}:?\\s*)*\\|?$");
     private static boolean listLine(String s) { return ORDERED.matcher(s).matches() || BULLET.matcher(s).matches(); }
-    private static boolean startsBlock(String s) { return s.startsWith("#") || s.startsWith(">") || s.startsWith("|") || listLine(s); }
+    private static boolean startsBlock(String s) { return s.startsWith("#") || s.startsWith(">") || s.startsWith("|") || IMAGE.matcher(s).matches() || listLine(s); }
     public static List<Block> parse(String source) {
         String[] lines = source.replace("\r\n", "\n").replace('\t', ' ').split("\n", -1);
         List<Block> blocks = new ArrayList<>();
@@ -52,7 +54,10 @@ public final class Markdown {
         while (i < lines.length) {
             String t = lines[i].trim();
             if (t.isEmpty()) { i++; continue; }
-            if (t.startsWith("#")) {
+            Matcher image = IMAGE.matcher(t);
+            if (image.matches()) {
+                Block b = new Block(Kind.IMAGE, image.group(1)); b.target = image.group(2); blocks.add(b); i++;
+            } else if (t.startsWith("#")) {
                 int level = 0; while (level < t.length() && t.charAt(level) == '#') level++;
                 Block b = new Block(Kind.HEADING, t.substring(level).trim().replaceAll("#+$", "").trim());
                 b.level = Math.min(3, Math.max(2, level)); blocks.add(b); i++;

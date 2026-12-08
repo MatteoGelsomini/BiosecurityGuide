@@ -1,0 +1,1607 @@
+[
+  {
+    "id": "depot-licensed-purposes",
+    "category": "customs",
+    "prompt": "A depot holds a section 77G licence. What determines which of the listed depot activities it may carry out?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "All five purposes are automatically authorised"
+      },
+      {
+        "id": "b",
+        "text": "The purposes and classes of goods actually specified in the licence"
+      },
+      {
+        "id": "c",
+        "text": "The services advertised on the depot website"
+      },
+      {
+        "id": "d",
+        "text": "The carrier's preferred operating procedure"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 77G permits a licence to be limited to particular purposes and goods; holding a licence does not prove every listed activity is authorised.",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Customs Act 1901, s 77G(1)–(2)"
+  },
+  {
+    "id": "depot-renewal-unpaid",
+    "category": "customs",
+    "prompt": "Under the cited Act, what happens from 1 July if the depot renewal charge was not paid by the end of the financial year?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The licence remains fully active until 30 July"
+      },
+      {
+        "id": "b",
+        "text": "It is taken to be suspended until payment or the end of 30 July, whichever is earlier"
+      },
+      {
+        "id": "c",
+        "text": "It automatically renews without charge"
+      },
+      {
+        "id": "d",
+        "text": "It immediately converts into a warehouse licence"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The statutory renewal sequence includes suspension from 1 July and expiry at the end of 30 July if still unpaid. Depot activities cannot continue merely because the payment window remains open.",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — ss 77T(3)–(5), 77VA(1)"
+  },
+  {
+    "id": "depot-premises-change",
+    "category": "customs",
+    "prompt": "The operator plans to move depot operations to a new address. What do the supplied depot guidelines say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Update the address after the move"
+      },
+      {
+        "id": "b",
+        "text": "Obtain approval before the site is changed or operations move"
+      },
+      {
+        "id": "c",
+        "text": "Use the same licence at any address under the same company"
+      },
+      {
+        "id": "d",
+        "text": "Only notify the carrier"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied guidelines require prior approval of intended premises changes; the Act provides a place-variation process.",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Depot Licence Application Guidelines, question 5; s 77LA"
+  },
+  {
+    "id": "depot-multiple-premises",
+    "category": "customs",
+    "prompt": "What do the supplied depot guidelines say about an operator with two separate depot premises?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "One licence automatically covers both"
+      },
+      {
+        "id": "b",
+        "text": "Each premises requires its own licence"
+      },
+      {
+        "id": "c",
+        "text": "The second site is covered if it uses the same staff"
+      },
+      {
+        "id": "d",
+        "text": "The warehouse licence of a customer covers both"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The guidelines describe each depot licence as relating to one specified place.",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Depot Licence Application Guidelines, section 1.3 and question 5"
+  },
+  {
+    "id": "warehouse-extra-activities",
+    "category": "customs",
+    "prompt": "Which activities can section 79 allow a warehouse licence to authorise, subject to its actual terms?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Blending or packaging"
+      },
+      {
+        "id": "b",
+        "text": "Processing or manufacturing excisable goods"
+      },
+      {
+        "id": "c",
+        "text": "Every activity without any licence limitation"
+      },
+      {
+        "id": "d",
+        "text": "Warehousing tobacco products through a new application"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The cited section permits these additional activities when authorised. The precise licence terms control what the holder may do.",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016) — Customs Act 1901, s 79(3)–(4); s 80(5)"
+  },
+  {
+    "id": "warehouse-place-count",
+    "category": "customs",
+    "prompt": "How does the cited Act distinguish the places covered by ordinary and excise-equivalent warehouse licences?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Both always cover unlimited places"
+      },
+      {
+        "id": "b",
+        "text": "An ordinary licence covers one place; an excise-equivalent licence may cover one or more"
+      },
+      {
+        "id": "c",
+        "text": "An ordinary licence must cover at least two"
+      },
+      {
+        "id": "d",
+        "text": "Only the trading name determines the places"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 79(2) makes the one-place distinction explicitly.",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016) — s 79(2)"
+  },
+  {
+    "id": "warehouse-no-decision",
+    "category": "customs",
+    "prompt": "No warehouse licence decision is made within the applicable 60-day statutory period. What is the result under the cited provision?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Automatic approval"
+      },
+      {
+        "id": "b",
+        "text": "The application is taken to have been refused"
+      },
+      {
+        "id": "c",
+        "text": "Unlimited provisional warehousing authority"
+      },
+      {
+        "id": "d",
+        "text": "A depot licence is issued instead"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Silence is deemed refusal, not approval. The period runs from receipt of the application or the required further material supplied in accordance with the provision.",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016) — s 81A"
+  },
+  {
+    "id": "warehouse-excise-duration",
+    "category": "customs",
+    "prompt": "How long does an excise-equivalent warehouse licence remain in force under the cited Act?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only until the next 30 June in every case"
+      },
+      {
+        "id": "b",
+        "text": "Until cancelled"
+      },
+      {
+        "id": "c",
+        "text": "Exactly 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Until the next container is delivered"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited Act distinguishes excise-equivalent duration from the expiry and renewal rules for ordinary warehouse licences.",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Applying for a Depot Licence – Application Guidelines (1NOV2016) — s 83(1C)"
+  },
+  {
+    "id": "outturn-physical-receipt",
+    "category": "customs",
+    "prompt": "What is an outturn report intended to establish in the supplied cargo manuals?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "That the broker expects goods to arrive"
+      },
+      {
+        "id": "b",
+        "text": "What cargo actually arrived and when, including shortages or surplus"
+      },
+      {
+        "id": "c",
+        "text": "That biosecurity release has automatically occurred"
+      },
+      {
+        "id": "d",
+        "text": "That all duty has been paid"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "An outturn records physical unloading, receipt or unpack rather than an expectation or release authority.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Overview and outturn definitions"
+  },
+  {
+    "id": "outturn-third-party-responsibility",
+    "category": "customs",
+    "prompt": "A depot uses a bureau to send outturn reports. Who retains legal responsibility according to the supplied manuals?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The bureau alone"
+      },
+      {
+        "id": "b",
+        "text": "The receiving depot operator"
+      },
+      {
+        "id": "c",
+        "text": "The driver alone"
+      },
+      {
+        "id": "d",
+        "text": "The consignee automatically"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A third party may transmit the report, but responsibility remains with the receiving CTO, stevedore or depot operator as applicable.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, How is an outturn communicated?"
+  },
+  {
+    "id": "outturn-zero-arrival",
+    "category": "customs",
+    "prompt": "No packages arrive for an expected consignment. What result does the supplied outturn manual describe?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "No report is needed"
+      },
+      {
+        "id": "b",
+        "text": "Report SH with zero packages"
+      },
+      {
+        "id": "c",
+        "text": "Report NIL because nothing was received"
+      },
+      {
+        "id": "d",
+        "text": "Report SC because the consignment is absent"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A complete non-arrival is still reported as a shortage with zero packages, rather than omitted.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Creating an outturn, result codes"
+  },
+  {
+    "id": "outturn-surplus-packages",
+    "category": "customs",
+    "prompt": "Twelve cartons arrive against a reported consignment of ten. Which result does the supplied manual describe?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "SC for an entirely unreported consignment"
+      },
+      {
+        "id": "b",
+        "text": "SH for shortage"
+      },
+      {
+        "id": "c",
+        "text": "SU, reporting the actual quantity and a goods description"
+      },
+      {
+        "id": "d",
+        "text": "NIL because the original ten arrived"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "SU distinguishes extra packages in a reported consignment from SC, an unreported consignment. Surplus reporting requires a description.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Surplus goods and result codes"
+  },
+  {
+    "id": "outturn-clear-meaning",
+    "category": "customs",
+    "prompt": "An outturn document has status Clear in the supplied ICS manual. What does that mean?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The cargo is automatically available for delivery"
+      },
+      {
+        "id": "b",
+        "text": "The report was validated, accepted and stored"
+      },
+      {
+        "id": "c",
+        "text": "The container passed biosecurity inspection"
+      },
+      {
+        "id": "d",
+        "text": "All related import declarations have been released"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Clear here is a document status. The manuals state outturns do not generate the consolidated cargo status.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Document status; Consolidated cargo status and screening"
+  },
+  {
+    "id": "outturn-rejected",
+    "category": "customs",
+    "prompt": "An outturn fails ICS validation in the supplied manual. What is required?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Assume it has been stored with a warning"
+      },
+      {
+        "id": "b",
+        "text": "Correct it and lodge it again"
+      },
+      {
+        "id": "c",
+        "text": "Wait for the consignee to release it"
+      },
+      {
+        "id": "d",
+        "text": "Create a warehouse declaration instead"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A rejected outturn is not stored. Correcting and re-lodging is necessary.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Document status"
+  },
+  {
+    "id": "outturn-header-error",
+    "category": "customs",
+    "prompt": "The original lodging party discovers an incorrect header field on an outturn. What correction route is described?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Edit the locked header directly"
+      },
+      {
+        "id": "b",
+        "text": "Withdraw the outturn and submit it again"
+      },
+      {
+        "id": "c",
+        "text": "Ask any unrelated cargo reporter to overwrite it"
+      },
+      {
+        "id": "d",
+        "text": "Add a line that contradicts the header"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied manuals state headers cannot be amended; only the lodging party can change the report and a header error requires withdrawal and resubmission.",
+    "topics": [
+      "customs-cargo-reporting-outturns"
+    ],
+    "reference": "Import Cargo Reporting Manual (Air) — Module 5: Air Waybill Outturn Reports vV1.1 (23/07/2008); Import Cargo Reporting Manual (Sea) — Module 12: Sea Cargo Outturns vV1.0 (23/07/2008) — Modules 5 and 12, Amending an outturn"
+  },
+  {
+    "id": "held-import-transhipment",
+    "category": "customs",
+    "prompt": "The import declaration or cargo report has a held status. What does the cited depot condition say about transhipment or export?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It is permitted if no home-consumption delivery occurs"
+      },
+      {
+        "id": "b",
+        "text": "The depot must not facilitate it while the held status applies"
+      },
+      {
+        "id": "c",
+        "text": "It is automatically permitted under any carrier booking"
+      },
+      {
+        "id": "d",
+        "text": "Only the consignee needs to agree"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The additional condition prohibits facilitating transhipment or export while a held status applies.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 27"
+  },
+  {
+    "id": "pwg-notice-timing",
+    "category": "customs",
+    "prompt": "What timing does the cited depot condition set for Prescribed Warehoused Goods receival and release notices?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Both at the end of the month"
+      },
+      {
+        "id": "b",
+        "text": "Receival within three hours of receipt and release within three hours of release"
+      },
+      {
+        "id": "c",
+        "text": "Both within 24 hours of vessel arrival"
+      },
+      {
+        "id": "d",
+        "text": "Only one notice when the goods are finally exported"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The two notices have separate three-hour triggers tied to actual receipt and release.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 24"
+  },
+  {
+    "id": "declared-ics-outage",
+    "category": "customs",
+    "prompt": "After a declared ICS outage, when does the cited depot condition require the electronic outturn report?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Within 24 hours of the original cargo booking regardless of the outage"
+      },
+      {
+        "id": "b",
+        "text": "Within 24 hours after notice that ICS is operative again"
+      },
+      {
+        "id": "c",
+        "text": "At the next annual stocktake"
+      },
+      {
+        "id": "d",
+        "text": "Only if a customer asks for it"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The condition provides a post-outage reporting deadline tied to notice of restored operation.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 22"
+  },
+  {
+    "id": "container-park-unpack",
+    "category": "customs",
+    "prompt": "May a container park unpack containers under customs control under the cited depot-type condition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, if the container is on a truck"
+      },
+      {
+        "id": "b",
+        "text": "No; the container-park condition prohibits that unpacking"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the seal is intact"
+      },
+      {
+        "id": "d",
+        "text": "Yes, provided the importer emails a request"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The specific container-park condition prohibits unpacking containers under customs control.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 48"
+  },
+  {
+    "id": "surplus-details-deadline",
+    "category": "customs",
+    "prompt": "When must the cited depot condition supply details needed to report surplus and short-landed cargo fully?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only at the next licence renewal"
+      },
+      {
+        "id": "b",
+        "text": "No later than 24 hours after check-in or unpack"
+      },
+      {
+        "id": "c",
+        "text": "Within three hours of vessel departure"
+      },
+      {
+        "id": "d",
+        "text": "Only when the goods are released"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The condition ties the deadline to check-in or unpack and requires details to reach the ABF, cargo reporter or person responsible for adjustment.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 23"
+  },
+  {
+    "id": "abandoned-goods-permission",
+    "category": "customs",
+    "prompt": "Goods appear abandoned in a licensed depot. Does that alone allow disposal under the cited additional conditions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, owner abandonment cancels customs control"
+      },
+      {
+        "id": "b",
+        "text": "No; ABF permission is required"
+      },
+      {
+        "id": "c",
+        "text": "Yes, once the customer stops answering calls"
+      },
+      {
+        "id": "d",
+        "text": "Yes, if storage charges exceed the cargo value"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The disposal provisions include ABF permission; abandonment is not a standalone disposal authority.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, conditions 12 and 29"
+  },
+  {
+    "id": "warehouse-release-checks",
+    "category": "customs",
+    "prompt": "Before warehoused goods leave for home consumption or export, which requirements does the cited Act specify?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The goods have been entered"
+      },
+      {
+        "id": "b",
+        "text": "An authority to deal with them is in force"
+      },
+      {
+        "id": "c",
+        "text": "A transport booking alone"
+      },
+      {
+        "id": "d",
+        "text": "Only a paid storage invoice"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The licence holder must not allow departure without the required entry and authority to deal. Biosecurity requirements remain separate where applicable.",
+    "topics": [
+      "customs-warehoused-goods-handling"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Customs Act 1901, s 99(2)–(3)"
+  },
+  {
+    "id": "warehouse-missing-documents",
+    "category": "customs",
+    "prompt": "Goods reach a warehouse without documents sufficient to make the required record. What must the licence holder do under the cited Act?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Invent the missing details from similar consignments"
+      },
+      {
+        "id": "b",
+        "text": "Inform a Collector as soon as practicable"
+      },
+      {
+        "id": "c",
+        "text": "Wait seven days in every case before reporting"
+      },
+      {
+        "id": "d",
+        "text": "Treat the missing paperwork as release authority"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 102(1) covers goods arriving without adequate documents. The separate seven-day rule concerns documents arriving without the goods.",
+    "topics": [
+      "customs-warehoused-goods-handling"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — s 102(1)–(2)"
+  },
+  {
+    "id": "n20-intermediate-stop",
+    "category": "customs",
+    "prompt": "A finalised N20 nominates a warehouse. The transport plan adds an overnight stop in an unapproved yard. What does the supplied fact sheet say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Permitted whenever the trailer remains sealed"
+      },
+      {
+        "id": "b",
+        "text": "N20 authorises one direct movement of all declared goods to the nominated warehouse, not that intermediate storage"
+      },
+      {
+        "id": "c",
+        "text": "Permitted if the yard is closer to the port"
+      },
+      {
+        "id": "d",
+        "text": "Permitted once half the consignment has arrived"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The undated N20 fact sheet prohibits splitting and parking at unapproved establishments, transport yards, transit yards and section 77G depots. Confirm current practice for an actual movement.",
+    "topics": [
+      "customs-warehouse-declarations"
+    ],
+    "reference": "Correct Use of Warehouse Declarations (N20) (undated supplied source); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — Correct Use of Warehouse Declarations, Authorised movement; Unauthorised movements"
+  },
+  {
+    "id": "warehouse-stocktake",
+    "category": "customs",
+    "prompt": "What stocktake frequency does the cited warehouse additional condition specify?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only when renewing the licence"
+      },
+      {
+        "id": "b",
+        "text": "A full stocktake at least once per financial year, or when requested by the ABF"
+      },
+      {
+        "id": "c",
+        "text": "Only when a customer reports a loss"
+      },
+      {
+        "id": "d",
+        "text": "A sample count once every five years"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A full stocktake is required at least once per financial year or when the ABF requests. Report discrepancies as soon as practicable and within 28 days, unless the ABF approves a different period in writing.",
+    "topics": [
+      "customs-warehouse-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment B, condition 27"
+  },
+  {
+    "id": "customs-remote-participation",
+    "category": "customs",
+    "prompt": "A person directs depot operations remotely and is never physically onsite. What do the cited fit-and-proper licence conditions say about participation?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Remote direction is automatically outside their scope"
+      },
+      {
+        "id": "b",
+        "text": "Participation can include remote direction and does not require physical presence"
+      },
+      {
+        "id": "c",
+        "text": "Only forklift operators participate"
+      },
+      {
+        "id": "d",
+        "text": "Only the company's named licence holder participates"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The notice expressly includes remote participation and direct or indirect powers of direction, whether or not exercised.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, Attachment A condition 34 / Attachment B condition 39"
+  },
+  {
+    "id": "customs-new-starter-checks",
+    "category": "customs",
+    "prompt": "For a new operational participant covered by the B1555 requirements, which steps are due within seven days of commencing?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Obtain a completed and signed B1555"
+      },
+      {
+        "id": "b",
+        "text": "Verify identity using the required identity documents"
+      },
+      {
+        "id": "c",
+        "text": "Wait until the next annual review to obtain consent"
+      },
+      {
+        "id": "d",
+        "text": "Use a visitor pass as a permanent substitute for checks"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The two seven-day onboarding duties run from commencement of participation. The identity-card deadline has a separate trigger.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, conditions 39–40 / 44–45"
+  },
+  {
+    "id": "customs-wadsic-issue-trigger",
+    "category": "customs",
+    "prompt": "What starts the cited seven-day deadline to issue a WADSIC?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The end of the financial year"
+      },
+      {
+        "id": "b",
+        "text": "The date the participant's identity is verified"
+      },
+      {
+        "id": "c",
+        "text": "The date the first container arrives"
+      },
+      {
+        "id": "d",
+        "text": "The date the participant first requests a card"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The identity-card condition uses identity verification as its trigger, distinct from the commencement trigger for consent and verification.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 45 / 50"
+  },
+  {
+    "id": "customs-no-consent",
+    "category": "customs",
+    "prompt": "An operational participant refuses the required form or withdraws consent to the required checks. What do the cited conditions require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Let them continue if supervised by a colleague"
+      },
+      {
+        "id": "b",
+        "text": "Ensure they do not participate in operations"
+      },
+      {
+        "id": "c",
+        "text": "Accept a carrier booking as consent"
+      },
+      {
+        "id": "d",
+        "text": "Wait until the licence renewal before acting"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The no-form/no-checks condition prohibits participation in the stated circumstances, including withdrawal of consent.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 44 / 49"
+  },
+  {
+    "id": "customs-identity-copy-retention",
+    "category": "customs",
+    "prompt": "What minimum retention period do the cited conditions set for copies of the form and identity documents?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Until the identity card is printed"
+      },
+      {
+        "id": "b",
+        "text": "Five years from the date the documents were provided"
+      },
+      {
+        "id": "c",
+        "text": "Only until the employee's next shift"
+      },
+      {
+        "id": "d",
+        "text": "One year from the first cargo receipt"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The five-year requirement is tied to when the documents were provided to the licence holder.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 41 / 46"
+  },
+  {
+    "id": "customs-card-display",
+    "category": "customs",
+    "prompt": "Which features are part of properly displaying the required identity card while physically participating onsite?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Attached to outer clothing above waist height"
+      },
+      {
+        "id": "b",
+        "text": "At the front or side, with the whole front clearly visible"
+      },
+      {
+        "id": "c",
+        "text": "Carried inside a closed wallet"
+      },
+      {
+        "id": "d",
+        "text": "Covered so that the photograph cannot be seen"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The display conditions require visible placement and prohibit obscuring the photograph or any other part of the card front.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 46 / 51"
+  },
+  {
+    "id": "customs-disclosed-conviction",
+    "category": "customs",
+    "prompt": "A B1555 participant cannot attest to every declaration because of a relevant conviction. What do the cited conditions require instead?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Leave the declaration blank and sign it anyway"
+      },
+      {
+        "id": "b",
+        "text": "Provide a statutory declaration explaining the circumstances and relevant details"
+      },
+      {
+        "id": "c",
+        "text": "Automatically invent a clean declaration"
+      },
+      {
+        "id": "d",
+        "text": "Use a colleague's completed declaration"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The notice provides for a statutory declaration setting out the relevant circumstances, including offences and conviction dates. This does not itself decide fit-and-proper status.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 39 / 44"
+  },
+  {
+    "id": "customs-directed-checks",
+    "category": "customs",
+    "prompt": "The Comptroller-General directs a National Police Check and a Right to Work Check for a specified participant. What does the cited condition require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only one check chosen by the participant"
+      },
+      {
+        "id": "b",
+        "text": "Both documents within fourteen days"
+      },
+      {
+        "id": "c",
+        "text": "Both documents only after licence renewal"
+      },
+      {
+        "id": "d",
+        "text": "A signed delivery docket instead"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The directed-check condition requires both documents within fourteen days. The source separately defines the accepted checks.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 42 / 47"
+  },
+  {
+    "id": "customs-notify-participant-change",
+    "category": "customs",
+    "prompt": "The licence holder learns that a participant's transport security card has been cancelled. What notification timing is stated?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "At the next stocktake"
+      },
+      {
+        "id": "b",
+        "text": "Notify the Comptroller-General within twenty-four hours"
+      },
+      {
+        "id": "c",
+        "text": "Only after the participant leaves employment"
+      },
+      {
+        "id": "d",
+        "text": "Only if a shipment was lost"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The ongoing notification duty includes refusal, suspension or cancellation of a transport security identification card.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, condition 37 / 42"
+  },
+  {
+    "id": "customs-management-form",
+    "category": "customs",
+    "prompt": "Which consent form do the cited additional licence conditions require for people taking positions of management or control?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A cargo outturn report"
+      },
+      {
+        "id": "b",
+        "text": "B301, submitted to the ABF within fourteen days of taking the position"
+      },
+      {
+        "id": "c",
+        "text": "A biosecurity risk material record"
+      },
+      {
+        "id": "d",
+        "text": "A carrier's proof of delivery"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Management or control is covered separately by the B301 condition. The B1555 form also identifies cases where a previously supplied form removes the need for B1555.",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); B1555 — Consent form: Fit and Proper Checks vB1555 (Design date 07/24) (07/24) — ACN 2022/46, Attachments A and B condition 2; B1555 page 1"
+  },
+  {
+    "id": "depot-visitor-record",
+    "category": "customs",
+    "prompt": "For visitors covered by condition 4, which information must the depot record?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only visitors who handle a container"
+      },
+      {
+        "id": "b",
+        "text": "Each covered visitor's entry and exit at each visit"
+      },
+      {
+        "id": "c",
+        "text": "Only the first visit each year"
+      },
+      {
+        "id": "d",
+        "text": "Only visitors staying overnight"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Condition 4 requires entry and exit records for the visitors it covers. Condition 4(e) exempts Commonwealth, State and Territory officials; the rule is not limited to cargo handlers.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 4"
+  },
+  {
+    "id": "depot-visitor-log-retention",
+    "category": "customs",
+    "prompt": "How long must the depot Visitor Log be kept under the cited condition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Thirty days in every case"
+      },
+      {
+        "id": "b",
+        "text": "At least five years, unless the ABF approves a shorter period in writing"
+      },
+      {
+        "id": "c",
+        "text": "Until each visitor leaves"
+      },
+      {
+        "id": "d",
+        "text": "Until the next shift handover"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The stated minimum is five years with a specific written-approval exception.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 4(c)"
+  },
+  {
+    "id": "depot-incident-written-report",
+    "category": "customs",
+    "prompt": "The depot becomes aware of theft or pillage of customs-controlled goods. What does the cited incident condition require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A verbal comment at the next audit"
+      },
+      {
+        "id": "b",
+        "text": "Written particulars to the ABF as soon as practicable and always within twenty-four hours"
+      },
+      {
+        "id": "c",
+        "text": "Only a private note to the carrier"
+      },
+      {
+        "id": "d",
+        "text": "Reporting only if the goods were inside the building"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The written incident duty includes customs-controlled goods inside or outside the licensed place and has both a promptness requirement and an outer limit.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 5"
+  },
+  {
+    "id": "depot-alarm-outage",
+    "category": "customs",
+    "prompt": "A monitored alarm has an unavoidable temporary outage. What does the cited depot security condition require during that outage?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Leave the premises unsecured until the alarm supplier attends"
+      },
+      {
+        "id": "b",
+        "text": "Put suitable alternative security in place"
+      },
+      {
+        "id": "c",
+        "text": "Suspend all incident reporting"
+      },
+      {
+        "id": "d",
+        "text": "Assume CCTV removes the alarm requirement permanently"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The alarm condition requires operational systems and suitable alternative security for an unavoidable temporary outage.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 8"
+  },
+  {
+    "id": "depot-cctv-retention",
+    "category": "customs",
+    "prompt": "What footage retention rule does the cited depot CCTV condition state?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Seven days unless a customer asks otherwise"
+      },
+      {
+        "id": "b",
+        "text": "Not less than thirty days; the ABF may direct up to ninety days in writing"
+      },
+      {
+        "id": "c",
+        "text": "Until the next container leaves"
+      },
+      {
+        "id": "d",
+        "text": "Indefinitely with no stated minimum"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The notice sets a thirty-day minimum and permits an ABF written direction extending retention up to ninety days.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 7(e)"
+  },
+  {
+    "id": "depot-deadhouse-lock",
+    "category": "customs",
+    "prompt": "When may the cited depot condition allow the deadhouse to be unlocked?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Throughout business hours"
+      },
+      {
+        "id": "b",
+        "text": "While it is being accessed to store or remove goods"
+      },
+      {
+        "id": "c",
+        "text": "Whenever the yard gate is closed"
+      },
+      {
+        "id": "d",
+        "text": "Whenever only familiar staff are onsite"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The condition requires it locked at all times except during access to store or remove goods.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 11"
+  },
+  {
+    "id": "depot-high-risk-overflow",
+    "category": "customs",
+    "prompt": "High-risk goods exceed the deadhouse's available capacity. What does the cited condition say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Store the excess anywhere without further measures"
+      },
+      {
+        "id": "b",
+        "text": "Provide additional security measures when there is not enough room"
+      },
+      {
+        "id": "c",
+        "text": "Reclassify the excess as ordinary cargo"
+      },
+      {
+        "id": "d",
+        "text": "Release the goods solely to free space"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The deadhouse must be adequate for the volume and hold the specified high-risk goods; insufficient space triggers additional security measures.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 26"
+  },
+  {
+    "id": "depot-signage-relocation",
+    "category": "customs",
+    "prompt": "A contractor wants to move an ABF sign to make room for shelving. What authority does the cited depot condition require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The contractor's verbal agreement"
+      },
+      {
+        "id": "b",
+        "text": "Prior written approval before moving the sign"
+      },
+      {
+        "id": "c",
+        "text": "No approval if the sign remains onsite"
+      },
+      {
+        "id": "d",
+        "text": "Only a photograph after moving it"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The signage condition prohibits removing, reproducing or moving ABF signage without prior written approval.",
+    "topics": [
+      "customs-depot-additional-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 6"
+  },
+  {
+    "id": "depot-cargo-record-request",
+    "category": "customs",
+    "prompt": "The ABF makes a written request for cargo-accounting records. What response limit does the cited additional depot condition specify?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Within thirty days regardless of request type"
+      },
+      {
+        "id": "b",
+        "text": "Within seven days; onsite requests are met as soon as practicable"
+      },
+      {
+        "id": "c",
+        "text": "Only at the next audit"
+      },
+      {
+        "id": "d",
+        "text": "Only after all goods are released"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cargo accounting condition distinguishes written requests from requests made at the licensed place.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 18"
+  },
+  {
+    "id": "depot-marked-control-area",
+    "category": "customs",
+    "prompt": "How must customs-controlled goods be kept in relation to uncontrolled goods under the cited depot condition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Intermixed if their booking references differ"
+      },
+      {
+        "id": "b",
+        "text": "In a marked and distinct area, separate from goods not subject to customs control"
+      },
+      {
+        "id": "c",
+        "text": "Only separated by the delivery date in a spreadsheet"
+      },
+      {
+        "id": "d",
+        "text": "Wherever vacant floor space is available"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Condition 25 requires physical identification and separation using a marked area, such as a painted line or fencing.",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ],
+    "reference": "Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — ACN 2022/46 Attachment A, condition 25"
+  },
+  {
+    "id": "warehouse-access-for-examination",
+    "category": "customs",
+    "prompt": "Which facilities does section 90 require from a warehouse licence holder?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Goods stacked to allow access for examination"
+      },
+      {
+        "id": "b",
+        "text": "Examination space and the required measuring/weighing devices, labour and materials"
+      },
+      {
+        "id": "c",
+        "text": "Only a customer-facing reception desk"
+      },
+      {
+        "id": "d",
+        "text": "Only a list of goods without physical access"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The cited warehouse provision separately requires practical access and assistance for examination.",
+    "topics": [
+      "customs-warehouse-licence-conditions"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Customs Act 1901, s 90"
+  },
+  {
+    "id": "warehouse-tobacco-condition",
+    "category": "customs",
+    "prompt": "What does the cited statutory warehouse condition say about tobacco products?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "They may be warehoused under every ordinary licence"
+      },
+      {
+        "id": "b",
+        "text": "No tobacco products may be warehoused"
+      },
+      {
+        "id": "c",
+        "text": "They may be warehoused if kept in the deadhouse"
+      },
+      {
+        "id": "d",
+        "text": "Only unpacked tobacco is excluded"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 82(2) expressly prohibits warehousing tobacco products. A security measure does not create an exception.",
+    "topics": [
+      "customs-warehouse-licence-conditions"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Customs Act 1901, s 82(2)"
+  },
+  {
+    "id": "depot-show-cause-response",
+    "category": "customs",
+    "prompt": "Under the cited depot cancellation process, how must the holder show cause after a notice of intended cancellation?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "By a phone call at the next renewal"
+      },
+      {
+        "id": "b",
+        "text": "In writing within seven days after the day the notice is given"
+      },
+      {
+        "id": "c",
+        "text": "Only after the licence has already been cancelled"
+      },
+      {
+        "id": "d",
+        "text": "By notifying the carrier instead of Customs"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 77V sets a written show-cause response period. The Act's definition of days must also be applied when counting it.",
+    "topics": [
+      "customs-depot-licence-suspension-cancellation"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — Customs Act 1901, s 77V(5)(a); s 4(1)"
+  },
+  {
+    "id": "warehouse-partial-suspension",
+    "category": "customs",
+    "prompt": "A licence covers several warehouses. What scope may a show-cause notice and suspension have under the cited Act?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only the whole licence in every case"
+      },
+      {
+        "id": "b",
+        "text": "The whole licence or a single covered warehouse, as provided by section 86"
+      },
+      {
+        "id": "c",
+        "text": "Only the warehouse selected by the carrier"
+      },
+      {
+        "id": "d",
+        "text": "No warehouse until the holder agrees"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 86 distinguishes licence-wide and single-warehouse grounds and notices. The notice's actual scope matters.",
+    "topics": [
+      "customs-warehouse-licence-suspension-cancellation"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026) — Customs Act 1901, s 86(1AA)–(1AE)"
+  },
+  {
+    "id": "warehouse-documents-no-goods",
+    "category": "customs",
+    "prompt": "Warehousing documents were delivered, but the goods have not arrived within seven days. What does the cited Act require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treat the goods as physically received"
+      },
+      {
+        "id": "b",
+        "text": "Inform a Collector as soon as practicable"
+      },
+      {
+        "id": "c",
+        "text": "Delete the documents without reporting"
+      },
+      {
+        "id": "d",
+        "text": "Wait until the annual stocktake"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 102(2) separately addresses documents received without the corresponding goods within the stated period. Apply the Act's definition of days.",
+    "topics": [
+      "customs-warehoused-goods-handling"
+    ],
+    "reference": "Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Australian Customs Notice No. 2022/46 — New Obligations on Customs Depot and Warehouse Licences vNo. 2022/46 (01 November 2022) — Customs Act 1901, s 102(2); s 4(1)"
+  }
+]

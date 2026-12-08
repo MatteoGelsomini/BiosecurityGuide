@@ -1,0 +1,811 @@
+[
+  {
+    "id": "risk-components",
+    "category": "basics",
+    "prompt": "When assessing biosecurity risk, which two elements belong together?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Likelihood of entry, establishment or spread"
+      },
+      {
+        "id": "b",
+        "text": "Potential harm or economic consequences"
+      },
+      {
+        "id": "c",
+        "text": "Only the market value of the freight"
+      },
+      {
+        "id": "d",
+        "text": "Only the number of containers"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Risk combines likelihood with consequences; neither freight value nor container count alone defines it.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — Biosecurity Act 2015, s 9"
+  },
+  {
+    "id": "alop-objective",
+    "category": "basics",
+    "prompt": "A colleague says Australia's Appropriate Level of Protection requires zero risk. What does the cited Act say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Reduce risk to a very low level"
+      },
+      {
+        "id": "b",
+        "text": "Eliminate every possible risk"
+      },
+      {
+        "id": "c",
+        "text": "Accept any risk if duty is paid"
+      },
+      {
+        "id": "d",
+        "text": "Use a separate level for each carrier"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "The cited ALOP provision specifies a very low level of risk, rather than zero.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 5"
+  },
+  {
+    "id": "goods-inclusions",
+    "category": "basics",
+    "prompt": "Which items are included in the Act's meaning of goods?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Mail"
+      },
+      {
+        "id": "b",
+        "text": "Plants"
+      },
+      {
+        "id": "c",
+        "text": "Human remains"
+      },
+      {
+        "id": "d",
+        "text": "Ballast water"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Section 19 includes plants and mail but excludes human remains and ballast water.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 19"
+  },
+  {
+    "id": "vehicle-carried-as-cargo",
+    "category": "basics",
+    "prompt": "A vehicle is carried as cargo on another conveyance. Which starting point is appropriate?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Check the carried-conveyance provisions that treat it as goods in specified circumstances"
+      },
+      {
+        "id": "b",
+        "text": "Always treat it only as the transporting conveyance"
+      },
+      {
+        "id": "c",
+        "text": "Assume vehicles are outside the Act"
+      },
+      {
+        "id": "d",
+        "text": "Apply the ballast-water chapter automatically"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Sections 19(2)–(3) deal specifically with a conveyance carried as cargo; the rule has circumstances and timing limits.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 19(2)–(3)"
+  },
+  {
+    "id": "aa-chapter",
+    "category": "basics",
+    "prompt": "You need the legislative framework for approved arrangements. Which chapter is the starting point?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Chapter 3"
+      },
+      {
+        "id": "b",
+        "text": "Chapter 4"
+      },
+      {
+        "id": "c",
+        "text": "Chapter 7"
+      },
+      {
+        "id": "d",
+        "text": "Chapter 5"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The Act's simplified outline locates approved arrangements in Chapter 7.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 3, simplified outline"
+  },
+  {
+    "id": "arrival-control-start",
+    "category": "basics",
+    "prompt": "For goods covered by section 119, when does biosecurity control begin?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "When the truck is booked"
+      },
+      {
+        "id": "b",
+        "text": "When an importer pays storage"
+      },
+      {
+        "id": "c",
+        "text": "When the carrying aircraft or vessel enters Australian territory"
+      },
+      {
+        "id": "d",
+        "text": "Only after a failed inspection"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Control begins at the arrival event specified in section 119 and continues until release under Division 10.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 119(1)–(3)"
+  },
+  {
+    "id": "ready-for-collection",
+    "category": "basics",
+    "prompt": "A terminal marks cargo ready for collection. Which conclusion is supported?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The cargo is automatically released from biosecurity control"
+      },
+      {
+        "id": "b",
+        "text": "A carrier booking replaces all directions"
+      },
+      {
+        "id": "c",
+        "text": "Collection readiness alone does not establish biosecurity release"
+      },
+      {
+        "id": "d",
+        "text": "An AA holder can release every consignment"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Operational readiness and statutory biosecurity release are different matters. Check the actual release and direction information.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — ss 119, 162; Before arranging delivery"
+  },
+  {
+    "id": "participant-release-authority",
+    "category": "basics",
+    "prompt": "An operator holds an approved arrangement. What is needed before it can release goods as a participant?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A customer request"
+      },
+      {
+        "id": "b",
+        "text": "A customs depot licence alone"
+      },
+      {
+        "id": "c",
+        "text": "Authority to release those goods under its approved arrangement"
+      },
+      {
+        "id": "d",
+        "text": "Any accredited employee's verbal agreement"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Holding an arrangement does not authorise the holder to release every consignment.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 162(1)(b)"
+  },
+  {
+    "id": "automated-release-conflict",
+    "category": "basics",
+    "prompt": "An automated release notice conflicts with an earlier officer's direction for the same goods. Which rule applies?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The latest computer message always wins"
+      },
+      {
+        "id": "b",
+        "text": "Both instructions become invalid until manually reissued"
+      },
+      {
+        "id": "c",
+        "text": "The automated notice has no effect to the extent of the conflict"
+      },
+      {
+        "id": "d",
+        "text": "The earlier direction is cancelled merely by printing the release message"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "An automated release notice cannot override an earlier officer's direction to the extent that they conflict.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 163(4)"
+  },
+  {
+    "id": "release-routes",
+    "category": "basics",
+    "prompt": "Which are listed alternatives for release under section 162?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A biosecurity officer's notice under section 163"
+      },
+      {
+        "id": "b",
+        "text": "Destruction of the goods"
+      },
+      {
+        "id": "c",
+        "text": "Payment of the carrier's invoice"
+      },
+      {
+        "id": "d",
+        "text": "A warehouse booking confirmation"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Section 162 lists several release alternatives with their own conditions, including an officer's notice and destruction.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 162(1)"
+  },
+  {
+    "id": "revoked-release",
+    "category": "basics",
+    "prompt": "What is the general effect of revoking a release notice or declaration under the cited provision?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It only affects future movements from the date of revocation"
+      },
+      {
+        "id": "b",
+        "text": "It is treated as never given or made, subject to the statutory exception"
+      },
+      {
+        "id": "c",
+        "text": "The original release remains effective until the next warehouse receipt"
+      },
+      {
+        "id": "d",
+        "text": "It can never affect goods already notified"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 164 sets grounds, timing limits and the effect of revocation, including an exception.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 164(1)–(5)"
+  },
+  {
+    "id": "movement-direction-limits",
+    "category": "basics",
+    "prompt": "Before booking movement under a direction, which details should the coordinator identify?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The goods and authorised destination"
+      },
+      {
+        "id": "b",
+        "text": "Any specified timing or manner requirements"
+      },
+      {
+        "id": "c",
+        "text": "Only the driver's preferred route"
+      },
+      {
+        "id": "d",
+        "text": "Only the consignee's opening hours"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The direction's scope, destination and any timing or manner requirements govern the movement; a booking does not change them.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — ss 128, 132; Read the direction as a set of limits"
+  },
+  {
+    "id": "customer-destination-change",
+    "category": "basics",
+    "prompt": "Goods are directed to a specified place. A customer requests a different delivery address. What is the defensible response?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treat the customer email as a new direction"
+      },
+      {
+        "id": "b",
+        "text": "Send the goods wherever the truck has capacity"
+      },
+      {
+        "id": "c",
+        "text": "Check the authority applying to the movement before changing destination"
+      },
+      {
+        "id": "d",
+        "text": "Ignore biosecurity once customs duty is paid"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "A transport booking or customer request does not itself vary the movement authority.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — ss 128, 132"
+  },
+  {
+    "id": "affixed-notice",
+    "category": "basics",
+    "prompt": "A biosecurity notice is attached to goods. How should it be treated?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only as an optional driver reminder"
+      },
+      {
+        "id": "b",
+        "text": "As potentially marking legal restrictions on movement or interference"
+      },
+      {
+        "id": "c",
+        "text": "As proof of unconditional release"
+      },
+      {
+        "id": "d",
+        "text": "As a customs warehouse invoice"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 141 restricts unauthorised movement, dealing or interference and specifies exceptions.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — ss 139, 141"
+  },
+  {
+    "id": "two-controls",
+    "category": "basics",
+    "prompt": "A depot has a section 77G licence. Which matters still need separate biosecurity checks?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The applicable movement direction"
+      },
+      {
+        "id": "b",
+        "text": "The biosecurity activity and approval required at the destination"
+      },
+      {
+        "id": "c",
+        "text": "Whether the depot name contains the word bond"
+      },
+      {
+        "id": "d",
+        "text": "Whether the carrier has already raised an invoice"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "A customs depot licence does not replace a biosecurity direction or approved arrangement.",
+    "topics": [
+      "customs-and-biosecurity-controls"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Approved arrangements general policies v7.4 (June 2026) — Customs Act s 77G; Biosecurity Act ss 128, 141"
+  },
+  {
+    "id": "bond-store-description",
+    "category": "basics",
+    "prompt": "A delivery address is described as a bond store. What does that description establish?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "All biosecurity classes are approved there"
+      },
+      {
+        "id": "b",
+        "text": "All cargo is released"
+      },
+      {
+        "id": "c",
+        "text": "It does not by itself establish the site's biosecurity approvals"
+      },
+      {
+        "id": "d",
+        "text": "The premises must have class 19.2"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "A premises description is not evidence of every customs and biosecurity authority needed for the goods.",
+    "topics": [
+      "customs-and-biosecurity-controls"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026); Customs Act 1901, Volume 1: Parts I to VI (sections 1 to 126C) vCompilation No. 195 (27 October 2026); Approved arrangements general policies v7.4 (June 2026) — Compare the authorities"
+  },
+  {
+    "id": "biosecurity-protected-interests",
+    "category": "basics",
+    "prompt": "Which interests does the Biosecurity Act outline protect from diseases and pests?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Human, animal and plant health"
+      },
+      {
+        "id": "b",
+        "text": "The environment"
+      },
+      {
+        "id": "c",
+        "text": "Only the commercial value of imported goods"
+      },
+      {
+        "id": "d",
+        "text": "Only the physical condition of shipping containers"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The simplified outline identifies diseases and pests that may harm health or the environment; the purpose extends beyond freight condition.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 3"
+  },
+  {
+    "id": "officer-release-notice-form",
+    "category": "basics",
+    "prompt": "Which forms can a biosecurity officer's release notice take under the cited provision?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Written notice, including an automated electronic system"
+      },
+      {
+        "id": "b",
+        "text": "Oral notice"
+      },
+      {
+        "id": "c",
+        "text": "Only a stamped paper original"
+      },
+      {
+        "id": "d",
+        "text": "A carrier booking without officer authority"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Section 163 permits written or oral officer notices. That does not turn an unrelated carrier message into a release notice, and automated notices retain the earlier-direction limitation.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 163(1)–(4)"
+  },
+  {
+    "id": "leaving-australian-territory",
+    "category": "basics",
+    "prompt": "Which event is expressly listed as a release alternative in section 162?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Moving from the port to an inland depot"
+      },
+      {
+        "id": "b",
+        "text": "The goods leaving Australian territory"
+      },
+      {
+        "id": "c",
+        "text": "Crossing a state border by road"
+      },
+      {
+        "id": "d",
+        "text": "A driver departing the collection site"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The Act lists goods leaving Australian territory as a release alternative. Ordinary domestic transport is not that event.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 162(1)"
+  },
+  {
+    "id": "designated-release-area",
+    "category": "basics",
+    "prompt": "A worker says every good is automatically released whenever it leaves any marked area. What does the cited release-area provision actually concern?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "All goods leaving any warehouse loading zone"
+      },
+      {
+        "id": "b",
+        "text": "Prescribed goods leaving a designated biosecurity control release area at a first point of entry or international mail centre"
+      },
+      {
+        "id": "c",
+        "text": "Any goods leaving a customs-licensed depot"
+      },
+      {
+        "id": "d",
+        "text": "Any consignment passing a terminal gate"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The section describes a specific prescribed-goods release route with designated locations, not a universal rule about crossing a line.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 162(1)"
+  },
+  {
+    "id": "release-revocation-ground",
+    "category": "basics",
+    "prompt": "Which ground is identified in the cited release-revocation provisions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A transport booking has become inconvenient"
+      },
+      {
+        "id": "b",
+        "text": "Reasonable suspicion that the biosecurity risk is unacceptable, subject to the statutory limits"
+      },
+      {
+        "id": "c",
+        "text": "A carrier wants to change its invoice"
+      },
+      {
+        "id": "d",
+        "text": "The goods have a higher commercial value than expected"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Section 164 ties revocation to statutory grounds and timing limits, including reasonable suspicion of unacceptable risk.",
+    "topics": [
+      "biosecurity-control-and-release"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 164(1)–(3)"
+  },
+  {
+    "id": "remain-at-place",
+    "category": "basics",
+    "prompt": "A direction requires goods to remain at a specified place. Which other limits can the cited movement measure specify?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The manner in which the goods remain there"
+      },
+      {
+        "id": "b",
+        "text": "The period for which they remain there"
+      },
+      {
+        "id": "c",
+        "text": "Only the price of the storage service"
+      },
+      {
+        "id": "d",
+        "text": "Only the customer's preferred collection time"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Section 132 can specify place, manner and period. Reaching the destination does not erase the remaining requirements.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 132"
+  },
+  {
+    "id": "method-summary-authority",
+    "category": "basics",
+    "prompt": "A coordinator has read a treatment-method summary. What does that establish about authority to perform treatment on particular controlled goods?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The summary itself is the treatment direction"
+      },
+      {
+        "id": "b",
+        "text": "Nothing by itself; the applicable direction and authority still govern"
+      },
+      {
+        "id": "c",
+        "text": "Any driver may perform the method described"
+      },
+      {
+        "id": "d",
+        "text": "The summary overrides a conflicting notice on the goods"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A method overview explains a process; it does not replace a direction or grant authority to carry it out.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 140; Directions to take biosecurity measures"
+  },
+  {
+    "id": "affixed-notice-authorised-exceptions",
+    "category": "basics",
+    "prompt": "Which are examples of authority identified among section 141's exceptions to restrictions on goods with an affixed notice?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Conduct authorised by an approved arrangement"
+      },
+      {
+        "id": "b",
+        "text": "Conduct needed to comply with another biosecurity official's direction"
+      },
+      {
+        "id": "c",
+        "text": "An importer's request to avoid storage fees"
+      },
+      {
+        "id": "d",
+        "text": "A transport booking made before the notice was attached"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Section 141 specifies exceptions based on actual legal authority. An ordinary commercial request is not one of those authorisations.",
+    "topics": [
+      "biosecurity-directions"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — s 141(1)(c)(i)–(ii); see also s 141(2)"
+  },
+  {
+    "id": "source-edition-limits",
+    "category": "basics",
+    "prompt": "The guide cites a particular compilation of the Biosecurity Act. What does that establish about related instruments and directions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Every related condition is guaranteed current"
+      },
+      {
+        "id": "b",
+        "text": "It identifies the edition used; related instruments, conditions and directions still need their own applicability checks"
+      },
+      {
+        "id": "c",
+        "text": "All earlier directions have expired"
+      },
+      {
+        "id": "d",
+        "text": "A source date automatically approves a consignment"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The guide identifies Compilation No. 21 dated 16 September 2026 and expressly does not guarantee that every related requirement is current.",
+    "topics": [
+      "biosecurity-basics"
+    ],
+    "reference": "Biosecurity Act 2015, Volume 1: sections 1 to 403 vCompilation No. 21 (16 September 2026) — source-edition note"
+  }
+]

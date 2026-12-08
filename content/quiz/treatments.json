@@ -1,0 +1,389 @@
+[
+  {
+    "id": "heat-exposure-start",
+    "category": "treatments",
+    "prompt": "Under the supplied heat methodology, when does the exposure period begin?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "When the heater is switched on"
+      },
+      {
+        "id": "b",
+        "text": "When one convenient sensor reaches temperature"
+      },
+      {
+        "id": "c",
+        "text": "When all required temperature sensors meet the required temperature, allowing for accuracy, and required humidity conditions are also met"
+      },
+      {
+        "id": "d",
+        "text": "When the container reaches the treatment site"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The start point depends on measured conditions throughout the required monitoring system, including humidity where the schedule requires it.",
+    "topics": [
+      "treatment-heat"
+    ],
+    "reference": "Heat treatment methodology v2.9 (March 2021) — sections 2.2.2–2.2.3"
+  },
+  {
+    "id": "heat-schedule-specific",
+    "category": "treatments",
+    "prompt": "A coordinator asks for one heat temperature and duration suitable for all goods. What does the supplied methodology require instead?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A single warehouse temperature for all commodities"
+      },
+      {
+        "id": "b",
+        "text": "The specific treatment schedule for the target"
+      },
+      {
+        "id": "c",
+        "text": "The highest temperature displayed on any sensor"
+      },
+      {
+        "id": "d",
+        "text": "The last schedule used by the same carrier"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The methodology requires the applicable target-specific schedule; the guide deliberately supplies no universal temperature or exposure time.",
+    "topics": [
+      "treatment-heat"
+    ],
+    "reference": "Heat treatment methodology v2.9 (March 2021) — section 2.2.1"
+  },
+  {
+    "id": "fumigation-packaging-unsuitable",
+    "category": "treatments",
+    "prompt": "Packaging cannot be modified to make the consignment suitable for fumigation. What does the supplied packaging guide state?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Extend exposure without further assessment"
+      },
+      {
+        "id": "b",
+        "text": "Fumigation must not proceed"
+      },
+      {
+        "id": "c",
+        "text": "Issue the certificate with a packaging comment"
+      },
+      {
+        "id": "d",
+        "text": "Treat only the outside of the wrapping and call the goods treated"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Suitability must be determined before treatment. When the consignment cannot be made suitable, the guide prohibits proceeding.",
+    "topics": [
+      "treatment-packaging-suitability"
+    ],
+    "reference": "Guide to packaging suitability for fumigation treatments v4.0 (October 2026) — section 1.1"
+  },
+  {
+    "id": "packaging-both-layers",
+    "category": "treatments",
+    "prompt": "Which packaging must the fumigator-in-charge consider before treatment under the supplied guide?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Commercial packaging"
+      },
+      {
+        "id": "b",
+        "text": "Shipping packaging"
+      },
+      {
+        "id": "c",
+        "text": "Only the outer container walls"
+      },
+      {
+        "id": "d",
+        "text": "Only packaging carrying a treatment logo"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Both commercial and shipping packaging can obstruct access to the target and must be assessed.",
+    "topics": [
+      "treatment-packaging-suitability"
+    ],
+    "reference": "Guide to packaging suitability for fumigation treatments v4.0 (October 2026) — section 1.1"
+  },
+  {
+    "id": "packaging-photos-limits",
+    "category": "treatments",
+    "prompt": "What can an example photograph in the packaging guide establish about a new consignment?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It proves all goods of that appearance require fumigation"
+      },
+      {
+        "id": "b",
+        "text": "It illustrates a packaging issue; the actual commodity and packaging still need assessment under the applicable methodology"
+      },
+      {
+        "id": "c",
+        "text": "It replaces the import conditions"
+      },
+      {
+        "id": "d",
+        "text": "It authorises unpacking a controlled container"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The photographs are illustrative examples, not a treatment determination or authority to unpack.",
+    "topics": [
+      "treatment-packaging-suitability"
+    ],
+    "reference": "Guide to packaging suitability for fumigation treatments v4.0 (October 2026) — Packaging material photos; How to use this document"
+  },
+  {
+    "id": "sulfuryl-initial-readings",
+    "category": "treatments",
+    "prompt": "Under the supplied prescribed sulfuryl fluoride schedule provisions, which initial monitoring statements are correct?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Read all sampling tubes and achieve the required concentration before starting exposure"
+      },
+      {
+        "id": "b",
+        "text": "Record initial readings and times, including readings before the start point is achieved"
+      },
+      {
+        "id": "c",
+        "text": "One tube reading is enough if the dose was calculated correctly"
+      },
+      {
+        "id": "d",
+        "text": "Discard early readings below the required initial conditions"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The initial record must show the measurements and when the starting conditions were achieved; it is not limited to the first successful reading.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-dosing-and-monitoring"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018) — sections 7.3.4–7.3.8"
+  },
+  {
+    "id": "sulfuryl-end-topup",
+    "category": "treatments",
+    "prompt": "Under section 8 of the supplied prescribed-schedule methodology, may fumigant be topped up at the end of exposure?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, to improve the final reading retrospectively"
+      },
+      {
+        "id": "b",
+        "text": "No; end-of-exposure topping-up is not permitted"
+      },
+      {
+        "id": "c",
+        "text": "Yes, whenever the customer requests it"
+      },
+      {
+        "id": "d",
+        "text": "Yes, if the original dose was recorded"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The specific prohibition in section 8.5.1 controls this method; general wording elsewhere does not authorise end-of-period topping-up.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-dosing-and-monitoring"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018) — section 8.5.1"
+  },
+  {
+    "id": "sulfuryl-method-options",
+    "category": "treatments",
+    "prompt": "An approved third-party sulfuryl fluoride system is used. How should its topping-up rules be selected?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Combine whichever rules are least restrictive"
+      },
+      {
+        "id": "b",
+        "text": "Follow the approved system's topping-up requirements, rather than section 8 for the departmental prescribed schedule"
+      },
+      {
+        "id": "c",
+        "text": "Use the last provider's informal practice"
+      },
+      {
+        "id": "d",
+        "text": "Skip monitoring because a system is approved"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied methodology distinguishes the prescribed-schedule and approved-system provisions; they are not interchangeable.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-dosing-and-monitoring"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018) — notes to sections 7–8"
+  },
+  {
+    "id": "gas-clearance-time-only",
+    "category": "treatments",
+    "prompt": "A treated container has stood for several hours. Is elapsed time alone the gas-clearance test in the supplied methodology?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, if no odour is detected"
+      },
+      {
+        "id": "b",
+        "text": "No; clearance requires measured concentrations and the required risk assessment"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the driver opens one door"
+      },
+      {
+        "id": "d",
+        "text": "Yes, once the treatment certificate is printed"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Clearance depends on measured concentration conditions and safety controls, not waiting time or smell. This question is not a gas-clearance procedure.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-ventilation-and-records"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018); Approved arrangement 12.2 — Sulfuryl fluoride fumigation v2.0 (undated supplied source) — sections 9.1–9.2"
+  },
+  {
+    "id": "fumigation-release-separate",
+    "category": "treatments",
+    "prompt": "Goods are released from the fumigator's control. What does this establish about biosecurity release?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It automatically releases the goods from biosecurity control"
+      },
+      {
+        "id": "b",
+        "text": "Biosecurity release remains a separate requirement; class 12.2 itself does not authorise it"
+      },
+      {
+        "id": "c",
+        "text": "It cancels every outstanding direction"
+      },
+      {
+        "id": "d",
+        "text": "It authorises delivery to any premises"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Fumigator control and biosecurity control are distinct. The related class scope expressly excludes authority to release from biosecurity control.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-ventilation-and-records"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018); Approved arrangement 12.2 — Sulfuryl fluoride fumigation v2.0 (undated supplied source) — methodology section 9.3; class 12.2 Scope"
+  },
+  {
+    "id": "fumigation-record-practice",
+    "category": "treatments",
+    "prompt": "Which recordkeeping practices are stated for the supplied sulfuryl fluoride Record of Fumigation?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Complete it onsite as the work occurs"
+      },
+      {
+        "id": "b",
+        "text": "Keep copies for audit for at least two years"
+      },
+      {
+        "id": "c",
+        "text": "Reconstruct all readings from memory after delivery"
+      },
+      {
+        "id": "d",
+        "text": "Use the certificate as a substitute for every detailed reading"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The detailed record documents compliance as treatment happens. A certificate is a distinct document and does not replace the measured record.",
+    "topics": [
+      "treatment-sulfuryl-fluoride-ventilation-and-records"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018); Approved arrangement 12.2 — Sulfuryl fluoride fumigation v2.0 (undated supplied source) — sections 10.1.3–10.1.5"
+  },
+  {
+    "id": "container-under-gas",
+    "category": "treatments",
+    "prompt": "A truck slot is available while an un-sheeted shipping container is still under sulfuryl fluoride gas. What does the supplied methodology state about movement?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Move it if the driver keeps the doors closed"
+      },
+      {
+        "id": "b",
+        "text": "It must not be moved until ventilated"
+      },
+      {
+        "id": "c",
+        "text": "Move it only at walking speed"
+      },
+      {
+        "id": "d",
+        "text": "Move it if the import declaration is lodged"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied enclosure provisions prohibit moving shipping containers under gas until ventilation. Apply the responsible fumigator's current clearance controls before any handling.",
+    "topics": [
+      "treatment-sulfuryl-fluoride"
+    ],
+    "reference": "Sulfuryl fluoride fumigation methodology v1.1 (November 2018) — section 3.3.6"
+  }
+]

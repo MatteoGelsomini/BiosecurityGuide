@@ -1,0 +1,389 @@
+[
+  {
+    "id": "brm-recording-unit",
+    "category": "records",
+    "prompt": "How does the supplied Biosecurity Risk Material Record distinguish recording units?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "One row per truck for every contaminant"
+      },
+      {
+        "id": "b",
+        "text": "Container contaminants per container; bark on timber packaging or dunnage per consignment"
+      },
+      {
+        "id": "c",
+        "text": "One combined monthly row"
+      },
+      {
+        "id": "d",
+        "text": "Every observation only per importer"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The template expressly distinguishes per-container contamination from per-consignment bark records.",
+    "topics": [
+      "biosecurity-risk-material-record"
+    ],
+    "reference": "Approved Arrangement Site Biosecurity Risk Material Record (undated supplied source) — template instructions, PDF page 1"
+  },
+  {
+    "id": "brm-notification-separate",
+    "category": "records",
+    "prompt": "An accredited person completes a BRM row for live invertebrates. What does completing that row establish about immediate notification?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It automatically notifies the department"
+      },
+      {
+        "id": "b",
+        "text": "Nothing by itself; the required immediate notification remains a separate action"
+      },
+      {
+        "id": "c",
+        "text": "It replaces notification if the row is signed"
+      },
+      {
+        "id": "d",
+        "text": "Notification can wait until the form is inspected"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The template groups these detections as immediately notifiable. A local record is not evidence that notification occurred.",
+    "topics": [
+      "biosecurity-risk-material-record"
+    ],
+    "reference": "Approved Arrangement Site Biosecurity Risk Material Record (undated supplied source) — template table, PDF page 1"
+  },
+  {
+    "id": "brm-officer-record-exception",
+    "category": "records",
+    "prompt": "A biosecurity officer is present at detection and can enter it in the departmental system. What does the supplied BRM template note say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The detection need not be recorded anywhere"
+      },
+      {
+        "id": "b",
+        "text": "It does not also need to be entered on this BRM record"
+      },
+      {
+        "id": "c",
+        "text": "The container may automatically leave"
+      },
+      {
+        "id": "d",
+        "text": "All future detections at the site are exempt"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The exception avoids duplicating that detection on the BRM form when the officer can record it in the departmental system.",
+    "topics": [
+      "biosecurity-risk-material-record"
+    ],
+    "reference": "Approved Arrangement Site Biosecurity Risk Material Record (undated supplied source) — template note, PDF page 1"
+  },
+  {
+    "id": "mb-failed-treatment-record",
+    "category": "records",
+    "prompt": "A methyl bromide treatment fails. What does the supplied record factsheet require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Discard the failed record and keep only the repeat treatment"
+      },
+      {
+        "id": "b",
+        "text": "Complete and retain a record for the failed treatment too"
+      },
+      {
+        "id": "c",
+        "text": "Change the result to match the intended outcome"
+      },
+      {
+        "id": "d",
+        "text": "Record only the certificate number"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The factsheet requires a record for every treatment, including failed treatments, completed as tasks occur.",
+    "topics": [
+      "methyl-bromide-fumigation-record"
+    ],
+    "reference": "Completing a Record of Fumigation - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source); Completing a treatment certificate - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source) — PDF page 1"
+  },
+  {
+    "id": "mb-reader-initials",
+    "category": "records",
+    "prompt": "Operator A is fumigator-in-charge, but Operator B takes a set of readings. Whose initials belong with those readings?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Always Operator A's"
+      },
+      {
+        "id": "b",
+        "text": "Operator B's, identifying the actual reader"
+      },
+      {
+        "id": "c",
+        "text": "The client's initials"
+      },
+      {
+        "id": "d",
+        "text": "The transport coordinator's initials"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Reading initials identify who took the measurements; the fumigator-in-charge remains separately responsible and signs the final declaration.",
+    "topics": [
+      "methyl-bromide-fumigation-record"
+    ],
+    "reference": "Completing a Record of Fumigation - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source); Completing a treatment certificate - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source) — PDF pages 2, 8–9"
+  },
+  {
+    "id": "mb-transcribed-notes",
+    "category": "records",
+    "prompt": "Field notes are transcribed into the methyl bromide treatment record later. Which statements follow from the supplied factsheet?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Original notes form part of the official record"
+      },
+      {
+        "id": "b",
+        "text": "Retain the original notes for two years"
+      },
+      {
+        "id": "c",
+        "text": "Destroy the originals once the copy looks complete"
+      },
+      {
+        "id": "d",
+        "text": "Replace actual instrument readings with rounded values"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Transcription does not remove the original notes from the evidence that must be retained. The factsheet also requires actual readings to be preserved.",
+    "topics": [
+      "methyl-bromide-fumigation-record"
+    ],
+    "reference": "Completing a Record of Fumigation - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source); Completing a treatment certificate - Factsheet: For the Methyl Bromide Fumigation Methodology v3.0 (undated supplied source) — PDF pages 2 and 8"
+  },
+  {
+    "id": "heat-actual-temperature-missing",
+    "category": "records",
+    "prompt": "A draft heat certificate has the required temperature but leaves actual minimum temperature blank. What is the appropriate documentary conclusion?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The required temperature proves the actual minimum"
+      },
+      {
+        "id": "b",
+        "text": "The separate actual-temperature evidence is missing and must be obtained"
+      },
+      {
+        "id": "c",
+        "text": "Copy the required value to complete the form"
+      },
+      {
+        "id": "d",
+        "text": "Use the outdoor forecast for every treatment"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied certificate guide separates the prescribed requirement from the minimum actually maintained. Do not invent measured evidence.",
+    "topics": [
+      "heat-treatment-certificate"
+    ],
+    "reference": "How to complete Brown Marmorated Stink Bug (BMSB) Heat Treatment Certificates (undated supplied source) — PDF page 2"
+  },
+  {
+    "id": "heat-certificate-units",
+    "category": "records",
+    "prompt": "Which checks are needed when reviewing the supplied heat certificate?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Distinguish required temperature from actual minimum maintained"
+      },
+      {
+        "id": "b",
+        "text": "Keep exposure duration with its hours/minutes unit"
+      },
+      {
+        "id": "c",
+        "text": "Use the certificate number as a replacement for all sensor readings"
+      },
+      {
+        "id": "d",
+        "text": "Treat a company stamp as automatic proof of current provider approval"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The actual minimum is separate evidence from the requirement, and a duration must retain its unit. Neither a certificate number nor a stamp fills missing treatment data.",
+    "topics": [
+      "heat-treatment-certificate"
+    ],
+    "reference": "How to complete Brown Marmorated Stink Bug (BMSB) Heat Treatment Certificates (undated supplied source) — PDF pages 1–2"
+  },
+  {
+    "id": "ef-two-gas-readings",
+    "category": "records",
+    "prompt": "Both ethyl formate and carbon dioxide were used. How should the supplied record identify their readings?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Combine both into one unlabelled value"
+      },
+      {
+        "id": "b",
+        "text": "Keep separate gas-labelled readings for the relevant locations and times"
+      },
+      {
+        "id": "c",
+        "text": "Record only the gas with the larger reading"
+      },
+      {
+        "id": "d",
+        "text": "Use the mixture percentage instead of measured location readings"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The methodology and template require separate fields for the gases and their location-based monitoring evidence.",
+    "topics": [
+      "ethyl-formate-fumigation-record"
+    ],
+    "reference": "Record of fumigation – Ethyl formate fumigation (undated supplied source); Ethyl formate fumigation methodology v1.0 (2025) — requirements 12.2.5(p–r), 12.2.6(c–d); template section D"
+  },
+  {
+    "id": "ef-reading-unit-distinction",
+    "category": "records",
+    "prompt": "Which unit distinction appears in the supplied ethyl formate record?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "All numbers use the same unit"
+      },
+      {
+        "id": "b",
+        "text": "Monitoring concentration is in g/m³, while final threshold limit value fields are labelled ppm"
+      },
+      {
+        "id": "c",
+        "text": "Exposure duration is a gas concentration"
+      },
+      {
+        "id": "d",
+        "text": "The serial number supplies the measurement unit"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The template distinguishes concentration monitoring from final threshold-limit readings; values must retain the correct field and unit.",
+    "topics": [
+      "ethyl-formate-fumigation-record"
+    ],
+    "reference": "Record of fumigation – Ethyl formate fumigation (undated supplied source); Ethyl formate fumigation methodology v1.0 (2025) — requirement 12.2.5(p); template section D"
+  },
+  {
+    "id": "sf-certificate-program-evidence",
+    "category": "records",
+    "prompt": "A draft follows the supplied certificate guide's approved third-party program route. Can an applied-dose entry replace the achieved concentration-time result?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, they are two names for the same field"
+      },
+      {
+        "id": "b",
+        "text": "No; the concentration-time result must come from the program evidence for that route"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the company stamp is present"
+      },
+      {
+        "id": "d",
+        "text": "Yes, if the container number matches"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The guide treats applied dose and achieved concentration-time as different evidence for different routes.",
+    "topics": [
+      "sulfuryl-fluoride-treatment-certificate"
+    ],
+    "reference": "How to complete Brown Marmorated Stink Bug (BMSB) Sulfuryl Fluoride Treatment Certificates (undated supplied source) — PDF page 2"
+  },
+  {
+    "id": "sf-certificate-event-times",
+    "category": "records",
+    "prompt": "Which event times must be kept distinct on the supplied sulfuryl fluoride certificate?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "End of exposure, recorded as treatment completion"
+      },
+      {
+        "id": "b",
+        "text": "Start of ventilation"
+      },
+      {
+        "id": "c",
+        "text": "Only the invoice date and booking date"
+      },
+      {
+        "id": "d",
+        "text": "Only the date the goods reached the importer"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The guide records treatment completion and ventilation start separately; they describe different events.",
+    "topics": [
+      "sulfuryl-fluoride-treatment-certificate"
+    ],
+    "reference": "How to complete Brown Marmorated Stink Bug (BMSB) Sulfuryl Fluoride Treatment Certificates (undated supplied source) — PDF page 2"
+  }
+]

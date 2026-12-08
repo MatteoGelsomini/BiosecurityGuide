@@ -55,6 +55,9 @@ final class GuideIcon extends Drawable {
             case "clipboard":
                 canvas.drawRoundRect(5, 5, 19, 22, 2, 2, paint); canvas.drawRoundRect(9, 2, 15, 7, 1, 1, paint);
                 path(canvas, 9, 12, 15, 12); path(canvas, 9, 16, 15, 16); break;
+            case "quiz":
+                canvas.drawRoundRect(4, 3, 20, 21, 2, 2, paint); path(canvas, 8, 8, 9, 9, 11, 6); path(canvas, 14, 8, 17, 8);
+                path(canvas, 8, 15, 9, 16, 11, 13); path(canvas, 14, 15, 17, 15); break;
             case "info": canvas.drawCircle(12, 12, 9, paint); path(canvas, 12, 11, 12, 17); canvas.drawCircle(12, 7, 0.5f, paint); break;
             case "home":
                 path(canvas, 3, 11, 12, 3, 21, 11); path(canvas, 5, 10, 5, 21, 10, 21, 10, 15, 14, 15, 14, 21, 19, 21, 19, 10); break;

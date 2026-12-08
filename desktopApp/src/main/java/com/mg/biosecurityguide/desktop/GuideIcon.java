@@ -25,6 +25,7 @@ final class GuideIcon implements Icon {
             case "bug": g.draw(new RoundRectangle2D.Double(7,7,10,14,8,8)); path(g, 9,7, 8,3); path(g, 15,7, 16,3); path(g, 12,9, 12,20); for (int v : new int[]{10,14,18}) { path(g,3,v,7,v); path(g,17,v,21,v); } break;
             case "flask": path(g, 9,2, 15,2); path(g, 10,2, 10,9, 3,20, 4,22, 20,22, 21,20, 14,9, 14,2); path(g,7,15,17,15); g.draw(new Ellipse2D.Double(10,17,2,2)); break;
             case "warehouse": path(g, 2,21, 2,8, 12,2, 22,8, 22,21, 2,21); path(g, 6,21, 6,11, 18,11, 18,21); path(g,6,15,18,15); path(g,6,18,18,18); break;
+            case "quiz": g.draw(new RoundRectangle2D.Double(3,2,18,20,3,3)); path(g,7,8,9,10,13,6); path(g,7,15,9,17,13,13); path(g,16,8,18,8); path(g,16,15,18,15); break;
             case "clipboard": g.draw(new RoundRectangle2D.Double(4,4,16,18,3,3)); g.draw(new RoundRectangle2D.Double(8,2,8,5,2,2)); path(g,8,12,16,12); path(g,8,17,14,17); break;
             case "home": path(g,2,11,12,2,22,11); path(g,5,9,5,22,10,22,10,15,14,15,14,22,19,22,19,9); break;
             case "bookmark": path(g,6,3,18,3,18,22,12,18,6,22,6,3); break;

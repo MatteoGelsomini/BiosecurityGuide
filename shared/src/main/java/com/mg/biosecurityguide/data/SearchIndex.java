@@ -35,7 +35,7 @@ public final class SearchIndex {
         final String title, summary, context;
         final List<String> keywords = new ArrayList<>();
         final List<Section> sections = new ArrayList<>();
-        Doc(Topic topic, Library library) {
+        Doc(Topic topic, Library library, GuideMedia media) {
             this.topic = topic; title = normalize(topic.title); summary = normalize(topic.summary);
             Category c = library.category(topic.category); context = normalize(topic.group + " " + (c == null ? "" : c.title));
             for (String k : topic.keywords) keywords.add(normalize(k));
@@ -46,7 +46,10 @@ public final class SearchIndex {
                 if (b.kind == Markdown.Kind.HEADING) {
                     if (sectionTitle != null || text.length() > 0) sections.add(new Section(heading, sectionTitle, text.toString().trim()));
                     text.setLength(0); sectionTitle = Markdown.stripInline(b.text); heading = i;
-                } else text.append(b.plainText()).append("  ");
+                } else {
+                    text.append(b.plainText()).append("  ");
+                    appendIllustrationText(text, b, media);
+                }
             }
             if (sectionTitle != null || text.length() > 0) sections.add(new Section(heading, sectionTitle, text.toString().trim()));
         }
@@ -54,8 +57,18 @@ public final class SearchIndex {
     private final List<Doc> docs = new ArrayList<>();
     private final List<GlossaryEntry> glossary;
     public SearchIndex(Library library) {
-        for (Topic t : library.bundle.topics) docs.add(new Doc(t, library));
+        GuideMedia media = null;
+        try { media = GuideMedia.load(); } catch (java.io.IOException ignored) { }
+        for (Topic t : library.bundle.topics) docs.add(new Doc(t, library, media));
         glossary = library.bundle.glossary;
+    }
+    private static void appendIllustrationText(StringBuilder text, Markdown.Block block, GuideMedia media) {
+        if (media == null) return;
+        if (block.kind == Markdown.Kind.IMAGE) {
+            MediaAsset asset = media.find(block.target);
+            if (asset != null) text.append(asset.title).append("  ").append(asset.caption).append("  ");
+        }
+        for (Markdown.Block child : block.children) appendIllustrationText(text, child, media);
     }
     public Results search(String query) {
         List<String> words = tokenize(query);

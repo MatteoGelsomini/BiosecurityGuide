@@ -112,7 +112,8 @@
       "sha256": "41ce9b6f5789db39de0865f6dfba306573662ff525bb3b51ecc6b6ee29b59f8d",
       "topics": [
         "aa-class-14-4-inspection-procedure",
-        "aa-class-14-4"
+        "aa-class-14-4",
+        "rural-tailgate-inspection-record"
       ]
     },
     {
@@ -434,10 +435,54 @@
       ]
     },
     {
+      "file": "AA Classes/FUMO/how-to-bmsb-heat-certificate.pdf",
+      "sha256": "1397b0ecc80e9deb1b86706006003fdb23a857321b1bf899915b64850dcbbf19",
+      "topics": [
+        "heat-treatment-certificate"
+      ]
+    },
+    {
       "file": "AA Classes/brm-record-template.pdf",
       "sha256": "44153ef6351261b6e1abec40a052ec51100c17712a84692c8681ad9ed03d4d20",
       "topics": [
         "biosecurity-risk-material-record"
+      ]
+    },
+    {
+      "file": "AA Classes/ethyl-formate-fumigation-methodology-v1.0.pdf",
+      "sha256": "d3b0a09ed8dc0027436d4b65532c2cc4c273e0427270ee0ba3dda7f9b7c4a497",
+      "topics": [
+        "ethyl-formate-fumigation-record",
+        "ethyl-formate-treatment-certificate"
+      ]
+    },
+    {
+      "file": "AA Classes/ethyl-formate-record-of-fumigation.pdf",
+      "sha256": "dfe7d3379953c97cbd7e746edf558550b5fd474c37a4567d99714283a71d5958",
+      "topics": [
+        "ethyl-formate-fumigation-record"
+      ]
+    },
+    {
+      "file": "AA Classes/ethyl-formate-treatment-certificate.pdf",
+      "sha256": "0b0c9acd624b3ca1690e9adb141b4b000a76e957a41e3f0f6bb4e90331565e23",
+      "topics": [
+        "ethyl-formate-treatment-certificate"
+      ]
+    },
+    {
+      "file": "AA Classes/fact-sheet-how-to-complete-mb-fumigation-certificate.pdf",
+      "sha256": "771fd39a413cf48d8c43d53b951ce5b9c9988e3c7b9b4d0cdf3ccd0e2c292a86",
+      "topics": [
+        "methyl-bromide-fumigation-record",
+        "methyl-bromide-treatment-certificate"
+      ]
+    },
+    {
+      "file": "AA Classes/fact-sheet-how-to-complete-record-of-fumigation.pdf",
+      "sha256": "c22eef8d0cce575114ee9e80d0b2462c72f9c10013c510328c155f283f0db4b6",
+      "topics": [
+        "methyl-bromide-fumigation-record"
       ]
     },
     {
@@ -452,6 +497,20 @@
       "sha256": "3e973e2bd7b29319267444741797bcfd4f95a50e4a9e6f35f83a617583d3ac54",
       "topics": [
         "treatment-packaging-suitability"
+      ]
+    },
+    {
+      "file": "AA Classes/how-to-sulfuryl-fluoride-treatment-certificate.pdf",
+      "sha256": "3645f5bd24df3e2e38495775e9208ca239b3f1dd1631e830a02efe197efa7be4",
+      "topics": [
+        "sulfuryl-fluoride-treatment-certificate"
+      ]
+    },
+    {
+      "file": "AA Classes/insecticide-treatment-certificate-guide.pdf",
+      "sha256": "7f197465e0aefccbb444698f8ce64389dd4ad9b46ca382d8bfc2429120e318a5",
+      "topics": [
+        "insecticide-treatment-certificate"
       ]
     },
     {

@@ -36,7 +36,7 @@
       "file": "AA Classes/14.4-rtg-container-inspection-record-f1-5.pdf"
     }
   ],
-  "related": ["aa-class-14-4", "container-inspection-stands", "aa-class-4-3", "aa-class-19-1-reporting-guide"]
+  "related": ["aa-class-14-4", "container-inspection-stands", "aa-class-4-3", "aa-class-19-1-reporting-guide", "rural-tailgate-inspection-record"]
 }
 ---
 
@@ -46,7 +46,7 @@
 - You may only inspect under a direction titled "Approved Arrangement – AA Rural Tailgate Inspection" or "Approved Arrangement – AA Rural Tailgate Ext. Inspection" (condition 2.3.2).
 - The external inspection always comes first (condition 2.5.1).
 - If you find anything inside the container, close the doors, stop and notify the department (conditions 4.4.1 and 4.4.2).
-- Submit one inspection record per container within 2 business days (condition 6.2.1).
+- Submit one inspection record per container within 2 business days from when the container was released from biosecurity control by the biosecurity industry participant or referred to the department under the arrangement (condition 6.2.1).
 
 To notify the department, contact the biosecurity officer onsite (if applicable), phone 1800 900 090 or use the Biosecurity Portal (conditions 2.4.2, 3.2.4, 3.3.7 and 4.4.2).
 
@@ -139,7 +139,7 @@ Complete one record per container, through the Biosecurity Portal or the PDF for
 
 The PDF form asks for:
 
-1. **Approved Arrangement Details** — Approved Arrangement ID Number, Form Completed By, Date Form Completed.
+1. **Approved Arrangement Details** — Approved Arrangement ID Number and Date Form Completed.
 2. **Section A: Container Details** — Biosecurity Entry ID, Container Number, Container Type, Date Inspected, Hazardous Goods Detected (No/Yes), Inspection Type (Internal and External, or External only), Inspection Outcome (Nil BRM, or BRM detected).
 3. **Section B: BRM Details** — complete sections B and C where biosecurity risk material (BRM) is detected. Section B records the category (Animal, Invertebrates, Contamination, Other BRM, Unacceptable packaging), type, and external (E) and/or internal (I) location.
 4. **Section C: Container Management** — Action to manage detected BRM, Biosecurity outcome, Date of notification or release.

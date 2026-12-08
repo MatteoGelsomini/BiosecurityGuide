@@ -37,10 +37,15 @@ final class Html {
         return out.toString();
     }
     static String blocks(List<Markdown.Block> blocks, List<String> terms, boolean dark) {
+        return blocks(blocks, terms, dark, 720);
+    }
+    static String blocks(List<Markdown.Block> blocks, List<String> terms, boolean dark, int imageWidth) {
         StringBuilder out = new StringBuilder();
         for (int index = 0; index < blocks.size(); index++) {
             Markdown.Block b = blocks.get(index);
             switch (b.kind) {
+                case IMAGE:
+                    out.append(illustration(b, dark, imageWidth)); break;
                 case HEADING:
                     out.append("<a name='b").append(index).append("'></a><h").append(b.level).append('>')
                         .append(inline(b.text, terms, dark)).append("</h").append(b.level).append('>'); break;
@@ -68,9 +73,22 @@ final class Html {
                     out.append("</table>"); break;
                 case CALLOUT:
                     out.append("<table width='100%' cellpadding='14' bgcolor='").append(dark ? "#242b28" : "#e6eee8")
-                        .append("'><tr><td><b>").append(escape(b.label)).append("</b>").append(blocks(b.children, terms, dark)).append("</td></tr></table>"); break;
+                        .append("'><tr><td><b>").append(escape(b.label)).append("</b>").append(blocks(b.children, terms, dark, Math.max(180,imageWidth-28))).append("</td></tr></table>"); break;
             }
         }
         return out.toString();
+    }
+    private static String illustration(Markdown.Block block, boolean dark, int available) {
+        try {
+            GuideMedia media = GuideMedia.load(); MediaAsset asset = media.find(block.target);
+            if (asset == null) return "<p>Illustration unavailable: " + escape(block.text) + "</p>";
+            int width = Math.min(asset.width, Math.max(180, available));
+            int height = Math.max(1, Math.round((float) width * asset.height / asset.width));
+            return "<p><a href='media:" + escape(asset.id) + "'><img src='" + escape(media.url(asset.id).toExternalForm())
+                + "' width='" + width + "' height='" + height + "' alt='" + escape(block.text) + "'></a></p>"
+                + "<p><b>" + escape(asset.title) + "</b><br>" + escape(asset.caption) + "</p>"
+                + "<p class='muted'>" + escape(asset.credit) + "<br>" + escape(asset.licence) + "</p>"
+                + "<p>" + link("media:" + asset.id, "View full-size illustration") + "</p>";
+        } catch (java.io.IOException e) { return "<p>Illustration unavailable: " + escape(block.text) + "</p>"; }
     }
 }

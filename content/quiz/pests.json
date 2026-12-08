@@ -1,0 +1,485 @@
+[
+  {
+    "id": "bmsb-source-date-basis",
+    "category": "pests",
+    "prompt": "Which date does the supplied BMSB factsheet use for its described seasonal shipping window?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Container gate-in at the export terminal"
+      },
+      {
+        "id": "b",
+        "text": "Shipped-on-board date on the Ocean Bill of Lading"
+      },
+      {
+        "id": "c",
+        "text": "Import invoice date"
+      },
+      {
+        "id": "d",
+        "text": "Australian delivery booking date"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The factsheet uses the shipped-on-board date. Because it does not print a season year, applicable current measures must be checked separately.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — seasonal measures, shipped-on-board date"
+  },
+  {
+    "id": "bmsb-risk-goods-difference",
+    "category": "pests",
+    "prompt": "How does the supplied BMSB factsheet distinguish target high risk goods from target risk goods?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Both are always exempt from inspection"
+      },
+      {
+        "id": "b",
+        "text": "Target high risk goods require treatment; target risk goods may be selected for onshore inspection"
+      },
+      {
+        "id": "c",
+        "text": "Only the value of the goods matters"
+      },
+      {
+        "id": "d",
+        "text": "Target risk goods always require export"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "These are distinct categories in the supplied factsheet; verify the applicable season and goods list before using them operationally.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — Goods subject to the measures"
+  },
+  {
+    "id": "bmsb-breakbulk-treatment",
+    "category": "pests",
+    "prompt": "For target high risk breakbulk, including flat racks and open tops, what treatment location does the supplied BMSB factsheet describe?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Onshore treatment is always an equal option"
+      },
+      {
+        "id": "b",
+        "text": "Mandatory offshore treatment"
+      },
+      {
+        "id": "c",
+        "text": "Treatment only after delivery to the importer"
+      },
+      {
+        "id": "d",
+        "text": "Treatment is unnecessary if the cargo is covered"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The factsheet distinguishes breakbulk from sealed six-hard-sided containers and states mandatory offshore treatment for target high risk breakbulk. This is source comprehension, not a current-season clearance decision.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — Treatment requirements"
+  },
+  {
+    "id": "bmsb-untreated-breakbulk",
+    "category": "pests",
+    "prompt": "What consequence does the supplied BMSB factsheet state for untreated target high risk breakbulk?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Automatic permission to discharge into a depot"
+      },
+      {
+        "id": "b",
+        "text": "Denied discharge and directed for export"
+      },
+      {
+        "id": "c",
+        "text": "Release after payment of storage fees"
+      },
+      {
+        "id": "d",
+        "text": "Conversion to target risk goods"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The supplied factsheet states denial of discharge and export direction. Confirm the applicable current measures for any actual consignment.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — Treatment requirements"
+  },
+  {
+    "id": "bmsb-container-window",
+    "category": "pests",
+    "prompt": "For treatment in a target risk country before 1 December, what must happen to containerised goods within the supplied factsheet's 120-hour window?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "They must arrive at the Australian destination"
+      },
+      {
+        "id": "b",
+        "text": "They must be loaded into a six-hard-sided container and sealed"
+      },
+      {
+        "id": "c",
+        "text": "They must clear Australian customs"
+      },
+      {
+        "id": "d",
+        "text": "They must be unpacked at the importer's premises"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The containerised milestone is loading and sealing. The factsheet uses a different vessel-loading milestone for breakbulk.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — 120 hour post treatment window"
+  },
+  {
+    "id": "bmsb-window-exceptions",
+    "category": "pests",
+    "prompt": "In which cases does the supplied BMSB factsheet say its 120-hour window does not apply?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treatment in a non-target risk country"
+      },
+      {
+        "id": "b",
+        "text": "Treatment from 1 December inclusive"
+      },
+      {
+        "id": "c",
+        "text": "Every shipment on a flat rack"
+      },
+      {
+        "id": "d",
+        "text": "Every container with a seal number"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "These are the two stated exceptions in this undated factsheet. They must be checked against the applicable current seasonal measures.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — 120 hour post treatment window"
+  },
+  {
+    "id": "khapra-rollout-vs-current",
+    "category": "pests",
+    "prompt": "What can the supplied khapra urgent-actions diagram establish on its own?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Every current import condition for a new shipment"
+      },
+      {
+        "id": "b",
+        "text": "The historical implementation stages from 2020 to 2022"
+      },
+      {
+        "id": "c",
+        "text": "A permanent exemption for rural unpack locations"
+      },
+      {
+        "id": "d",
+        "text": "The current treatment dose for all commodities"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The diagram records historical rollout milestones. A dated country list, applicable import conditions and treatment methodology have separate roles.",
+    "topics": [
+      "khapra-beetle-source-dates"
+    ],
+    "reference": "Khapra beetle urgent actions — implementation phases (undated supplied source); List of Target-risk Countries for Host of Khapra Beetle (30 April 2026) — urgent-actions implementation diagram"
+  },
+  {
+    "id": "khapra-treatment-footnote",
+    "category": "pests",
+    "prompt": "Which statements correctly describe the supplied khapra country list's treatment footnote?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treatments must follow approved methodologies and schedules"
+      },
+      {
+        "id": "b",
+        "text": "It specifies completion within 21 days of export for that source"
+      },
+      {
+        "id": "c",
+        "text": "It establishes a universal deadline for every biosecurity treatment"
+      },
+      {
+        "id": "d",
+        "text": "It replaces the import conditions for particular goods"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The footnote belongs to the country list effective 30 April 2026 and must not be generalised to unrelated treatments.",
+    "topics": [
+      "khapra-beetle-source-dates"
+    ],
+    "reference": "Khapra beetle urgent actions — implementation phases (undated supplied source); List of Target-risk Countries for Host of Khapra Beetle (30 April 2026) — country list effective 30 April 2026, treatment footnote"
+  },
+  {
+    "id": "bmsb-factsheet-season-window",
+    "category": "pests",
+    "prompt": "What seasonal interval is described by the supplied, undated BMSB factsheet?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "1 January to 31 December for all goods"
+      },
+      {
+        "id": "b",
+        "text": "1 September to 30 April inclusive for its targeted goods and countries"
+      },
+      {
+        "id": "c",
+        "text": "Only the calendar month of December"
+      },
+      {
+        "id": "d",
+        "text": "Only the date cargo arrives at the Australian depot"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The factsheet describes this interval using the shipped-on-board date. Its missing season year means current measures must be checked separately.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — BMSB Seasonal Measures"
+  },
+  {
+    "id": "bmsb-approved-provider",
+    "category": "pests",
+    "prompt": "For treatment in a target risk country, what provider condition does the supplied BMSB factsheet describe?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Any business issuing an invoice"
+      },
+      {
+        "id": "b",
+        "text": "An approved treatment provider registered under AusTreat"
+      },
+      {
+        "id": "c",
+        "text": "Any freight forwarder chosen by the exporter"
+      },
+      {
+        "id": "d",
+        "text": "A provider selected solely because it treated the previous shipment"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The factsheet identifies approval and AusTreat registration for treatment in a target risk country. Check applicable current registration and seasonal requirements for real cargo.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — Treatment requirements, note"
+  },
+  {
+    "id": "bmsb-breakbulk-window-event",
+    "category": "pests",
+    "prompt": "For relevant treatment before 1 December in a target risk country, which event must breakbulk meet within the supplied factsheet's 120-hour window?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Arrival at the Australian port"
+      },
+      {
+        "id": "b",
+        "text": "Loading onto the export vessel"
+      },
+      {
+        "id": "c",
+        "text": "Delivery to an inland Australian warehouse"
+      },
+      {
+        "id": "d",
+        "text": "Signing of the Australian delivery docket"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The breakbulk milestone is export-vessel loading. The factsheet instead uses container loading and sealing for six-hard-sided containerised goods.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — 120 hour post treatment window"
+  },
+  {
+    "id": "bmsb-country-connections",
+    "category": "pests",
+    "prompt": "Which country connections does the supplied BMSB factsheet use when describing targeted goods?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Manufactured in a target risk country"
+      },
+      {
+        "id": "b",
+        "text": "Shipped from a target risk country"
+      },
+      {
+        "id": "c",
+        "text": "Only the importer's country of residence"
+      },
+      {
+        "id": "d",
+        "text": "Only the transport company's registered office"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The factsheet refers to targeted goods manufactured in or shipped from target risk countries. The applicable current list and goods definitions must be checked.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — BMSB Seasonal Measures"
+  },
+  {
+    "id": "bmsb-sealed-container-options",
+    "category": "pests",
+    "prompt": "How does the supplied BMSB factsheet describe treatment location for targeted goods in sealed six-hard-sided containers?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Offshore treatment only in every case"
+      },
+      {
+        "id": "b",
+        "text": "Offshore treatment or container-level onshore treatment, as described for that cargo configuration"
+      },
+      {
+        "id": "c",
+        "text": "Treatment at any unapproved delivery address"
+      },
+      {
+        "id": "d",
+        "text": "No treatment because a container has six sides"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The source distinguishes this configuration from target high risk breakbulk, for which it describes mandatory offshore treatment. This does not determine a new shipment's current eligibility.",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ],
+    "reference": "BMSB Seasonal Measures (undated supplied source) — Treatment requirements"
+  },
+  {
+    "id": "khapra-documents-different-roles",
+    "category": "pests",
+    "prompt": "Which statement correctly distinguishes a khapra target-risk country list from a treatment methodology?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The country list supplies every treatment dose"
+      },
+      {
+        "id": "b",
+        "text": "The list identifies its geographic scope; a methodology and applicable goods conditions answer separate treatment and entry questions"
+      },
+      {
+        "id": "c",
+        "text": "The methodology automatically proves a country is exempt"
+      },
+      {
+        "id": "d",
+        "text": "Either document replaces every direction for the goods"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The guide warns that the list, methodology and goods-specific conditions serve different purposes and must not be substituted for one another.",
+    "topics": [
+      "khapra-beetle-source-dates"
+    ],
+    "reference": "Khapra beetle urgent actions — implementation phases (undated supplied source); List of Target-risk Countries for Host of Khapra Beetle (30 April 2026) — In short; country list effective 30 April 2026"
+  },
+  {
+    "id": "khapra-pathway-destination",
+    "category": "pests",
+    "prompt": "Why does the supplied historical khapra rollout diagram distinguish baggage, mail, commercial plant products and rural unpack locations?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Because the same measure automatically applies to every pathway"
+      },
+      {
+        "id": "b",
+        "text": "It illustrates that the pathway and destination matter, without resolving current exemptions or conditions"
+      },
+      {
+        "id": "c",
+        "text": "Because rural locations are always exempt"
+      },
+      {
+        "id": "d",
+        "text": "Because all mail is treated as commercial grain"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The historical stages help explain different pathways and destinations. Their dates do not supply current shipment conditions.",
+    "topics": [
+      "khapra-beetle-source-dates"
+    ],
+    "reference": "Khapra beetle urgent actions — implementation phases (undated supplied source); List of Target-risk Countries for Host of Khapra Beetle (30 April 2026) — urgent-actions implementation diagram; What the rollout diagram helps explain"
+  }
+]

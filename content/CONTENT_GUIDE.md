@@ -42,6 +42,9 @@ condition number a statement comes from.
 ```
 content/topics/<category>/<id>.md      one topic per file
 content/glossary/<batch-name>.json     glossary entries
+content/quiz/<category>.json           sourced practice questions
+content/media/manifest.json           reviewed image metadata and hashes
+content/media/<id>.png                bundled local illustrations
 ```
 
 `<id>` is lowercase kebab-case, unique across the whole app, and equals the file name.
@@ -131,7 +134,49 @@ Only these constructs are rendered:
 - `**bold**`, `*italic*`, `` `code` ``
 - links: `[text](topic:some-topic-id)` for another page, `[text](https://…)` for the web
 
-No HTML, images, footnotes, horizontal rules or nested tables.
+- standalone local illustrations: `![Meaningful description](media:reviewed-image-id)`
+
+No HTML, remote images, footnotes, horizontal rules or nested tables.
+
+## Illustrations and form examples
+
+Use a diagram or illustration only when it explains a concrete point. Review the
+source's own copyright notice and any third-party credits before extracting a figure.
+Retain meaningful labels/dimensions and identify crops/adaptations; exclude government
+logos and personal or completed records. Generated images must be marked as illustrative,
+not official evidence or species-identification references. Author exact labels and
+procedural diagrams in SVG so values remain reviewable, rather than asking a generator
+to invent them. Keep source SVGs and image-generation/extraction provenance under
+`design/illustrations/`.
+
+Each image manifest entry requires a bounded kebab-case ID/PNG filename, actual width
+and height, SHA-256, title, caption, credit, licence, cited `sourceFile`, `sourcePage`
+and `kind` (`official-extract`, `original-diagram`, `generated-illustration`). Builds
+reject unknown references, changed hashes, unlisted files and oversized images. Review
+pixels and metadata before pinning the exact hash in the repository security guard.
+No folder-wide binary allowance is permitted.
+
+Form guides should explain the actual field groups, distinguish required values from
+observed values, and connect records to their supporting evidence. Every worked
+example must say it is fictional training material. Do not invent operator names,
+signatures, completed certification or source fields. Explain gaps or contradictions
+in the supplied instructions instead of silently correcting official formulas.
+
+## Practice questions
+
+Quiz files are arrays of objects with `id`, `category`, `prompt`, `multiple`, `choices`
+(each with `id` and `text`), `answers` (correct choice IDs), `explanation`, `reference`
+(exact source section/page and edition), and `topics` (existing guide IDs). Use three
+to six distinct choices, at least one correct and one incorrect. `multiple` is true
+only when more than one answer is correct. Avoid positional answers such as “all of
+the above”, because answer order is shuffled.
+
+Use varied practical scenarios with unambiguous answer keys and explanations grounded
+in the linked guide's sources. State edition/season context where rules may be dated.
+Do not represent the quiz as an official assessment or fabricate distractors that
+could be mistaken for real guidance outside the question. Runtime and build validation
+check IDs, categories, answer membership, duplicates and guide references. Factual
+review is still required; structural validation does not establish correctness.
 
 ## Page structure
 
@@ -183,3 +228,9 @@ one very long page; each page should answer one question well.
 
 Only include terms that the source defines or clearly explains. `abbr` and `topics` are
 optional. Definitions follow the golden rules above.
+
+The three practice tracks are independent of the seven guide categories:
+General Biosecurity Awareness uses `basics` and `pests`; AA Classes uses
+`aa-program`, `aa-classes`, `treatments` and `records`; Sections 77G & 79 uses
+`customs`. Every question belongs to exactly one track. Success requires at least
+80% correct; incomplete or over-selected multiple answers are incorrect.

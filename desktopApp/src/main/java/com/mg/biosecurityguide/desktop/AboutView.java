@@ -12,7 +12,7 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 /** Product information and full, selectable licence texts in one offline page. */
-final class AboutView extends AboutViewColumn implements Scrollable {
+final class AboutView extends FlowColumn implements Scrollable {
     private final Map<String, LicenceCard> licences = new LinkedHashMap<>();
     private final Set<String> expanded;
     private final boolean dark;
@@ -40,11 +40,11 @@ final class AboutView extends AboutViewColumn implements Scrollable {
             + " glossary terms   /   " + library.bundle.categories.size() + " categories", 13, true));
         add(identity);
 
-        AboutViewColumn heading = new AboutViewColumn(6);
+        FlowColumn heading = new FlowColumn(6);
         heading.add(Ui.label("Licences & attribution", 21, true, Ui.foreground(dark)));
         heading.add(copy("Read the full notices here. All texts are included in the app and available offline.", 14, true));
         add(heading);
-        AboutViewColumn list = new AboutViewColumn(10);
+        FlowColumn list = new FlowColumn(10);
         for (LicenceNotices.Notice notice : LicenceNotices.all()) {
             LicenceCard card = new LicenceCard(notice);
             licences.put(notice.id, card);
@@ -98,7 +98,7 @@ final class AboutView extends AboutViewColumn implements Scrollable {
         return card == null || card.text == null || !isExpanded(id) ? "" : card.text.getText();
     }
 
-    private class RoundedColumn extends AboutViewColumn {
+    private class RoundedColumn extends FlowColumn {
         RoundedColumn(int gap) {
             super(gap);
             setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 20));
@@ -157,7 +157,7 @@ final class AboutView extends AboutViewColumn implements Scrollable {
         }
     }
 
-    private final class DisclosureButton extends JButton implements AboutViewColumn.WidthAware {
+    private final class DisclosureButton extends JButton implements FlowColumn.WidthAware {
         private final String id;
         DisclosureButton(LicenceNotices.Notice notice) {
             super("<html><b>" + Html.escape(notice.title) + "</b><br><span style='font-size:" + Math.round(12 * scale)
@@ -191,52 +191,4 @@ final class AboutView extends AboutViewColumn implements Scrollable {
     public int getScrollableBlockIncrement(Rectangle r, int orientation, int direction) { return Math.max(24, r.height - 24); }
     public boolean getScrollableTracksViewportWidth() { return true; }
     public boolean getScrollableTracksViewportHeight() { return false; }
-}
-
-/** Measures wrapped text at the available width, without cached BoxLayout heights. */
-class AboutViewColumn extends JPanel {
-    interface WidthAware { int heightForWidth(int width); }
-    private final int gap;
-    AboutViewColumn(int gap) {
-        this.gap = gap;
-        setOpaque(false);
-        setLayout(new LayoutManager() {
-            public void addLayoutComponent(String name, Component child) { }
-            public void removeLayoutComponent(Component child) { }
-            public Dimension preferredLayoutSize(Container parent) { return measure(getWidth() > 0 ? getWidth() : 800, false); }
-            public Dimension minimumLayoutSize(Container parent) { return new Dimension(100, 0); }
-            public void layoutContainer(Container parent) { measure(getWidth(), true); }
-        });
-    }
-    private Dimension measure(int totalWidth, boolean apply) {
-        Insets insets = getInsets();
-        int width = Math.max(120, totalWidth - insets.left - insets.right);
-        int y = insets.top;
-        boolean first = true;
-        for (Component child : getComponents()) {
-            if (!child.isVisible()) continue;
-            if (!first) y += gap;
-            first = false;
-            int height;
-            if (child instanceof AboutViewColumn) {
-                height = ((AboutViewColumn) child).measure(width, false).height;
-            } else if (child instanceof JTextArea) {
-                JTextArea text = (JTextArea) child;
-                Insets padding = text.getInsets();
-                View view = text.getUI().getRootView(text);
-                view.setSize(Math.max(1, width - padding.left - padding.right), Integer.MAX_VALUE);
-                height = (int) Math.ceil(view.getPreferredSpan(View.Y_AXIS)) + padding.top + padding.bottom;
-            } else if (child instanceof WidthAware) {
-                height = ((WidthAware) child).heightForWidth(width);
-            } else height = child.getPreferredSize().height;
-            if (apply) child.setBounds(insets.left, y, width, height);
-            y += height;
-        }
-        return new Dimension(width + insets.left + insets.right, y + insets.bottom);
-    }
-    @Override public void setBounds(int x, int y, int width, int height) {
-        boolean changed = width != getWidth();
-        super.setBounds(x, y, width, height);
-        if (changed) revalidate();
-    }
 }

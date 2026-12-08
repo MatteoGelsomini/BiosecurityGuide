@@ -28,6 +28,11 @@ REVIEWED_BINARIES = {
     "desktopApp/src/main/resources/icon.png": "aa6f93dd0c3a22599ebd86d4fc75ecb3f6c9316f835f586e9bdc8f4dd482c318",
     "packaging/linux/icon.png": "c76c1136912b125b8a81a7a1ac38d33674efc2d14ba6e67ffcabd021c7c126de",
     "packaging/windows/icon.ico": "ce3b68d798d7b3f11b5d86d434d8bcdc2e78530a36f61f154a89224d308c79b6",
+    'content/media/risk-material-examples.png': '3f42a2ee1908380a6e8b1bda9ae03ba4084d129b1ed3a8a37f9189cdab100c05',
+    'content/media/ethyl-formate-single-container.png': '2c5c87fc05040eb236865fc084fdf207e73cc5b6c2f0c0772165e777f9677684',
+    'content/media/ethyl-formate-multiple-containers.png': 'a12ade567ca492de37a292e5979a2ed0fa93ef048af022a1f6ce2a067ffc1c2a',
+    'content/media/brm-record-field-groups.png': '38514ba5316b4dac3e40a3a20ab3178db7dcd3b61a223cedbd9945edb6b2d942',
+    'content/media/treatment-document-workflow.png': 'edb32e97e0a0229ee49d974f20d0495fd435ab502252dba506036b491a0fdf5f',
 }
 PRIVATE_PARTS = {
     ".git", ".ssh", ".aws", ".azure", ".gnupg", ".gradle", ".idea",

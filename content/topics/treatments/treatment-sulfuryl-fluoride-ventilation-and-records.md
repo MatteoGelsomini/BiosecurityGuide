@@ -37,7 +37,8 @@
   "related": [
     "treatment-sulfuryl-fluoride",
     "aa-class-12-2",
-    "biosecurity-control-and-release"
+    "biosecurity-control-and-release",
+    "sulfuryl-fluoride-treatment-certificate"
   ]
 }
 ---

@@ -28,6 +28,10 @@ public final class MainActivity extends Activity {
     private Library library;
     private SearchIndex index;
     private GlossaryIndex glossaryIndex;
+    private QuizScreen quiz;
+    private Bundle restoredQuiz;
+    private GuideMedia media;
+    private AlertDialog illustrationDialog;
     private UserStore user;
     private LinearLayout root, content, glossaryResults, globalSearchBar;
     private final Map<String, TextView> navigation = new LinkedHashMap<>();
@@ -55,6 +59,7 @@ public final class MainActivity extends Activity {
         user = new UserStore(getFilesDir().toPath().resolve("user.json"));
         if (state != null) {
             lastQuery = state.getString("lastQuery", "");
+            restoredQuiz = state.getBundle("quiz");
             glossaryCategory = state.getString("glossaryCategory", "");
             glossaryGroup = state.getString("glossaryGroup", "");
             glossaryQuery = state.getString("glossaryQuery", "");
@@ -69,10 +74,18 @@ public final class MainActivity extends Activity {
         background.execute(() -> {
             try {
                 Library loaded = Library.load(); SearchIndex loadedIndex = new SearchIndex(loaded);
+                QuizBank loadedQuiz;
+                try { loadedQuiz = QuizBank.load(loaded); } catch (IOException unavailable) { loadedQuiz = null; }
+                final QuizBank quizBank = loadedQuiz;
+                GuideMedia loadedMedia;
+                try { loadedMedia = GuideMedia.load(); } catch (IOException unavailable) { loadedMedia = null; }
+                final GuideMedia guideMedia = loadedMedia;
                 SearchIndex.Results restoredResults = lastQuery.isEmpty() ? null : loadedIndex.search(lastQuery);
                 main.post(() -> {
                     if (destroyed) return;
                     library = loaded; index = loadedIndex; glossaryIndex = new GlossaryIndex(loaded); results = restoredResults;
+                    media = guideMedia;
+                    quiz = new QuizScreen(this, library, user, quizBank, this::render, this::navigate, restoredQuiz);
                     if (results != null && route.startsWith("topic:")) highlights = results.terms;
                     if (route.equals("search") && !restoreQuery.isEmpty()) startSearch();
                     else { render(); scroll.post(() -> scroll.scrollTo(0, restoreScroll)); }
@@ -117,6 +130,7 @@ public final class MainActivity extends Activity {
         navItem(nav, "home", "Home", "home", () -> navigate("home"));
         navItem(nav, "bookmarks", "Saved", "bookmark", () -> navigate("bookmarks"));
         navItem(nav, "glossary", "Glossary", "book", () -> navigate("glossary"));
+        navItem(nav, "quiz", "Quiz", "quiz", () -> navigate("quiz"));
         navItem(nav, "more", "More", "more", this::more); root.addView(nav);
         search.setText(restoreQuery);
         search.addTextChangedListener(new TextWatcher() {
@@ -180,6 +194,7 @@ public final class MainActivity extends Activity {
         editingSearch = true; search.setText(""); editingSearch = false; hideKeyboard(); render();
     }
     private void goBack() {
+        if (route.equals("quiz") && quiz != null && quiz.handleBack()) return;
         if (route.equals("glossary") && (!glossaryCategory.isEmpty() || glossaryBrowseAll || !glossaryQuery.isEmpty())) {
             glossaryCategory = ""; glossaryGroup = ""; glossaryQuery = ""; glossaryBrowseAll = false; hideKeyboard(); render(); return;
         }
@@ -210,6 +225,8 @@ public final class MainActivity extends Activity {
             for (String id : user.bookmarks) topicCard(library.topic(id));
         } else if (route.equals("glossary")) {
             glossaryScreen();
+        } else if (route.equals("quiz")) {
+            content.addView(quiz.view(fg, muted, surface, primary, border));
         } else if (route.equals("sources")) {
             title("Source documents", "Editions cited by this guide. External links open in your browser.");
             for (Map.Entry<Source, List<Topic>> entry : library.sources().entrySet()) {
@@ -493,6 +510,8 @@ public final class MainActivity extends Activity {
                         for (Markdown.Item child : item.children) text(parent, (child.number == null ? "• " : child.number + ". ") + child.text, 16, false).setPadding(dp(22), dp(4), 0, dp(8));
                     }
                     break;
+                case IMAGE:
+                    illustration(parent, b); break;
                 case TABLE:
                     HorizontalScrollView horizontal = new HorizontalScrollView(this); TableLayout table = new TableLayout(this); table.setBackground(box(surface, border));
                     for (int row = 0; row < b.rows.size(); row++) {
@@ -509,12 +528,48 @@ public final class MainActivity extends Activity {
             }
         }
     }
+    private void illustration(LinearLayout parent, Markdown.Block block) {
+        MediaAsset asset = media == null ? null : media.find(block.target);
+        if (asset == null) { text(parent, "Illustration unavailable: " + block.text, 14, false); return; }
+        try (java.io.InputStream input = media.open(asset.id)) {
+            android.graphics.BitmapFactory.Options options = new android.graphics.BitmapFactory.Options();
+            int width = getResources().getDisplayMetrics().widthPixels;
+            options.inSampleSize = 1;
+            while (asset.width / options.inSampleSize > width * 2) options.inSampleSize *= 2;
+            android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(input, null, options);
+            if (bitmap == null) throw new IOException("Invalid bundled image");
+            LinearLayout figure = vertical(); figure.setPadding(0, dp(12), 0, dp(14));
+            ImageView image = new ImageView(this); image.setImageBitmap(bitmap); image.setAdjustViewBounds(true);
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER); image.setContentDescription(block.text);
+            figure.addView(image, new LinearLayout.LayoutParams(-1, -2));
+            text(figure, asset.caption, 13, false).setTextColor(muted);
+            text(figure, asset.credit + " · " + asset.licence, 11, false).setTextColor(muted);
+            figure.addView(button("View full-size illustration", () -> openIllustration(asset, block.text)));
+            parent.addView(figure);
+        } catch (IOException error) { text(parent, "The bundled illustration could not be loaded.", 14, false); }
+    }
+    private void openIllustration(MediaAsset asset, String alt) {
+        try (java.io.InputStream input = media.open(asset.id)) {
+            android.graphics.Bitmap bitmap = android.graphics.BitmapFactory.decodeStream(input);
+            if (bitmap == null) throw new IOException("Invalid bundled image");
+            ImageView image = new ImageView(this); image.setImageBitmap(bitmap); image.setContentDescription(alt);
+            HorizontalScrollView horizontal = new HorizontalScrollView(this);
+            horizontal.addView(image, new android.view.ViewGroup.LayoutParams(bitmap.getWidth(), bitmap.getHeight()));
+            ScrollView vertical = new ScrollView(this); vertical.addView(horizontal);
+            LinearLayout viewport = vertical();
+            int imageHeight = Math.min(bitmap.getHeight(), Math.round(getResources().getDisplayMetrics().heightPixels * 0.4f));
+            viewport.addView(vertical, new LinearLayout.LayoutParams(-1, imageHeight));
+            illustrationDialog = new AlertDialog.Builder(this).setTitle(asset.title).setMessage("Swipe to inspect the full-size illustration.")
+                .setView(viewport).setPositiveButton("Close", null).create();
+            illustrationDialog.setOnDismissListener(dialog -> illustrationDialog = null); illustrationDialog.show();
+        } catch (IOException error) { new AlertDialog.Builder(this).setMessage("The bundled illustration could not be loaded.").setPositiveButton("OK", null).show(); }
+    }
     private void activate(String target) {
         if (target.startsWith("#")) { jump(target.substring(1)); return; }
         if (target.startsWith("https://") || target.startsWith("http://")) {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(target))); }
             catch (ActivityNotFoundException e) { new AlertDialog.Builder(this).setMessage("No browser is available.\n" + target).setPositiveButton("OK", null).show(); }
-        } else if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || Arrays.asList("sources", "about", "home", "glossary", "bookmarks").contains(target)) navigate(target);
+        } else if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || Arrays.asList("sources", "about", "home", "glossary", "bookmarks", "quiz").contains(target)) navigate(target);
     }
     private void jump(String anchor) { View view = anchors.get(anchor); if (view != null) scroll.post(() -> scroll.scrollTo(0, view.getTop())); }
     private SpannableStringBuilder rich(String value) {
@@ -592,8 +647,8 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(62), 1); params.leftMargin = dp(3); params.rightMargin = dp(3); parent.addView(item, params); navigation.put(key, item);
     }
     private void updateNavigation() {
-        globalSearchBar.setVisibility(route.equals("glossary") || route.equals("about") || route.startsWith("notice:") ? View.GONE : View.VISIBLE);
-        String selected = route.equals("bookmarks") || route.equals("glossary") ? route : route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
+        globalSearchBar.setVisibility(route.equals("glossary") || route.equals("quiz") || route.equals("about") || route.startsWith("notice:") ? View.GONE : View.VISIBLE);
+        String selected = route.equals("bookmarks") || route.equals("glossary") || route.equals("quiz") ? route : route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
         for (Map.Entry<String, TextView> entry : navigation.entrySet()) {
             boolean active = selected.equals(entry.getKey()); TextView item = entry.getValue(); int ink = active ? primary : muted;
             item.setTextColor(ink); item.setSelected(active); item.setBackground(ripple(active ? tint() : surface, active ? tint() : surface));
@@ -617,6 +672,11 @@ public final class MainActivity extends Activity {
         state.putString("glossaryCategory", glossaryCategory); state.putString("glossaryGroup", glossaryGroup); state.putString("glossaryQuery", glossaryQuery); state.putBoolean("glossaryBrowseAll", glossaryBrowseAll);
         state.putStringArrayList("history", new ArrayList<>(history)); state.putInt("scroll", scroll.getScrollY());
         state.putStringArrayList("expandedLicences", new ArrayList<>(expandedLicences));
+        if (quiz != null) state.putBundle("quiz", quiz.save()); else if (restoredQuiz != null) state.putBundle("quiz", restoredQuiz);
     }
-    @Override protected void onDestroy() { destroyed = true; cancelSearch(); background.shutdownNow(); main.removeCallbacksAndMessages(null); super.onDestroy(); }
+    @Override protected void onDestroy() {
+        destroyed = true; cancelSearch(); background.shutdownNow(); main.removeCallbacksAndMessages(null);
+        if (illustrationDialog != null) illustrationDialog.dismiss();
+        super.onDestroy();
+    }
 }

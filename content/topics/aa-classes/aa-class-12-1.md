@@ -25,7 +25,9 @@
     }
   ],
   "related": [
-    "aa-what-is-an-approved-arrangement"
+    "aa-what-is-an-approved-arrangement",
+    "methyl-bromide-fumigation-record",
+    "methyl-bromide-treatment-certificate"
   ]
 }
 ---

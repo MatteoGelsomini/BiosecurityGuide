@@ -11,6 +11,7 @@ public final class UserStore {
     private final Path file;
     private JsonObject data = new JsonObject();
     public final List<String> bookmarks = new ArrayList<>(), recents = new ArrayList<>();
+    private final List<String> quizRecent = new ArrayList<>();
     public String theme = "System", textSize = "Default";
     private String error;
     private boolean writable = true;
@@ -19,7 +20,8 @@ public final class UserStore {
         if (!Files.exists(file)) return;
         try {
             data = JsonParser.parseString(new String(Files.readAllBytes(file), StandardCharsets.UTF_8)).getAsJsonObject();
-            readList("bookmarks", bookmarks); readList("recents", recents);
+            readList("bookmarks", bookmarks); readList("recents", recents); readList("quizHistory", quizRecent);
+            while (quizRecent.size() > 500) quizRecent.remove(quizRecent.size() - 1);
             while (recents.size() > 12) recents.remove(recents.size() - 1);
             if (data.has("theme") && Arrays.asList("System", "Light", "Dark").contains(data.get("theme").getAsString())) theme = data.get("theme").getAsString();
             if (data.has("textSize") && Arrays.asList("Default", "Large", "Larger").contains(data.get("textSize").getAsString())) textSize = data.get("textSize").getAsString();
@@ -56,12 +58,23 @@ public final class UserStore {
         if (!Arrays.asList("Default", "Large", "Larger").contains(value)) throw new IllegalArgumentException("Unknown text size");
         textSize = value; save();
     }
+    /** Most recently presented first; keeping history does not store quiz answers or personal records. */
+    public List<String> quizHistory() { return Collections.unmodifiableList(new ArrayList<>(quizRecent)); }
+    public void rememberQuizQuestions(List<String> ids) {
+        for (String id : ids) {
+            if (id == null || !id.matches("[a-z0-9]+(-[a-z0-9]+)*")) throw new IllegalArgumentException("Invalid question ID");
+        }
+        for (String id : ids) { quizRecent.remove(id); quizRecent.add(0, id); }
+        while (quizRecent.size() > 500) quizRecent.remove(quizRecent.size() - 1);
+        save();
+    }
     public float scale() { return textSize.equals("Larger") ? 1.3f : textSize.equals("Large") ? 1.15f : 1f; }
     public String error() { return error; }
     private void save() {
         if (!writable) return;
         Gson gson = new GsonBuilder().setPrettyPrinting().create();
         data.add("bookmarks", gson.toJsonTree(bookmarks)); data.add("recents", gson.toJsonTree(recents));
+        data.add("quizHistory", gson.toJsonTree(quizRecent));
         data.addProperty("theme", theme); data.addProperty("textSize", textSize);
         Path temporary = null;
         try {

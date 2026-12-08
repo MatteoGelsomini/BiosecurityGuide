@@ -65,6 +65,8 @@ The document rates each condition in a noncompliance guide. The rating is a guid
 
 The class 1.1 document (version 6.0) words Tables 1 to 18 the same way. Only the guidance printed under Table 12 differs.
 
+![Illustrative examples of soil, bark and plant material associated with cargo](media:risk-material-examples)
+
 ### Checking goods against the biosecurity direction (Table 8)
 
 - Before opening the doors of an FCL/X container, the accredited person must physically verify that the container number matches the biosecurity direction. Where the direction specifies a container seal number, they must also verify that the seal is intact and the seal number matches (condition 8.1).

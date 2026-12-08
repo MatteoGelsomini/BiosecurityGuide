@@ -8,9 +8,14 @@ final class PageRenderer {
     private final Library library;
     private final UserStore user;
     private boolean dark;
+    private int imageWidth = 720;
     private List<String> terms = Collections.emptyList();
     PageRenderer(Library library, UserStore user) { this.library = library; this.user = user; }
     String render(String route, SearchIndex.Results results, boolean dark, List<String> highlights) {
+        return render(route, results, dark, highlights, 720);
+    }
+    String render(String route, SearchIndex.Results results, boolean dark, List<String> highlights, int availableImageWidth) {
+        imageWidth = availableImageWidth;
         this.dark = dark; terms = highlights;
         StringBuilder body = new StringBuilder();
         if (route.equals("home")) home(body);
@@ -103,7 +108,7 @@ final class PageRenderer {
         out.append("<h3>On this page</h3><ul>");
         for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING)
             out.append("<li>").append(Html.link("#b" + i, Markdown.stripInline(blocks.get(i).text))).append("</li>");
-        out.append("</ul>").append(Html.blocks(blocks, terms, dark));
+        out.append("</ul>").append(Html.blocks(blocks, terms, dark, imageWidth));
         if (!t.related.isEmpty()) {
             out.append("<h2>Related topics</h2>");
             for (String related : t.related) { Topic r = library.topic(related); if (r != null) topicCard(out, r); }

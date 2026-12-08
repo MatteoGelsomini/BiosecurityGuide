@@ -20,9 +20,44 @@ About contains expandable licence panels with complete, selectable offline text
 for MIT, Creative Commons Attribution 4.0, Apache 2.0 and third-party notices.
 No document viewer or internet connection is needed to read them.
 
+## Illustrated learning and practice
+
+Five offline illustrations include two attributed official ethyl formate diagrams,
+two original form/document diagrams and one clearly labelled AI illustration of
+risk-material examples. Select an image to open its full-size viewer. Attribution
+and limitations appear beside each image; full source PDFs are not bundled.
+
+Forms & records includes field-by-field guides for the BRM record, rural-tailgate
+record, methyl bromide and ethyl formate certificates/records, sulfuryl fluoride,
+heat treatment and insecticide certificates. Worked examples are fictional training
+notes, not usable treatment certificates or submissions.
+
+Knowledge practice contains 198 authored questions: 148 single-answer and 50
+multiple-answer questions, split into three separate quizzes:
+
+| Quiz | Questions |
+| --- | ---: |
+| General Biosecurity Awareness | 40 |
+| AA Classes | 108 |
+| Sections 77G & 79 | 50 |
+
+Choose 10 or 20 questions from one quiz. Each checked answer includes an explanation
+and linked source guide; multi-answer scoring requires the exact correct selection.
+The final screen shows **SUCCESS** at **80% or higher**, otherwise **FAIL**, with the
+percentage and correct/total score. Grading uses the exact score, not a rounded display.
+Questions and choices are shuffled once per round. Questions never repeat within a
+round, and later rounds prefer unseen questions before the least recently seen.
+Only displayed questions enter the local history; abandoned, unseen questions remain
+eligible. Each quiz has its own pool. A finite bank cannot guarantee unique questions
+forever.
+
+The desktop attempt survives in-app navigation and appearance changes while the app
+is open. Android also restores an attempt after activity recreation. Recent question
+history persists locally; there is no online exam, credential or result submission.
+
 ## Current scope
 
-121 pages and 186 glossary entries across seven categories: basics, approved
+129 pages and 186 glossary entries across seven categories: basics, approved
 arrangements, AA classes, pests, treatments, customs depots/warehouses (sections
 77G and 79), and records. Coverage varies: 43 added AA pages are explicitly labelled
 **scope overviews**, not complete operating checklists. Other pages provide more
@@ -52,8 +87,8 @@ python3 tools/check_public_repository.py --history --all-objects
 The pre-commit hook scans the **complete staged snapshot**, including files forced
 past `.gitignore`. It rejects personal certificates, private configuration, keys,
 source-document attachments, runtime profiles, generated output, symlinks and
-unreviewed binaries. Only the reviewed Gradle wrapper and application icon hashes
-are accepted as binaries. The wrapper and distribution checksums are pinned to the
+unreviewed binaries. Only the reviewed Gradle wrapper, application icons and individual illustration
+hashes are accepted as binaries. The wrapper and distribution checksums are pinned to the
 official Gradle 9.9.3 artifacts. Review new binary assets and their metadata before
 updating the allowlist in `tools/check_public_repository.py`.
 

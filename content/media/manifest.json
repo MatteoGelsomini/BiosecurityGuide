@@ -1,0 +1,72 @@
+[
+  {
+    "id": "risk-material-examples",
+    "file": "risk-material-examples.png",
+    "width": 1752,
+    "height": 897,
+    "title": "Examples of material to notice",
+    "caption": "Illustrative examples: soil and roots at a container threshold; bark on timber packaging; and plant material beside a crate. These are observations, not a statement that a particular tolerance is exceeded or a handling instruction. Follow the applicable conditions and directions.",
+    "credit": "Original illustration generated with OpenAI image generation for MatteoGelsomini, 2026. Not an official photograph or species-identification reference.",
+    "licence": "Original guide illustration, CC BY 4.0.",
+    "sha256": "3f42a2ee1908380a6e8b1bda9ae03ba4084d129b1ed3a8a37f9189cdab100c05",
+    "sourceFile": "AA Classes/brm-record-template.pdf",
+    "sourcePage": "1",
+    "kind": "generated-illustration"
+  },
+  {
+    "id": "ethyl-formate-single-container",
+    "file": "ethyl-formate-single-container.png",
+    "width": 1410,
+    "height": 657,
+    "title": "Monitoring location labels: a single container enclosure",
+    "caption": "Extract of the supplied methodology diagram. Read it with requirements 5.2.2–5.2.3; it explains location identifiers used in monitoring records and is not a complete fumigation procedure. Original labels and dimensions are retained.",
+    "credit": "Department of Agriculture, Fisheries and Forestry, Ethyl formate fumigation methodology, version 1.0 (2025), page 12. Diagram cropped from the supplied PDF; no diagram content changed.",
+    "licence": "CC BY 4.0; Commonwealth of Australia.",
+    "sourceFile": "AA Classes/ethyl-formate-fumigation-methodology-v1.0.pdf",
+    "sourcePage": "12",
+    "kind": "official-extract",
+    "sha256": "2c5c87fc05040eb236865fc084fdf207e73cc5b6c2f0c0772165e777f9677684"
+  },
+  {
+    "id": "ethyl-formate-multiple-containers",
+    "file": "ethyl-formate-multiple-containers.png",
+    "width": 1410,
+    "height": 933,
+    "title": "Monitoring location labels: multiple containers under sheeting",
+    "caption": "Extract of the supplied methodology diagram. Read it with requirements 5.2.2–5.2.3; it explains location identifiers used in monitoring records and is not a complete fumigation procedure. Original labels and dimensions are retained.",
+    "credit": "Department of Agriculture, Fisheries and Forestry, Ethyl formate fumigation methodology, version 1.0 (2025), page 13. Diagram cropped from the supplied PDF; no diagram content changed.",
+    "licence": "CC BY 4.0; Commonwealth of Australia.",
+    "sourceFile": "AA Classes/ethyl-formate-fumigation-methodology-v1.0.pdf",
+    "sourcePage": "13",
+    "kind": "official-extract",
+    "sha256": "a12ade567ca492de37a292e5979a2ed0fa93ef048af022a1f6ce2a067ffc1c2a"
+  },
+  {
+    "id": "brm-record-field-groups",
+    "file": "brm-record-field-groups.png",
+    "width": 1200,
+    "height": 1030,
+    "title": "Reading the Biosecurity Risk Material Record",
+    "caption": "An original visual grouping of the supplied template fields. Use the actual template and applicable conditions; the illustration does not replace the notification requirements or define a bark tolerance.",
+    "credit": "Original explanatory diagram by MatteoGelsomini, adapted from the cited source instructions. Not an official form.",
+    "licence": "Original guide diagram, CC BY 4.0.",
+    "sourceFile": "AA Classes/brm-record-template.pdf",
+    "sourcePage": "1",
+    "kind": "original-diagram",
+    "sha256": "38514ba5316b4dac3e40a3a20ab3178db7dcd3b61a223cedbd9945edb6b2d942"
+  },
+  {
+    "id": "treatment-document-workflow",
+    "file": "treatment-document-workflow.png",
+    "width": 1200,
+    "height": 1030,
+    "title": "How treatment records support a certificate",
+    "caption": "A simplified document relationship for the methyl bromide guidance. Assess the actual treatment outcome; do not treat the arrows as automatic certification eligibility or permission to release goods.",
+    "credit": "Original explanatory diagram by MatteoGelsomini, based on the cited record and certificate instructions. Not an official form or treatment procedure.",
+    "licence": "Original guide diagram, CC BY 4.0.",
+    "sourceFile": "AA Classes/fact-sheet-how-to-complete-record-of-fumigation.pdf",
+    "sourcePage": "1–2, 8–9; companion methyl bromide certificate fact sheet pages 1–3, 5–8",
+    "kind": "original-diagram",
+    "sha256": "edb32e97e0a0229ee49d974f20d0495fd435ab502252dba506036b491a0fdf5f"
+  }
+]

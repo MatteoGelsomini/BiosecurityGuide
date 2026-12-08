@@ -35,4 +35,33 @@ public class UserStoreTest {
         UserStore store = new UserStore(parent.resolve("user.json")); store.setTheme("Dark");
         assertNotNull(store.error()); assertEquals("keep me", Files.readString(parent));
     }
+    @Test public void quizHistorySurvivesRestartWithoutReplacingOtherPreferences() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("quiz-profile.json");
+        Files.writeString(file, "{\"bookmarks\":[\"aa-class-1-1\"],\"recents\":[\"biosecurity-basics\"],\"theme\":\"Dark\",\"textSize\":\"Large\",\"futureField\":{\"keep\":true}}");
+        UserStore store = new UserStore(file);
+        store.rememberQuizQuestions(List.of("first-question", "second-question", "first-question"));
+        UserStore loaded = new UserStore(file);
+        assertEquals(List.of("first-question", "second-question"), loaded.quizHistory());
+        assertEquals(List.of("aa-class-1-1"), loaded.bookmarks);
+        assertEquals(List.of("biosecurity-basics"), loaded.recents);
+        assertEquals("Dark", loaded.theme); assertEquals("Large", loaded.textSize);
+        assertTrue(Files.readString(file).contains("futureField"));
+        assertThrows(UnsupportedOperationException.class, () -> loaded.quizHistory().clear());
+    }
+    @Test public void quizHistoryIsBoundedAndRejectsInvalidIdsBeforeSaving() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("quiz-profile.json"); UserStore store = new UserStore(file);
+        List<String> ids = new ArrayList<>(); for (int i = 0; i < 550; i++) ids.add("question-" + i);
+        store.rememberQuizQuestions(ids); store.rememberQuizQuestions(List.of("question-100"));
+        List<String> history = new UserStore(file).quizHistory();
+        assertEquals(500, history.size()); assertEquals(500, new HashSet<>(history).size());
+        assertEquals("question-100", history.get(0)); assertFalse(history.contains("question-49"));
+        byte[] original = Files.readAllBytes(file);
+        assertThrows(IllegalArgumentException.class, () -> store.rememberQuizQuestions(List.of("valid-id", "bad/id")));
+        assertArrayEquals(original, Files.readAllBytes(file)); assertEquals(history, store.quizHistory());
+    }
+    @Test public void rememberingQuizDoesNotOverwriteAnUnreadableProfile() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("quiz-profile.json"); Files.writeString(file, "{broken profile");
+        UserStore store = new UserStore(file); store.rememberQuizQuestions(List.of("question-1"));
+        assertNotNull(store.error()); assertEquals("{broken profile", Files.readString(file));
+    }
 }

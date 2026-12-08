@@ -1,19 +1,20 @@
 ---
 {
   "id": "biosecurity-risk-material-record",
-  "title": "Biosecurity Risk Material Record — what to record",
+  "title": "Biosecurity Risk Material Record — worked guide",
   "category": "records",
   "group": "Depot records",
   "order": 10,
-  "summary": "How the supplied record template distinguishes container contamination, bark on packaging and immediately notifiable contaminants.",
+  "summary": "How to complete the supplied contamination record, distinguish container and consignment entries, and keep notification separate from record keeping.",
   "keywords": [
     "BRM",
-    "record",
     "contamination",
     "bark",
     "soil",
     "container",
-    "accredited person"
+    "accredited person",
+    "worked example",
+    "plant material"
   ],
   "sources": [
     {
@@ -27,6 +28,7 @@
     }
   ],
   "related": [
+    "rural-tailgate-inspection-record",
     "aa-class-1-1-waste-records-compliance",
     "aa-class-1-3-waste-records-compliance"
   ]
@@ -35,24 +37,69 @@
 
 ## In short
 
-- The template is for an Accredited Person recording the listed contamination on timber or bamboo packaging/dunnage, within a shipping container, or emerging on or in imported goods (template instructions).
+- An Accredited Person uses this record for the contamination listed in the template on timber or bamboo packaging/dunnage, inside a shipping container, or emerging on or in imported goods (template instructions, PDF page 1).
+- Record container contaminants **per container** and bark on timber packaging/dunnage **per consignment** (template instructions).
 - Keep the completed form at the approved arrangement site and make it available for inspection (template instructions).
-- Record container contaminants **per container**; record bark on timber packaging/dunnage **per consignment** (template instructions).
+- Completing the record does not replace the immediate notification identified in the table (template table).
 
-## Identifiers and observations
+## Recognise what the record is describing
 
-The template asks for the site name and approval number, date, Accredited Person, entry number, container number and container type (FCL or LCL). Its columns distinguish animals, live invertebrates or evidence of their activity, water, mould, bark exceeding the accepted tolerance, other contamination that cannot easily be removed, plant material and soil (template table).
+![Illustrative examples of soil, bark and plant material associated with cargo](media:risk-material-examples)
 
-## Notification is separate from recording
+The template separates observations by contaminant and by the container or consignment affected. The illustrations are examples of appearance only: they do not establish pest identity, an acceptable bark tolerance, or a release decision. Use the actual observation and the applicable class conditions when completing the record.
 
-The table marks animals, live invertebrates or evidence of activity, water, mould, excessive bark and other contamination that cannot easily be removed as **notifiable contaminants**, with immediate notification to the department. Plant material and soil are shown under the biosecurity waste container or department-approved disposal method heading (template table).
+![Groups of fields in the Biosecurity Risk Material Record](media:brm-record-field-groups)
 
-Follow the applicable class conditions and direction for handling the contamination. Filling in the record is not a substitute for a notification required by those conditions.
+## Work through the fields
 
-## When the template says a separate entry is unnecessary
+| Field | What to enter | Check against |
+| --- | --- | --- |
+| Approved arrangement site | Site name where the record is kept | Site details |
+| Approved arrangement number | The site's approval number | Site details |
+| Date | Date for the observation being recorded | Inspection record |
+| Accredited Person | Person completing the contamination record | Person who made the record |
+| Entry number | Entry associated with the affected goods | Consignment documents |
+| Container number | Container affected by the observation | Actual container identification |
+| Container type | FCL or LCL, as applicable | Shipment information |
+| Contaminant columns | Mark the categories actually observed | The table's descriptions |
 
-If a biosecurity officer is present at detection and can record it in a departmental system, the template says it need not also be recorded on the Biosecurity Risk Material Record (template note).
+These are the fields on the supplied one-page template. Keep the container and entry identifiers with the observation; a description of contamination alone does not complete the template table (template table).
 
-## Keep the actual record outside this guide
+## Match the observation to the column
 
-This app explains the fields; it does not submit reports or store consignment records. Use the current approved form and your site’s record system.
+| Column | What the template includes | Table heading |
+| --- | --- | --- |
+| Animals | Live or dead animals, or evidence such as faeces | Immediately notifiable |
+| Live invertebrates | Live invertebrates or evidence of activity, such as holes and frass | Immediately notifiable |
+| Water | Including larvae, algae or watermarks | Immediately notifiable |
+| Mould | Mould observed | Immediately notifiable |
+| Bark | Bark on timber packaging/dunnage exceeding the department's accepted tolerance | Immediately notifiable |
+| Other contamination | Contamination that cannot easily be removed | Immediately notifiable |
+| Plant material | Examples include seeds, grains, straw and weeds | Biosecurity waste container or department-approved disposal method |
+| Soil | Soil contamination | Biosecurity waste container or department-approved disposal method |
+
+Plant material and soil **must be placed in the biosecurity waste container or managed by the department-approved method**, as the table heading specifies (template table).
+
+The template does not specify the numeric bark tolerance. Do not derive one from the picture or from a tick in the bark column (template table).
+
+## Worked training example: two containers
+
+> **Example:** Fictional training extract only. `TRAINING-A`, `TRAINING-B` and `TRAINING-ENTRY` are teaching labels, not valid container or entry numbers. This is not a completed or submitted official record.
+
+Assume the exercise describes soil in container `TRAINING-A` and live invertebrates in container `TRAINING-B`, both associated with `TRAINING-ENTRY`.
+
+| Training entry | Observation | How the template distinguishes it |
+| --- | --- | --- |
+| Container TRAINING-A | Soil | Separate container row; soil column |
+| Container TRAINING-B | Live invertebrates | Separate container row; immediately notifiable column |
+| A separate bark exercise | Bark on packaging assessed as exceeding the applicable tolerance | Record per consignment, not automatically one bark row per container |
+
+The first two rows demonstrate the per-container rule. The bark exercise demonstrates the different per-consignment rule; it does not establish that any pictured bark exceeds a tolerance. Complete the site, date, Accredited Person and shipment fields in each real record as required by the template (template instructions and table).
+
+## Recording, notification and retention
+
+Notify the department immediately for the contaminants grouped under the table's notifiable heading. Keep the actual record and follow the applicable handling requirements; a completed row is not evidence that notification has occurred (template table).
+
+If a biosecurity officer is present when contamination is detected and can record it in the departmental system, the template says the detection does not also need to be entered on this record (template note).
+
+This app explains the form. Keep actual consignment records in your site's record system; it does not submit notifications or store completed forms.

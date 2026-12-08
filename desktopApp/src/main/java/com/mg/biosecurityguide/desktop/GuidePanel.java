@@ -32,6 +32,8 @@ public final class GuidePanel extends JPanel {
     private String pendingNotice;
     private final JLabel status = new JLabel();
     private GlossaryView glossary;
+    private QuizView quiz;
+    private int readerWidth;
     private final boolean systemDark = Ui.systemDark();
     private final Deque<String> history = new ArrayDeque<>();
     private final javax.swing.Timer debounce;
@@ -43,6 +45,9 @@ public final class GuidePanel extends JPanel {
     private final JComboBox<String> theme, textSize;
     private boolean editingSearch;
     private boolean dark;
+    private final javax.swing.Timer resizeReader = new javax.swing.Timer(150, e -> {
+        if (route.startsWith("topic:")) refresh(true);
+    });
 
     public GuidePanel(Library library, UserStore user) {
         super(new BorderLayout()); this.library = library; this.user = user;
@@ -56,7 +61,7 @@ public final class GuidePanel extends JPanel {
         JPanel name=Ui.column();Ui.add(name,Ui.label("Biosecurity",19,true,Ui.foreground(dark)),3);
         Ui.add(name,Ui.label("GUIDE / AUSTRALIA",10,true,Ui.muted(dark)),0);brand.add(name);
         brand.setBorder(BorderFactory.createEmptyBorder(0,4,24,0));sidebar.add(brand,BorderLayout.NORTH);
-        navButton("Overview", "home", "home");navButton("Glossary", "glossary", "book");navButton("Saved guides", "bookmarks", "bookmark");
+        navButton("Overview", "home", "home");navButton("Glossary", "glossary", "book");navButton("Saved guides", "bookmarks", "bookmark");navButton("Knowledge practice", "quiz", "quiz");
         menu.add(Box.createVerticalStrut(22)); Ui.add(menu,Ui.label("GUIDE LIBRARY",10,true,Ui.muted(dark)),12);
         Map<String,String> shortNames=Map.of("basics","Biosecurity basics","aa-program","Arrangements","aa-classes","AA classes","pests","Pests & seasons","treatments","Treatments","customs","Customs & storage","records","Forms & records");
         for(Category c:library.bundle.categories)navButton(shortNames.getOrDefault(c.id,c.title),"category:"+c.id,c.icon);
@@ -87,6 +92,10 @@ public final class GuidePanel extends JPanel {
         reader.getAccessibleContext().setAccessibleName("Guide content");
         reader.addHyperlinkListener(e->{if(e.getEventType()==HyperlinkEvent.EventType.ACTIVATED)activate(e.getDescription());});
         scroll.setBorder(BorderFactory.createEmptyBorder());scroll.getVerticalScrollBar().setUnitIncrement(24);
+        resizeReader.setRepeats(false);
+        scroll.getViewport().addComponentListener(new ComponentAdapter() {
+            @Override public void componentResized(ComponentEvent event) { int width = scroll.getViewport().getWidth(); if (width != readerWidth) { readerWidth = width; if(route.startsWith("topic:"))resizeReader.restart(); } }
+        });
         glossary=new GlossaryView(library,user,dark,this::activate);
         debounce = new javax.swing.Timer(100, e -> startSearch()); debounce.setRepeats(false);
         search.getDocument().addDocumentListener(new DocumentListener() {
@@ -176,6 +185,7 @@ public final class GuidePanel extends JPanel {
         refresh(false);
     }
     void activate(String target) {
+        if (target.startsWith("media:")) { MediaViewer.show(this, target.substring(6)); return; }
         if (target.startsWith("#")) { reader.scrollToReference(target.substring(1)); return; }
         if (target.startsWith("action:bookmark:")) { user.toggleBookmark(target.substring(16)); refresh(true); return; }
         if (target.equals("action:clear-recents")) { user.clearRecents(); refresh(true); return; }
@@ -187,7 +197,7 @@ public final class GuidePanel extends JPanel {
             } catch (Exception e) { JOptionPane.showMessageDialog(this, "Could not open your browser.\n" + target); }
             return;
         }
-        if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || target.startsWith("about#licence:") || Arrays.asList("home", "sources", "glossary", "about", "bookmarks").contains(target)) navigate(target);
+        if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || target.startsWith("about#licence:") || Arrays.asList("home", "sources", "glossary", "about", "bookmarks", "quiz").contains(target)) navigate(target);
     }
     private void refresh(boolean keepPosition) {
         int position=scroll.getVerticalScrollBar().getValue();
@@ -205,7 +215,11 @@ public final class GuidePanel extends JPanel {
             button.putClientProperty("JButton.buttonType",selected?null:"borderless");
             button.setFont(button.getFont().deriveFont(selected?Font.BOLD:Font.PLAIN));
         }
-        if(route.equals("about")) {
+        if(route.equals("quiz")) {
+            if (quiz == null) quiz = new QuizView(library, user, dark, this::activate);
+            else quiz.restyle(dark);
+            content.add(quiz);
+        } else if(route.equals("about")) {
             scroll.setViewportView(new AboutView(library,user,dark,expandedNotices,this::activate));content.add(scroll);
         } else if(route.equals("glossary")){
             glossary.restyle(dark);content.add(glossary);
@@ -214,7 +228,7 @@ public final class GuidePanel extends JPanel {
         } else {
             scroll.setViewportView(reader);
             reader.setDocument(((HTMLEditorKit)reader.getEditorKit()).createDefaultDocument());
-            reader.setText(renderer.render(route,results,dark,highlights));reader.setCaretPosition(0);content.add(scroll);
+            reader.setText(renderer.render(route,results,dark,highlights,Math.max(180,scroll.getViewport().getWidth()-80)));reader.setCaretPosition(0);content.add(scroll);
         }
         status.setText(user.error());status.setVisible(user.error()!=null);
         content.revalidate();content.repaint();
@@ -228,5 +242,5 @@ public final class GuidePanel extends JPanel {
             else scroll.getVerticalScrollBar().setValue(0);
         });
     }
-    public void close(){cancelSearch();glossary.close();}
+    public void close(){cancelSearch();resizeReader.stop();glossary.close();}
 }

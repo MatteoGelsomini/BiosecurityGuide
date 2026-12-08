@@ -1,0 +1,1421 @@
+[
+  {
+    "id": "specific-aa-activities",
+    "category": "aa-program",
+    "prompt": "What does an approved arrangement entrust a participant to perform?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Any activity requested by a customer"
+      },
+      {
+        "id": "b",
+        "text": "Specific biosecurity activities covered by the arrangement"
+      },
+      {
+        "id": "c",
+        "text": "All customs clearance functions"
+      },
+      {
+        "id": "d",
+        "text": "Only freight invoicing"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The arrangement covers specified biosecurity activities; its conditions and scope limit the authority.",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — Introduction; sections 1.1.1, 2.1.1, 3.1.1"
+  },
+  {
+    "id": "class19-policy-part",
+    "category": "aa-program",
+    "prompt": "An accredited broker works under class 19. Which part of the cited general policies applies?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Part 1 for classes 1–14"
+      },
+      {
+        "id": "b",
+        "text": "Part 2 for class 19"
+      },
+      {
+        "id": "c",
+        "text": "Part 3 for disinsection"
+      },
+      {
+        "id": "d",
+        "text": "All parts apply identically"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The general policies separate classes 1–14, class 19 and class 43.1 into Parts 1, 2 and 3.",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — Summary; section 2.1.1"
+  },
+  {
+    "id": "risk-based-compliance",
+    "category": "aa-program",
+    "prompt": "Which response matches the policies' risk-based approach?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Every site always receives identical intervention"
+      },
+      {
+        "id": "b",
+        "text": "Compliant participants can expect less intervention, with more attention to identified non-compliance"
+      },
+      {
+        "id": "c",
+        "text": "Audit frequency depends only on company size"
+      },
+      {
+        "id": "d",
+        "text": "Complaints automatically revoke an arrangement"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The policies adjust regulatory attention according to risk and compliance behaviour.",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.10.1, 2.8, 3.8"
+  },
+  {
+    "id": "part1-scope-limits",
+    "category": "aa-program",
+    "prompt": "Which subjects are expressly outside Part 1's scope?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Class 19 arrangements"
+      },
+      {
+        "id": "b",
+        "text": "Class 43.1 disinsection"
+      },
+      {
+        "id": "c",
+        "text": "Classes 1 through 14"
+      },
+      {
+        "id": "d",
+        "text": "Compliance monitoring for classes 1 through 14"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Part 1 excludes class 19 and class 43.1, which are covered by other parts.",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.1.2"
+  },
+  {
+    "id": "inhouse-transfer",
+    "category": "aa-program",
+    "prompt": "A person trained in-house changes employer. What does the general policy say about that accreditation?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It automatically transfers to every employer"
+      },
+      {
+        "id": "b",
+        "text": "It transfers if the job title is unchanged"
+      },
+      {
+        "id": "c",
+        "text": "It counts only while employed by the participant that delivered the training"
+      },
+      {
+        "id": "d",
+        "text": "It replaces every specialist qualification"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "In-house accreditation is not transferable between biosecurity industry participants.",
+    "topics": [
+      "aa-training-and-accreditation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.9.2"
+  },
+  {
+    "id": "specialist-qualification",
+    "category": "aa-program",
+    "prompt": "A class requires a specialist fumigation qualification. Is general biosecurity accreditation alone enough?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, for every class"
+      },
+      {
+        "id": "b",
+        "text": "No; the specialist requirement is additional to biosecurity accreditation"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if another employee is qualified"
+      },
+      {
+        "id": "d",
+        "text": "Only the customer decides"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Personnel must meet both biosecurity accreditation and any specialist qualification required by the class conditions.",
+    "topics": [
+      "aa-training-and-accreditation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.9"
+  },
+  {
+    "id": "inhouse-training-topics",
+    "category": "aa-program",
+    "prompt": "Which subjects must in-house training include under the cited policy?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Security and isolation"
+      },
+      {
+        "id": "b",
+        "text": "Record keeping"
+      },
+      {
+        "id": "c",
+        "text": "Sales commission calculations"
+      },
+      {
+        "id": "d",
+        "text": "Vessel charter pricing"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The listed training subjects include security, isolation and record keeping, along with other biosecurity responsibilities.",
+    "topics": [
+      "aa-training-and-accreditation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.9.2"
+  },
+  {
+    "id": "training-record-request",
+    "category": "aa-program",
+    "prompt": "The department requests records of participation in in-house training. What is required?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only a verbal statement that training occurred"
+      },
+      {
+        "id": "b",
+        "text": "Provide the participation records"
+      },
+      {
+        "id": "c",
+        "text": "Destroy the records after accreditation"
+      },
+      {
+        "id": "d",
+        "text": "Replace them with customs invoices"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Participants must provide training participation records when requested.",
+    "topics": [
+      "aa-training-and-accreditation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.9.2"
+  },
+  {
+    "id": "reaccreditation-triggers",
+    "category": "aa-program",
+    "prompt": "Which situations can lead to required re-accreditation in the policy?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Changes to conditions"
+      },
+      {
+        "id": "b",
+        "text": "Serious or repeated non-compliance"
+      },
+      {
+        "id": "c",
+        "text": "A routine change in a customer's trading name alone"
+      },
+      {
+        "id": "d",
+        "text": "A driver choosing a different rest break"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The department advises when re-accreditation is required; listed reasons include condition changes and serious or repeated non-compliance.",
+    "topics": [
+      "aa-training-and-accreditation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.9.3"
+  },
+  {
+    "id": "colocation-criteria",
+    "category": "aa-program",
+    "prompt": "Which combination matches mandatory co-location criteria?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A common approved arrangement manager"
+      },
+      {
+        "id": "b",
+        "text": "One physical address and the same operating entity"
+      },
+      {
+        "id": "c",
+        "text": "The same freight forwarder but different operating entities"
+      },
+      {
+        "id": "d",
+        "text": "Only similar site names"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "All three criteria are required: common manager, one physical address and the same entity.",
+    "topics": [
+      "aa-co-location"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.19.1"
+  },
+  {
+    "id": "colocation-public-road",
+    "category": "aa-program",
+    "prompt": "Two laboratories operated by the same university are separated by a public road. Can that boundary be ignored for co-location?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, because the ABN matches"
+      },
+      {
+        "id": "b",
+        "text": "Yes, if they share a manager"
+      },
+      {
+        "id": "c",
+        "text": "No; the source treats them as separate physical addresses"
+      },
+      {
+        "id": "d",
+        "text": "Yes, if the movement is short"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "A public road prevents treating the facilities as one physical address for co-location.",
+    "topics": [
+      "aa-co-location"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.19.1; Box 2"
+  },
+  {
+    "id": "colocation-movement",
+    "category": "aa-program",
+    "prompt": "Within an approved co-located network, what still matters before moving goods between sites?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The destination only needs empty floor space"
+      },
+      {
+        "id": "b",
+        "text": "The destination must have appropriate biosecurity risk management measures for those goods"
+      },
+      {
+        "id": "c",
+        "text": "Any destination with the same postcode is suitable"
+      },
+      {
+        "id": "d",
+        "text": "All class conditions cease to apply"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The movement concession is limited to suitable co-located sites and remains subject to relevant class requirements.",
+    "topics": [
+      "aa-co-location"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.19.2"
+  },
+  {
+    "id": "colocation-audits",
+    "category": "aa-program",
+    "prompt": "One site in a co-located network has a failed audit. How are sites treated for auditing and non-compliance?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "All sites become one audited site"
+      },
+      {
+        "id": "b",
+        "text": "Each remains a separate stand-alone site"
+      },
+      {
+        "id": "c",
+        "text": "The other sites no longer need audits"
+      },
+      {
+        "id": "d",
+        "text": "Co-location exempts all sites from sanctions"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Co-location does not combine individual audit outcomes or non-compliance treatment.",
+    "topics": [
+      "aa-co-location"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.19.3–1.19.4"
+  },
+  {
+    "id": "class19-contact-update",
+    "category": "aa-program",
+    "prompt": "For class 19, how does the source treat failure to keep contact details up to date?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "As optional administration"
+      },
+      {
+        "id": "b",
+        "text": "As a breach of the approved arrangement"
+      },
+      {
+        "id": "c",
+        "text": "As a customs-only matter"
+      },
+      {
+        "id": "d",
+        "text": "As automatic cancellation of every approval"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The class 19 policy explicitly treats outdated contact details as a breach.",
+    "topics": [
+      "aa-contacting-the-department"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.3"
+  },
+  {
+    "id": "request-aa-change",
+    "category": "aa-program",
+    "prompt": "Who must make class 19 requests such as variations or additional sites under the policy?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Any contracted driver"
+      },
+      {
+        "id": "b",
+        "text": "Any customer"
+      },
+      {
+        "id": "c",
+        "text": "The approved arrangement manager"
+      },
+      {
+        "id": "d",
+        "text": "Only the terminal booking clerk"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The class 19 contact section assigns these requests to the approved arrangement manager.",
+    "topics": [
+      "aa-contacting-the-department"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.3"
+  },
+  {
+    "id": "suspension-not-auto-resume",
+    "category": "aa-program",
+    "prompt": "A suspension period is due to end but non-compliance remains unresolved. What does the policy require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Resume because the calendar date has arrived"
+      },
+      {
+        "id": "b",
+        "text": "Full compliance before the suspension ends; the period may be extended"
+      },
+      {
+        "id": "c",
+        "text": "Resume if no goods are expected that day"
+      },
+      {
+        "id": "d",
+        "text": "Replace the arrangement number on the invoice"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Full compliance is required at the end of the suspension period, whether suspension was voluntary or imposed.",
+    "topics": [
+      "aa-ending-a-suspension"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.6, 2.11.5, 3.12.6"
+  },
+  {
+    "id": "imposed-suspension-audit",
+    "category": "aa-program",
+    "prompt": "Before ending a department-imposed suspension for non-compliance, which audit rule applies?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "An audit is never needed"
+      },
+      {
+        "id": "b",
+        "text": "Only a customer audit is needed"
+      },
+      {
+        "id": "c",
+        "text": "A departmental audit will be carried out before suspension ends"
+      },
+      {
+        "id": "d",
+        "text": "The participant chooses whether to be audited"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The cited policy requires an audit before ending a suspension imposed for non-compliance.",
+    "topics": [
+      "aa-ending-a-suspension"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.8, 2.11.7, 3.12.8"
+  },
+  {
+    "id": "voluntary-suspension-audit",
+    "category": "aa-program",
+    "prompt": "Does every voluntary suspension necessarily require an audit before it ends?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, without exception"
+      },
+      {
+        "id": "b",
+        "text": "No; the department decides whether an audit or other evidence is needed"
+      },
+      {
+        "id": "c",
+        "text": "No, and compliance evidence is never needed"
+      },
+      {
+        "id": "d",
+        "text": "Only the carrier decides"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The need and scope depend on the reason and duration of suspension and departmental discretion.",
+    "topics": [
+      "aa-ending-a-suspension"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.7, 2.11.6, 3.12.7"
+  },
+  {
+    "id": "suspension-audit-scope",
+    "category": "aa-program",
+    "prompt": "An arrangement was partly suspended by the department for non-compliance. What scope does the ending-suspension audit cover?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only the suspended activity"
+      },
+      {
+        "id": "b",
+        "text": "Only the goods currently on site"
+      },
+      {
+        "id": "c",
+        "text": "All biosecurity activities covered by the arrangement"
+      },
+      {
+        "id": "d",
+        "text": "Only the participant's accounts"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The ending-suspension audit covers all arrangement activities even where the suspension was partial.",
+    "topics": [
+      "aa-ending-a-suspension"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.8, 2.11.7, 3.12.8"
+  },
+  {
+    "id": "post-suspension-probation",
+    "category": "aa-program",
+    "prompt": "For classes 1–14 and 43.1, how many consecutive probation audit passes are required to progress to the low rate after department-imposed suspension?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "One"
+      },
+      {
+        "id": "b",
+        "text": "Two"
+      },
+      {
+        "id": "c",
+        "text": "Three"
+      },
+      {
+        "id": "d",
+        "text": "Five"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited parts require two consecutive probation audit passes; do not apply that statement indiscriminately to class 19.",
+    "topics": [
+      "aa-ending-a-suspension"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.8, 3.12.8"
+  },
+  {
+    "id": "unannounced-aa-audit",
+    "category": "aa-program",
+    "prompt": "For classes 1–14, can the department audit without prior notice?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only after two failed audits"
+      },
+      {
+        "id": "b",
+        "text": "Yes, monitoring and audits may occur with or without prior notice"
+      },
+      {
+        "id": "c",
+        "text": "Only if the manager agrees"
+      },
+      {
+        "id": "d",
+        "text": "Never at a co-located site"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Prior notice is not a prerequisite under the cited monitoring provision.",
+    "topics": [
+      "aa-audits"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.10.1"
+  },
+  {
+    "id": "probation-rate",
+    "category": "aa-program",
+    "prompt": "Which minimum belongs to the classes 1–14 probationary audit rate in the cited policy?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "One audit every 365 days"
+      },
+      {
+        "id": "b",
+        "text": "At least two probation audits within 180 days"
+      },
+      {
+        "id": "c",
+        "text": "One audit every five years"
+      },
+      {
+        "id": "d",
+        "text": "Two audits only when requested"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Table 6 specifies at least two probation audits within the 180-day probation period.",
+    "topics": [
+      "aa-audits"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — Table 6"
+  },
+  {
+    "id": "low-audit-rate",
+    "category": "aa-program",
+    "prompt": "What is the minimum regular-audit frequency at the low rate for classes 1–14?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "At least one within any 365-day period"
+      },
+      {
+        "id": "b",
+        "text": "One every 180 days without exception"
+      },
+      {
+        "id": "c",
+        "text": "Only when goods arrive"
+      },
+      {
+        "id": "d",
+        "text": "Only before approval"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "The low rate is a minimum of one regular audit in any 365-day period.",
+    "topics": [
+      "aa-audits"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — Table 6"
+  },
+  {
+    "id": "kao-and-conditions",
+    "category": "aa-program",
+    "prompt": "How does a participant meet key arrangement outcomes for classes 1–14?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "By choosing which conditions are useful"
+      },
+      {
+        "id": "b",
+        "text": "By complying with the linked class conditions"
+      },
+      {
+        "id": "c",
+        "text": "By substituting a customer service standard"
+      },
+      {
+        "id": "d",
+        "text": "By holding any customs licence"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Each class condition links to a key arrangement outcome; meeting the conditions meets those outcomes.",
+    "topics": [
+      "aa-key-arrangement-outcomes"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.6"
+  },
+  {
+    "id": "noncompliance-levels",
+    "category": "aa-program",
+    "prompt": "Which are classifications of non-compliance for classes 1–14?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Critical"
+      },
+      {
+        "id": "b",
+        "text": "Major"
+      },
+      {
+        "id": "c",
+        "text": "Minor"
+      },
+      {
+        "id": "d",
+        "text": "Routine"
+      }
+    ],
+    "answers": [
+      "a",
+      "b",
+      "c"
+    ],
+    "explanation": "The policy uses critical, major and minor classifications; audit results themselves are pass or fail.",
+    "topics": [
+      "aa-noncompliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — Tables 4–5"
+  },
+  {
+    "id": "critical-audit-result",
+    "category": "aa-program",
+    "prompt": "One critical non-compliance is detected during a classes 1–14 audit. What follows under the cited policy?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A failed audit"
+      },
+      {
+        "id": "b",
+        "text": "The probation audit rate"
+      },
+      {
+        "id": "c",
+        "text": "Automatic treatment as a minor issue"
+      },
+      {
+        "id": "d",
+        "text": "No action until three critical findings"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "One or more critical findings means audit failure when detected at audit and a probation audit rate.",
+    "topics": [
+      "aa-noncompliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.11.4"
+  },
+  {
+    "id": "rectification-evidence-date",
+    "category": "aa-program",
+    "prompt": "Where does a classes 1–14 participant find the date for submitting rectification evidence?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "In the next carrier booking"
+      },
+      {
+        "id": "b",
+        "text": "In the department's written notification"
+      },
+      {
+        "id": "c",
+        "text": "Always 365 days after discovery"
+      },
+      {
+        "id": "d",
+        "text": "Only in the customer contract"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The written notification specifies the evidence-submission date.",
+    "topics": [
+      "aa-noncompliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 1.12.3"
+  },
+  {
+    "id": "incident-report-timing",
+    "category": "aa-program",
+    "prompt": "How promptly does the cited policy say reportable biosecurity incidents are to be reported?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only at the next annual audit"
+      },
+      {
+        "id": "b",
+        "text": "As soon as practicable"
+      },
+      {
+        "id": "c",
+        "text": "Only after the customer pays"
+      },
+      {
+        "id": "d",
+        "text": "Always after the consignment leaves"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The policy calls for reporting as soon as practicable; a later routine reporting cycle is not a substitute.",
+    "topics": [
+      "aa-reportable-biosecurity-incidents"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.18, 2.14, 3.16"
+  },
+  {
+    "id": "incident-report-details",
+    "category": "aa-program",
+    "prompt": "Which details appear in Part 3's incident-report requirements?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The goods and their location"
+      },
+      {
+        "id": "b",
+        "text": "Steps taken to manage the incident"
+      },
+      {
+        "id": "c",
+        "text": "Only the total freight charge"
+      },
+      {
+        "id": "d",
+        "text": "Only the carrier's annual turnover"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Part 3 lists identifying, incident, movement, contact and management information.",
+    "topics": [
+      "aa-reportable-biosecurity-incidents"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 3.16.2"
+  },
+  {
+    "id": "oral-incident-followup",
+    "category": "aa-program",
+    "prompt": "An incident was reported orally under Part 3 and an officer requests a written report within a specified period. What is required?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Nothing because the oral report can never need follow-up"
+      },
+      {
+        "id": "b",
+        "text": "Also provide the written report within that period"
+      },
+      {
+        "id": "c",
+        "text": "Wait until the next audit"
+      },
+      {
+        "id": "d",
+        "text": "Ask the customer to cancel the original report"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The policy allows oral reports but requires written follow-up within the requested period when directed.",
+    "topics": [
+      "aa-reportable-biosecurity-incidents"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 3.16.2"
+  },
+  {
+    "id": "review-application",
+    "category": "aa-program",
+    "prompt": "Which requirements apply to the review application described in the general policies?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It must be in writing"
+      },
+      {
+        "id": "b",
+        "text": "It must set out the reasons for the application"
+      },
+      {
+        "id": "c",
+        "text": "It must always be an oral request"
+      },
+      {
+        "id": "d",
+        "text": "It must omit the decision being challenged"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "A review application must be written and state the reasons.",
+    "topics": [
+      "aa-reviewable-decisions"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.13, 2.10, 3.11"
+  },
+  {
+    "id": "review-deadline",
+    "category": "aa-program",
+    "prompt": "What is the ordinary application period for a reviewable decision under the cited general policies?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "15 business days before the decision"
+      },
+      {
+        "id": "b",
+        "text": "Within 30 days after the day it first came to your notice"
+      },
+      {
+        "id": "c",
+        "text": "Within any 365-day period"
+      },
+      {
+        "id": "d",
+        "text": "No time limit"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The ordinary period is 30 days; the Director of Biosecurity may extend it.",
+    "topics": [
+      "aa-reviewable-decisions"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.13, 2.10, 3.11"
+  },
+  {
+    "id": "variation-before-approval",
+    "category": "aa-program",
+    "prompt": "A participant has applied to vary its arrangement. When may it implement the change?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "As soon as the application is emailed"
+      },
+      {
+        "id": "b",
+        "text": "When a carrier agrees"
+      },
+      {
+        "id": "c",
+        "text": "After receiving the written decision approving the varied arrangement"
+      },
+      {
+        "id": "d",
+        "text": "After paying any unrelated invoice"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "An application alone is not authority to implement a variation.",
+    "topics": [
+      "aa-suspension-variation-revocation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.15.1, 3.13.1"
+  },
+  {
+    "id": "aa-transfer-sale",
+    "category": "aa-program",
+    "prompt": "A business sale is planned. Can the approved arrangement simply be transferred to the purchaser?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, if the premises stay the same"
+      },
+      {
+        "id": "b",
+        "text": "An arrangement cannot generally be transferred to another person"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if all staff stay"
+      },
+      {
+        "id": "d",
+        "text": "Yes, by changing the invoice header"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited policy says arrangements cannot generally be transferred; a sale does not create transfer authority.",
+    "topics": [
+      "aa-suspension-variation-revocation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.17, 3.15"
+  },
+  {
+    "id": "class19-work",
+    "category": "aa-program",
+    "prompt": "What is the class 19 accredited person's activity described by the general policies?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Physically fumigating every container"
+      },
+      {
+        "id": "b",
+        "text": "Assessing import documents to identify and manage biosecurity risk"
+      },
+      {
+        "id": "c",
+        "text": "Issuing every customs depot licence"
+      },
+      {
+        "id": "d",
+        "text": "Replacing all officer inspections"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 19 concerns document assessment and the associated declaration coding.",
+    "topics": [
+      "aa-class-19-accredited-persons"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.2"
+  },
+  {
+    "id": "new-class19-review",
+    "category": "aa-program",
+    "prompt": "Which pair correctly describes starting review levels in the cited policy?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "19.1 probation; 19.2 low"
+      },
+      {
+        "id": "b",
+        "text": "19.1 standard; 19.2 probation for all commodity groups"
+      },
+      {
+        "id": "c",
+        "text": "Both always census"
+      },
+      {
+        "id": "d",
+        "text": "Both exempt until the first failure"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The starting levels differ between 19.1 and 19.2.",
+    "topics": [
+      "aa-class-19-compliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.8.6"
+  },
+  {
+    "id": "class19-monitoring-unit",
+    "category": "aa-program",
+    "prompt": "At what organisational level does the cited policy primarily verify class 19 compliance?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only individual accredited persons, without branch assessment"
+      },
+      {
+        "id": "b",
+        "text": "Approved arrangement branch level"
+      },
+      {
+        "id": "c",
+        "text": "Only the national entity as a whole, without branch assessment"
+      },
+      {
+        "id": "d",
+        "text": "Only individual importers, without considering the branch"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 19 monitoring is primarily conducted at branch level.",
+    "topics": [
+      "aa-class-19-compliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.8.3"
+  },
+  {
+    "id": "class19-failed-audit",
+    "category": "aa-program",
+    "prompt": "A class 19 audit fails. Which consequences are stated?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A notice of intention to suspend or revoke"
+      },
+      {
+        "id": "b",
+        "text": "Census review for category 1 and category 2 lodgements"
+      },
+      {
+        "id": "c",
+        "text": "Automatic unrestricted release authority"
+      },
+      {
+        "id": "d",
+        "text": "Immediate removal from all monitoring"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The policy states both an intention notice and census review for both lodgement categories.",
+    "topics": [
+      "aa-class-19-audits-and-enforcement"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.8.14"
+  },
+  {
+    "id": "class19-voluntary-suspension-start",
+    "category": "aa-program",
+    "prompt": "What proposed start time must a class 19 suspension request specify under the cited policy?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The same day in every case"
+      },
+      {
+        "id": "b",
+        "text": "No fewer than 15 business days after receipt by the department"
+      },
+      {
+        "id": "c",
+        "text": "Exactly 365 days after receipt"
+      },
+      {
+        "id": "d",
+        "text": "Any time selected by the carrier"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The policy states a minimum of 15 business days from departmental receipt.",
+    "topics": [
+      "aa-class-19-suspension-variation-revocation"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.11.1"
+  },
+  {
+    "id": "disinsection-audit-tools",
+    "category": "aa-program",
+    "prompt": "Which activities may an officer perform when auditing disinsection?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Observe the process"
+      },
+      {
+        "id": "b",
+        "text": "Conduct verification and efficacy testing"
+      },
+      {
+        "id": "c",
+        "text": "Only a desk review of records is permitted"
+      },
+      {
+        "id": "d",
+        "text": "Only announced audits may observe the process"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Disinsection audit activities include records, observation and verification or efficacy testing.",
+    "topics": [
+      "aa-disinsection-compliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 3.9"
+  },
+  {
+    "id": "disinsection-repeat-car",
+    "category": "aa-program",
+    "prompt": "What may follow three successive corrective action requests for the same unrectified disinsection non-compliance?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Automatic deletion of the finding"
+      },
+      {
+        "id": "b",
+        "text": "A show cause request"
+      },
+      {
+        "id": "c",
+        "text": "A guaranteed low audit rate"
+      },
+      {
+        "id": "d",
+        "text": "Transfer to class 19"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The source says this repeated unresolved non-compliance may lead to a show cause request.",
+    "topics": [
+      "aa-disinsection-noncompliance"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 3.9.7"
+  },
+  {
+    "id": "fit-proper-change",
+    "category": "aa-program",
+    "prompt": "A participant becomes aware of a change that may alter fit and proper person status. Which notification rule is cited?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Wait until the next licence renewal"
+      },
+      {
+        "id": "b",
+        "text": "Notify in writing as soon as practicable and within 15 days"
+      },
+      {
+        "id": "c",
+        "text": "Notify only if the change concerns customs"
+      },
+      {
+        "id": "d",
+        "text": "Make a note for the next driver"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The policy requires written notification promptly and within the specified 15-day limit.",
+    "topics": [
+      "aa-fit-and-proper-person"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.7.1, 2.5.2, 3.6.1"
+  },
+  {
+    "id": "class19-overdue-debt",
+    "category": "aa-program",
+    "prompt": "What does the cited policy say about unaddressed overdue departmental debt for a class 19 applicant?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It is irrelevant to approval"
+      },
+      {
+        "id": "b",
+        "text": "The application will not be approved"
+      },
+      {
+        "id": "c",
+        "text": "It automatically creates a new subclass"
+      },
+      {
+        "id": "d",
+        "text": "Only the debt of individual drivers matters"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The entity debt check forms part of the class 19 fit and proper assessment.",
+    "topics": [
+      "aa-fit-and-proper-person"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — section 2.5.1"
+  },
+  {
+    "id": "suspended-annual-charge",
+    "category": "aa-program",
+    "prompt": "Does whole-arrangement suspension remove the annual charge under the cited Parts 1 and 3?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, automatically"
+      },
+      {
+        "id": "b",
+        "text": "No; the annual charge continues"
+      },
+      {
+        "id": "c",
+        "text": "Yes, but only for a voluntary suspension"
+      },
+      {
+        "id": "d",
+        "text": "Yes, but only for a department-imposed suspension"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Whole-arrangement suspension does not stop the annual charge under those provisions.",
+    "topics": [
+      "aa-fees-and-charges"
+    ],
+    "reference": "Approved arrangements general policies v7.4 (June 2026) — sections 1.14.3, 3.12.3"
+  }
+]

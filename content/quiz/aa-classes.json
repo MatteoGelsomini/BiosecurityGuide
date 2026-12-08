@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "container-door-checks",
+    "category": "aa-classes",
+    "prompt": "Before an FCL/X container is opened at a class 1.1 depot, which physical checks must the accredited person make?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Container number against the biosecurity direction"
+      },
+      {
+        "id": "b",
+        "text": "Seal integrity and number where a seal number is specified in the direction"
+      },
+      {
+        "id": "c",
+        "text": "Only the vehicle registration against the booking"
+      },
+      {
+        "id": "d",
+        "text": "Only the carrier seal record, without inspecting the container"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The accredited person must physically verify the container number and, when specified, the intact matching seal before opening.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 8.1"
+  },
+  {
+    "id": "mismatched-container-number",
+    "category": "aa-classes",
+    "prompt": "A delivered FCL/X container number does not match the biosecurity direction. Which actions apply at a class 1.1 depot?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Secure the container onsite without opening its doors"
+      },
+      {
+        "id": "b",
+        "text": "Notify the department immediately"
+      },
+      {
+        "id": "c",
+        "text": "Unpack it to check whether its contents match"
+      },
+      {
+        "id": "d",
+        "text": "Send it to the customer while the paperwork is corrected"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The discrepancy requires secure retention with doors closed and immediate departmental notification.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 8.2–8.3"
+  },
+  {
+    "id": "goods-description-discrepancy",
+    "category": "aa-classes",
+    "prompt": "During the initial unpack check, product labels do not match the line description on the direction. What does class 1.1 require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Finish unloading to make room for the next truck"
+      },
+      {
+        "id": "b",
+        "text": "Do not unpack the container; secure it onsite with doors closed and notify the department immediately"
+      },
+      {
+        "id": "c",
+        "text": "Correct the direction locally to match the labels"
+      },
+      {
+        "id": "d",
+        "text": "Rely on the bill of lading instead of the direction"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The goods description must be physically checked; a mismatch triggers the stated containment and notification requirements.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 8.4–8.7"
+  },
+  {
+    "id": "lcl-quantity-check",
+    "category": "aa-classes",
+    "prompt": "An LCL shipment is received at a class 1.1 depot. Which details must be physically checked against the direction?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Total quantity of goods received"
+      },
+      {
+        "id": "b",
+        "text": "Goods description on product labelling"
+      },
+      {
+        "id": "c",
+        "text": "Only the shipping line name"
+      },
+      {
+        "id": "d",
+        "text": "Only the booked delivery time"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The receipt check covers both quantity and product description for LCL and other shipment types.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 8.6–8.7"
+  },
+  {
+    "id": "unpack-invertebrate-evidence",
+    "category": "aa-classes",
+    "prompt": "Evidence of invertebrate activity is detected inside a container after unpacking has begun. What immediate class 1.1 response is stated?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Leave the doors open for ventilation"
+      },
+      {
+        "id": "b",
+        "text": "Repack first, close the doors immediately and notify the department"
+      },
+      {
+        "id": "c",
+        "text": "Continue unpacking if no live insect is visible"
+      },
+      {
+        "id": "d",
+        "text": "Wash the evidence away before recording it"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The condition applies to evidence of activity as well as detected animals or invertebrates. Repacking precedes closing when unpacking has begun.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 9.4–9.5, 9.8"
+  },
+  {
+    "id": "unsafe-bee-swarm",
+    "category": "aa-classes",
+    "prompt": "A bee swarm on unpacked goods cannot safely be sprayed and spraying may cause escape. What does class 1.1 require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Spray regardless, because knockdown spray is onsite"
+      },
+      {
+        "id": "b",
+        "text": "Do not spray; maintain constant observation pending departmental advice and notify immediately"
+      },
+      {
+        "id": "c",
+        "text": "Move the goods onto a public road"
+      },
+      {
+        "id": "d",
+        "text": "Wait until the next daily monitoring round"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The safety and escape-risk exception requires observation rather than spraying, with immediate notification of the detection.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 9.7–9.8"
+  },
+  {
+    "id": "water-mould-containment",
+    "category": "aa-classes",
+    "prompt": "Water or mould is detected inside a container at receipt. Which class 1.1 actions apply?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Close the container doors to contain the goods"
+      },
+      {
+        "id": "b",
+        "text": "Notify the department immediately"
+      },
+      {
+        "id": "c",
+        "text": "Treat it as harmless if no animal is visible"
+      },
+      {
+        "id": "d",
+        "text": "Release the dry cartons immediately"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Water and mould have specific containment and immediate notification conditions.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 9.9, 9.11"
+  },
+  {
+    "id": "removable-container-contamination",
+    "category": "aa-classes",
+    "prompt": "Loose soil has fallen from the container interior during unpack, with no water or mould involved. What immediate action is specified for that contamination?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Sweep it onto the yard for normal cleaning"
+      },
+      {
+        "id": "b",
+        "text": "Collect it and place it in a biosecurity waste container"
+      },
+      {
+        "id": "c",
+        "text": "Mix it with ordinary office waste"
+      },
+      {
+        "id": "d",
+        "text": "Record it and leave it until the container departs"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The condition requires immediate collection into biosecurity waste. Other detection or notification duties may also apply to the circumstances.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 9.12"
+  },
+  {
+    "id": "timber-inspection-signs",
+    "category": "aa-classes",
+    "prompt": "What must the accredited person inspect timber or bamboo packaging and dunnage for at a class 1.1 depot?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Live invertebrates and evidence such as holes and frass"
+      },
+      {
+        "id": "b",
+        "text": "Bark"
+      },
+      {
+        "id": "c",
+        "text": "Only a readable supplier logo"
+      },
+      {
+        "id": "d",
+        "text": "Only the number of pallets"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The inspection includes invertebrates, evidence of their activity and bark; a treatment mark does not replace that inspection.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 10.1"
+  },
+  {
+    "id": "bark-removal-impossible",
+    "category": "aa-classes",
+    "prompt": "Bark exceeds the department's accepted tolerance and approved removal or disposal is not possible. Which class 1.1 response applies?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Secure the timber packaging or dunnage in the biosecurity area"
+      },
+      {
+        "id": "b",
+        "text": "Notify the department"
+      },
+      {
+        "id": "c",
+        "text": "Estimate a new tolerance from pallet size"
+      },
+      {
+        "id": "d",
+        "text": "Send it with the goods for the customer to remove"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Excess bark may be removed and disposed of by an approved method; when that cannot be done, secure it and notify. The guide does not invent a numeric bark tolerance.",
+    "topics": [
+      "aa-class-1-1-receiving-goods"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 10.3–10.4"
+  },
+  {
+    "id": "depot-daily-monitoring",
+    "category": "aa-classes",
+    "prompt": "How often must an accredited person monitor goods in the class 1.1 biosecurity area for animals, invertebrates and evidence of activity?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Once per month"
+      },
+      {
+        "id": "b",
+        "text": "Only when a customer reports a problem"
+      },
+      {
+        "id": "c",
+        "text": "At least once per day"
+      },
+      {
+        "id": "d",
+        "text": "Only before the first consignment arrives"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Daily monitoring is a minimum; it does not replace immediate action and notification when a detection occurs.",
+    "topics": [
+      "aa-class-1-1-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 7.1"
+  },
+  {
+    "id": "vegetation-after-last-consignment",
+    "category": "aa-classes",
+    "prompt": "The last controlled consignment leaves a class 1.1 site. What vegetation monitoring continues under the cited condition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "None once the goods have left"
+      },
+      {
+        "id": "b",
+        "text": "Weekly monitoring for three continuous weeks from release or removal of the last consignment"
+      },
+      {
+        "id": "c",
+        "text": "Daily monitoring for exactly one year"
+      },
+      {
+        "id": "d",
+        "text": "Monitoring only after rain"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The weekly vegetation requirement continues for the specified three-week period after the final consignment is released or removed.",
+    "topics": [
+      "aa-class-1-1-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 7.5"
+  },
+  {
+    "id": "outdoor-vegetation-buffer",
+    "category": "aa-classes",
+    "prompt": "What minimum vegetation-free buffer is specified around class 1.1 outdoor biosecurity, unpack and container storage areas?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "One pallet width"
+      },
+      {
+        "id": "b",
+        "text": "3 metres"
+      },
+      {
+        "id": "c",
+        "text": "600 millimetres"
+      },
+      {
+        "id": "d",
+        "text": "6 metres in every case"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited condition requires a minimum 3 metre buffer. Alternative mitigation requires the relevant departmental variation process, not an informal local substitution.",
+    "topics": [
+      "aa-class-1-1-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 6.4; Table 7 guidance"
+  },
+  {
+    "id": "pot-plants-office",
+    "category": "aa-classes",
+    "prompt": "Where may pot plants be permitted under the cited class 1.1 hygiene condition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Inside the biosecurity area beside the inspection table"
+      },
+      {
+        "id": "b",
+        "text": "Anywhere if labelled as domestic plants"
+      },
+      {
+        "id": "c",
+        "text": "In a structurally separate office or reception area"
+      },
+      {
+        "id": "d",
+        "text": "In the same enclosed warehouse whenever no goods are being inspected"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Pot plants must not share the structurally enclosed space containing a biosecurity area; a structurally separate office or reception area is the stated allowance.",
+    "topics": [
+      "aa-class-1-1-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 6.3"
+  },
+  {
+    "id": "monitoring-record-even-no-detection",
+    "category": "aa-classes",
+    "prompt": "A scheduled class 1.1 monitoring check finds no pests. What is required for the monitoring activity?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "No record because nothing was found"
+      },
+      {
+        "id": "b",
+        "text": "Create and maintain a complete and accurate monitoring record"
+      },
+      {
+        "id": "c",
+        "text": "Record only checks performed by departmental officers"
+      },
+      {
+        "id": "d",
+        "text": "Record only the next check that finds a pest"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Records are required for each monitoring activity, with additional records of any detections.",
+    "topics": [
+      "aa-class-1-1-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 7.7–7.8"
+  },
+  {
+    "id": "uncertain-control-status",
+    "category": "aa-classes",
+    "prompt": "Staff are unsure whether a consignment remains under biosecurity control. What handling rule does class 1.1 state?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treat uncertainty as release"
+      },
+      {
+        "id": "b",
+        "text": "Handle it under the conditions for goods subject to biosecurity control"
+      },
+      {
+        "id": "c",
+        "text": "Use customs status as the sole deciding factor"
+      },
+      {
+        "id": "d",
+        "text": "Let the carrier choose the handling standard"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The explicit uncertainty rule maintains the controlled-goods handling conditions while status is resolved.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 3.5"
+  },
+  {
+    "id": "storage-separation",
+    "category": "aa-classes",
+    "prompt": "Which arrangements satisfy the stated class 1.1 separation requirement between stored controlled goods and other goods?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A minimum of one pallet width"
+      },
+      {
+        "id": "b",
+        "text": "An impervious physical barrier"
+      },
+      {
+        "id": "c",
+        "text": "A painted line alone with goods touching"
+      },
+      {
+        "id": "d",
+        "text": "Only separate booking numbers"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The condition permits the specified spacing or an impervious physical barrier; paperwork alone provides no physical separation.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 3.2"
+  },
+  {
+    "id": "contaminated-pallet-jack",
+    "category": "aa-classes",
+    "prompt": "A pallet jack is contaminated by controlled goods. When may it leave the biosecurity area under class 1.1?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "As soon as it is booked onto another job"
+      },
+      {
+        "id": "b",
+        "text": "After contamination has been removed by cleaning, or it is disposed of under the applicable requirements"
+      },
+      {
+        "id": "c",
+        "text": "When the current driver signs the delivery docket"
+      },
+      {
+        "id": "d",
+        "text": "When all loose freight has been counted"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Contaminated equipment cannot leave until cleaned or disposed of consistently with the applicable conditions, import conditions and directions.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 3.6"
+  },
+  {
+    "id": "depot-treatment-authority",
+    "category": "aa-classes",
+    "prompt": "A customer asks a class 1.1 depot to carry out a directed heat treatment. Which prerequisites are stated?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The arrangement must be approved for that treatment activity"
+      },
+      {
+        "id": "b",
+        "text": "Treatment must occur in the biosecurity area approved under the relevant treatment class"
+      },
+      {
+        "id": "c",
+        "text": "A depot licence alone authorises every treatment"
+      },
+      {
+        "id": "d",
+        "text": "The customer's purchase order replaces treatment approval"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Directed treatment requires both the appropriate activity approval and the correctly approved treatment area.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 5.1"
+  },
+  {
+    "id": "biosecurity-area-shortcut",
+    "category": "aa-classes",
+    "prompt": "Staff use a biosecurity area as a shortcut to the kitchen. How does class 1.1 address this?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Permitted if staff wear high-visibility clothing"
+      },
+      {
+        "id": "b",
+        "text": "Biosecurity areas must not be used as a thoroughfare to unrelated areas"
+      },
+      {
+        "id": "c",
+        "text": "Permitted outside inspection hours"
+      },
+      {
+        "id": "d",
+        "text": "Permitted if the shortest route is marked"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The prohibition specifically includes access to offices, kitchens and toilets through the biosecurity area.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 5.4"
+  },
+  {
+    "id": "offsite-treatment-movement",
+    "category": "aa-classes",
+    "prompt": "Controlled goods leave a class 1.1 site for treatment elsewhere. Which transport conditions are stated?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Secure them against escape or spread of risk material"
+      },
+      {
+        "id": "b",
+        "text": "Transport directly to an approved arrangement site under the applicable direction or approval"
+      },
+      {
+        "id": "c",
+        "text": "Allow an unapproved storage stop if the vehicle stays locked"
+      },
+      {
+        "id": "d",
+        "text": "Use any treatment business selected by the importer"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Offsite treatment movement requires containment, a direct route to the approved site, and the applicable departmental authority.",
+    "topics": [
+      "aa-class-1-1-site-and-security"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 5.11"
+  },
+  {
+    "id": "waste-container-specification",
+    "category": "aa-classes",
+    "prompt": "Which features must a class 1.1 biosecurity waste container have?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Leak and pest-proof construction with a secure lid"
+      },
+      {
+        "id": "b",
+        "text": "A Biosecurity waste label"
+      },
+      {
+        "id": "c",
+        "text": "An open top to simplify collection"
+      },
+      {
+        "id": "d",
+        "text": "Only a general recycling label"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The waste conditions require secure containment and clear biosecurity identification.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 14.2–14.4"
+  },
+  {
+    "id": "solid-waste-route",
+    "category": "aa-classes",
+    "prompt": "Which pair of controls applies to disposal of class 1.1 solid biosecurity waste?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "An approved arrangement site approved for waste disposal"
+      },
+      {
+        "id": "b",
+        "text": "Transport by a department-approved waste transporter"
+      },
+      {
+        "id": "c",
+        "text": "Any municipal landfill used for domestic waste"
+      },
+      {
+        "id": "d",
+        "text": "A transport contractor chosen only on price"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Both the disposal site and waste transporter must hold the relevant departmental approval, and the waste must be identified to them.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 14.6–14.8"
+  },
+  {
+    "id": "goods-record-retention",
+    "category": "aa-classes",
+    "prompt": "What minimum retention period does class 1.1 condition 15.6 state for records for goods subject to biosecurity control?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Until the truck leaves"
+      },
+      {
+        "id": "b",
+        "text": "Six months"
+      },
+      {
+        "id": "c",
+        "text": "Two years"
+      },
+      {
+        "id": "d",
+        "text": "Only until the next stocktake"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The cited condition sets a two-year minimum for those goods records; the guide does not assign that period indiscriminately to every other record type.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 15.6"
+  },
+  {
+    "id": "two-way-traceability",
+    "category": "aa-classes",
+    "prompt": "What does the class 1.1 guidance mean by two-way traceability?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Two copies of each invoice"
+      },
+      {
+        "id": "b",
+        "text": "Records identify the physical goods, and physical goods can be traced back to the records"
+      },
+      {
+        "id": "c",
+        "text": "Two different carriers move each container"
+      },
+      {
+        "id": "d",
+        "text": "Only inbound and outbound vehicle registration numbers"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Two-way traceability connects the record and the actual goods in both directions.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — Table 15 guidance"
+  },
+  {
+    "id": "site-closure-goods",
+    "category": "aa-classes",
+    "prompt": "A class 1.1 site is closing with controlled goods still present. Which routes does condition 16.2 allow?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Treatment or destruction by a department-approved method"
+      },
+      {
+        "id": "b",
+        "text": "Transfer to another approved arrangement site with prior departmental approval"
+      },
+      {
+        "id": "c",
+        "text": "Transfer to any customer storage site"
+      },
+      {
+        "id": "d",
+        "text": "Release solely because the site has closed"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Closure does not release controlled goods. The condition specifies approved treatment, destruction or an authorised transfer.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 16.2"
+  },
+  {
+    "id": "site-plan-details",
+    "category": "aa-classes",
+    "prompt": "Which details must the class 1.1 site plan identify?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Biosecurity areas, unpack areas and container storage areas"
+      },
+      {
+        "id": "b",
+        "text": "Designated parking for biosecurity officers"
+      },
+      {
+        "id": "c",
+        "text": "Only the public street address"
+      },
+      {
+        "id": "d",
+        "text": "Only the position of office desks"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The plan must be current, to scale, and identify these operational areas and officer parking.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — conditions 17.1–17.2"
+  },
+  {
+    "id": "contingency-absent-ap",
+    "category": "aa-classes",
+    "prompt": "Which event belongs in the class 1.1 contingency planning requirement?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Sudden unavailability of an accredited person"
+      },
+      {
+        "id": "b",
+        "text": "Structural damage threatening site biosecurity integrity"
+      },
+      {
+        "id": "c",
+        "text": "Only changes to customer invoicing"
+      },
+      {
+        "id": "d",
+        "text": "Only planned public holidays"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The contingency plan addresses unexpected threats to biosecurity integrity, including structural damage and an unavailable accredited person.",
+    "topics": [
+      "aa-class-1-1-waste-records-compliance"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0 (December 2025); Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0 (December 2025) — condition 18.15"
+  },
+  {
+    "id": "terminal-animal-crates",
+    "category": "aa-classes",
+    "prompt": "At a class 1.2 terminal holding area for imported dogs and cats, what does the cited condition say about removing animals and waste from crates or cages?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Allowed whenever the carrier asks"
+      },
+      {
+        "id": "b",
+        "text": "Allowed after a visual check by reception"
+      },
+      {
+        "id": "c",
+        "text": "They must not be removed for any reason"
+      },
+      {
+        "id": "d",
+        "text": "Allowed if the animal appears healthy"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The imported-animal holding condition prohibits removal of animals and their waste from the crate or cage.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirement 8.3"
+  },
+  {
+    "id": "wash-bay-soil-trap",
+    "category": "aa-classes",
+    "prompt": "How must soil residues from a class 1.2 wash bay soil trap or filter be disposed of?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "As ordinary yard sweepings"
+      },
+      {
+        "id": "b",
+        "text": "As biosecurity waste"
+      },
+      {
+        "id": "c",
+        "text": "By spreading them on a garden"
+      },
+      {
+        "id": "d",
+        "text": "By flushing them into stormwater"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited wash bay condition expressly treats those soil residues as biosecurity waste.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirement 9.13"
+  },
+  {
+    "id": "wash-bay-gear",
+    "category": "aa-classes",
+    "prompt": "What must happen to equipment, footwear and protective clothing used in a class 1.2 wash bay before removal?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Only visibly dirty items need to be recorded"
+      },
+      {
+        "id": "b",
+        "text": "They must be cleaned before removal"
+      },
+      {
+        "id": "c",
+        "text": "They may leave if kept on the same vehicle"
+      },
+      {
+        "id": "d",
+        "text": "They may leave after a verbal warning"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cleaning-before-removal condition includes footwear and protective clothing.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirement 9.14"
+  },
+  {
+    "id": "recycled-wash-water",
+    "category": "aa-classes",
+    "prompt": "Which requirements apply to recycled wash water under class 1.2?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Screen through a 100 micron filter before use with imported goods, including final washes"
+      },
+      {
+        "id": "b",
+        "text": "Do not use recycled waste water for domestic washes"
+      },
+      {
+        "id": "c",
+        "text": "Use untreated recycled water for final washes"
+      },
+      {
+        "id": "d",
+        "text": "Use a domestic wash first to test water quality"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "The cited requirement specifies both filtration and a prohibition on using that recycled waste water for domestic washes.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirement 9.15"
+  },
+  {
+    "id": "wash-bay-access",
+    "category": "aa-classes",
+    "prompt": "Who may enter the class 1.2 wash pad, ramp or bay during treatment and cleaning?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Any site visitor wearing safety boots"
+      },
+      {
+        "id": "b",
+        "text": "Any driver waiting for a load"
+      },
+      {
+        "id": "c",
+        "text": "Authorised personnel involved in cleaning; unauthorised traffic, people and equipment are excluded"
+      },
+      {
+        "id": "d",
+        "text": "All staff because the area is already approved"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Approval of the bay does not remove the access restriction during treatment and cleaning.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirement 9.4"
+  },
+  {
+    "id": "wash-recycling-leak",
+    "category": "aa-classes",
+    "prompt": "A leak is found in an operating class 1.2 wash-water recycling system. What does the cited requirement say?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Repair it at the next annual service"
+      },
+      {
+        "id": "b",
+        "text": "Repair it immediately when detected"
+      },
+      {
+        "id": "c",
+        "text": "Record it only if imported goods were present that day"
+      },
+      {
+        "id": "d",
+        "text": "Bypass the filter and continue until the next inspection"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Weekly inspection is the minimum monitoring interval when operating; detected leaks must be repaired immediately.",
+    "topics": [
+      "aa-class-1-2-site-and-treatment"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1 (undated supplied source) — requirements 9.16–9.17"
+  },
+  {
+    "id": "tailgate-direction-scope",
+    "category": "aa-classes",
+    "prompt": "A direction is titled Inspection – Tailgate – Rural Destination. Can the participant perform it under class 14.4?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Yes, any direction containing Tailgate is sufficient"
+      },
+      {
+        "id": "b",
+        "text": "No; that direction is out of scope and requires a biosecurity officer"
+      },
+      {
+        "id": "c",
+        "text": "Yes, if the driver signs a declaration"
+      },
+      {
+        "id": "d",
+        "text": "Only if the customer gives permission"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 14.4 requires one of the two specified Approved Arrangement direction titles. The similarly named inspection direction is explicitly out of scope.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — condition 2.3.2; Table 3 informative text"
+  },
+  {
+    "id": "tailgate-treatment-not-confirmed",
+    "category": "aa-classes",
+    "prompt": "A container has mandatory onshore treatment directed, but completion and effectiveness cannot be confirmed. What does class 14.4 require?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Inspect it first to save time"
+      },
+      {
+        "id": "b",
+        "text": "Do not inspect; secure it in a biosecurity area"
+      },
+      {
+        "id": "c",
+        "text": "Treat the carrier booking as confirmation"
+      },
+      {
+        "id": "d",
+        "text": "Perform the internal inspection only"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The required treatment must be completed and confirmed effective by the department before proceeding under the cited condition.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — condition 2.4.1"
+  },
+  {
+    "id": "tailgate-underside-obstructed",
+    "category": "aa-classes",
+    "prompt": "The container underside cannot be inspected while it is on the flatbed trailer. What must happen?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Inspect only the visible sides"
+      },
+      {
+        "id": "b",
+        "text": "Reposition the container and inspect all underside surfaces"
+      },
+      {
+        "id": "c",
+        "text": "Accept the driver's verbal assurance"
+      },
+      {
+        "id": "d",
+        "text": "Record the underside as clean by default"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "A blocked underside is not an exemption. Repositioning may require an inspection stand or support structure in a biosecurity area.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — condition 3.1.2"
+  },
+  {
+    "id": "tailgate-no-internal",
+    "category": "aa-classes",
+    "prompt": "Which situations prohibit internal inspection under class 14.4?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Dangerous goods are identified by signage or documentation"
+      },
+      {
+        "id": "b",
+        "text": "The direction is for AA Rural Tailgate Ext. Inspection"
+      },
+      {
+        "id": "c",
+        "text": "The external inspection found no contamination"
+      },
+      {
+        "id": "d",
+        "text": "The container is an ordinary dry box with the appropriate full inspection direction"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Dangerous goods and an external-only direction are explicit exclusions from internal inspection.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — condition 2.5.2"
+  },
+  {
+    "id": "tailgate-internal-brm",
+    "category": "aa-classes",
+    "prompt": "Frass is found inside a container during a class 14.4 internal inspection. Which actions apply?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Stop the inspection and close the doors immediately"
+      },
+      {
+        "id": "b",
+        "text": "Notify the department immediately"
+      },
+      {
+        "id": "c",
+        "text": "Unpack the goods to locate every affected item without a further direction"
+      },
+      {
+        "id": "d",
+        "text": "Release the container after taking a photograph"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "explanation": "Frass is evidence of invertebrate activity. Internal risk material triggers stopping, containment and immediate notification.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — conditions 4.4.1–4.4.2"
+  },
+  {
+    "id": "tailgate-report-route",
+    "category": "aa-classes",
+    "prompt": "Which approach correctly reports a class 14.4 container inspection outcome?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Send both portal and PDF submissions for certainty"
+      },
+      {
+        "id": "b",
+        "text": "Submit one record per container within two business days of release or referral, using either the portal or the specified electronic PDF route"
+      },
+      {
+        "id": "c",
+        "text": "Send a hand-written scan whenever convenient"
+      },
+      {
+        "id": "d",
+        "text": "Report only containers with detected risk material"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The two-business-day limit runs from container release or referral to the department. Use one record and one route per container; duplicate routes cause automation errors, and manually completed scanned forms are not accepted.",
+    "topics": [
+      "aa-class-14-4-inspection-procedure"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement v4.0 (Nov 2025); Class 14.4: Rural tailgate inspection informative text v1.0 (26 July 2023); Rural Tailgate Container Inspection Record (undated supplied source) — conditions 6.1.1, 6.2.1; Reporting container inspection outcomes"
+  }
+]

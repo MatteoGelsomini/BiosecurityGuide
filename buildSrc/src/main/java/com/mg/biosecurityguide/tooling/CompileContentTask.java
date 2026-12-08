@@ -123,6 +123,7 @@ public abstract class CompileContentTask extends DefaultTask {
         List<Map<String, Object>> glossary = new ArrayList<>(merged.values());
         for (Map<String, Object> entry : glossary) entry.put("source", String.join("; ", (Set<String>) entry.get("source")));
         glossary.sort(Comparator.comparing(e -> str(e, "term").toLowerCase(Locale.ROOT)));
+        List<Map<String, Object>> quiz = compileQuiz(root, json, topics, categoryIds, errors);
         if (!errors.isEmpty()) throw new GradleException("Content validation failed:\n - " + String.join("\n - ", errors));
         topics.sort(Comparator.<Map<String, Object>, String>comparing(t -> str(t, "category")).thenComparingInt(t -> (int) t.get("order")).thenComparing(t -> str(t, "title")));
         Set<String> used = new HashSet<>(); topics.forEach(t -> used.add(str(t, "category")));
@@ -132,11 +133,72 @@ public abstract class CompileContentTask extends DefaultTask {
         bundle.put("topics", topics); bundle.put("glossary", glossary);
         Path out = getOutputDir().get().getAsFile().toPath().resolve("files"); Files.createDirectories(out);
         Files.writeString(out.resolve("content.json"), JsonOutput.toJson(bundle));
+        Files.writeString(out.resolve("quiz.json"), JsonOutput.toJson(quiz));
         Files.copy(getCodeLicence().get().getAsFile().toPath(), out.resolve("LICENSE.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getContentLicence().get().getAsFile().toPath(), out.resolve("CONTENT-LICENSE.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getContentLegalCode().get().getAsFile().toPath(), out.resolve("CC-BY-4.0.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getThirdPartyNotices().get().getAsFile().toPath(), out.resolve("THIRD_PARTY_NOTICES.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getDependencyLicence().get().getAsFile().toPath(), out.resolve("APACHE-2.0.txt"), StandardCopyOption.REPLACE_EXISTING);
-        getLogger().lifecycle("Content: {} topics, {} glossary terms", topics.size(), glossary.size());
+        getLogger().lifecycle("Content: {} topics, {} glossary terms, {} practice questions", topics.size(), glossary.size(), quiz.size());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<Map<String, Object>> compileQuiz(Path root, JsonSlurper json,
+            List<Map<String, Object>> topics, Set<String> categoryIds, List<String> errors) throws IOException {
+        Map<String, Map<String, Object>> topicById = new HashMap<>();
+        topics.forEach(topic -> topicById.put(str(topic, "id"), topic));
+        List<Map<String, Object>> bank = new ArrayList<>();
+        Set<String> quizCategories = Set.of("basics", "pests", "aa-program", "aa-classes", "treatments", "records", "customs");
+        Set<String> ids = new HashSet<>(), prompts = new HashSet<>();
+        Path directory = root.resolve("quiz");
+        if (!Files.isDirectory(directory)) { errors.add("quiz: question bank is missing"); return bank; }
+        try (Stream<Path> paths = Files.list(directory)) {
+            for (Path file : paths.filter(p -> p.toString().endsWith(".json")).sorted().toList()) {
+                Object document;
+                try { document = json.parse(file.toFile()); }
+                catch (RuntimeException exception) { errors.add(file.getFileName() + ": invalid quiz JSON"); continue; }
+                if (!(document instanceof List<?> entries)) { errors.add(file.getFileName() + ": quiz must be an array"); continue; }
+                for (Object entry : entries) {
+                    if (!(entry instanceof Map<?, ?>)) { errors.add(file.getFileName() + ": question must be an object"); continue; }
+                    Map<String, Object> q = (Map<String, Object>) entry;
+                    String id = str(q, "id"), category = str(q, "category"), prefix = "quiz/" + id + ": ";
+                    if (!id.matches("[a-z0-9]+(-[a-z0-9]+)*") || !ids.add(id)) errors.add(prefix + "invalid or duplicate id");
+                    if (!categoryIds.contains(category) || !quizCategories.contains(category)) errors.add(prefix + "category has no quiz module");
+                    for (String key : List.of("prompt", "explanation", "reference"))
+                        if (str(q, key).isEmpty()) errors.add(prefix + key + " is required");
+                    String prompt = str(q, "prompt").toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
+                    if (!prompts.add(prompt)) errors.add(prefix + "duplicate prompt");
+                    List<?> choices = list(q.get("choices"));
+                    if (choices.size() < 3 || choices.size() > 6) errors.add(prefix + "requires 3 to 6 choices");
+                    Set<String> choiceIds = new HashSet<>(), labels = new HashSet<>();
+                    for (Object choice : choices) {
+                        if (!(choice instanceof Map<?, ?>)) { errors.add(prefix + "invalid choice"); continue; }
+                        Map<String, Object> c = (Map<String, Object>) choice;
+                        String choiceId = str(c, "id"), label = str(c, "text");
+                        if (!choiceId.matches("[a-z0-9]+(-[a-z0-9]+)*") || !choiceIds.add(choiceId)
+                                || label.isEmpty() || !labels.add(label.toLowerCase(Locale.ROOT)))
+                            errors.add(prefix + "invalid or duplicate choice");
+                    }
+                    List<?> answers = list(q.get("answers"));
+                    Set<?> answerIds = new HashSet<>(answers);
+                    if (answers.isEmpty() || answerIds.size() != answers.size() || !choiceIds.containsAll(answerIds)
+                            || answers.size() >= choiceIds.size()) errors.add(prefix + "invalid correct answer set");
+                    if (!(q.get("multiple") instanceof Boolean multiple) || multiple != (answers.size() > 1))
+                        errors.add(prefix + "multiple must match the answer count");
+                    List<?> links = list(q.get("topics"));
+                    boolean categoryMatches = false;
+                    if (links.isEmpty() || new HashSet<>(links).size() != links.size()) errors.add(prefix + "requires distinct source topic links");
+                    for (Object link : links) {
+                        Map<String, Object> topic = topicById.get(link);
+                        if (topic == null || list(topic.get("sources")).isEmpty()) errors.add(prefix + "missing source topic " + link);
+                        else if (category.equals(str(topic, "category"))) categoryMatches = true;
+                    }
+                    if (!categoryMatches) errors.add(prefix + "category does not match any source topic");
+                    bank.add(q);
+                }
+            }
+        }
+        if (bank.isEmpty()) errors.add("quiz: question bank is empty");
+        return bank;
     }
 }

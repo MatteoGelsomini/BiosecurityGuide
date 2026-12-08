@@ -1,0 +1,29 @@
+{
+  "source": "AA Classes/ethyl-formate-fumigation-methodology-v1.0.pdf",
+  "licenceNoticePage": 2,
+  "licence": "CC BY 4.0; Commonwealth of Australia; excludes logos and identified third-party material",
+  "review": "No logo or third-party credit in the extracted diagrams. Preserve original labels, dimensions and printed figure numbers.",
+  "renderer": "PyMuPDF, RGB PNG, matrix 3",
+  "extracts": [
+    {
+      "file": "ethyl-formate-single-container.png",
+      "pdfPage": 12,
+      "rectangle": [
+        65,
+        459,
+        535,
+        678
+      ]
+    },
+    {
+      "file": "ethyl-formate-multiple-containers.png",
+      "pdfPage": 13,
+      "rectangle": [
+        65,
+        68,
+        535,
+        379
+      ]
+    }
+  ]
+}

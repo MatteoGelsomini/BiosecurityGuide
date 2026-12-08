@@ -27,7 +27,8 @@
   ],
   "related": [
     "aa-class-12-3",
-    "aa-class-4-1"
+    "aa-class-4-1",
+    "heat-treatment-certificate"
   ]
 }
 ---
