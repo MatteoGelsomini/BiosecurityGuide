@@ -27,6 +27,8 @@ A separate job rechecks artifact hashes, embedded archive identities and profile
 
 The Android output is an explicitly unsigned AAB in a separate Actions artifact. It is not an installable download and is not attached to the desktop release. A separate maintainer-controlled process verifies the reviewed source/artifact, signs with the dedicated upload key and handles Google Play delivery. Never move that key or process into public CI.
 
+Android release builds use R8. Archive the signed `.aab` and its `mapping.txt` together for each version code. The Android build checks that Gradle's mapping matches `BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map` in the bundle. Use that version's map to restore class and method names when investigating a crash report.
+
 ## Acceptance before publication
 
 - Review source editions, guide coverage, citations and reuse permissions. Compilation checks structure, not legal currency or every explanation's correctness.
