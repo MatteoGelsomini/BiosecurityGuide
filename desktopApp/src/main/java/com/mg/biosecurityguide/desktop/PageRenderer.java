@@ -38,12 +38,26 @@ final class PageRenderer {
             catch (IOException e) { body.append("<p>Notice could not be loaded.</p>"); }
         } else about(body);
         if (user.error() != null) body.append("<p><b>").append(Html.escape(user.error())).append("</b></p>");
-        int size = Math.round(15 * user.scale());
-        return "<html><head><style>body {font-family:SansSerif;font-size:" + size + "pt;color:" + (dark ? "#e4e9e6" : "#1a1e1c")
-            + ";background:" + (dark ? "#0f1412" : "#f6f4ee") + ";margin:28px;}"
-            + "h1 {font-size:28pt;margin-top:8px;margin-bottom:10px;} h2 {font-size:21pt;margin-top:26px;} h3 {font-size:17pt;}"
-            + "p {margin-top:10px;margin-bottom:14px;} a {color:" + (dark ? "#86d5c0" : "#0f5c4d") + ";}"
-            + ".muted {color:" + (dark ? "#a5afaa" : "#545c58") + ";} .data {border-color:" + (dark ? "#7f8985" : "#8a908c")
+        return document(body.toString());
+    }
+    String renderGlossary(List<GlossaryEntry> entries, boolean dark, String query) {
+        this.dark = dark; this.terms = Arrays.asList(SearchIndex.normalize(query).trim().split("\\s+"));
+        StringBuilder out = new StringBuilder();
+        if (entries.isEmpty()) out.append("<h2>No matching terms</h2><p>Try fewer words or choose another category or topic group.</p>");
+        for (GlossaryEntry entry : entries) {
+            out.append("<table width='100%' cellpadding='20' cellspacing='0' bgcolor='").append(Ui.hex(Ui.surface(dark))).append("'><tr><td>");
+            glossary(out, entry);
+            out.append("</td></tr></table><p style='margin:8px'></p>");
+        }
+        return document(out.toString());
+    }
+    private String document(String body) {
+        int size = Math.round(14 * user.scale());
+        return "<html><head><style>body {font-family:SansSerif;font-size:" + size + "pt;color:" + Ui.hex(Ui.foreground(dark))
+            + ";background:" + Ui.hex(Ui.background(dark)) + ";margin:28px;}"
+            + "h1 {font-size:25pt;margin-top:8px;margin-bottom:14px;} h2 {font-size:19pt;margin-top:26px;} h3 {font-size:15pt;margin-top:5px;margin-bottom:12px;}"
+            + "p {margin-top:10px;margin-bottom:16px;} a {color:" + Ui.hex(Ui.accent(dark)) + ";}"
+            + ".muted {color:" + Ui.hex(Ui.muted(dark)) + ";} .data {border-color:" + Ui.hex(Ui.line(dark))
             + ";} li {margin-bottom:7px;} th {text-align:left;} code {font-family:Monospaced;}"
             + "</style></head><body>" + body + "</body></html>";
     }
@@ -104,6 +118,7 @@ final class PageRenderer {
     private void glossary(StringBuilder out, GlossaryEntry e) {
         out.append("<h3>").append(Html.escape(e.term)).append(e.abbr.isEmpty() ? "" : " (" + Html.escape(e.abbr) + ")")
             .append("</h3><p>").append(Html.inline(e.definition, terms, dark)).append("</p><p class='muted'>").append(Html.escape(e.source)).append("</p>");
+        if (!e.topics.isEmpty()) out.append("<p><b>Related guides</b></p>");
         for (String id : e.topics) { Topic t = library.topic(id); if (t != null) out.append(Html.link("topic:" + id, t.title)).append(" &nbsp; "); }
     }
     private void search(StringBuilder out, SearchIndex.Results results) {

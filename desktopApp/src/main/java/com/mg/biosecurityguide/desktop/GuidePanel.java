@@ -20,7 +20,14 @@ public final class GuidePanel extends JPanel {
     final JTextField search = new JTextField();
     final JEditorPane reader = new JEditorPane();
     private final JScrollPane scroll = new JScrollPane(reader);
-    private final JPanel sidebar = new JPanel();
+    private final JPanel sidebar = new JPanel(new BorderLayout());
+    private final JPanel content = new JPanel(new BorderLayout());
+    private final Map<String, JButton> navigation = new LinkedHashMap<>();
+    private final JPanel menu = Ui.column();
+    private final JPanel settings = Ui.column();
+    private final JLabel status = new JLabel();
+    private GlossaryView glossary;
+    private final boolean systemDark = Ui.systemDark();
     private final Deque<String> history = new ArrayDeque<>();
     private final javax.swing.Timer debounce;
     private SwingWorker<SearchIndex.Results, Void> worker;
@@ -35,31 +42,44 @@ public final class GuidePanel extends JPanel {
     public GuidePanel(Library library, UserStore user) {
         super(new BorderLayout()); this.library = library; this.user = user;
         index = new SearchIndex(library); renderer = new PageRenderer(library, user);
-        setPreferredSize(new Dimension(1120, 800));
-        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-        sidebar.setBorder(BorderFactory.createEmptyBorder(24, 18, 24, 18)); sidebar.setPreferredSize(new Dimension(210, 600));
-        JLabel brand = new JLabel("BIOSECURITY"); brand.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18)); sidebar.add(brand);
-        sidebar.add(new JLabel("GUIDE  /  AUSTRALIA")); sidebar.add(Box.createVerticalStrut(30));
-        navButton("Home", "home"); navButton("Bookmarks", "bookmarks"); navButton("Glossary", "glossary"); navButton("About & sources", "about");
-        sidebar.add(Box.createVerticalGlue());
-        sidebar.add(new JLabel("Appearance")); theme = new JComboBox<>(new String[]{"System", "Light", "Dark"});
-        theme.setSelectedItem(user.theme); theme.setMaximumSize(new Dimension(174, 36)); theme.setAlignmentX(LEFT_ALIGNMENT); sidebar.add(theme);
-        sidebar.add(Box.createVerticalStrut(16)); sidebar.add(new JLabel("Reading size"));
-        textSize = new JComboBox<>(new String[]{"Default", "Large", "Larger"}); textSize.setSelectedItem(user.textSize);
-        textSize.setMaximumSize(new Dimension(174, 36)); textSize.setAlignmentX(LEFT_ALIGNMENT); sidebar.add(textSize);
-        sidebar.add(Box.createVerticalStrut(24)); JLabel offline = new JLabel("● Available offline"); offline.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 12)); sidebar.add(offline);
+        dark = user.theme.equals("Dark") || user.theme.equals("System") && systemDark;
+        Ui.theme(dark);
+        setPreferredSize(new Dimension(1180, 820));
+        sidebar.setBorder(BorderFactory.createEmptyBorder(24, 16, 18, 16)); sidebar.setPreferredSize(new Dimension(228, 600));
+        JPanel brand = new JPanel(new BorderLayout(12, 0)); brand.setOpaque(false);
+        brand.add(new JLabel(new GuideIcon("shield",32,Ui.accent(dark))),BorderLayout.WEST);
+        JPanel name=Ui.column();Ui.add(name,Ui.label("Biosecurity",19,true,Ui.foreground(dark)),3);
+        Ui.add(name,Ui.label("GUIDE / AUSTRALIA",10,true,Ui.muted(dark)),0);brand.add(name);
+        brand.setBorder(BorderFactory.createEmptyBorder(0,4,24,0));sidebar.add(brand,BorderLayout.NORTH);
+        navButton("Overview", "home", "home");navButton("Glossary", "glossary", "book");navButton("Saved guides", "bookmarks", "bookmark");
+        menu.add(Box.createVerticalStrut(22)); Ui.add(menu,Ui.label("GUIDE LIBRARY",10,true,Ui.muted(dark)),12);
+        Map<String,String> shortNames=Map.of("basics","Biosecurity basics","aa-program","Arrangements","aa-classes","AA classes","pests","Pests & seasons","treatments","Treatments","customs","Customs & storage","records","Forms & records");
+        for(Category c:library.bundle.categories)navButton(shortNames.getOrDefault(c.id,c.title),"category:"+c.id,c.icon);
+        menu.add(Box.createVerticalStrut(14));navButton("About & sources", "about", "info");
+        JScrollPane menuScroll=Ui.scroll(menu,dark);menuScroll.setOpaque(false);menuScroll.getViewport().setOpaque(false);sidebar.add(menuScroll,BorderLayout.CENTER);
+        settings.setBorder(BorderFactory.createEmptyBorder(16,4,0,4));
+        Ui.add(settings,Ui.label("APPEARANCE",10,true,Ui.muted(dark)),6);
+        theme = new JComboBox<>(new String[]{"System", "Light", "Dark"});theme.setSelectedItem(user.theme);
+        theme.getAccessibleContext().setAccessibleName("Appearance");theme.setMaximumSize(new Dimension(Integer.MAX_VALUE,32));Ui.add(settings,theme,10);
+        textSize = new JComboBox<>(new String[]{"Default", "Large", "Larger"});textSize.setSelectedItem(user.textSize);
+        textSize.getAccessibleContext().setAccessibleName("Reading size");textSize.setToolTipText("Reading size");textSize.setMaximumSize(new Dimension(Integer.MAX_VALUE,32));Ui.add(settings,textSize,14);
+        Ui.add(settings,Ui.label("Available offline",12,true,Ui.accent(dark)),0);sidebar.add(settings,BorderLayout.SOUTH);
         add(sidebar, BorderLayout.WEST);
-        JPanel main = new JPanel(new BorderLayout()); JPanel toolbar = new JPanel(new BorderLayout(12, 0)); toolbar.setBorder(BorderFactory.createEmptyBorder(16, 20, 16, 20));
-        JButton back = new JButton("← Back"); back.addActionListener(e -> back()); toolbar.add(back, BorderLayout.WEST);
-        search.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 16));
-        search.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(new Color(0x8a908c)), BorderFactory.createEmptyBorder(9, 12, 9, 12))); search.setToolTipText("Search topics, AA classes and terms (Ctrl+F)");
-        search.getAccessibleContext().setAccessibleName("Search the offline guide"); toolbar.add(search, BorderLayout.CENTER);
-        JButton clear = new JButton("Clear"); clear.addActionListener(e -> search.setText("")); toolbar.add(clear, BorderLayout.EAST);
-        main.add(toolbar, BorderLayout.NORTH); main.add(scroll, BorderLayout.CENTER); add(main, BorderLayout.CENTER);
-        reader.setEditable(false); reader.setContentType("text/html"); reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES, true);
+        JPanel main = new JPanel(new BorderLayout()); JPanel toolbar = new JPanel(new BorderLayout(12, 0)); toolbar.setBorder(BorderFactory.createEmptyBorder(16, 28, 16, 28));
+        JButton back = new JButton(new GuideIcon("back",18,Ui.accent(dark)));back.setToolTipText("Back (Alt+Left)");back.getAccessibleContext().setAccessibleName("Back");back.setPreferredSize(new Dimension(42,42));back.addActionListener(e -> back());toolbar.add(back,BorderLayout.WEST);
+        search.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
+        search.putClientProperty("JTextField.placeholderText","Search guides, AA classes and terms…");
+        search.putClientProperty("JTextField.leadingIcon",new GuideIcon("search",18,Ui.muted(dark)));
+        search.setToolTipText("Search the whole guide (Ctrl+F or Ctrl+K)");
+        search.getAccessibleContext().setAccessibleName("Search the offline guide");toolbar.add(search,BorderLayout.CENTER);
+        JButton clear = new JButton("Clear");clear.putClientProperty("JButton.buttonType","borderless");clear.addActionListener(e->search.setText(""));toolbar.add(clear,BorderLayout.EAST);
+        main.add(toolbar,BorderLayout.NORTH);main.add(content,BorderLayout.CENTER);add(main,BorderLayout.CENTER);
+        status.setBorder(BorderFactory.createEmptyBorder(6,12,6,12));status.setText(user.error());status.setVisible(user.error()!=null);main.add(status,BorderLayout.SOUTH);
+        reader.setEditable(false);reader.setContentType("text/html");reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
         reader.getAccessibleContext().setAccessibleName("Guide content");
-        reader.addHyperlinkListener(e -> { if (e.getEventType() == HyperlinkEvent.EventType.ACTIVATED) activate(e.getDescription()); });
-        scroll.setBorder(BorderFactory.createEmptyBorder()); scroll.getVerticalScrollBar().setUnitIncrement(22);
+        reader.addHyperlinkListener(e->{if(e.getEventType()==HyperlinkEvent.EventType.ACTIVATED)activate(e.getDescription());});
+        scroll.setBorder(BorderFactory.createEmptyBorder());scroll.getVerticalScrollBar().setUnitIncrement(24);
+        glossary=new GlossaryView(library,user,dark,this::activate);
         debounce = new javax.swing.Timer(100, e -> startSearch()); debounce.setRepeats(false);
         search.getDocument().addDocumentListener(new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { changed(); }
@@ -76,27 +96,32 @@ public final class GuidePanel extends JPanel {
         actions.put("back", new AbstractAction() { public void actionPerformed(ActionEvent e) { back(); } });
         applyTheme(); refresh(false);
     }
-    private void navButton(String label, String destination) {
-        JButton button = new JButton(label); button.setAlignmentX(LEFT_ALIGNMENT);
-        button.setMaximumSize(new Dimension(174, 42)); button.setHorizontalAlignment(SwingConstants.LEFT);
-        button.addActionListener(e -> navigate(destination)); sidebar.add(button); sidebar.add(Box.createVerticalStrut(8));
+    private void navButton(String label, String destination, String icon) {
+        JButton button = Ui.link(label,icon,dark,()->navigate(destination));
+        button.setFont(new Font(Font.SANS_SERIF,Font.PLAIN,13));button.setMargin(new Insets(10,10,10,10));
+        button.setMaximumSize(new Dimension(Integer.MAX_VALUE,40));navigation.put(destination,button);Ui.add(menu,button,3);
     }
     private void applyTheme() {
-        Object system = Toolkit.getDefaultToolkit().getDesktopProperty("win.lightTheme.on");
-        boolean systemDark = Boolean.FALSE.equals(system);
-        Color base = UIManager.getColor("Panel.background");
-        if (system == null && base != null) systemDark = base.getRed() + base.getGreen() + base.getBlue() < 384;
-        dark = user.theme.equals("Dark") || user.theme.equals("System") && systemDark;
-        Color bg = Color.decode(dark ? "#0f1412" : "#f6f4ee"), fg = Color.decode(dark ? "#e4e9e6" : "#1a1e1c");
-        style(this, bg, fg);
-        sidebar.setBackground(Color.decode(dark ? "#1b211f" : "#e6eee8"));
-        for (Component child : sidebar.getComponents()) if (child instanceof JLabel) child.setForeground(fg);
-        reader.setBackground(bg); reader.setForeground(fg); reader.setCaretColor(fg); search.setCaretColor(fg);
-        search.setSelectionColor(Color.decode(dark ? "#1b4a40" : "#d3ebe2"));
+        dark=user.theme.equals("Dark") || user.theme.equals("System") && systemDark;
+        Ui.theme(dark);SwingUtilities.updateComponentTreeUI(this);SwingUtilities.updateComponentTreeUI(scroll);
+        SwingUtilities.updateComponentTreeUI(glossary);
+        sidebar.setBackground(Ui.surface(dark));sidebar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0,0,0,1,Ui.line(dark)),BorderFactory.createEmptyBorder(24,16,18,16)));
+        recolorLabels(this);
+        reader.setBackground(Ui.background(dark));reader.setForeground(Ui.foreground(dark));reader.setCaretColor(Ui.foreground(dark));
+        search.putClientProperty("JTextField.leadingIcon",new GuideIcon("search",18,Ui.muted(dark)));
+        glossary.restyle(dark);
     }
-    private static void style(Component component, Color bg, Color fg) {
-        component.setBackground(bg); component.setForeground(fg);
-        if (component instanceof Container) for (Component child : ((Container) component).getComponents()) style(child, bg, fg);
+    private void recolorLabels(Container parent) {
+        for(Component child:parent.getComponents()){
+            if(child instanceof JLabel){
+                child.setForeground(child.getFont().getSize()>=18?Ui.foreground(dark):Ui.muted(dark));
+                JLabel label=(JLabel)child;if(label.getIcon() instanceof GuideIcon)label.setIcon(((GuideIcon)label.getIcon()).recolor(Ui.accent(dark)));
+            }
+            if(child instanceof AbstractButton){
+                AbstractButton button=(AbstractButton)child;if(button.getIcon() instanceof GuideIcon)button.setIcon(((GuideIcon)button.getIcon()).recolor(Ui.accent(dark)));
+            }
+            if(child instanceof Container)recolorLabels((Container)child);
+        }
     }
     private void cancelSearch() { debounce.stop(); searchGeneration++; if (worker != null) worker.cancel(true); }
     private void startSearch() {
@@ -145,14 +170,34 @@ public final class GuidePanel extends JPanel {
         if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || Arrays.asList("home", "sources", "glossary", "about", "bookmarks").contains(target)) navigate(target);
     }
     private void refresh(boolean keepPosition) {
-        int position = scroll.getVerticalScrollBar().getValue();
-        // A fresh document avoids accumulating CSS and anchors between pages.
-        reader.setDocument(((HTMLEditorKit) reader.getEditorKit()).createDefaultDocument());
-        reader.setText(renderer.render(route, results, dark, highlights)); reader.setCaretPosition(0);
-        SwingUtilities.invokeLater(() -> {
-            if (keepPosition) scroll.getVerticalScrollBar().setValue(position);
-            else if (route.contains("#") && !route.endsWith("#b-1")) reader.scrollToReference(route.substring(route.indexOf('#') + 1));
+        int position=scroll.getVerticalScrollBar().getValue();
+        content.removeAll();
+        for(Map.Entry<String,JButton> entry:navigation.entrySet()){
+            boolean selected=route.equals(entry.getKey());
+            if(route.startsWith("topic:") && entry.getKey().startsWith("category:")){
+                Topic t=library.topic(route.substring(6).split("#")[0]);selected=t!=null && entry.getKey().equals("category:"+t.category);
+            }
+            JButton button=entry.getValue();button.setBackground(selected?(dark?new Color(0x28443f):new Color(0xe0f0e8)):Ui.surface(dark));
+            button.setForeground(selected?Ui.accent(dark):Ui.foreground(dark));
+            button.putClientProperty("JButton.buttonType",selected?null:"borderless");
+            button.setFont(button.getFont().deriveFont(selected?Font.BOLD:Font.PLAIN));
+        }
+        if(route.equals("glossary")){
+            glossary.restyle(dark);content.add(glossary);
+        } else if(route.equals("home") || route.startsWith("category:") || route.equals("bookmarks")) {
+            scroll.setViewportView(BrowsePage.create(library,user,route,dark,this::activate));content.add(scroll);
+        } else {
+            scroll.setViewportView(reader);
+            reader.setDocument(((HTMLEditorKit)reader.getEditorKit()).createDefaultDocument());
+            reader.setText(renderer.render(route,results,dark,highlights));reader.setCaretPosition(0);content.add(scroll);
+        }
+        status.setText(user.error());status.setVisible(user.error()!=null);
+        content.revalidate();content.repaint();
+        SwingUtilities.invokeLater(()->{
+            if(keepPosition)scroll.getVerticalScrollBar().setValue(position);
+            else if(route.contains("#") && !route.endsWith("#b-1"))reader.scrollToReference(route.substring(route.indexOf('#')+1));
+            else scroll.getVerticalScrollBar().setValue(0);
         });
     }
-    public void close() { cancelSearch(); }
+    public void close(){cancelSearch();glossary.close();}
 }

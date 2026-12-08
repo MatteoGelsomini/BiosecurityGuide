@@ -11,6 +11,11 @@ bookmarks, recently viewed pages, light/dark mode
 and adjustable text size. Desktop shortcuts: Ctrl+F or Ctrl+K for search, Escape or
 Alt+Left to go back.
 
+The glossary starts with three linked categories: approved arrangements, AA classes
+and customs. Choose a category and topic group, or search across all 186 terms.
+Definitions can link to more than one category; category counts therefore overlap.
+Guide and category cards use original vector icons on both platforms.
+
 ## Current scope
 
 121 pages and 186 glossary entries across seven categories: basics, approved

@@ -18,6 +18,9 @@ CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 Application runtime dependencies: Gson 2.15.0 and Error Prone annotations 2.50.0
 (Google, Apache License 2.0; full licence bundled as APACHE-2.0.txt),
 Android platform APIs on Android, and Java Swing/AWT in the bundled desktop JDK.
+Desktop controls use FlatLaf 3.8 (Copyright FormDev Software GmbH), Apache
+License 2.0. Its original JAR notices are retained; APACHE-2.0.txt is bundled.
+FlatLaf: https://github.com/JFormDesigner/FlatLaf
 There is no Kotlin, Compose, AndroidX or Skia application runtime dependency.
 Gson copyright 2008 Google Inc.
 Error Prone copyright The Error Prone Authors.

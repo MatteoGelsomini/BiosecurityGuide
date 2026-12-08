@@ -39,6 +39,11 @@ public final class Library {
         for (Topic t : bundle.topics) if (t.category.equals(id)) result.add(t);
         result.sort(Comparator.comparingInt((Topic t) -> leadingNumber(t.group))
             .thenComparingInt(t -> t.order).thenComparing(t -> t.title));
+        // Preserve the first group's existing position, but keep its guides together.
+        Map<String, List<Topic>> groups = new LinkedHashMap<>();
+        for (Topic t : result) groups.computeIfAbsent(t.group, key -> new ArrayList<>()).add(t);
+        result.clear();
+        for (List<Topic> topics : groups.values()) result.addAll(topics);
         return result;
     }
     private static int leadingNumber(String s) {

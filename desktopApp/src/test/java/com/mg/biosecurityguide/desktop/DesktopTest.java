@@ -63,6 +63,85 @@ public class DesktopTest {
             capture(panel.get(), "topic-compact", 760, 700);
         } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
     }
+    @Test public void glossaryFiltersCombineAndSurviveGuideNavigation() throws Exception {
+        Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
+        AtomicReference<GuidePanel> panel = new AtomicReference<>();
+        AtomicReference<GlossaryView> glossary = new AtomicReference<>();
+        SwingUtilities.invokeAndWait(() -> {
+            panel.set(new GuidePanel(library, user)); panel.get().navigate("glossary");
+            glossary.set(find(panel.get(), GlossaryView.class));
+            assertEquals(new GlossaryIndex(library).groups("").size()+1, glossary.get().groups.getItemCount());
+            glossary.get().select("aa-program"); assertEquals("59 terms · A–Z", glossary.get().count.getText());
+            glossary.get().groups.setSelectedItem("Audits and compliance");
+            assertEquals("16 terms · A–Z", glossary.get().count.getText());
+            glossary.get().query.setText("audit");
+        });
+        try {
+            awaitCount(glossary.get(), "8 terms · A–Z");
+            capture(panel.get(), "glossary-filtered", 1120, 820);
+            SwingUtilities.invokeAndWait(() -> {
+                panel.get().activate("topic:aa-class-1-1");
+                panel.get().getActionMap().get("back").actionPerformed(null);
+                assertSame(glossary.get(), find(panel.get(), GlossaryView.class));
+                assertEquals("audit", glossary.get().query.getText());
+                assertEquals("Audits and compliance", glossary.get().groups.getSelectedItem());
+                assertEquals("8 terms · A–Z", glossary.get().count.getText());
+                glossary.get().query.setText("no-such-term-xyz");
+            });
+            awaitCount(glossary.get(), "0 terms · A–Z");
+            SwingUtilities.invokeAndWait(() -> {
+                assertTrue(glossary.get().definitions.getText().contains("No matching terms"));
+                glossary.get().query.setText(""); glossary.get().select("");
+                assertEquals("186 terms · A–Z", glossary.get().count.getText());
+                user.setTextSize("Larger"); panel.get().navigate("home");
+            });
+            capture(panel.get(), "home-compact-large", 760, 700);
+        } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
+    }
+    private static void awaitCount(GlossaryView glossary, String expected) throws Exception {
+        AtomicReference<String> actual = new AtomicReference<>(); long deadline = System.nanoTime() + 10_000_000_000L;
+        do {
+            Thread.sleep(80); SwingUtilities.invokeAndWait(() -> actual.set(glossary.count.getText()));
+        } while (!expected.equals(actual.get()) && System.nanoTime() < deadline);
+        assertEquals(expected, actual.get());
+    }
+    @Test public void resizingKeepsEveryCardReachableAndHiddenGlossaryFollowsTheme() throws Exception {
+        Library library=Library.load();UserStore user=new UserStore(temp.getRoot().toPath().resolve("user.json"));
+        AtomicReference<GuidePanel> panel=new AtomicReference<>();
+        SwingUtilities.invokeAndWait(()->panel.set(new GuidePanel(library,user)));
+        try {
+            for(int width:new int[]{1180,760,1180}){
+                for(int pass=0;pass<3;pass++)SwingUtilities.invokeAndWait(()->{panel.get().setSize(width,820);layout(panel.get());});
+                SwingUtilities.invokeAndWait(()->{
+                    BrowseCard.Grid grid=find(panel.get(),BrowseCard.Grid.class);assertNotNull(grid);
+                    assertEquals(7,grid.getComponentCount());
+                    for(Component card:grid.getComponents())assertTrue("Card must be reachable after resize",card.getY()+card.getHeight()<=grid.getHeight());
+                });
+            }
+            SwingUtilities.invokeAndWait(()->{
+                JComboBox<?> appearance=findNamedCombo(panel.get(),"Appearance");assertNotNull(appearance);appearance.setSelectedItem("Dark");
+                panel.get().navigate("glossary");GlossaryView glossary=find(panel.get(),GlossaryView.class);
+                assertEquals(UIManager.getColor("TextField.background"),glossary.query.getBackground());
+                assertEquals(UIManager.getColor("ComboBox.background"),glossary.groups.getBackground());
+                glossary.select("customs");assertEquals("57 terms · A–Z",glossary.count.getText());
+            });
+            capture(panel.get(),"glossary-dark",1120,820);
+        } finally { SwingUtilities.invokeAndWait(()->panel.get().close()); }
+    }
+    private static JComboBox<?> findNamedCombo(Container parent,String name){
+        for(Component child:parent.getComponents()){
+            if(child instanceof JComboBox<?> && name.equals(child.getAccessibleContext().getAccessibleName()))return (JComboBox<?>)child;
+            if(child instanceof Container){JComboBox<?> result=findNamedCombo((Container)child,name);if(result!=null)return result;}
+        }
+        return null;
+    }
+    private static <T> T find(Container parent, Class<T> type) {
+        for (Component child : parent.getComponents()) {
+            if (type.isInstance(child)) return type.cast(child);
+            if (child instanceof Container) { T result = find((Container) child, type); if (result != null) return result; }
+        }
+        return null;
+    }
     private void capture(GuidePanel panel, String name, int width, int height) throws Exception {
         Path directory = Paths.get(System.getProperty("screenshots.dir")); Files.createDirectories(directory);
         SwingUtilities.invokeAndWait(() -> {

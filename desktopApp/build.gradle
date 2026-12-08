@@ -6,7 +6,7 @@ application { mainClass = 'com.mg.biosecurityguide.desktop.Main' }
 tasks.named('run', JavaExec) {
     debugOptions { host = '127.0.0.1'; port = 5005; server = true; suspend = true }
 }
-dependencies { implementation project(':shared'); testImplementation libs.junit }
+dependencies { implementation project(':shared'); implementation libs.flatlaf; testImplementation libs.junit }
 tasks.named('test') {
     useJUnit()
     systemProperty 'java.awt.headless', 'true'

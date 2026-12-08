@@ -24,4 +24,31 @@ public class LibraryTest {
         assertTrue(Library.notice("CONTENT-LICENSE.txt").contains("4.0"));
         assertTrue(Library.notice("THIRD_PARTY_NOTICES.txt").contains("MatteoGelsomini"));
     }
+    @Test public void topicGroupsStayTogetherWithoutChangingTheirFirstAppearanceOrder() {
+        ContentBundle bundle = new ContentBundle();
+        bundle.topics.add(topic("Later introduction", "Start here", 2));
+        bundle.topics.add(topic("Introduction", "Start here", 0));
+        bundle.topics.add(topic("Audit B", "Audits", 1));
+        bundle.topics.add(topic("Audit A", "Audits", 1));
+        List<Topic> topics = new Library(bundle).topicsIn("category");
+        assertEquals(Arrays.asList("Introduction", "Later introduction", "Audit A", "Audit B"),
+            topics.stream().map(t -> t.title).collect(Collectors.toList()));
+    }
+    @Test public void everyBundledCategoryHasContiguousGroupsAndOrderedGuides() throws Exception {
+        Library library = Library.load();
+        Comparator<Topic> withinGroup = Comparator.comparingInt((Topic t) -> t.order).thenComparing(t -> t.title);
+        for (Category category : library.bundle.categories) {
+            Set<String> groups = new HashSet<>(); Topic previous = null;
+            for (Topic topic : library.topicsIn(category.id)) {
+                if (previous == null || !previous.group.equals(topic.group)) {
+                    assertTrue(category.id + " repeats group " + topic.group, groups.add(topic.group));
+                } else assertTrue(category.id + " / " + topic.group, withinGroup.compare(previous, topic) <= 0);
+                previous = topic;
+            }
+        }
+    }
+    private static Topic topic(String title, String group, int order) {
+        Topic topic = new Topic(); topic.id = title; topic.title = title;
+        topic.category = "category"; topic.group = group; topic.order = order; return topic;
+    }
 }

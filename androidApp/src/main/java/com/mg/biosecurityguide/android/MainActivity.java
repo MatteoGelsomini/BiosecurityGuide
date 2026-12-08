@@ -6,6 +6,7 @@ import android.content.*;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
 import android.text.*;
 import android.text.method.LinkMovementMethod;
@@ -26,8 +27,11 @@ public final class MainActivity extends Activity {
     private final Map<String, View> anchors = new HashMap<>();
     private Library library;
     private SearchIndex index;
+    private GlossaryIndex glossaryIndex;
     private UserStore user;
-    private LinearLayout root, content;
+    private LinearLayout root, content, glossaryResults, globalSearchBar;
+    private final Map<String, TextView> navigation = new LinkedHashMap<>();
+    private ImageButton backButton;
     private ScrollView scroll;
     private EditText search;
     private String route = "home";
@@ -40,12 +44,18 @@ public final class MainActivity extends Activity {
     private Future<?> searchTask;
     private int restoreScroll;
     private String restoreQuery = "", lastQuery = "";
+    private String glossaryCategory = "", glossaryGroup = "", glossaryQuery = "";
+    private boolean glossaryBrowseAll;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         user = new UserStore(getFilesDir().toPath().resolve("user.json"));
         if (state != null) {
             lastQuery = state.getString("lastQuery", "");
+            glossaryCategory = state.getString("glossaryCategory", "");
+            glossaryGroup = state.getString("glossaryGroup", "");
+            glossaryQuery = state.getString("glossaryQuery", "");
+            glossaryBrowseAll = state.getBoolean("glossaryBrowseAll");
             route = state.getString("route", "home"); restoreQuery = state.getString("query", ""); restoreScroll = state.getInt("scroll");
             ArrayList<String> stack = state.getStringArrayList("history"); if (stack != null) history.addAll(stack);
         }
@@ -57,7 +67,7 @@ public final class MainActivity extends Activity {
                 SearchIndex.Results restoredResults = lastQuery.isEmpty() ? null : loadedIndex.search(lastQuery);
                 main.post(() -> {
                     if (destroyed) return;
-                    library = loaded; index = loadedIndex; results = restoredResults;
+                    library = loaded; index = loadedIndex; glossaryIndex = new GlossaryIndex(loaded); results = restoredResults;
                     if (results != null && route.startsWith("topic:")) highlights = results.terms;
                     if (route.equals("search") && !restoreQuery.isEmpty()) startSearch();
                     else { render(); scroll.post(() -> scroll.scrollTo(0, restoreScroll)); }
@@ -70,9 +80,9 @@ public final class MainActivity extends Activity {
     private void palette() {
         boolean systemDark = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         dark = user.theme.equals("Dark") || user.theme.equals("System") && systemDark;
-        bg = color(dark ? "#0f1412" : "#f6f4ee"); fg = color(dark ? "#e4e9e6" : "#1a1e1c");
-        surface = color(dark ? "#171c1a" : "#ffffff"); muted = color(dark ? "#a5afaa" : "#545c58");
-        primary = color(dark ? "#86d5c0" : "#0f5c4d"); border = color(dark ? "#323a37" : "#dad6cc"); highlight = color(dark ? "#6b5200" : "#ffe08a");
+        bg = color(dark ? "#101a18" : "#f2f6f4"); fg = color(dark ? "#e6eeeb" : "#17332b");
+        surface = color(dark ? "#192723" : "#ffffff"); muted = color(dark ? "#a4b8b0" : "#5b7067");
+        primary = color(dark ? "#8bdcc2" : "#16654e"); border = color(dark ? "#30463e" : "#dce7e1"); highlight = color(dark ? "#6b5200" : "#ffe08a");
     }
     private void buildChrome() {
         palette(); root = vertical(); root.setBackgroundColor(bg); setContentView(root);
@@ -87,23 +97,22 @@ public final class MainActivity extends Activity {
             return insets;
         });
         root.requestApplyInsets();
-        LinearLayout titlebar = horizontal(); titlebar.setPadding(dp(8), dp(6), dp(12), 0);
-        Button back = button("‹ Back", this::goBack); titlebar.addView(back);
-        TextView name = text(titlebar, "Biosecurity Guide", 20, true); name.setTextColor(primary); root.addView(titlebar);
-        LinearLayout searchbar = horizontal(); searchbar.setPadding(dp(12), dp(4), dp(12), dp(8));
-        search = new EditText(this); search.setSingleLine(); search.setTextSize(16); search.setTextColor(fg); search.setHintTextColor(muted);
-        search.setHint("Search topics, AA classes, terms…"); search.setContentDescription("Search the offline guide");
-        search.setInputType(android.text.InputType.TYPE_CLASS_TEXT); search.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
-        search.setPadding(dp(14), dp(10), dp(14), dp(10)); search.setBackground(box(surface, border));
+        LinearLayout titlebar = horizontal(); titlebar.setPadding(dp(8), dp(8), dp(20), dp(6));
+        backButton = iconButton("back", "Go back", this::goBack); titlebar.addView(backButton, new LinearLayout.LayoutParams(dp(44), dp(48)));
+        ImageView brand = iconView("shield", primary, 27); titlebar.addView(brand, new LinearLayout.LayoutParams(dp(34), dp(34)));
+        TextView name = text(titlebar, "Biosecurity Guide", 18, true); name.setTextColor(fg); name.setPadding(dp(10), 0, 0, 0); name.setLayoutParams(new LinearLayout.LayoutParams(0, -2, 1)); root.addView(titlebar);
+        LinearLayout searchbar = horizontal(); globalSearchBar = searchbar; searchbar.setPadding(dp(16), dp(4), dp(16), dp(10));
+        search = searchField("Search the guide…", "Search the offline guide");
         searchbar.addView(search, new LinearLayout.LayoutParams(0, dp(50), 1));
-        Button clear = button("×", () -> search.setText("")); clear.setContentDescription("Clear search"); searchbar.addView(clear, new LinearLayout.LayoutParams(dp(48), dp(50))); root.addView(searchbar);
-        scroll = new ScrollView(this); scroll.setFillViewport(true); content = vertical(); content.setPadding(dp(20), dp(18), dp(20), dp(32)); scroll.addView(content);
+        ImageButton clear = iconButton("close", "Clear search", () -> search.setText(""));
+        searchbar.addView(clear, new LinearLayout.LayoutParams(dp(48), dp(50))); root.addView(searchbar);
+        scroll = new ScrollView(this); scroll.setFillViewport(true); content = vertical(); content.setPadding(dp(20), dp(16), dp(20), dp(28)); scroll.addView(content);
         root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        LinearLayout nav = horizontal();
-        nav.addView(button("Home", () -> navigate("home")), new LinearLayout.LayoutParams(0, dp(54), 1));
-        nav.addView(button("Saved", () -> navigate("bookmarks")), new LinearLayout.LayoutParams(0, dp(54), 1));
-        nav.addView(button("Glossary", () -> navigate("glossary")), new LinearLayout.LayoutParams(0, dp(54), 1));
-        nav.addView(button("More", this::more), new LinearLayout.LayoutParams(0, dp(54), 1)); root.addView(nav);
+        LinearLayout nav = horizontal(); nav.setPadding(dp(8), dp(6), dp(8), dp(6)); nav.setBackgroundColor(surface); navigation.clear();
+        navItem(nav, "home", "Home", "home", () -> navigate("home"));
+        navItem(nav, "bookmarks", "Saved", "bookmark", () -> navigate("bookmarks"));
+        navItem(nav, "glossary", "Glossary", "book", () -> navigate("glossary"));
+        navItem(nav, "more", "More", "more", this::more); root.addView(nav);
         search.setText(restoreQuery);
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -161,6 +170,9 @@ public final class MainActivity extends Activity {
         editingSearch = true; search.setText(""); editingSearch = false; hideKeyboard(); render();
     }
     private void goBack() {
+        if (route.equals("glossary") && (!glossaryCategory.isEmpty() || glossaryBrowseAll || !glossaryQuery.isEmpty())) {
+            glossaryCategory = ""; glossaryGroup = ""; glossaryQuery = ""; glossaryBrowseAll = false; hideKeyboard(); render(); return;
+        }
         if (history.isEmpty()) { if (route.equals("home")) finish(); else navigate("home"); return; }
         cancelSearch(); route = history.pop();
         editingSearch = true; search.setText(route.equals("search") && results != null ? results.query : ""); editingSearch = false;
@@ -173,11 +185,11 @@ public final class MainActivity extends Activity {
     private void hideKeyboard() {
         InputMethodManager manager = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (manager != null) manager.hideSoftInputFromWindow(search.getWindowToken(), 0);
-        search.clearFocus();
+        View focused = getCurrentFocus(); if (focused != null) focused.clearFocus();
     }
     private void render() {
         if (library == null) return;
-        content.removeAllViews(); anchors.clear(); scroll.scrollTo(0, 0);
+        content.removeAllViews(); anchors.clear(); glossaryResults = null; scroll.scrollTo(0, 0); updateNavigation();
         if (route.equals("home")) home();
         else if (route.startsWith("category:")) category(route.substring(9));
         else if (route.startsWith("topic:")) topic(route.substring(6).split("#")[0]);
@@ -187,8 +199,7 @@ public final class MainActivity extends Activity {
             if (user.bookmarks.isEmpty()) paragraph("No bookmarks yet. Open a topic and choose Save topic.");
             for (String id : user.bookmarks) topicCard(library.topic(id));
         } else if (route.equals("glossary")) {
-            title("Glossary", library.bundle.glossary.size() + " terms and abbreviations. Use search to find a term.");
-            for (GlossaryEntry e : library.bundle.glossary) glossary(e);
+            glossaryScreen();
         } else if (route.equals("sources")) {
             title("Source documents", "Editions cited by this guide. External links open in your browser.");
             for (Map.Entry<Source, List<Topic>> entry : library.sources().entrySet()) {
@@ -204,9 +215,10 @@ public final class MainActivity extends Activity {
         if (route.contains("#")) jump(route.substring(route.indexOf('#') + 1));
     }
     private void home() {
-        title("Know what moves with your goods.", "A practical reference for Australian biosecurity, approved arrangements and customs storage.");
-        paragraph("Search an issue, class number or abbreviation above. The entire guide is available offline."); heading("Browse the guide");
-        for (Category c : library.bundle.categories) card(c.title, c.description, library.topicsIn(c.id).size() + " topics", "category:" + c.id);
+        title("Your field guide to biosecurity.", "Australian biosecurity, approved arrangements and customs storage — ready whenever you need it.");
+        TextView stats = text(content, library.bundle.topics.size() + " GUIDES  ·  " + library.bundle.glossary.size() + " TERMS  ·  OFFLINE", 11, true);
+        stats.setTextColor(primary); stats.setPadding(0, dp(8), 0, dp(12)); heading("Browse by category");
+        for (Category c : library.bundle.categories) card(c.title, c.description, library.topicsIn(c.id).size() + " guides", "category:" + c.id, c.icon);
         if (!user.recents.isEmpty()) { heading("Recently viewed"); for (String id : user.recents) topicCard(library.topic(id)); }
         paragraph("Independent reference. Check the applicable directions and source edition before acting.");
     }
@@ -232,10 +244,113 @@ public final class MainActivity extends Activity {
         TextView file = text(content, source.file, 13, false); file.setTextColor(muted);
         if (!source.url.isEmpty()) link(content, "Open official source ↗", source.url);
     }
-    private void glossary(GlossaryEntry e) {
-        text(content, e.term + (e.abbr.isEmpty() ? "" : " (" + e.abbr + ")"), 19, true);
-        paragraph(e.definition); TextView source = text(content, e.source, 13, false); source.setTextColor(muted);
-        for (String id : e.topics) { Topic t = library.topic(id); if (t != null) link(content, t.title, "topic:" + id); }
+    private void glossaryScreen() {
+        title("Glossary", "Find a definition, then follow it into the guide.");
+        EditText glossarySearch = searchField("Search terms…", "Search glossary terms and definitions");
+        glossarySearch.setText(glossaryQuery);
+        LinearLayout searchRow = horizontal(); searchRow.addView(glossarySearch, new LinearLayout.LayoutParams(0, dp(52), 1));
+        searchRow.addView(iconButton("close", "Clear glossary search", () -> glossarySearch.setText("")), new LinearLayout.LayoutParams(dp(48), dp(52)));
+        LinearLayout.LayoutParams searchParams = new LinearLayout.LayoutParams(-1, -2); searchParams.topMargin = dp(6); searchParams.bottomMargin = dp(14); content.addView(searchRow, searchParams);
+        LinearLayout choices = horizontal(); choices.setPadding(0, 0, 0, dp(8)); content.addView(choices);
+        categoryChip(choices, "All terms", "book", "", glossaryBrowseAll && glossaryCategory.isEmpty());
+        int choiceCount = 1;
+        for (Category category : glossaryIndex.categories()) {
+            if (choiceCount++ % 2 == 0) { choices = horizontal(); choices.setPadding(0, 0, 0, dp(8)); content.addView(choices); }
+            categoryChip(choices, shortCategory(category), category.icon, category.id, category.id.equals(glossaryCategory));
+        }
+        if (!glossaryCategory.isEmpty()) {
+            TextView groupLabel = text(content, "TOPIC GROUP", 11, true); groupLabel.setTextColor(muted); groupLabel.setPadding(0, dp(18), 0, dp(6));
+            List<String> groups = new ArrayList<>(); groups.add("All topic groups"); groups.addAll(glossaryIndex.groups(glossaryCategory));
+            Spinner group = new Spinner(this); group.setBackground(box(surface, border)); group.setPadding(dp(10), 0, dp(10), 0);
+            ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, groups) {
+                @Override public View getView(int position, View convert, android.view.ViewGroup parent) {
+                    TextView view = (TextView) super.getView(position, convert, parent); view.setTextColor(fg); view.setTextSize(14 * user.scale()); view.setCompoundDrawablesWithIntrinsicBounds(null, null, new GuideIcon("down", primary, dp(18)), null); view.setCompoundDrawablePadding(dp(8)); return view;
+                }
+                @Override public View getDropDownView(int position, View convert, android.view.ViewGroup parent) {
+                    TextView view = (TextView) super.getDropDownView(position, convert, parent); view.setTextColor(fg); view.setBackgroundColor(surface); view.setPadding(dp(16), dp(16), dp(16), dp(16)); return view;
+                }
+            };
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item); group.setAdapter(adapter);
+            group.setContentDescription("Filter glossary by topic group"); group.setSelection(glossaryGroup.isEmpty() ? 0 : Math.max(0, groups.indexOf(glossaryGroup)));
+            content.addView(group, new LinearLayout.LayoutParams(-1, dp(52)));
+            group.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                public void onItemSelected(AdapterView<?> parent, View selected, int position, long id) {
+                    String value = position == 0 ? "" : groups.get(position);
+                    if (!value.equals(glossaryGroup)) { glossaryGroup = value; refreshGlossaryResults(); }
+                }
+                public void onNothingSelected(AdapterView<?> parent) { }
+            });
+        }
+        glossaryResults = vertical(); content.addView(glossaryResults); refreshGlossaryResults();
+        glossarySearch.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence value, int start, int count, int after) { }
+            public void onTextChanged(CharSequence value, int start, int before, int count) { glossaryQuery = value.toString(); refreshGlossaryResults(); }
+            public void afterTextChanged(Editable value) { }
+        });
+        glossarySearch.setOnEditorActionListener((view, action, event) -> {
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) { hideKeyboard(); return true; } return false;
+        });
+    }
+    private void categoryChip(LinearLayout parent, String label, String icon, String category, boolean selected) {
+        TextView chip = makeText(label, 13, true); chip.setTextIsSelectable(false); chip.setMovementMethod(null);
+        chip.setPadding(dp(13), dp(12), dp(13), dp(12)); chip.setMinHeight(dp(48)); chip.setGravity(Gravity.CENTER);
+        chip.setTextColor(selected ? surface : primary); chip.setBackground(ripple(selected ? primary : surface, selected ? primary : border));
+        chip.setCompoundDrawablesWithIntrinsicBounds(new GuideIcon(icon, selected ? surface : primary, dp(18)), null, null, null); chip.setCompoundDrawablePadding(dp(7));
+        chip.setContentDescription(category.isEmpty() ? "All terms" : library.category(category).title);
+        chip.setFocusable(true); chip.setSelected(selected); chip.setOnClickListener(view -> {
+            glossaryCategory = category; glossaryGroup = ""; glossaryBrowseAll = true; hideKeyboard(); render();
+        });
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1); params.rightMargin = dp(4); params.leftMargin = dp(4); parent.addView(chip, params);
+    }
+    private String shortCategory(Category category) {
+        if (category.id.equals("aa-program")) return "AA program";
+        if (category.id.equals("customs")) return "Customs";
+        return category.title;
+    }
+    private void refreshGlossaryResults() {
+        if (glossaryResults == null) return;
+        glossaryResults.removeAllViews();
+        if (!glossaryBrowseAll && glossaryCategory.isEmpty() && glossaryQuery.trim().isEmpty()) {
+            TextView label = text(glossaryResults, "Explore by category", 21, true); label.setPadding(0, dp(24), 0, dp(6));
+            text(glossaryResults, library.bundle.glossary.size() + " terms linked to the subjects they explain.", 14, false).setTextColor(muted);
+            for (Category category : glossaryIndex.categories()) {
+                addCard(glossaryResults, category.title, category.description, glossaryIndex.count(category.id) + " linked terms", category.icon, () -> {
+                    glossaryCategory = category.id; glossaryGroup = ""; glossaryBrowseAll = true; render();
+                });
+            }
+            text(glossaryResults, "A term may appear in more than one category. Choose All terms for the complete A–Z list.", 13, false).setTextColor(muted);
+            return;
+        }
+        List<GlossaryEntry> entries = glossaryIndex.entries(glossaryCategory, glossaryGroup, glossaryQuery);
+        Category selected = library.category(glossaryCategory);
+        TextView count = text(glossaryResults, entries.size() + (entries.size() == 1 ? " term" : " terms") + " · " + (selected == null ? "All categories" : selected.title), 13, true);
+        count.setTextColor(muted); count.setPadding(0, dp(20), 0, dp(12)); count.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        if (entries.isEmpty()) {
+            text(glossaryResults, "No matching terms", 20, true);
+            text(glossaryResults, "Try a shorter term or abbreviation, or choose another category or topic group.", 15, false).setTextColor(muted);
+        }
+        String letter = "";
+        for (GlossaryEntry entry : entries) {
+            String first = entry.term.isEmpty() ? "#" : entry.term.substring(0, 1).toUpperCase(Locale.ROOT);
+            if (!letter.equals(first)) {
+                letter = first; TextView heading = text(glossaryResults, letter, 20, true); heading.setTextColor(primary); heading.setPadding(0, dp(12), 0, dp(8));
+                if (Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
+            }
+            glossary(glossaryResults, entry);
+        }
+    }
+    private void glossary(GlossaryEntry entry) { glossary(content, entry); }
+    private void glossary(LinearLayout parent, GlossaryEntry entry) {
+        LinearLayout card = vertical(); card.setPadding(dp(16), dp(12), dp(16), dp(12)); card.setBackground(box(surface, border));
+        TextView term = text(card, entry.term, 19, true); term.setTextColor(fg); if (Build.VERSION.SDK_INT >= 28) term.setAccessibilityHeading(true);
+        if (!entry.abbr.isEmpty()) { TextView abbr = text(card, entry.abbr, 12, true); abbr.setTextColor(primary); abbr.setPadding(0, 0, 0, dp(7)); }
+        text(card, entry.definition, 15, false);
+        if (!entry.source.isEmpty()) text(card, entry.source, 12, false).setTextColor(muted);
+        for (String id : entry.topics) {
+            Topic topic = library.topic(id);
+            if (topic != null) { TextView guide = link(card, topic.title, "topic:" + id); guide.setCompoundDrawablesWithIntrinsicBounds(new GuideIcon("book", primary, dp(18)), null, null, null); guide.setCompoundDrawablePadding(dp(9)); }
+        }
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); parent.addView(card, params);
     }
     private void searchResults() {
         title("Search the guide", results == null ? "Searching…" : "Results for “" + results.query + "”");
@@ -316,38 +431,82 @@ public final class MainActivity extends Activity {
     }
     private TextView text(LinearLayout parent, String value, int size, boolean bold) { TextView view = makeText(value, size, bold); parent.addView(view); return view; }
     private void title(String title, String subtitle) {
-        TextView label = text(content, "OFFLINE REFERENCE / AUSTRALIA", 11, true); label.setTextColor(primary);
-        TextView h = text(content, title, 29, true); if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
+        TextView label = text(content, "OFFLINE REFERENCE / AUSTRALIA", 11, true); label.setTextColor(primary); label.setLetterSpacing(0.12f);
+        TextView h = text(content, title, 28, true); if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         TextView sub = text(content, subtitle, 16, false); sub.setTextColor(muted);
     }
     private void heading(String value) { TextView h = text(content, value, 23, true); h.setPadding(0, dp(20), 0, dp(8)); if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true); }
     private void paragraph(String value) { text(content, value, 16, false); }
-    private void link(LinearLayout parent, String label, String target) {
+    private TextView link(LinearLayout parent, String label, String target) {
         TextView view = text(parent, label, 15, false); view.setTextColor(primary); view.setTextIsSelectable(false);
         view.setMinHeight(dp(48)); view.setGravity(Gravity.CENTER_VERTICAL); view.setOnClickListener(v -> activate(target)); view.setFocusable(true);
-        view.setContentDescription(label);
+        view.setContentDescription(label); return view;
     }
-    private void topicCard(Topic topic) { if (topic != null) card(topic.title, topic.summary, topic.group, "topic:" + topic.id); }
-    private void card(String title, String summary, String detail, String target) {
-        LinearLayout card = vertical(); card.setPadding(dp(16), dp(10), dp(16), dp(10)); card.setBackground(box(surface, border));
-        TextView heading = text(card, title, 18, true); heading.setTextColor(primary); text(card, summary, 15, false);
-        if (!detail.isEmpty()) text(card, detail, 12, false).setTextColor(muted);
-        // The entire card is one accessible action; child text does not intercept taps.
-        for (int i = 0; i < card.getChildCount(); i++) { TextView child = (TextView) card.getChildAt(i); child.setTextIsSelectable(false); child.setMovementMethod(null); child.setFocusable(false); child.setClickable(false); child.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); }
-        card.setContentDescription(title + ". " + summary + ". " + detail); card.setFocusable(true); card.setOnClickListener(v -> activate(target));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); content.addView(card, params);
+    private void topicCard(Topic topic) { if (topic != null) card(topic.title, topic.summary, topic.group, "topic:" + topic.id, "book"); }
+    private void card(String title, String summary, String detail, String target) { card(title, summary, detail, target, "book"); }
+    private void card(String title, String summary, String detail, String target, String icon) { addCard(content, title, summary, detail, icon, () -> activate(target)); }
+    private void addCard(LinearLayout parent, String title, String summary, String detail, String icon, Runnable action) {
+        LinearLayout card = vertical(); card.setPadding(dp(16), dp(16), dp(16), dp(14)); card.setBackground(ripple(surface, border));
+        LinearLayout top = horizontal();
+        ImageView image = iconView(icon, primary, 24); image.setPadding(dp(9), dp(9), dp(9), dp(9)); image.setBackground(box(tint(), tint()));
+        top.addView(image, new LinearLayout.LayoutParams(dp(44), dp(44)));
+        TextView heading = makeText(title, 18, true); heading.setPadding(dp(12), 0, dp(8), 0); top.addView(heading, new LinearLayout.LayoutParams(0, -2, 1));
+        top.addView(iconView("arrow", muted, 17), new LinearLayout.LayoutParams(dp(20), dp(20))); card.addView(top);
+        TextView description = text(card, summary, 14, false); description.setTextColor(muted); description.setPadding(0, dp(12), 0, dp(8));
+        if (!detail.isEmpty()) { TextView metadata = text(card, detail, 12, true); metadata.setTextColor(primary); metadata.setPadding(0, dp(3), 0, 0); }
+        // One card is one action, including its full accessible label.
+        accessibleCardChildren(card); card.setContentDescription(title + ". " + summary + ". " + detail); card.setFocusable(true); card.setOnClickListener(view -> action.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); parent.addView(card, params);
     }
+    private void accessibleCardChildren(android.view.ViewGroup parent) {
+        for (int i = 0; i < parent.getChildCount(); i++) {
+            View child = parent.getChildAt(i); child.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); child.setFocusable(false); child.setClickable(false);
+            if (child instanceof TextView) { ((TextView) child).setTextIsSelectable(false); ((TextView) child).setMovementMethod(null); }
+            if (child instanceof android.view.ViewGroup) accessibleCardChildren((android.view.ViewGroup) child);
+        }
+    }
+    private EditText searchField(String hint, String description) {
+        EditText field = new EditText(this); field.setSingleLine(); field.setTextSize(15 * user.scale()); field.setTextColor(fg); field.setHintTextColor(muted);
+        field.setHint(hint); field.setContentDescription(description); field.setInputType(InputType.TYPE_CLASS_TEXT); field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH);
+        field.setPadding(dp(14), dp(10), dp(14), dp(10)); field.setBackground(box(surface, border));
+        field.setCompoundDrawablesWithIntrinsicBounds(new GuideIcon("search", muted, dp(20)), null, null, null); field.setCompoundDrawablePadding(dp(10)); return field;
+    }
+    private ImageView iconView(String name, int color, int size) {
+        ImageView icon = new ImageView(this); icon.setImageDrawable(new GuideIcon(name, color, dp(size))); icon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO); return icon;
+    }
+    private ImageButton iconButton(String icon, String label, Runnable action) {
+        ImageButton button = new ImageButton(this); button.setImageDrawable(new GuideIcon(icon, primary, dp(22))); button.setContentDescription(label);
+        button.setPadding(dp(12), dp(12), dp(12), dp(12)); button.setBackground(ripple(bg, bg)); button.setOnClickListener(view -> action.run()); return button;
+    }
+    private void navItem(LinearLayout parent, String key, String label, String icon, Runnable action) {
+        TextView item = new TextView(this); item.setText(label); item.setTextSize(11); item.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL)); item.setGravity(Gravity.CENTER);
+        item.setPadding(dp(4), dp(7), dp(4), dp(5)); item.setCompoundDrawablePadding(dp(4)); item.setTag(icon); item.setContentDescription(label); item.setFocusable(true); item.setOnClickListener(view -> action.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(62), 1); params.leftMargin = dp(3); params.rightMargin = dp(3); parent.addView(item, params); navigation.put(key, item);
+    }
+    private void updateNavigation() {
+        globalSearchBar.setVisibility(route.equals("glossary") ? View.GONE : View.VISIBLE);
+        String selected = route.equals("bookmarks") || route.equals("glossary") ? route : route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
+        for (Map.Entry<String, TextView> entry : navigation.entrySet()) {
+            boolean active = selected.equals(entry.getKey()); TextView item = entry.getValue(); int ink = active ? primary : muted;
+            item.setTextColor(ink); item.setSelected(active); item.setBackground(ripple(active ? tint() : surface, active ? tint() : surface));
+            item.setCompoundDrawablesWithIntrinsicBounds(null, new GuideIcon((String) item.getTag(), ink, dp(22)), null, null);
+        }
+        backButton.setEnabled(!history.isEmpty() || !route.equals("home")); backButton.setAlpha(backButton.isEnabled() ? 1 : 0.3f);
+    }
+    private int tint() { return color(dark ? "#243e34" : "#e7f2ec"); }
+    private RippleDrawable ripple(int fill, int stroke) { return new RippleDrawable(ColorStateList.valueOf(tint()), box(fill, stroke), null); }
     private Button button(String label, Runnable action) {
         Button button = new Button(this); button.setText(label); button.setAllCaps(false); button.setTextSize(14); button.setTextColor(primary); button.setBackgroundTintList(ColorStateList.valueOf(surface)); button.setOnClickListener(v -> action.run()); return button;
     }
     private LinearLayout vertical() { LinearLayout layout = new LinearLayout(this); layout.setOrientation(LinearLayout.VERTICAL); return layout; }
-    private LinearLayout horizontal() { LinearLayout layout = new LinearLayout(this); layout.setOrientation(LinearLayout.HORIZONTAL); layout.setGravity(Gravity.CENTER_VERTICAL); return layout; }
+    private LinearLayout horizontal() { LinearLayout layout = new LinearLayout(this); layout.setOrientation(LinearLayout.HORIZONTAL); layout.setGravity(Gravity.CENTER_VERTICAL); layout.setBaselineAligned(false); return layout; }
     private GradientDrawable box(int fill, int stroke) { GradientDrawable drawable = new GradientDrawable(); drawable.setColor(fill); drawable.setCornerRadius(dp(12)); drawable.setStroke(dp(1), stroke); return drawable; }
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
     private static int color(String value) { return android.graphics.Color.parseColor(value); }
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state); state.putString("route", route); state.putString("query", search.getText().toString());
         state.putString("lastQuery", lastQuery);
+        state.putString("glossaryCategory", glossaryCategory); state.putString("glossaryGroup", glossaryGroup); state.putString("glossaryQuery", glossaryQuery); state.putBoolean("glossaryBrowseAll", glossaryBrowseAll);
         state.putStringArrayList("history", new ArrayList<>(history)); state.putInt("scroll", scroll.getScrollY());
     }
     @Override protected void onDestroy() { destroyed = true; cancelSearch(); background.shutdownNow(); main.removeCallbacksAndMessages(null); super.onDestroy(); }

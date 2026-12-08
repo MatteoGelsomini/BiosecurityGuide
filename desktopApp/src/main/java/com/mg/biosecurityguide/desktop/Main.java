@@ -22,8 +22,7 @@ public final class Main {
         }
         UserStore user = new UserStore(preferences);
         SwingUtilities.invokeLater(() -> {
-            try { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); }
-            catch (Exception ignored) { /* Swing's bundled look and feel remains available. */ }
+            Ui.theme(user.theme.equals("Dark") || user.theme.equals("System") && Ui.systemDark());
             JFrame window = new JFrame("Biosecurity Guide");
             java.net.URL icon = Main.class.getResource("/icon.png");
             if (icon != null) window.setIconImage(new ImageIcon(icon).getImage());
