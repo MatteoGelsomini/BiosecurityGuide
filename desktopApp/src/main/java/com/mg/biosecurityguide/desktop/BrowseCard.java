@@ -5,46 +5,66 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A whole-card keyboard-accessible button with width-aware text and vector artwork. */
+/**
+ * A whole-card keyboard-accessible button with width-aware text and vector artwork.
+ * With an icon it is a category card; without one it is a compact guide row.
+ */
 final class BrowseCard extends JButton {
     private final String title, description, detail, icon;
     private final boolean dark;
     private final float scale;
     BrowseCard(String title, String description, String detail, String icon, boolean dark, float scale, Runnable open) {
         this.title = title; this.description = description; this.detail = detail; this.icon = icon; this.dark = dark; this.scale = scale;
-        setText(title); setContentAreaFilled(false); setBorderPainted(false); setOpaque(false); setFocusPainted(false);
+        setText(title); setContentAreaFilled(false); setBorderPainted(false); setOpaque(false); setFocusPainted(false); setRolloverEnabled(true);
         setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); setToolTipText(title + " — " + description);
-        getAccessibleContext().setAccessibleName(title); getAccessibleContext().setAccessibleDescription(description + ". " + detail);
+        getAccessibleContext().setAccessibleName(title);
+        getAccessibleContext().setAccessibleDescription(detail.isEmpty() ? description : description + ". " + detail);
         addActionListener(e -> open.run());
     }
-    private Font titleFont() { return new Font(Font.SANS_SERIF, Font.BOLD, Math.round(17 * scale)); }
-    private Font bodyFont() { return new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(14 * scale)); }
+    private boolean compact() { return icon == null; }
+    private Font titleFont() { return Ui.font(Font.BOLD, (compact() ? 15 : 17) * scale); }
+    private Font bodyFont() { return Ui.font(Font.PLAIN, (compact() ? 13 : 14) * scale); }
+    private int titleWidth(int width) { return Math.max(100, compact() ? width - 70 : width - 106); }
+    private int bodyWidth(int width) { return Math.max(100, compact() ? width - 70 : width - 48); }
     int heightForWidth(int width) {
-        int titleHeight = lines(title, getFontMetrics(titleFont()), Math.max(100,width-100)).size() * getFontMetrics(titleFont()).getHeight();
-        int bodyHeight = lines(description, getFontMetrics(bodyFont()), Math.max(100,width-48)).size() * getFontMetrics(bodyFont()).getHeight();
-        return 28 + Math.max(40,titleHeight) + 16 + bodyHeight + 50;
+        FontMetrics titles = getFontMetrics(titleFont()), body = getFontMetrics(bodyFont());
+        int titleHeight = lines(title, titles, titleWidth(width)).size() * titles.getHeight();
+        int bodyHeight = lines(description, body, bodyWidth(width)).size() * body.getHeight();
+        if (compact()) return 18 + titleHeight + 5 + bodyHeight + 21;
+        return 24 + Math.max(44, titleHeight) + 14 + bodyHeight + 54;
     }
     public Dimension getPreferredSize() { return new Dimension(340,heightForWidth(getWidth()>0?getWidth():340)); }
     protected void paintComponent(Graphics graphics) {
-        Graphics2D g = (Graphics2D) graphics.create();
-        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        int w=getWidth(),h=getHeight(); boolean active = getModel().isRollover() || getModel().isPressed();
-        g.setColor(active ? (dark ? new Color(0x233c3e) : new Color(0xeaf4f0)) : Ui.surface(dark));
-        g.fillRoundRect(1,1,w-3,h-3,18,18); g.setColor(isFocusOwner()?Ui.accent(dark):Ui.line(dark));
-        g.setStroke(new BasicStroke(isFocusOwner()?2f:1f)); g.drawRoundRect(1,1,w-3,h-3,18,18);
-        g.setColor(dark?new Color(0x25413f):new Color(0xe9f3ed)); g.fillRoundRect(22,24,40,40,12,12);
-        new GuideIcon(icon,24,Ui.accent(dark)).paintIcon(this,g,30,32);
-        g.setColor(Ui.foreground(dark)); g.setFont(titleFont()); FontMetrics fm=g.getFontMetrics();
-        List<String> titles=lines(title,fm,w-100); int y=27+fm.getAscent();
-        for(String line:titles){g.drawString(line,76,y);y+=fm.getHeight();}
-        y=24+Math.max(40,titles.size()*fm.getHeight())+16;
-        g.setFont(bodyFont()); fm=g.getFontMetrics(); g.setColor(Ui.muted(dark)); y+=fm.getAscent();
-        for(String line:lines(description,fm,w-48)){g.drawString(line,24,y);y+=fm.getHeight();}
-        g.setFont(new Font(Font.SANS_SERIF,Font.BOLD,12)); g.setColor(Ui.accent(dark));
-        g.drawString(detail,24,h-23); new GuideIcon("arrow",18,Ui.accent(dark)).paintIcon(this,g,w-42,h-37); g.dispose();
+        Graphics2D g = Ui.smooth(graphics);
+        int w = getWidth(), h = getHeight();
+        boolean over = getModel().isRollover(), pressed = getModel().isPressed(), focus = isFocusOwner();
+        Color stroke = focus || over ? Ui.accent(dark) : Ui.line(dark);
+        Ui.paintCard(g, w, h, Ui.CARD_ARC, pressed ? Ui.tint(dark) : Ui.surface(dark), stroke, focus ? 2f : 1f, over && !dark);
+        int bottom = h - 4;
+        if (compact()) {
+            g.setFont(titleFont()); FontMetrics fm = g.getFontMetrics(); g.setColor(Ui.foreground(dark));
+            List<String> titles = lines(title, fm, titleWidth(w)); int y = 18 + fm.getAscent();
+            for (String line : titles) { g.drawString(line, 22, y); y += fm.getHeight(); }
+            y = 18 + titles.size() * fm.getHeight() + 5;
+            g.setFont(bodyFont()); fm = g.getFontMetrics(); g.setColor(Ui.muted(dark)); y += fm.getAscent();
+            for (String line : lines(description, fm, bodyWidth(w))) { g.drawString(line, 22, y); y += fm.getHeight(); }
+            new GuideIcon("chevron", 18, over || focus ? Ui.accent(dark) : Ui.muted(dark)).paintIcon(this, g, w - 38, (bottom - 18) / 2);
+        } else {
+            g.setColor(Ui.tint(dark)); g.fillRoundRect(24, 24, 44, 44, 14, 14);
+            new GuideIcon(icon, 24, Ui.accent(dark)).paintIcon(this, g, 34, 34);
+            g.setColor(Ui.foreground(dark)); g.setFont(titleFont()); FontMetrics fm = g.getFontMetrics();
+            List<String> titles = lines(title, fm, titleWidth(w));
+            int titleHeight = titles.size() * fm.getHeight(), y = 24 + Math.max(0, (44 - titleHeight) / 2) + fm.getAscent();
+            for (String line : titles) { g.drawString(line, 82, y); y += fm.getHeight(); }
+            y = 24 + Math.max(44, titleHeight) + 14;
+            g.setFont(bodyFont()); fm = g.getFontMetrics(); g.setColor(Ui.muted(dark)); y += fm.getAscent();
+            for (String line : lines(description, fm, bodyWidth(w))) { g.drawString(line, 24, y); y += fm.getHeight(); }
+            g.setFont(Ui.overlineFont(11)); g.setColor(Ui.accent(dark)); g.drawString(detail, 24, bottom - 20);
+            new GuideIcon("arrow", 18, over || focus ? Ui.accent(dark) : Ui.muted(dark)).paintIcon(this, g, w - 44 + (over ? 3 : 0), bottom - 34);
+        }
+        g.dispose();
     }
-    private static List<String> lines(String value, FontMetrics fm, int width) {
+    static List<String> lines(String value, FontMetrics fm, int width) {
         List<String> lines=new ArrayList<>(); String current="";
         for(String word:value.split("\\s+")) {
             if(!current.isEmpty() && fm.stringWidth(current+" "+word)>width){lines.add(current);current=word;}
@@ -52,19 +72,19 @@ final class BrowseCard extends JButton {
         }
         if(!current.isEmpty())lines.add(current); return lines;
     }
-    static final class Grid extends JPanel {
+    static final class Grid extends JPanel implements FlowColumn.WidthAware {
         Grid() { setOpaque(false); setLayout(null); }
         @Override public void setBounds(int x,int y,int width,int height) {
             boolean changed=width!=getWidth();super.setBounds(x,y,width,height);
             if(changed && getParent()!=null){
-                // BoxLayout caches preferred heights. Changing columns must invalidate that cache.
+                // Changing columns changes the height; the cached layout must not survive it.
                 invalidate();getParent().invalidate();revalidate();
             }
         }
-        private int columns(int width) { return width>=680?2:1; }
-        private int layoutCards(boolean apply) {
-            int w=getWidth(); if(w<=0 && getParent()!=null) w=getParent().getWidth()-64; if(w<=0)w=800;
-            int cols=columns(w),gap=16,cardWidth=(w-gap*(cols-1))/cols,y=0;
+        private int columns(int width) { return width>=620?2:1; }
+        private int layoutCards(int w, boolean apply) {
+            if(w<=0 && getParent()!=null) w=getParent().getWidth()-72; if(w<=0)w=800;
+            int cols=columns(w),gap=14,cardWidth=(w-gap*(cols-1))/cols,y=0;
             for(int i=0;i<getComponentCount();i+=cols){
                 int height=0;
                 for(int j=0;j<cols && i+j<getComponentCount();j++)height=Math.max(height,((BrowseCard)getComponent(i+j)).heightForWidth(cardWidth));
@@ -73,8 +93,9 @@ final class BrowseCard extends JButton {
             }
             return Math.max(0,y-gap);
         }
-        public Dimension getPreferredSize(){return new Dimension(400,layoutCards(false));}
+        public int heightForWidth(int width){return layoutCards(width,false);}
+        public Dimension getPreferredSize(){return new Dimension(400,layoutCards(getWidth(),false));}
         public Dimension getMaximumSize(){return new Dimension(Integer.MAX_VALUE,getPreferredSize().height);}
-        public void doLayout(){layoutCards(true);}
+        public void doLayout(){layoutCards(getWidth(),true);}
     }
 }

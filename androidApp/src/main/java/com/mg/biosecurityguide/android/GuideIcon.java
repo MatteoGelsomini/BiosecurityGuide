@@ -67,6 +67,7 @@ final class GuideIcon extends Drawable {
             case "down": path(canvas, 5, 9, 12, 16, 19, 9); break;
             case "up": path(canvas, 5, 15, 12, 8, 19, 15); break;
             case "arrow": path(canvas, 9, 5, 16, 12, 9, 19); break;
+            case "check": path(canvas, 4, 12, 10, 18, 20, 6); break;
             case "close": path(canvas, 6, 6, 18, 18); path(canvas, 6, 18, 18, 6); break;
             case "more":
                 canvas.drawCircle(5, 12, 1, paint); canvas.drawCircle(12, 12, 1, paint); canvas.drawCircle(19, 12, 1, paint); break;

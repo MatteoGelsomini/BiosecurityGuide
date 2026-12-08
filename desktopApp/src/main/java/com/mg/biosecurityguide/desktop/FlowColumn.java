@@ -8,6 +8,8 @@ import java.awt.*;
 /** Measures wrapped text at the available width, without cached BoxLayout heights. */
 class FlowColumn extends JPanel {
     interface WidthAware { int heightForWidth(int width); }
+    /** Client property: keep the child at its preferred width instead of stretching it across the column. */
+    static final String NATURAL_WIDTH = "FlowColumn.naturalWidth";
     private final int gap;
     FlowColumn(int gap) {
         this.gap = gap;
@@ -29,7 +31,9 @@ class FlowColumn extends JPanel {
             if (!child.isVisible()) continue;
             if (!first) y += gap;
             first = false;
-            int height;
+            int height, childWidth = width;
+            if (child instanceof JComponent && Boolean.TRUE.equals(((JComponent) child).getClientProperty(NATURAL_WIDTH)))
+                childWidth = Math.min(width, child.getPreferredSize().width);
             if (child instanceof FlowColumn) {
                 height = ((FlowColumn) child).measure(width, false).height;
             } else if (child instanceof JTextArea) {
@@ -45,10 +49,10 @@ class FlowColumn extends JPanel {
                 View html = (View) button.getClientProperty(BasicHTML.propertyKey);
                 Insets padding = button.getInsets();
                 int iconWidth = button.getIcon() == null ? 28 : button.getIcon().getIconWidth() + button.getIconTextGap();
-                html.setSize(Math.max(80, width - padding.left - padding.right - iconWidth), 0);
+                html.setSize(Math.max(80, childWidth - padding.left - padding.right - iconWidth), 0);
                 height = Math.max(44, (int) Math.ceil(html.getPreferredSpan(View.Y_AXIS)) + padding.top + padding.bottom + 8);
             } else height = child.getPreferredSize().height;
-            if (apply) child.setBounds(insets.left, y, width, height);
+            if (apply) child.setBounds(insets.left, y, childWidth, height);
             y += height;
         }
         return new Dimension(width + insets.left + insets.right, y + insets.bottom);

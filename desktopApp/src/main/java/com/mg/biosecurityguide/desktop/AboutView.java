@@ -25,13 +25,12 @@ final class AboutView extends FlowColumn implements Scrollable {
         scale = user.scale();
         setOpaque(true);
         setBackground(Ui.background(dark));
-        setBorder(BorderFactory.createEmptyBorder(28, 32, 32, 32));
         getAccessibleContext().setAccessibleName("About Biosecurity Guide and licences");
 
-        add(Ui.label("ABOUT THE APP", 11, true, Ui.accent(dark)));
+        add(Ui.overline("ABOUT THE APP", Ui.accent(dark)));
         RoundedColumn identity = new RoundedColumn(8);
         JLabel brand = Ui.label("Biosecurity Guide", 25, true, Ui.foreground(dark));
-        brand.setIcon(new GuideIcon("shield", 32, Ui.accent(dark)));
+        brand.setIcon(new Ui.Mark(44));
         brand.setIconTextGap(14);
         identity.add(brand);
         identity.add(copy("An independent Australian reference by MatteoGelsomini.", 14, true));
@@ -79,7 +78,7 @@ final class AboutView extends FlowColumn implements Scrollable {
         text.setWrapStyleWord(true);
         text.setOpaque(false);
         text.setBorder(BorderFactory.createEmptyBorder());
-        text.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(size * scale)));
+        text.setFont(Ui.font(Font.PLAIN, size * scale));
         text.setForeground(muted ? Ui.muted(dark) : Ui.foreground(dark));
         text.setCaretColor(Ui.foreground(dark));
         text.getAccessibleContext().setAccessibleName(value);
@@ -98,22 +97,10 @@ final class AboutView extends FlowColumn implements Scrollable {
         return card == null || card.text == null || !isExpanded(id) ? "" : card.text.getText();
     }
 
-    private class RoundedColumn extends FlowColumn {
-        RoundedColumn(int gap) {
-            super(gap);
-            setBorder(BorderFactory.createEmptyBorder(18, 20, 18, 20));
-        }
-        @Override protected void paintComponent(Graphics graphics) {
-            Graphics2D g = (Graphics2D) graphics.create();
-            g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-            g.setColor(Ui.surface(dark));
-            g.fillRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 18, 18);
-            g.setColor(Ui.line(dark));
-            g.drawRoundRect(0, 0, getWidth() - 1, getHeight() - 1, 18, 18);
-            g.dispose();
-            super.paintComponent(graphics);
-        }
+    private class RoundedColumn extends Ui.Surface {
+        RoundedColumn(int gap) { super(gap, Ui.surface(dark), Ui.line(dark)); }
     }
+    @Override public Insets getInsets() { return Ui.columnInsets(this); }
 
     private final class LicenceCard extends RoundedColumn {
         private final LicenceNotices.Notice notice;
@@ -163,9 +150,9 @@ final class AboutView extends FlowColumn implements Scrollable {
             super("<html><b>" + Html.escape(notice.title) + "</b><br><span style='font-size:" + Math.round(12 * scale)
                 + "pt;color:" + Ui.hex(Ui.muted(dark)) + "'>" + Html.escape(notice.description) + "</span></html>");
             id = notice.id;
-            setFont(new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(16 * scale)));
+            setFont(Ui.font(Font.PLAIN, 16 * scale));
             setForeground(Ui.foreground(dark));
-            setIcon(new GuideIcon(notice.icon, 26, Ui.accent(dark)));
+            setIcon(new GuideIcon(notice.icon, 24, Ui.accent(dark)));
             setIconTextGap(14);
             setHorizontalAlignment(SwingConstants.LEFT);
             setMargin(new Insets(8, 10, 8, 38));

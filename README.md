@@ -197,6 +197,29 @@ The Android installation ID remains `com.matteogelsomini.biosecurityguide` (plus
 would create a different app and would not preserve existing private storage.
 The previous implementation is retained by the immutable Git tag `v0.2.1`.
 
+## Visual design
+
+Both interfaces share one visual system: warm paper backgrounds, eucalyptus green
+taken from the application icon, an amber accent for cautions and failed results,
+rounded cards, and pill-shaped actions with one filled primary action per screen.
+
+- Desktop tokens and shared components live in `desktop/Ui.java` (colours, fonts,
+  `Pill`, `Surface`, `Page`, the vector brand mark). Guide pages are styled by the
+  CSS in `PageRenderer.document`, limited to what Swing's HTML renderer honours.
+- Android tokens and shared controls live in `android/Skin.java`. Keep its colour
+  values identical to `Ui.java` when either changes.
+- Desktop content sits in a centred column of at most 800 px (`Ui.CONTENT_WIDTH`);
+  `Ui.columnInsets` keeps scrolled pages aligned with the search field.
+- Android phones in landscape with little height use a compact layout: the search
+  field joins the title row and navigation labels sit beside their icons.
+- No fonts or images are bundled for the interface; icons and the brand mark are
+  drawn as vectors in `GuideIcon`, so no new binary asset needs allowlisting.
+
+`VisualTourTest` renders every desktop screen in both appearances and at the
+window extremes into `desktopApp/screenshots` under the build directory. Review
+those images after any visual change; Android has no equivalent automated capture
+and is checked on a device or emulator.
+
 ## Install and update
 
 - **Linux:** extract the versioned Linux archive and run `bash install.sh` inside it.

@@ -60,8 +60,9 @@ final class QuizView extends JPanel {
         page = new Page();
         scroll.getViewport().setBackground(Ui.background(dark));
         scroll.setViewportView(page);
-        page.add(copy("KNOWLEDGE PRACTICE", 11, true, true));
-        page.add(copy("Test your knowledge", 28, true, false));
+        JTextArea overline = copy("KNOWLEDGE PRACTICE", 11, true, true);
+        overline.setFont(Ui.overlineFont(11)); overline.setForeground(Ui.accent(dark)); page.add(overline);
+        page.add(copy("Test your knowledge", 30, true, false));
         if (loadError != null) page.add(copy(loadError, 15, false, false));
         else if (stage.equals("setup")) setup();
         else if (stage.equals("results")) results();
@@ -85,11 +86,10 @@ final class QuizView extends JPanel {
         ButtonGroup tracks = new ButtonGroup();
         JTextArea availability = copy(poolDescription(), 14, false, true);
         for (QuizTrack track : bank.tracks()) {
-            JRadioButton choice = new JRadioButton("<html><b>" + Html.escape(track.title) + "</b><br>"
-                + Html.escape(track.description) + "<br>" + bank.trackCount(track.id) + " questions available</html>");
-            choice.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(14 * scale)));
-            choice.setForeground(Ui.foreground(dark)); choice.setOpaque(false);
-            choice.setBorder(BorderFactory.createEmptyBorder(10, 4, 10, 4));
+            JRadioButton choice = new OptionRadio("<html><b>" + Html.escape(track.title) + "</b><br><span style='color:" + Ui.hex(Ui.muted(dark)) + "'>"
+                + Html.escape(track.description) + "<br>" + bank.trackCount(track.id) + " questions available</span></html>");
+            choice.setFont(Ui.font(Font.PLAIN, 14 * scale));
+            choice.setForeground(Ui.foreground(dark));
             choice.getAccessibleContext().setAccessibleName(track.title);
             choice.setSelected(track.id.equals(trackId)); tracks.add(choice); settings.add(choice);
             if (choice.isSelected()) preferredFocus = choice;
@@ -97,12 +97,13 @@ final class QuizView extends JPanel {
         }
         settings.add(copy("Questions per round", 13, true, true));
         JComboBox<Integer> count = new JComboBox<>(new Integer[]{10, 20});
-        count.setSelectedItem(requestedCount); count.getAccessibleContext().setAccessibleName("Questions per round"); settings.add(count);
+        count.setSelectedItem(requestedCount); count.getAccessibleContext().setAccessibleName("Questions per round");
+        count.setPreferredSize(new Dimension(120, 38)); count.putClientProperty(FlowColumn.NATURAL_WIDTH, true); settings.add(count);
         settings.add(availability);
         count.addActionListener(e -> { requestedCount = (Integer) count.getSelectedItem(); availability.setText(poolDescription()); settings.revalidate(); });
-        settings.add(button(session == null ? "Start practice" : "Start a new round", "arrow", this::start));
+        settings.add(pill(session == null ? "Start practice" : "Start a new round", "arrow", Ui.Pill.Kind.PRIMARY, this::start));
         if (session != null) {
-            settings.add(button(stageForSession().equals("results") ? "Return to results" : "Resume current round", "back", () -> { stage = stageForSession(); render(false); }));
+            settings.add(pill(stageForSession().equals("results") ? "Return to results" : "Resume current round", "back", Ui.Pill.Kind.TONAL, () -> { stage = stageForSession(); render(false); }));
             settings.add(copy("Starting a new round replaces the current attempt.", 13, false, true));
         }
         page.add(settings);
@@ -131,25 +132,26 @@ final class QuizView extends JPanel {
     private void question() {
         QuizSession.QuestionView view = session.questions().get(current);
         QuizQuestion q = view.question;
-        page.add(copy(QuizTrack.find(sessionTrack).title, 16, true, false));
+        page.add(copy(QuizTrack.find(sessionTrack).title, 17, true, false));
         page.add(copy("QUESTION " + (current + 1) + " OF " + session.questions().size() + "  ·  " + library.category(q.category).title, 12, true, true));
         JProgressBar progress = new JProgressBar(0, session.questions().size());
-        progress.setValue(current + (submitted[current] ? 1 : 0)); progress.setForeground(Ui.accent(dark));
+        progress.setValue(current + (submitted[current] ? 1 : 0)); progress.setForeground(Ui.accent(dark)); progress.setPreferredSize(new Dimension(100, 6));
         progress.getAccessibleContext().setAccessibleName("Questions checked: " + progress.getValue()); page.add(progress);
         FlowColumn card = card();
         card.add(copy(q.multiple ? "MULTIPLE ANSWERS · Select all that apply" : "SINGLE ANSWER · Select one", 12, true, true));
         card.add(copy(q.prompt, 21, true, false));
         ButtonGroup group = new ButtonGroup();
-        JButton check = button("Check answer", "badge", () -> { submitted[current] = true; render(false); });
+        JButton check = pill("Check answer", "check", Ui.Pill.Kind.PRIMARY, () -> { submitted[current] = true; render(false); });
         check.setEnabled(!selections.get(current).isEmpty());
         for (QuizQuestion.Choice choice : view.choices) {
-            AbstractButton option = q.multiple ? new JCheckBox() : new JRadioButton();
+            boolean right = submitted[current] && q.answers.contains(choice.id);
+            int verdict = !submitted[current] ? LIVE : right ? CORRECT : selections.get(current).contains(choice.id) ? WRONG : LOCKED;
+            AbstractButton option = q.multiple ? new OptionCheck(verdict) : new OptionRadio(verdict);
             if (!q.multiple) group.add(option);
             String prefix = submitted[current] && q.answers.contains(choice.id) ? "Correct answer · " : "";
-            option.setText("<html>" + Html.escape(prefix + choice.text) + "</html>");
-            option.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, Math.round(15 * scale)));
-            option.setForeground(Ui.foreground(dark)); option.setOpaque(false);
-            option.setBorder(BorderFactory.createEmptyBorder(8, 4, 8, 4));
+            option.setText("<html>" + (right ? "<b>" : "") + Html.escape(prefix + choice.text) + (right ? "</b>" : "") + "</html>");
+            option.setFont(Ui.font(Font.PLAIN, 15 * scale));
+            option.setForeground(Ui.foreground(dark));
             option.setSelected(selections.get(current).contains(choice.id)); option.setEnabled(!submitted[current]);
             option.getAccessibleContext().setAccessibleName(prefix + choice.text);
             option.addActionListener(e -> {
@@ -163,11 +165,12 @@ final class QuizView extends JPanel {
         if (!submitted[current]) card.add(check);
         else {
             QuizSession.Answer answer = session.check(current, selections.get(current));
-            card.add(copy(answer.correct ? "Correct" : "Review this answer", 19, true, false));
+            JTextArea verdict = copy(answer.correct ? "Correct" : "Review this answer", 19, true, false);
+            verdict.setForeground(answer.correct ? Ui.accent(dark) : Ui.amber(dark)); card.add(verdict);
             card.add(copy("Your answer: " + choiceText(q, selections.get(current)), 14, false, true));
             card.add(copy("Correct answer" + (q.multiple ? "s" : "") + ": " + choiceText(q, new LinkedHashSet<>(q.answers)), 14, true, false));
             addExplanation(card, q);
-            JButton next = button(current == submitted.length - 1 ? "See results" : "Next question", "arrow", () -> {
+            JButton next = pill(current == submitted.length - 1 ? "See results" : "Next question", "arrow", Ui.Pill.Kind.PRIMARY, () -> {
                 if (current == submitted.length - 1) { finished = true; stage = "results"; }
                 else { current++; markDisplayed(); }
                 render(false);
@@ -181,17 +184,18 @@ final class QuizView extends JPanel {
     private void results() {
         int correct = 0;
         for (int i = 0; i < submitted.length; i++) if (submitted[i] && session.check(i, selections.get(i)).correct) correct++;
-        FlowColumn score = card();
+        Ui.Surface score = card();
         QuizResult result = QuizResult.of(correct, submitted.length);
         score.add(copy(QuizTrack.find(sessionTrack).title, 16, true, false));
         JTextArea outcome = copy(result.passed ? "SUCCESS" : "FAIL", 30, true, false);
-        outcome.setForeground(result.passed ? Ui.accent(dark) : new Color(dark ? 0xffc89c : 0x9c4216));
+        outcome.setFont(Ui.overlineFont(30 * scale)); outcome.setForeground(result.passed ? Ui.accent(dark) : Ui.amber(dark));
+        score.colors(result.passed ? Ui.tint(dark) : Ui.amberTint(dark), result.passed ? Ui.accent(dark) : Ui.amber(dark));
         score.add(outcome);
         score.add(copy(String.format(Locale.ROOT, "%.1f%% · %d / %d correct", result.percentage, result.correct, result.total), 23, true, false));
         score.add(copy("Pass mark: at least " + QuizResult.PASS_PERCENT + "%. "
             + (result.passed ? "Practice completed successfully." : "Review the explanations and try another round."), 14, false, true));
         score.add(copy("For multiple-answer questions, every correct choice must be selected and no incorrect choice selected. Review the explanations below.", 14, false, true));
-        JButton another = button("Choose another round", "arrow", () -> { stage = "setup"; render(false); });
+        JButton another = pill("Choose another round", "arrow", Ui.Pill.Kind.PRIMARY, () -> { stage = "setup"; render(false); });
         score.add(another); preferredFocus = another; page.add(score);
         for (int i = 0; i < submitted.length; i++) {
             QuizQuestion q = session.questions().get(i).question;
@@ -225,25 +229,53 @@ final class QuizView extends JPanel {
         JButton b = Ui.link(label, icon, dark, action);
         b.setText("<html>" + Html.escape(label) + "</html>");
         b.getAccessibleContext().setAccessibleName(label);
-        b.setFont(new Font(Font.SANS_SERIF, Font.BOLD, Math.round(14 * scale)));
-        b.setMargin(new Insets(9, 10, 9, 10)); return b;
+        b.setFont(Ui.font(Font.BOLD, 14 * scale));
+        b.setMargin(new Insets(9, 10, 9, 12)); return b;
+    }
+    private JButton pill(String label, String icon, Ui.Pill.Kind kind, Runnable action) {
+        Ui.Pill b = new Ui.Pill(label, icon, kind, dark, action);
+        b.setFont(Ui.font(Font.BOLD, 14 * scale)); b.getAccessibleContext().setAccessibleName(label); return b;
     }
     private JTextArea copy(String value, int size, boolean bold, boolean muted) {
         JTextArea text = new JTextArea(value);
         text.setEditable(false); text.setLineWrap(true); text.setWrapStyleWord(true); text.setOpaque(false);
         text.setBorder(BorderFactory.createEmptyBorder());
-        text.setFont(new Font(Font.SANS_SERIF, bold ? Font.BOLD : Font.PLAIN, Math.round(size * scale)));
+        text.setFont(Ui.font(bold ? Font.BOLD : Font.PLAIN, size * scale));
         text.setForeground(muted ? Ui.muted(dark) : Ui.foreground(dark)); text.setCaretColor(Ui.foreground(dark));
         text.getAccessibleContext().setAccessibleName(value); return text;
     }
-    private FlowColumn card() {
-        FlowColumn card = new FlowColumn(14);
-        card.setOpaque(true); card.setBackground(Ui.surface(dark));
-        card.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.line(dark)), BorderFactory.createEmptyBorder(22, 22, 22, 22)));
-        return card;
+    private Ui.Surface card() { return new Ui.Surface(14, Ui.surface(dark), Ui.line(dark)); }
+
+    // An answer row is one large target; after checking, its outline carries the verdict alongside the text.
+    private static final int LIVE = 0, LOCKED = 1, CORRECT = 2, WRONG = 3;
+    private void paintOption(AbstractButton option, int verdict, Graphics graphics) {
+        Graphics2D g = Ui.smooth(graphics); int w = option.getWidth(), h = option.getHeight();
+        boolean chosen = option.isSelected(), over = option.getModel().isRollover() && option.isEnabled();
+        Color fill = verdict == WRONG ? Ui.amberTint(dark) : verdict == CORRECT || chosen && verdict == LIVE ? Ui.tint(dark) : Ui.surface(dark);
+        Color stroke = verdict == WRONG ? Ui.amber(dark) : verdict == CORRECT || chosen && verdict == LIVE ? Ui.accent(dark) : over ? Ui.control(dark) : Ui.line(dark);
+        float weight = verdict == CORRECT || verdict == WRONG || option.isFocusOwner() ? 2f : 1f;
+        g.setColor(fill); g.fill(new java.awt.geom.RoundRectangle2D.Float(1, 1, w - 2, h - 2, 14, 14));
+        g.setColor(option.isFocusOwner() ? Ui.accent(dark) : stroke); g.setStroke(new BasicStroke(weight));
+        g.draw(new java.awt.geom.RoundRectangle2D.Float(1, 1, w - 2, h - 2, 14, 14)); g.dispose();
+    }
+    private void styleOption(AbstractButton option) {
+        option.setOpaque(false); option.setFocusPainted(false); option.setRolloverEnabled(true); option.setIconTextGap(12);
+        option.setBorder(BorderFactory.createEmptyBorder(12, 14, 12, 14));
+    }
+    private final class OptionRadio extends JRadioButton {
+        private final int verdict;
+        OptionRadio(int verdict) { this.verdict = verdict; styleOption(this); }
+        OptionRadio(String text) { super(text); verdict = LIVE; styleOption(this); }
+        @Override protected void paintComponent(Graphics g) { paintOption(this, verdict, g); super.paintComponent(g); }
+    }
+    private final class OptionCheck extends JCheckBox {
+        private final int verdict;
+        OptionCheck(int verdict) { this.verdict = verdict; styleOption(this); }
+        @Override protected void paintComponent(Graphics g) { paintOption(this, verdict, g); super.paintComponent(g); }
     }
     private final class Page extends FlowColumn implements Scrollable {
-        Page() { super(18); setOpaque(true); setBackground(Ui.background(dark)); setBorder(BorderFactory.createEmptyBorder(28, 32, 32, 32)); }
+        Page() { super(18); setOpaque(true); setBackground(Ui.background(dark)); }
+        @Override public Insets getInsets() { return Ui.columnInsets(this); }
         public Dimension getPreferredScrollableViewportSize() { return new Dimension(800, 650); }
         public int getScrollableUnitIncrement(Rectangle r, int orientation, int direction) { return 24; }
         public int getScrollableBlockIncrement(Rectangle r, int orientation, int direction) { return Math.max(24, r.height - 24); }

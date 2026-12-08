@@ -3,7 +3,6 @@ package com.mg.biosecurityguide.android;
 import android.app.Activity;
 import android.content.res.ColorStateList;
 import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.*;
@@ -29,6 +28,7 @@ final class QuizScreen {
     private String sessionTrackId = "general-biosecurity-awareness";
     private int requestedCount = 10, sessionCount = 10, position;
     private boolean revealFeedback;
+    private Skin skin;
     private int foreground, muted, surface, primary, border;
 
     QuizScreen(Activity activity, Library library, UserStore user, QuizBank bank,
@@ -38,9 +38,9 @@ final class QuizScreen {
         if (saved != null) restore(saved);
     }
 
-    View view(int foreground, int muted, int surface, int primary, int border) {
-        this.foreground = foreground; this.muted = muted; this.surface = surface;
-        this.primary = primary; this.border = border;
+    View view(Skin skin) {
+        this.skin = skin; foreground = skin.fg; muted = skin.muted; surface = skin.surface;
+        primary = skin.primary; border = skin.border;
         LinearLayout page = column();
         if (bank == null) {
             heading(page, "Knowledge check", 27);
@@ -57,7 +57,7 @@ final class QuizScreen {
     }
 
     private void setup(LinearLayout page) {
-        text(page, "OFFLINE PRACTICE", 11, true, primary);
+        overline(page, "OFFLINE PRACTICE");
         heading(page, "Knowledge check", 27);
         text(page, "Practise what you have read, one question at a time.", 15, false, muted);
         if (!restoreMessage.isEmpty()) text(page, restoreMessage, 14, false, muted);
@@ -87,7 +87,7 @@ final class QuizScreen {
             page.addView(button("Resume quiz", () -> { stage = Stage.QUESTION; refresh.run(); }));
         }
         if (session != null && complete()) page.addView(button("View previous results", () -> { stage = Stage.RESULTS; refresh.run(); }));
-        page.addView(button(session == null ? "Start quiz" : "Start new quiz", this::start));
+        page.addView(skin.pill(session == null ? "Start quiz" : "Start new quiz", true, this::start));
         text(page, bank.questions().size() + " questions across three quizzes. Questions and answer choices are shuffled within your selected quiz. "
             + "Questions do not repeat within a round; unseen questions are preferred for new rounds.", 13, false, muted);
         text(page, "After you have seen every question in a quiz, older questions can return for revision. "
@@ -114,10 +114,10 @@ final class QuizScreen {
     private void question(LinearLayout page) {
         QuizSession.QuestionView current = session.questions().get(position);
         QuizQuestion question = current.question;
-        text(page, "QUESTION " + (position + 1) + " OF " + session.questions().size(), 11, true, primary);
+        overline(page, "QUESTION " + (position + 1) + " OF " + session.questions().size());
         ProgressBar progress = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(session.questions().size()); progress.setProgress(position + 1);
-        progress.setProgressTintList(ColorStateList.valueOf(primary));
+        progress.setProgressTintList(ColorStateList.valueOf(primary)); progress.setProgressBackgroundTintList(ColorStateList.valueOf(skin.control));
         progress.setContentDescription("Question " + (position + 1) + " of " + session.questions().size());
         page.addView(progress, new LinearLayout.LayoutParams(-1, dp(10)));
         Category section = library.category(question.category);
@@ -133,13 +133,13 @@ final class QuizScreen {
                 explanation.post(() -> explanation.requestRectangleOnScreen(
                     new android.graphics.Rect(0, 0, explanation.getWidth(), Math.min(explanation.getHeight(), dp(260))), false));
             }
-            page.addView(button(position + 1 == session.questions().size() ? "See results" : "Next question", () -> {
+            page.addView(skin.pill(position + 1 == session.questions().size() ? "See results" : "Next question", true, () -> {
                 if (position + 1 == session.questions().size()) stage = Stage.RESULTS;
                 else { position++; rememberCurrent(); }
                 refresh.run();
             }));
         } else {
-            Button submit = button("Check answer", () -> {
+            Button submit = skin.pill("Check answer", true, () -> {
                 if (selections.get(position).isEmpty()) return;
                 submitted[position] = true; revealFeedback = true; refresh.run();
             });
@@ -178,17 +178,22 @@ final class QuizScreen {
         for (QuizQuestion.Choice option : view.choices) {
             boolean correct = result.correctChoiceIds.contains(option.id), chosen = selections.get(index).contains(option.id);
             LinearLayout row = card(parent);
+            // The outline repeats the verdict that the label below states in words.
+            if (correct) row.setBackground(skin.shape(skin.tint, primary, Skin.CONTROL, 2));
+            else if (chosen) row.setBackground(skin.shape(skin.amberTint, skin.amber, Skin.CONTROL, 2));
+            else row.setBackground(skin.shape(surface, border, Skin.CONTROL));
             text(row, option.text, 15, chosen, foreground);
             String label = correct ? (chosen ? "Your selection · Correct answer" : "Correct answer · Not selected")
                 : (chosen ? "Your selection · Incorrect" : "Not selected");
-            text(row, label, 12, correct || chosen, correct ? primary : muted);
+            text(row, label, 12, correct || chosen, correct ? primary : chosen ? skin.amber : muted);
         }
     }
 
     private LinearLayout feedback(LinearLayout parent, QuizSession.QuestionView view, int index) {
         QuizSession.Answer answer = session.check(index, selections.get(index));
         LinearLayout feedback = card(parent);
-        heading(feedback, answer.correct ? "Correct" : "Review this answer", 18);
+        TextView verdict = text(feedback, answer.correct ? "Correct" : "Review this answer", 18, true, answer.correct ? primary : skin.amber);
+        if (android.os.Build.VERSION.SDK_INT >= 28) verdict.setAccessibilityHeading(true);
         text(feedback, answer.explanation, 15, false, foreground);
         text(feedback, view.question.reference, 12, false, muted);
         text(feedback, "Check current directions and approval conditions before applying this guidance.", 12, false, muted);
@@ -201,17 +206,19 @@ final class QuizScreen {
 
     private void results(LinearLayout page) {
         QuizResult result = QuizResult.of(correctCount(), session.questions().size());
-        text(page, "PRACTICE COMPLETE", 11, true, primary);
+        overline(page, "PRACTICE COMPLETE");
         heading(page, "Your results", 27);
         text(page, sessionTitle(), 15, true, muted);
         LinearLayout score = card(page);
-        heading(score, result.passed ? "SUCCESS" : "FAIL", 22);
+        score.setBackground(skin.shape(result.passed ? skin.tint : skin.amberTint, result.passed ? primary : skin.amber, Skin.CARD));
+        TextView outcome = text(score, result.passed ? "SUCCESS" : "FAIL", 22, true, result.passed ? primary : skin.amber);
+        outcome.setLetterSpacing(0.1f); if (android.os.Build.VERSION.SDK_INT >= 28) outcome.setAccessibilityHeading(true);
         heading(score, String.format(Locale.ROOT, "%.1f%%", result.percentage), 38);
         text(score, result.correct + " / " + result.total + " correct", 17, true, foreground);
         text(score, "Pass threshold: " + QuizResult.PASS_PERCENT + "% correct.", 14, true, muted);
         text(score, "Questions answered correctly. Multiple-choice questions require the complete correct selection.", 14, false, muted);
         text(page, "Use the explanations and linked guides to review anything you missed.", 15, false, foreground);
-        page.addView(button("Review answers", () -> { stage = Stage.REVIEW; refresh.run(); }));
+        page.addView(skin.pill("Review answers", true, () -> { stage = Stage.REVIEW; refresh.run(); }));
         page.addView(button("Try new questions", this::retry));
         page.addView(button("Change quiz settings", () -> { stage = Stage.SETUP; refresh.run(); }));
         text(page, "This is a learning exercise, not an accreditation assessment or certificate.", 12, false, muted);
@@ -222,7 +229,7 @@ final class QuizScreen {
         text(page, correctCount() + " of " + session.questions().size() + " correct", 15, true, primary);
         for (int index = 0; index < session.questions().size(); index++) {
             QuizSession.QuestionView view = session.questions().get(index);
-            text(page, "QUESTION " + (index + 1), 11, true, primary); heading(page, view.question.prompt, 20);
+            overline(page, "QUESTION " + (index + 1)); heading(page, view.question.prompt, 20);
             showChoices(page, view, index); feedback(page, view, index);
         }
         page.addView(button("Back to results", () -> { stage = Stage.RESULTS; refresh.run(); }));
@@ -298,7 +305,7 @@ final class QuizScreen {
 
     private LinearLayout column() { LinearLayout layout = new LinearLayout(activity); layout.setOrientation(LinearLayout.VERTICAL); return layout; }
     private LinearLayout card(LinearLayout parent) {
-        LinearLayout card = column(); card.setPadding(dp(16), dp(14), dp(16), dp(14)); card.setBackground(box());
+        LinearLayout card = column(); card.setPadding(dp(18), dp(14), dp(18), dp(14)); card.setBackground(skin.shape(surface, border, Skin.CARD));
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(8); params.bottomMargin = dp(10);
         parent.addView(card, params); return card;
     }
@@ -311,24 +318,23 @@ final class QuizScreen {
         TextView heading = text(parent, value, size, true, foreground);
         if (android.os.Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
     }
-    private Button button(String label, Runnable action) {
-        Button button = new Button(activity); button.setText(label); button.setAllCaps(false); button.setTextSize(14);
-        button.setTextColor(primary); button.setBackgroundTintList(ColorStateList.valueOf(surface)); button.setMinHeight(dp(48));
-        button.setOnClickListener(view -> action.run()); return button;
+    private void overline(LinearLayout parent, String value) {
+        TextView label = text(parent, value, 11, true, primary); label.setLetterSpacing(0.12f); label.setTextIsSelectable(false);
     }
+    private Button button(String label, Runnable action) { return skin.pill(label, false, action); }
     private void enableSubmit(Button button, boolean enabled) {
         button.setEnabled(enabled); button.setAlpha(enabled ? 1f : 0.45f);
     }
     private void styleChoice(CompoundButton choice, String label) {
         choice.setText(label); choice.setTextSize(15 * user.scale()); choice.setTextColor(foreground);
         choice.setButtonTintList(ColorStateList.valueOf(primary)); choice.setPadding(dp(10), dp(12), dp(12), dp(12));
-        choice.setMinHeight(dp(56)); choice.setBackground(box());
+        choice.setMinHeight(dp(56)); choice.setBackground(skin.selectable(Skin.CONTROL));
     }
     private void addChoice(LinearLayout parent, CompoundButton choice) {
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(4); params.bottomMargin = dp(5); parent.addView(choice, params);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(5); params.bottomMargin = dp(5); parent.addView(choice, params);
     }
     private Spinner spinner(List<String> labels, String accessibleName) {
-        Spinner spinner = new Spinner(activity); spinner.setMinimumHeight(dp(52)); spinner.setContentDescription(accessibleName); spinner.setPadding(dp(8), 0, dp(8), 0); spinner.setBackground(box());
+        Spinner spinner = new Spinner(activity); spinner.setMinimumHeight(dp(52)); spinner.setContentDescription(accessibleName); spinner.setPadding(dp(8), 0, dp(8), 0); spinner.setBackground(skin.shape(surface, skin.control, Skin.CONTROL));
         ArrayAdapter<String> adapter = new ArrayAdapter<String>(activity, android.R.layout.simple_spinner_item, labels) {
             @Override public View getView(int position, View old, android.view.ViewGroup parent) {
                 TextView view = (TextView) super.getView(position, old, parent); view.setTextColor(foreground); view.setTextSize(14 * user.scale());
@@ -346,6 +352,5 @@ final class QuizScreen {
             public void onNothingSelected(AdapterView<?> parent) { }
         };
     }
-    private GradientDrawable box() { GradientDrawable box = new GradientDrawable(); box.setColor(surface); box.setCornerRadius(dp(12)); box.setStroke(dp(1), border); return box; }
     private int dp(int size) { return Math.round(size * activity.getResources().getDisplayMetrics().density); }
 }

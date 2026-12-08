@@ -10,6 +10,8 @@ final class Html {
         return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&#39;");
     }
     static String link(String target, String label) { return "<a href='" + escape(target) + "'>" + escape(label) + "</a>"; }
+    /** Navigation link: bold and not underlined, for lists of destinations rather than running text. */
+    static String action(String target, String label) { return "<a class='plain' href='" + escape(target) + "'>" + escape(label) + "</a>"; }
     static String highlight(String text, List<String> terms, boolean dark) {
         String normal = SearchIndex.normalize(text); boolean[] highlighted = new boolean[text.length()];
         for (String term : terms) for (int i = SearchIndex.findWord(normal, term, 0); i >= 0; i = SearchIndex.findWord(normal, term, i + 1)) {
@@ -64,16 +66,19 @@ final class Html {
                     }
                     out.append(b.ordered ? "</ol>" : "</ul>"); break;
                 case TABLE:
-                    out.append("<table class='data' width='100%' cellpadding='9' cellspacing='0' border='1'>");
+                    out.append("<table class='data' width='100%' cellpadding='10' cellspacing='0'>");
                     for (int row = 0; row < b.rows.size(); row++) {
                         out.append("<tr>"); String cell = row == 0 ? "th" : "td";
-                        for (String text : b.rows.get(row)) out.append('<').append(cell).append('>').append(inline(text, terms, dark)).append("</").append(cell).append('>');
+                        for (String text : b.rows.get(row)) out.append('<').append(cell).append(" class='c' valign='top'>").append(inline(text, terms, dark)).append("</").append(cell).append('>');
                         out.append("</tr>");
                     }
                     out.append("</table>"); break;
                 case CALLOUT:
-                    out.append("<table width='100%' cellpadding='14' bgcolor='").append(dark ? "#242b28" : "#e6eee8")
-                        .append("'><tr><td><b>").append(escape(b.label)).append("</b>").append(blocks(b.children, terms, dark, Math.max(180,imageWidth-28))).append("</td></tr></table>"); break;
+                    // The class selects the accent of the callout; unknown labels fall back to the note style.
+                    String kind = b.label.toLowerCase(Locale.ROOT);
+                    if (!Arrays.asList("note", "important", "tip", "example").contains(kind)) kind = "note";
+                    out.append("<div class='").append(kind).append("'><span class='").append(kind).append("'><b>").append(escape(b.label)).append("</b></span>")
+                        .append(blocks(b.children, terms, dark, Math.max(180,imageWidth-40))).append("</div>"); break;
             }
         }
         return out.toString();
@@ -82,13 +87,13 @@ final class Html {
         try {
             GuideMedia media = GuideMedia.load(); MediaAsset asset = media.find(block.target);
             if (asset == null) return "<p>Illustration unavailable: " + escape(block.text) + "</p>";
-            int width = Math.min(asset.width, Math.max(180, available));
+            int width = Math.min(asset.width, Math.max(180, available - 38));
             int height = Math.max(1, Math.round((float) width * asset.height / asset.width));
-            return "<p><a href='media:" + escape(asset.id) + "'><img src='" + escape(media.url(asset.id).toExternalForm())
-                + "' width='" + width + "' height='" + height + "' alt='" + escape(block.text) + "'></a></p>"
+            return "<div class='box'><p><a href='media:" + escape(asset.id) + "'><img src='" + escape(media.url(asset.id).toExternalForm())
+                + "' width='" + width + "' height='" + height + "' border='0' alt='" + escape(block.text) + "'></a></p>"
                 + "<p><b>" + escape(asset.title) + "</b><br>" + escape(asset.caption) + "</p>"
-                + "<p class='muted'>" + escape(asset.credit) + "<br>" + escape(asset.licence) + "</p>"
-                + "<p>" + link("media:" + asset.id, "View full-size illustration") + "</p>";
+                + "<p class='small'>" + escape(asset.credit) + "<br>" + escape(asset.licence) + "</p>"
+                + "<p>" + "<a class='plain' href='media:" + escape(asset.id) + "'>View full-size illustration</a></p></div>";
         } catch (java.io.IOException e) { return "<p>Illustration unavailable: " + escape(block.text) + "</p>"; }
     }
 }

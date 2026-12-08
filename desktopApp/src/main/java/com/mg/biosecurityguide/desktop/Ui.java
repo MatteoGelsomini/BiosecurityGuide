@@ -3,32 +3,97 @@ package com.mg.biosecurityguide.desktop;
 import com.formdev.flatlaf.*;
 import javax.swing.*;
 import java.awt.*;
+import java.awt.font.TextAttribute;
+import java.awt.geom.RoundRectangle2D;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
+/** Design tokens and the small shared components of the desktop interface. */
 final class Ui {
     private Ui() { }
-    static final Color ACCENT = new Color(0x176b60);
+    /** Eucalyptus green shared with the application icon. */
+    static final Color ACCENT = new Color(0x0f5c4d);
+    /** Widest comfortable column for reading; wider windows centre it. */
+    static final int CONTENT_WIDTH = 800;
+    static final int CARD_ARC = 18;
+    private static String family;
+
     static boolean systemDark() {
         Object light = Toolkit.getDefaultToolkit().getDesktopProperty("win.lightTheme.on");
         return Boolean.FALSE.equals(light);
     }
     static void theme(boolean dark) {
+        Map<String, String> base = new LinkedHashMap<>();
+        base.put("@accentColor", hex(dark ? new Color(0x4fb39c) : ACCENT));
+        base.put("@background", hex(background(dark)));
+        base.put("@foreground", hex(foreground(dark)));
+        FlatLaf.setGlobalExtraDefaults(base);
         if (dark) FlatDarkLaf.setup(); else FlatLightLaf.setup();
-        UIManager.put("defaultFont", new Font(Font.SANS_SERIF, Font.PLAIN, 14));
-        UIManager.put("Component.arc", 12); UIManager.put("Button.arc", 12);
-        UIManager.put("TextComponent.arc", 12); UIManager.put("Component.focusWidth", 2);
-        UIManager.put("Component.focusColor", ACCENT);
-        UIManager.put("TextComponent.selectionBackground", dark ? new Color(0x285f56) : new Color(0xc9e7df));
-        UIManager.put("ScrollBar.width", 10);
+        UIManager.put("defaultFont", font(Font.PLAIN, 14));
+        UIManager.put("Component.arc", 14); UIManager.put("Button.arc", 14);
+        UIManager.put("TextComponent.arc", 14); UIManager.put("CheckBox.arc", 6);
+        UIManager.put("Component.focusWidth", 2); UIManager.put("Component.innerFocusWidth", 0);
+        UIManager.put("Component.focusColor", accent(dark));
+        UIManager.put("Component.borderColor", control(dark));
+        UIManager.put("TextComponent.selectionBackground", dark ? new Color(0x245248) : new Color(0xc5e3d8));
+        UIManager.put("TextComponent.selectionForeground", foreground(dark));
+        UIManager.put("ScrollBar.width", 12); UIManager.put("ScrollBar.thumbArc", 999);
+        UIManager.put("ScrollBar.thumbInsets", new Insets(2, 3, 2, 3)); UIManager.put("ScrollBar.showButtons", false);
+        UIManager.put("ScrollBar.track", background(dark));
+        UIManager.put("ProgressBar.arc", 999); UIManager.put("ProgressBar.background", line(dark));
+        UIManager.put("ProgressBar.foreground", accent(dark));
+        // Swing draws HTML labels of disabled buttons with this colour; checked quiz answers must stay readable.
+        UIManager.put("textInactiveText", muted(dark));
+        UIManager.put("ToolTip.background", dark ? new Color(0x26322e) : new Color(0x1b2a26));
+        UIManager.put("ToolTip.foreground", dark ? foreground(true) : Color.WHITE);
+        UIManager.put("ToolTip.border", BorderFactory.createEmptyBorder(6, 10, 6, 10));
     }
-    static Color background(boolean dark) { return new Color(dark ? 0x121d21 : 0xf3f6f6); }
-    static Color surface(boolean dark) { return new Color(dark ? 0x1b292e : 0xffffff); }
-    static Color foreground(boolean dark) { return new Color(dark ? 0xe6eeed : 0x203437); }
-    static Color muted(boolean dark) { return new Color(dark ? 0xa5b9b8 : 0x586d70); }
-    static Color line(boolean dark) { return new Color(dark ? 0x34474b : 0xdbe5e3); }
-    static Color accent(boolean dark) { return dark ? new Color(0x8cddc7) : ACCENT; }
+
+    // Warm paper and eucalyptus; every pair below keeps body text at WCAG AA contrast or better.
+    static Color background(boolean dark) { return new Color(dark ? 0x0f1412 : 0xf6f4ee); }
+    static Color sidebar(boolean dark) { return new Color(dark ? 0x0b0f0e : 0xefece3); }
+    static Color surface(boolean dark) { return new Color(dark ? 0x171e1b : 0xffffff); }
+    static Color foreground(boolean dark) { return new Color(dark ? 0xe7edea : 0x1b2a26); }
+    static Color muted(boolean dark) { return new Color(dark ? 0x9fb0aa : 0x56655f); }
+    static Color line(boolean dark) { return new Color(dark ? 0x27322e : 0xe1ddd1); }
+    static Color control(boolean dark) { return new Color(dark ? 0x3d4c46 : 0xc4bfb0); }
+    static Color accent(boolean dark) { return dark ? new Color(0x7fd6be) : ACCENT; }
+    static Color onAccent(boolean dark) { return new Color(dark ? 0x06231c : 0xffffff); }
+    static Color tint(boolean dark) { return new Color(dark ? 0x1b322c : 0xdcebe4); }
+    static Color hover(boolean dark) { return new Color(dark ? 0x1a2320 : 0xe6e2d6); }
+    static Color amber(boolean dark) { return new Color(dark ? 0xf3b766 : 0x8f4505); }
+    static Color amberTint(boolean dark) { return new Color(dark ? 0x33270f : 0xfbeed8); }
     static String hex(Color c) { return String.format("#%06x", c.getRGB() & 0xffffff); }
+
+    /** The platform's interface family where it is known to be good, otherwise the logical sans-serif. */
+    static String family() {
+        if (family == null) {
+            family = Font.SANS_SERIF;
+            if (System.getProperty("os.name", "").toLowerCase().contains("windows")
+                && "Segoe UI".equals(new Font("Segoe UI", Font.PLAIN, 12).getFamily())) family = "Segoe UI";
+        }
+        return family;
+    }
+    static Font font(int style, float size) { return new Font(family(), style, Math.round(size)); }
+    static Font overlineFont(float size) {
+        return font(Font.BOLD, size).deriveFont(Collections.singletonMap(TextAttribute.TRACKING, 0.09f));
+    }
+
     static JLabel label(String text, int size, boolean bold, Color color) {
-        JLabel l = new JLabel(text); l.setFont(new Font(Font.SANS_SERIF, bold ? Font.BOLD : Font.PLAIN, size)); l.setForeground(color); return l;
+        JLabel l = new JLabel(text); l.setFont(font(bold ? Font.BOLD : Font.PLAIN, size)); l.setForeground(color); return l;
+    }
+    /** Small spaced capitals used above headings and for metadata. */
+    static JLabel overline(String text, Color color) {
+        JLabel l = new JLabel(text); l.setFont(overlineFont(11)); l.setForeground(color); return l;
+    }
+    /** Selectable text that wraps at the available width inside a {@link FlowColumn}. */
+    static JTextArea text(String value, float size, boolean bold, Color color) {
+        JTextArea text = new JTextArea(value);
+        text.setEditable(false); text.setLineWrap(true); text.setWrapStyleWord(true); text.setOpaque(false);
+        text.setBorder(BorderFactory.createEmptyBorder()); text.setFont(font(bold ? Font.BOLD : Font.PLAIN, size));
+        text.setForeground(color); text.setCaretColor(color); text.setFocusable(false);
+        text.getAccessibleContext().setAccessibleName(value); return text;
     }
     static JPanel column() {
         JPanel p = new JPanel(); p.setOpaque(false); p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS)); return p;
@@ -41,6 +106,8 @@ final class Ui {
         JButton b = new JButton(label, new GuideIcon(icon,18,accent(dark)));
         b.setHorizontalAlignment(SwingConstants.LEFT); b.setIconTextGap(10);
         b.putClientProperty("JButton.buttonType", "borderless"); b.setForeground(accent(dark));
+        b.setFont(font(Font.BOLD, 13)); b.setMargin(new Insets(8, 10, 8, 12));
+        b.putClientProperty(FlowColumn.NATURAL_WIDTH, true);
         b.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); b.addActionListener(e -> action.run()); return b;
     }
     static JScrollPane scroll(Component view, boolean dark) {
@@ -48,11 +115,147 @@ final class Ui {
         s.getViewport().setBackground(background(dark)); s.getVerticalScrollBar().setUnitIncrement(24);
         s.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER); return s;
     }
+    /** Page margins: a centred reading column on wide windows, tight gutters on narrow ones. */
+    static Insets pageInsets(int width) {
+        int side = width < 640 ? 22 : Math.max(36, (width - CONTENT_WIDTH) / 2);
+        return new Insets(30, side, 44, side);
+    }
+    /** Margins that keep a scrolled page on the same column as the fixed chrome, with or without a scrollbar. */
+    static Insets columnInsets(Component page) {
+        int own = page.getWidth() > 0 ? page.getWidth() : 880, full = own;
+        Container parent = page.getParent();
+        if (parent instanceof JViewport && parent.getParent() != null) full = Math.max(own, parent.getParent().getWidth());
+        Insets insets = pageInsets(full);
+        insets.right = Math.max(12, insets.right - (full - own)); return insets;
+    }
+    /** Adds breathing room before an icon placed inside a text field. */
+    static Icon inset(Icon icon, int left) {
+        return new Icon() {
+            public int getIconWidth() { return icon.getIconWidth() + left; }
+            public int getIconHeight() { return icon.getIconHeight(); }
+            public void paintIcon(Component c, Graphics g, int x, int y) { icon.paintIcon(c, g, x + left, y); }
+        };
+    }
+    /** Marks how a label is recoloured when the appearance changes: "fg", "muted" or "accent". */
+    static <T extends JComponent> T role(T component, String role) { component.putClientProperty("ui.role", role); return component; }
+    static void recolor(Container parent, boolean dark) {
+        for (Component child : parent.getComponents()) {
+            if (child instanceof JComponent) {
+                Object role = ((JComponent) child).getClientProperty("ui.role");
+                if ("fg".equals(role)) child.setForeground(foreground(dark));
+                else if ("muted".equals(role)) child.setForeground(muted(dark));
+                else if ("accent".equals(role)) child.setForeground(accent(dark));
+            }
+            if (child instanceof JLabel && ((JLabel) child).getIcon() instanceof GuideIcon)
+                ((JLabel) child).setIcon(((GuideIcon) ((JLabel) child).getIcon()).recolor(accent(dark)));
+            if (child instanceof Container) recolor((Container) child, dark);
+        }
+    }
+    static Graphics2D smooth(Graphics graphics) {
+        Graphics2D g = (Graphics2D) graphics.create();
+        g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        return g;
+    }
+    /** Rounded surface with a hairline; {@code lift} adds the soft shadow used for hover. */
+    static void paintCard(Graphics2D g, int width, int height, int arc, Color fill, Color stroke, float strokeWidth, boolean lift) {
+        float inset = strokeWidth / 2f + 0.5f, w = width - 2 * inset, h = height - 2 * inset - 3;
+        if (lift) for (int i = 3; i >= 1; i--) {
+            g.setColor(new Color(0, 0, 0, 9));
+            g.fill(new RoundRectangle2D.Float(inset, inset + i, w, h, arc, arc));
+        }
+        g.setColor(fill); g.fill(new RoundRectangle2D.Float(inset, inset, w, h, arc, arc));
+        g.setColor(stroke); g.setStroke(new BasicStroke(strokeWidth));
+        g.draw(new RoundRectangle2D.Float(inset, inset, w, h, arc, arc));
+    }
+
+    /** The brand mark: the application icon's green tile and shield, drawn as vectors. */
+    static final class Mark implements Icon {
+        private final int size;
+        Mark(int size) { this.size = size; }
+        public int getIconWidth() { return size; }
+        public int getIconHeight() { return size; }
+        public void paintIcon(Component c, Graphics graphics, int x, int y) {
+            Graphics2D g = smooth(graphics);
+            g.setPaint(new GradientPaint(x, y, new Color(0x14705e), x, y + size, new Color(0x0c4a3e)));
+            g.fill(new RoundRectangle2D.Float(x, y, size, size, size * 0.32f, size * 0.32f));
+            int inner = Math.round(size * 0.62f), offset = (size - inner) / 2;
+            new GuideIcon("shield", inner, new Color(0xf6f4ee)).paintIcon(c, g, x + offset, y + offset);
+            g.setColor(new Color(0xf3b766)); int dot = Math.max(4, size / 6);
+            g.fillOval(x + size - dot - size / 9, y + size / 9, dot, dot); g.dispose();
+        }
+    }
+
+    /** Rounded content card whose children wrap at the card's width. */
+    static class Surface extends FlowColumn {
+        private Color fill, stroke;
+        Surface(int gap, Color fill, Color stroke) {
+            super(gap); this.fill = fill; this.stroke = stroke;
+            setBorder(BorderFactory.createEmptyBorder(22, 24, 24, 24));
+        }
+        void colors(Color fill, Color stroke) { this.fill = fill; this.stroke = stroke; repaint(); }
+        @Override protected void paintComponent(Graphics graphics) {
+            Graphics2D g = smooth(graphics);
+            g.setColor(fill); g.fill(new RoundRectangle2D.Float(0.5f, 0.5f, getWidth() - 1, getHeight() - 1, CARD_ARC, CARD_ARC));
+            g.setColor(stroke); g.draw(new RoundRectangle2D.Float(0.5f, 0.5f, getWidth() - 1, getHeight() - 1, CARD_ARC, CARD_ARC));
+            g.dispose(); super.paintComponent(graphics);
+        }
+    }
+
+    /** Pill-shaped action. PRIMARY is the one filled action of a screen; TONAL and ON_BRAND support it. */
+    static final class Pill extends JButton {
+        enum Kind { PRIMARY, TONAL, ON_BRAND }
+        private final Kind kind;
+        private final boolean dark;
+        Pill(String label, String icon, Kind kind, boolean dark, Runnable action) {
+            super(label); this.kind = kind; this.dark = dark;
+            setContentAreaFilled(false); setBorderPainted(false); setFocusPainted(false); setOpaque(false); setRolloverEnabled(true);
+            setBorder(BorderFactory.createEmptyBorder(12, 22, 12, 22)); setFont(font(Font.BOLD, 14)); setForeground(ink());
+            if (icon != null) { setIcon(new GuideIcon(icon, 18, ink())); setIconTextGap(10); }
+            if ("arrow".equals(icon)) setHorizontalTextPosition(SwingConstants.LEFT);
+            putClientProperty(FlowColumn.NATURAL_WIDTH, true);
+            setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)); addActionListener(e -> action.run());
+        }
+        private Color ink() {
+            return kind == Kind.PRIMARY ? onAccent(dark) : kind == Kind.ON_BRAND ? Color.WHITE : accent(dark);
+        }
+        private Color fill() {
+            boolean over = getModel().isRollover() || getModel().isPressed();
+            if (kind == Kind.ON_BRAND) return new Color(255, 255, 255, over ? 60 : 34);
+            if (kind == Kind.TONAL) return over ? (dark ? new Color(0x244239) : new Color(0xcde2d8)) : tint(dark);
+            return over ? (dark ? new Color(0x9be4cf) : new Color(0x0b473c)) : accent(dark);
+        }
+        @Override public void setEnabled(boolean enabled) {
+            super.setEnabled(enabled);
+            Color ink = enabled ? ink() : muted(dark); setForeground(ink);
+            if (getIcon() instanceof GuideIcon) { Icon next = ((GuideIcon) getIcon()).recolor(ink); setIcon(next); setDisabledIcon(next); }
+        }
+        @Override public Dimension getPreferredSize() {
+            Dimension size = super.getPreferredSize(); return new Dimension(size.width, Math.max(46, size.height));
+        }
+        @Override protected void paintComponent(Graphics graphics) {
+            Graphics2D g = smooth(graphics); int w = getWidth(), h = getHeight();
+            g.setColor(isEnabled() ? fill() : line(dark));
+            g.fill(new RoundRectangle2D.Float(2, 2, w - 4, h - 4, h - 4, h - 4));
+            if (isFocusOwner()) {
+                g.setColor(kind == Kind.ON_BRAND ? Color.WHITE : foreground(dark)); g.setStroke(new BasicStroke(2f));
+                g.draw(new RoundRectangle2D.Float(1, 1, w - 2, h - 2, h - 2, h - 2));
+            }
+            g.dispose(); super.paintComponent(graphics);
+        }
+    }
+
     /** Vertical content follows viewport width; the native layout handles all text wrapping. */
-    static final class Page extends JPanel implements Scrollable {
-        Page(boolean dark) {
-            setLayout(new BoxLayout(this, BoxLayout.Y_AXIS)); setBackground(background(dark));
-            setBorder(BorderFactory.createEmptyBorder(28,32,32,32));
+    static final class Page extends FlowColumn implements Scrollable {
+        private final boolean gutters;
+        Page(boolean dark) { this(dark, true); }
+        Page(boolean dark, boolean gutters) {
+            super(0); this.gutters = gutters; setOpaque(true); setBackground(background(dark));
+        }
+        @Override public Insets getInsets() {
+            Insets page = columnInsets(this);
+            return gutters ? page : new Insets(4, page.left, 28, page.right);
         }
         public Dimension getPreferredScrollableViewportSize() { return new Dimension(800,600); }
         public int getScrollableUnitIncrement(Rectangle r, int orientation, int direction) { return 24; }

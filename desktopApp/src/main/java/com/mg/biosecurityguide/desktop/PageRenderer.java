@@ -28,12 +28,12 @@ final class PageRenderer {
             for (String id : user.bookmarks) { Topic t = library.topic(id); if (t != null) topicCard(body, t); }
         } else if (route.equals("glossary")) {
             title(body, "Glossary", library.bundle.glossary.size() + " terms and abbreviations. Use search to find a term quickly.");
-            for (GlossaryEntry entry : library.bundle.glossary) glossary(body, entry);
+            for (GlossaryEntry entry : library.bundle.glossary) glossaryCard(body, entry);
         } else if (route.equals("sources")) {
             title(body, "Source documents", "Editions cited by this guide. External links open in your browser.");
             for (Map.Entry<Source, List<Topic>> entry : library.sources().entrySet()) {
                 source(body, entry.getKey());
-                body.append("<p class='muted'>Referenced by: ");
+                body.append("<p class='small' style='margin-top:0;margin-bottom:22px'>Referenced by: ");
                 for (Topic t : entry.getValue()) body.append(Html.link("topic:" + t.id, t.title)).append(" &nbsp; ");
                 body.append("</p>");
             }
@@ -51,30 +51,45 @@ final class PageRenderer {
         StringBuilder out = new StringBuilder();
         if (entries.isEmpty()) out.append("<h2>No matching terms</h2><p>Try fewer words or choose another category or topic group.</p>");
         for (GlossaryEntry entry : entries) {
-            out.append("<table width='100%' cellpadding='20' cellspacing='0' bgcolor='").append(Ui.hex(Ui.surface(dark))).append("'><tr><td>");
-            glossary(out, entry);
-            out.append("</td></tr></table><p style='margin:8px'></p>");
+            glossaryCard(out, entry);
         }
         return document(out.toString());
     }
     private String document(String body) {
-        int size = Math.round(14 * user.scale());
-        return "<html><head><style>body {font-family:SansSerif;font-size:" + size + "pt;color:" + Ui.hex(Ui.foreground(dark))
-            + ";background:" + Ui.hex(Ui.background(dark)) + ";margin:28px;}"
-            + "h1 {font-size:25pt;margin-top:8px;margin-bottom:14px;} h2 {font-size:19pt;margin-top:26px;} h3 {font-size:15pt;margin-top:5px;margin-bottom:12px;}"
-            + "p {margin-top:10px;margin-bottom:16px;} a {color:" + Ui.hex(Ui.accent(dark)) + ";}"
-            + ".muted {color:" + Ui.hex(Ui.muted(dark)) + ";} .data {border-color:" + Ui.hex(Ui.line(dark))
-            + ";} li {margin-bottom:7px;} th {text-align:left;} code {font-family:Monospaced;}"
+        float scale = user.scale();
+        String fg = Ui.hex(Ui.foreground(dark)), muted = Ui.hex(Ui.muted(dark)), accent = Ui.hex(Ui.accent(dark)), line = Ui.hex(Ui.line(dark));
+        // Swing's HTML 3.2 renderer: only the CSS it is known to honour. The pane itself supplies the page margins.
+        return "<html><head><style>body {font-family:'" + Ui.family() + "';font-size:" + px(15, scale) + ";color:" + fg
+            + ";background:" + Ui.hex(Ui.background(dark)) + ";margin:0;}"
+            + "h1 {font-size:" + px(30, scale) + ";margin-top:6px;margin-bottom:8px;} h2 {font-size:" + px(21, scale) + ";margin-top:34px;margin-bottom:8px;}"
+            + "h3 {font-size:" + px(16, scale) + ";margin-top:20px;margin-bottom:6px;} h4 {font-size:" + px(15, scale) + ";margin-top:16px;margin-bottom:4px;}"
+            + "p {margin-top:8px;margin-bottom:12px;} a {color:" + accent + ";} a.plain {text-decoration:none;font-weight:bold;} a.toc {text-decoration:none;}"
+            + ".muted {color:" + muted + ";} .small {color:" + muted + ";font-size:" + px(13, scale) + ";}"
+            + "p.over {font-size:11pt;font-weight:bold;color:" + accent + ";margin-top:0;margin-bottom:2px;}"
+            + "p.lead {font-size:" + px(17, scale) + ";color:" + muted + ";margin-top:0;margin-bottom:14px;}"
+            + "p.tight {margin-top:0;margin-bottom:4px;} p.gap {margin-top:0;margin-bottom:0;font-size:6pt;}"
+            + "div.box {border:1px solid " + line + ";background-color:" + Ui.hex(Ui.surface(dark)) + ";padding:14px 18px;margin-top:0;margin-bottom:0;}"
+            + callout("note", Ui.accent(dark), Ui.tint(dark)) + callout("tip", Ui.accent(dark), Ui.tint(dark))
+            + callout("important", Ui.amber(dark), Ui.amberTint(dark)) + callout("example", Ui.control(dark), Ui.surface(dark))
+            + "th.c {border-bottom:2px solid " + Ui.hex(Ui.control(dark)) + ";text-align:left;color:" + muted + ";font-size:" + px(13, scale) + ";}"
+            + "td.c {border-bottom:1px solid " + line + ";}"
+            + "ul {margin-left:24px;} ol {margin-left:28px;} li {margin-bottom:6px;}"
+            + "code {font-family:Monospaced;background-color:" + Ui.hex(Ui.hover(dark)) + ";}"
             + "</style></head><body>" + body + "</body></html>";
     }
-    private void title(StringBuilder out, String title, String subtitle) {
-        out.append("<p class='muted'>BIOSECURITY GUIDE &nbsp; / &nbsp; OFFLINE REFERENCE</p><h1>").append(Html.escape(title)).append("</h1><p class='muted'>").append(Html.escape(subtitle)).append("</p>");
+    private static String px(int size, float scale) { return Math.round(size * scale) + "pt"; }
+    private static String callout(String kind, java.awt.Color ink, java.awt.Color fill) {
+        return "div." + kind + " {border-left:4px solid " + Ui.hex(ink) + ";background-color:" + Ui.hex(fill) + ";padding:12px 16px;margin-top:12px;margin-bottom:12px;}"
+            + "span." + kind + " {color:" + Ui.hex(ink) + ";}";
+    }
+    private void title(StringBuilder out, String title, String subtitle) { title(out, "BIOSECURITY GUIDE &nbsp;·&nbsp; OFFLINE REFERENCE", title, subtitle); }
+    private void title(StringBuilder out, String overline, String title, String subtitle) {
+        out.append("<p class='over'>").append(overline).append("</p><h1>").append(Html.escape(title)).append("</h1><p class='lead'>").append(Html.escape(subtitle)).append("</p>");
     }
     private void card(StringBuilder out, String target, String title, String text, String detail) {
-        out.append("<table width='100%' cellpadding='16' cellspacing='0' bgcolor='").append(dark ? "#171c1a" : "#ffffff")
-            .append("'><tr><td><b>").append(Html.link(target, title)).append("</b><p>").append(Html.highlight(text, terms, dark)).append("</p>");
-        if (!detail.isEmpty()) out.append("<span class='muted'>").append(Html.escape(detail)).append("</span>");
-        out.append("</td></tr></table><p style='margin:4px'></p>");
+        out.append("<div class='box'><p class='tight'>").append(Html.action(target, title)).append("</p><p class='tight'>").append(Html.highlight(text, terms, dark)).append("</p>");
+        if (!detail.isEmpty()) out.append("<p class='small' style='margin-top:6px;margin-bottom:0'>").append(Html.escape(detail)).append("</p>");
+        out.append("</div><p class='gap'>&nbsp;</p>");
     }
     private void topicCard(StringBuilder out, Topic t) {
         Category c = library.category(t.category); card(out, "topic:" + t.id, t.title, t.summary, c == null ? t.group : c.title + " · " + t.group);
@@ -86,7 +101,7 @@ final class PageRenderer {
         if (!user.recents.isEmpty()) {
             out.append("<h2>Recently viewed</h2>");
             for (String id : user.recents) { Topic t = library.topic(id); if (t != null) topicCard(out, t); }
-            out.append(Html.link("action:clear-recents", "Clear recent history"));
+            out.append(Html.action("action:clear-recents", "Clear recent history"));
         }
         out.append("<p class='muted'>Independent reference. Check the applicable directions and source edition before acting.</p>");
     }
@@ -100,15 +115,19 @@ final class PageRenderer {
     }
     private void topic(StringBuilder out, String id) {
         Topic t = library.topic(id); if (t == null) { title(out, "Topic not found", "This topic is not in this edition."); return; }
-        title(out, t.title, t.summary);
         Category c = library.category(t.category);
-        if (c != null) out.append(Html.link("category:" + c.id, c.title)).append(" &nbsp; · &nbsp; ");
-        out.append(Html.link("action:bookmark:" + id, user.isBookmarked(id) ? "Remove bookmark" : "Save topic"));
+        title(out, (c == null ? "" : Html.escape(c.title.toUpperCase(Locale.ROOT)) + " &nbsp;·&nbsp; ") + Html.escape(t.group.toUpperCase(Locale.ROOT)), t.title, t.summary);
+        out.append("<p>");
+        if (c != null) out.append(Html.action("category:" + c.id, c.title)).append(" &nbsp;&nbsp;·&nbsp;&nbsp; ");
+        out.append(Html.action("action:bookmark:" + id, user.isBookmarked(id) ? "Remove bookmark" : "Save topic")).append("</p>");
         List<Markdown.Block> blocks = Markdown.parse(t.body);
-        out.append("<h3>On this page</h3><ul>");
-        for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING)
-            out.append("<li>").append(Html.link("#b" + i, Markdown.stripInline(blocks.get(i).text))).append("</li>");
-        out.append("</ul>").append(Html.blocks(blocks, terms, dark, imageWidth));
+        out.append("<div class='box'><p class='over'>ON THIS PAGE</p><p style='margin-top:8px;margin-bottom:0'>"); boolean first = true;
+        for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING) {
+            if (!first) out.append("<br>"); first = false;
+            if (blocks.get(i).level > 2) out.append("&nbsp;&nbsp;&nbsp;&nbsp;");
+            out.append("<a class='toc' href='#b").append(i).append("'>").append(Html.escape(Markdown.stripInline(blocks.get(i).text))).append("</a>");
+        }
+        out.append("</p></div>").append(Html.blocks(blocks, terms, dark, imageWidth));
         if (!t.related.isEmpty()) {
             out.append("<h2>Related topics</h2>");
             for (String related : t.related) { Topic r = library.topic(related); if (r != null) topicCard(out, r); }
@@ -116,16 +135,22 @@ final class PageRenderer {
         out.append("<h2>Sources and attribution</h2>"); for (Source s : t.sources) source(out, s);
     }
     private void source(StringBuilder out, Source s) {
-        out.append("<h3>").append(Html.escape(s.title)).append("</h3><p>").append(Html.escape(s.publisher)).append("<br>")
-            .append(Html.escape(s.edition())).append("<br>").append(Html.escape(s.licence)).append("<br><span class='muted'>")
-            .append(Html.escape(s.file)).append("</span></p>");
-        if (!s.url.isEmpty()) out.append(Html.link(s.url, "Open official source ↗"));
+        out.append("<div class='box'><p class='tight'><b>").append(Html.escape(s.title)).append("</b></p><p class='tight'>").append(Html.escape(s.publisher)).append("<br>")
+            .append(Html.escape(s.edition())).append("<br>").append(Html.escape(s.licence)).append("</p><p class='small' style='margin-top:4px;margin-bottom:0'>")
+            .append(Html.escape(s.file)).append("</p>");
+        if (!s.url.isEmpty()) out.append("<p style='margin-top:8px;margin-bottom:0'>").append(Html.action(s.url, "Open official source ↗")).append("</p>");
+        out.append("</div><p class='gap'>&nbsp;</p>");
+    }
+    private void glossaryCard(StringBuilder out, GlossaryEntry e) {
+        out.append("<div class='box'>"); glossary(out, e); out.append("</div><p class='gap'>&nbsp;</p>");
     }
     private void glossary(StringBuilder out, GlossaryEntry e) {
-        out.append("<h3>").append(Html.escape(e.term)).append(e.abbr.isEmpty() ? "" : " (" + Html.escape(e.abbr) + ")")
-            .append("</h3><p>").append(Html.inline(e.definition, terms, dark)).append("</p><p class='muted'>").append(Html.escape(e.source)).append("</p>");
-        if (!e.topics.isEmpty()) out.append("<p><b>Related guides</b></p>");
-        for (String id : e.topics) { Topic t = library.topic(id); if (t != null) out.append(Html.link("topic:" + id, t.title)).append(" &nbsp; "); }
+        out.append("<h3 style='margin-top:0'>").append(Html.escape(e.term)).append(e.abbr.isEmpty() ? "" : " <span class='note'>(" + Html.escape(e.abbr) + ")</span>")
+            .append("</h3><p class='tight'>").append(Html.inline(e.definition, terms, dark)).append("</p><p class='small' style='margin-top:6px;margin-bottom:0'>").append(Html.escape(e.source)).append("</p>");
+        if (!e.topics.isEmpty()) out.append("<p class='over' style='margin-top:12px'>RELATED GUIDES</p><p style='margin-top:4px;margin-bottom:0'>");
+        boolean first = true;
+        for (String id : e.topics) { Topic t = library.topic(id); if (t != null) { if (!first) out.append("<br>"); first = false; out.append(Html.action("topic:" + id, t.title)); } }
+        if (!e.topics.isEmpty()) out.append("</p>");
     }
     private void search(StringBuilder out, SearchIndex.Results results) {
         title(out, "Search the guide", results == null ? "Searching…" : "Results for “" + results.query + "”");
@@ -133,7 +158,7 @@ final class PageRenderer {
         if (results.terms.isEmpty()) { out.append("<p>Enter a topic, class number or term, such as s77g, fumigation or class 2.4.1.</p>"); return; }
         if (results.isEmpty()) { out.append("<p>No matches. Try fewer words or another abbreviation.</p>"); return; }
         for (SearchIndex.Hit hit : results.topics) card(out, "topic:" + hit.topic.id + "#b" + hit.blockIndex, hit.topic.title, hit.snippet, hit.sectionTitle == null ? hit.topic.group : "Section: " + hit.sectionTitle);
-        if (!results.glossary.isEmpty()) { out.append("<h2>Glossary matches</h2>"); for (GlossaryEntry e : results.glossary) glossary(out, e); }
+        if (!results.glossary.isEmpty()) { out.append("<h2>Glossary matches</h2>"); for (GlossaryEntry e : results.glossary) glossaryCard(out, e); }
     }
     private void about(StringBuilder out) {
         title(out, "About this guide", "An independent, offline reference by MatteoGelsomini.");
