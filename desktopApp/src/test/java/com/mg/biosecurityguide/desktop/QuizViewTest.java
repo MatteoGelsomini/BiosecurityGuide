@@ -29,7 +29,7 @@ public class QuizViewTest {
             GuidePanel panel = new GuidePanel(library, user); ref.set(panel); panel.navigate("quiz");
             assertEquals("Exactly three separate quiz choices", 3, options(panel).size());
             button(panel, "General Biosecurity Awareness").doClick();
-            button(panel, "Start practice").doClick();
+            button(panel, "Start quiz").doClick();
             assertEquals("Only the displayed question is remembered", priorHistory + 1, user.quizHistory().size());
             assertFalse(button(panel, "Check answer").isEnabled());
         });
@@ -54,7 +54,7 @@ public class QuizViewTest {
                         assertTrue(button(panel, correctLabel).isSelected());
                         assertEquals(order, options(panel).stream().map(b -> b.getAccessibleContext().getAccessibleName()).toList());
                         assertEquals(priorHistory + 1, user.quizHistory().size());
-                        button(panel, "Practice settings").doClick(); button(panel, "Resume current round").doClick();
+                        button(panel, "Quiz settings").doClick(); button(panel, "Resume quiz").doClick();
                         assertTrue(button(panel, correctLabel).isSelected());
                     }
                     button(panel, "Check answer").doClick();
@@ -71,11 +71,11 @@ public class QuizViewTest {
                 String score = (seen.size() - multiCount[0]) + " / " + seen.size() + " correct";
                 assertTrue(text(panel).contains(score));
                 assertTrue(text(panel).contains("SUCCESS")); assertTrue(text(panel).contains("80.0%"));
-                button(panel, "Choose another round").doClick(); button(panel, "Return to results").doClick();
+                button(panel, "Choose another quiz").doClick(); button(panel, "View previous results").doClick();
                 assertTrue(text(panel).contains(score));
-                button(panel, "Choose another round").doClick();
+                button(panel, "Choose another quiz").doClick();
                 button(panel, "AA Classes").doClick();
-                button(panel, "Start a new round").doClick();
+                button(panel, "Start new quiz").doClick();
                 assertFalse("Different quiz uses its own question pool", seen.contains(user.quizHistory().get(0)));
                 assertEquals("aa-classes", QuizTrack.forCategory(bank.question(user.quizHistory().get(0)).category).id);
                 for (int n = 0; n < 10; n++) {
@@ -93,7 +93,7 @@ public class QuizViewTest {
     @Test public void compactQuizChoicesWrapAndRemainReachable() throws Exception {
         Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
         AtomicReference<GuidePanel> panel = new AtomicReference<>();
-        SwingUtilities.invokeAndWait(() -> { panel.set(new GuidePanel(library, user)); panel.get().navigate("quiz"); button(panel.get(), "Start practice").doClick(); combo(panel.get(), "Reading size").setSelectedItem("Larger"); });
+        SwingUtilities.invokeAndWait(() -> { panel.set(new GuidePanel(library, user)); panel.get().navigate("quiz"); button(panel.get(), "Start quiz").doClick(); combo(panel.get(), "Reading size").setSelectedItem("Larger"); });
         try {
             for (int width : new int[]{1180, 760, 1180}) {
                 for (int pass = 0; pass < 3; pass++) SwingUtilities.invokeAndWait(() -> { panel.get().setSize(width, 700); layout(panel.get()); });

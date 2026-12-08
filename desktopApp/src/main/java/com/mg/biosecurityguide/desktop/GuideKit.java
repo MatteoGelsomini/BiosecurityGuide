@@ -34,12 +34,25 @@ final class GuideKit extends HTMLEditorKit {
             Object kind = attributes.getAttribute(HTML.Attribute.CLASS);
             if (attributes.getAttribute(StyleConstants.NameAttribute) == HTML.Tag.DIV && kind instanceof String
                 && (kind.equals("box") || CALLOUTS.contains(kind))) return new RoundedBlock(element, (String) kind);
-            return super.create(element);
+            View view = super.create(element);
+            if (view.getClass() == javax.swing.text.html.ParagraphView.class) {
+                Object tag = attributes.getAttribute(StyleConstants.NameAttribute);
+                boolean heading = tag == HTML.Tag.H1 || tag == HTML.Tag.H2 || tag == HTML.Tag.H3 || tag == HTML.Tag.H4;
+                return new Leaded(element, heading ? 0.06f : 0.24f);
+            }
+            return view;
         }
     };
     /** Colours are read when painting, so a document keeps up with a change of appearance. */
     GuideKit(BooleanSupplier dark) { this.dark = dark; }
     @Override public ViewFactory getViewFactory() { return factory; }
+
+    /** The style sheet's line-height is not rendered by Swing, so reading text gets its leading here. */
+    private static final class Leaded extends javax.swing.text.html.ParagraphView {
+        private final float leading;
+        Leaded(Element element, float leading) { super(element); this.leading = leading; setLineSpacing(leading); }
+        @Override protected void setPropertiesFromAttributes() { super.setPropertiesFromAttributes(); setLineSpacing(leading); }
+    }
 
     private final class RoundedBlock extends BlockView {
         private final String kind;

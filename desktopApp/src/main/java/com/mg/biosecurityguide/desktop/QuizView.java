@@ -60,7 +60,7 @@ final class QuizView extends JPanel {
         page = new Page();
         scroll.getViewport().setBackground(Ui.background(dark));
         scroll.setViewportView(page);
-        JTextArea overline = copy("KNOWLEDGE PRACTICE", 11, true, true);
+        JTextArea overline = copy("PRACTICE QUIZ", 11, true, true);
         overline.setFont(Ui.overlineFont(11)); overline.setForeground(Ui.accent(dark)); page.add(overline);
         page.add(copy("Test your knowledge", 30, true, false));
         if (loadError != null) page.add(copy(loadError, 15, false, false));
@@ -82,7 +82,7 @@ final class QuizView extends JPanel {
     private void setup() {
         page.add(copy("Practise with source-linked explanations, single-answer and multiple-answer questions. This is a study aid, not an accreditation assessment.", 15, false, true));
         FlowColumn settings = card();
-        settings.add(copy("Choose your quiz", 19, true, false));
+        settings.add(copy("Choose a quiz", 19, true, false));
         ButtonGroup tracks = new ButtonGroup();
         JTextArea availability = copy(poolDescription(), 14, false, true);
         for (QuizTrack track : bank.tracks()) {
@@ -95,16 +95,16 @@ final class QuizView extends JPanel {
             if (choice.isSelected()) preferredFocus = choice;
             choice.addActionListener(e -> { trackId = track.id; availability.setText(poolDescription()); settings.revalidate(); });
         }
-        settings.add(copy("Questions per round", 13, true, true));
+        settings.add(copy("Number of questions", 13, true, true));
         JComboBox<Integer> count = new JComboBox<>(new Integer[]{10, 20});
-        count.setSelectedItem(requestedCount); count.getAccessibleContext().setAccessibleName("Questions per round");
+        count.setSelectedItem(requestedCount); count.getAccessibleContext().setAccessibleName("Number of questions");
         count.setPreferredSize(new Dimension(120, 38)); count.putClientProperty(FlowColumn.NATURAL_WIDTH, true); settings.add(count);
         settings.add(availability);
         count.addActionListener(e -> { requestedCount = (Integer) count.getSelectedItem(); availability.setText(poolDescription()); settings.revalidate(); });
-        settings.add(pill(session == null ? "Start practice" : "Start a new round", "arrow", Ui.Pill.Kind.PRIMARY, this::start));
+        settings.add(pill(session == null ? "Start quiz" : "Start new quiz", "arrow", Ui.Pill.Kind.PRIMARY, this::start));
         if (session != null) {
-            settings.add(pill(stageForSession().equals("results") ? "Return to results" : "Resume current round", "back", Ui.Pill.Kind.TONAL, () -> { stage = stageForSession(); render(false); }));
-            settings.add(copy("Starting a new round replaces the current attempt.", 13, false, true));
+            settings.add(pill(stageForSession().equals("results") ? "View previous results" : "Resume quiz", "back", Ui.Pill.Kind.TONAL, () -> { stage = stageForSession(); render(false); }));
+            settings.add(copy("Starting a new quiz replaces the current one.", 13, false, true));
         }
         page.add(settings);
         page.add(copy("Questions and answer order are shuffled. A round has no repeated questions; later rounds prioritise questions you have not seen. Each quiz has its own question pool. Once that pool is used, questions will repeat, starting with the least recently seen.", 14, false, true));
@@ -178,7 +178,7 @@ final class QuizView extends JPanel {
             card.add(next); preferredFocus = next;
         }
         page.add(card);
-        page.add(button("Practice settings", "clipboard", () -> { stage = "setup"; render(false); }));
+        page.add(button("Quiz settings", "clipboard", () -> { stage = "setup"; render(false); }));
     }
 
     private void results() {
@@ -193,9 +193,9 @@ final class QuizView extends JPanel {
         score.add(outcome);
         score.add(copy(String.format(Locale.ROOT, "%.1f%% · %d / %d correct", result.percentage, result.correct, result.total), 23, true, false));
         score.add(copy("Pass mark: at least " + QuizResult.PASS_PERCENT + "%. "
-            + (result.passed ? "Practice completed successfully." : "Review the explanations and try another round."), 14, false, true));
+            + (result.passed ? "Quiz completed successfully." : "Review the explanations and try another quiz."), 14, false, true));
         score.add(copy("For multiple-answer questions, every correct choice must be selected and no incorrect choice selected. Review the explanations below.", 14, false, true));
-        JButton another = pill("Choose another round", "arrow", Ui.Pill.Kind.PRIMARY, () -> { stage = "setup"; render(false); });
+        JButton another = pill("Choose another quiz", "arrow", Ui.Pill.Kind.PRIMARY, () -> { stage = "setup"; render(false); });
         score.add(another); preferredFocus = another; page.add(score);
         for (int i = 0; i < submitted.length; i++) {
             QuizQuestion q = session.questions().get(i).question;

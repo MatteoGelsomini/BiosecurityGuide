@@ -32,7 +32,7 @@ record, methyl bromide and ethyl formate certificates/records, sulfuryl fluoride
 heat treatment and insecticide certificates. Worked examples are fictional training
 notes, not usable treatment certificates or submissions.
 
-Knowledge practice contains 198 authored questions: 148 single-answer and 50
+The Quiz section contains 198 authored questions: 148 single-answer and 50
 multiple-answer questions, split into three separate quizzes:
 
 | Quiz | Questions |
@@ -185,6 +185,7 @@ remains local.
 All application packages start with `com.mg.biosecurityguide`:
 
 - `shared/src/main/java/.../data`: JSON models, Markdown parser, search and preferences.
+- `shared/src/main/java/.../design`: the outline icons, drawn once for both interfaces.
 - `androidApp/src/main/java/.../android`: native Android Activity and Views.
 - `desktopApp/src/main/java/.../desktop`: Swing interface and portable profile detection.
 - `buildSrc/src/main/java`: strict content compiler.
@@ -216,10 +217,26 @@ rounded cards, and pill-shaped actions with one filled primary action per screen
   `Ui.columnInsets` keeps scrolled pages aligned with the search field.
 - Android phones in landscape with little height use a compact layout: the search
   field joins the title row and navigation labels sit beside their icons.
-- No fonts or images are bundled for the interface; icons and the brand mark are
-  drawn as vectors in `GuideIcon`, so no new binary asset needs allowlisting.
+- Icons are defined once in `design/IconShapes` on a 24-unit grid; each platform's
+  `GuideIcon` only supplies the pen. Add or change an icon there, never per platform.
+- The desktop app bundles Roboto (regular, bold, italic, bold italic; SIL OFL 1.1)
+  under `desktopApp/src/main/resources/fonts`, so Windows and Linux render the same
+  typeface that Android supplies as its system font. The files are unchanged from the
+  official release (`licenses/Roboto.provenance.json`), their hashes are in the
+  reviewed-binary list, and the licence is readable in About. `TypefaceTest` fails if
+  the guide or quiz text contains a character the typeface cannot draw.
+- On desktop windows wide enough to spare the right margin (content area of about
+  1300 px), a guide's sections are listed in a fixed rail beside the column, which
+  marks the section being read; narrower windows keep the list at the top of the guide.
+- Android tables never scroll sideways: they are drawn across the full width where
+  the columns have room, and otherwise each row becomes a record with its column
+  headings as labels.
+- Both interfaces use the same words for the same things: Home, Glossary, Saved
+  guides (Saved in the Android navigation bar), Quiz; Save guide / Remove from saved;
+  Start quiz, Resume quiz, Choose another quiz.
 
-`VisualTourTest` renders every desktop screen in both appearances and at the
+`VisualTourTest` renders every desktop screen, the illustration viewer and the icon
+set in both appearances and at the
 window extremes into `desktopApp/screenshots` under the build directory, and fails
 if any page is wider than its viewport. Review
 those images after any visual change; Android has no equivalent automated capture

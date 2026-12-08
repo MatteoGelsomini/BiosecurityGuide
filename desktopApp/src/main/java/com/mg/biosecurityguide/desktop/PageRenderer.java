@@ -9,6 +9,8 @@ final class PageRenderer {
     private final UserStore user;
     private boolean dark;
     private int imageWidth = 720;
+    /** False while the window shows the section list beside the column instead of at the top of the guide. */
+    boolean inlineContents = true;
     private List<String> terms = Collections.emptyList();
     PageRenderer(Library library, UserStore user) { this.library = library; this.user = user; }
     String render(String route, SearchIndex.Results results, boolean dark, List<String> highlights) {
@@ -23,8 +25,8 @@ final class PageRenderer {
         else if (route.startsWith("topic:")) topic(body, route.substring(6).split("#")[0]);
         else if (route.equals("search")) search(body, results);
         else if (route.equals("bookmarks")) {
-            title(body, "Saved for later", "Your bookmarks are kept on this device.");
-            if (user.bookmarks.isEmpty()) body.append("<p>No bookmarks yet. Open a topic and choose Save topic.</p>");
+            title(body, "Saved guides", "Saved guides stay on this device, ready when you need them.");
+            if (user.bookmarks.isEmpty()) body.append("<p>No saved guides yet. Open a guide and choose Save guide to keep it here.</p>");
             for (String id : user.bookmarks) { Topic t = library.topic(id); if (t != null) topicCard(body, t); }
         } else if (route.equals("glossary")) {
             title(body, "Glossary", library.bundle.glossary.size() + " terms and abbreviations. Use search to find a term quickly.");
@@ -116,22 +118,25 @@ final class PageRenderer {
         }
     }
     private void topic(StringBuilder out, String id) {
-        Topic t = library.topic(id); if (t == null) { title(out, "Topic not found", "This topic is not in this edition."); return; }
+        Topic t = library.topic(id); if (t == null) { title(out, "Guide not found", "This guide is not in this edition."); return; }
         Category c = library.category(t.category);
         title(out, (c == null ? "" : Html.escape(c.title.toUpperCase(Locale.ROOT)) + " &nbsp;·&nbsp; ") + Html.escape(t.group.toUpperCase(Locale.ROOT)), t.title, t.summary);
         out.append("<p>");
         if (c != null) out.append(Html.action("category:" + c.id, c.title)).append(" &nbsp;&nbsp;·&nbsp;&nbsp; ");
-        out.append(Html.action("action:bookmark:" + id, user.isBookmarked(id) ? "Remove bookmark" : "Save topic")).append("</p>");
+        out.append(Html.action("action:bookmark:" + id, user.isBookmarked(id) ? "Remove from saved" : "Save guide")).append("</p>");
         List<Markdown.Block> blocks = Markdown.parse(t.body);
-        out.append("<div class='box'><p class='over'>ON THIS PAGE</p><p style='margin-top:8px;margin-bottom:0'>"); boolean first = true;
-        for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING) {
-            if (!first) out.append("<br>"); first = false;
-            if (blocks.get(i).level > 2) out.append("&nbsp;&nbsp;&nbsp;&nbsp;");
-            out.append("<a class='toc' href='#b").append(i).append("'>").append(Html.escape(Markdown.stripInline(blocks.get(i).text))).append("</a>");
+        if (inlineContents) {
+            out.append("<div class='box'><p class='over'>ON THIS PAGE</p><p style='margin-top:8px;margin-bottom:0'>"); boolean first = true;
+            for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING) {
+                if (!first) out.append("<br>"); first = false;
+                if (blocks.get(i).level > 2) out.append("&nbsp;&nbsp;&nbsp;&nbsp;");
+                out.append("<a class='toc' href='#b").append(i).append("'>").append(Html.escape(Markdown.stripInline(blocks.get(i).text))).append("</a>");
+            }
+            out.append("</p></div>");
         }
-        out.append("</p></div>").append(Html.blocks(blocks, terms, dark, imageWidth));
+        out.append(Html.blocks(blocks, terms, dark, imageWidth));
         if (!t.related.isEmpty()) {
-            out.append("<h2>Related topics</h2>");
+            out.append("<h2>Related guides</h2>");
             for (String related : t.related) { Topic r = library.topic(related); if (r != null) topicCard(out, r); }
         }
         out.append("<h2>Sources and attribution</h2>"); for (Source s : t.sources) source(out, s);
@@ -140,7 +145,9 @@ final class PageRenderer {
         out.append("<div class='box'><p class='tight'><b>").append(Html.escape(s.title)).append("</b></p><p class='tight'>").append(Html.escape(s.publisher)).append("<br>")
             .append(Html.escape(s.edition())).append("<br>").append(Html.escape(s.licence)).append("</p><p class='small' style='margin-top:4px;margin-bottom:0'>")
             .append(Html.escape(s.file)).append("</p>");
-        if (!s.url.isEmpty()) out.append("<p style='margin-top:8px;margin-bottom:0'>").append(Html.action(s.url, "Open official source ↗")).append("</p>");
+        if (!s.url.isEmpty()) out.append("<p style='margin-top:8px;margin-bottom:0'>").append(Html.action(s.url, "Open official source"))
+            // The arrow is not in the bundled typeface, so it is set in the system one.
+            .append(" <font face='SansSerif' color='").append(Ui.hex(Ui.accent(dark))).append("'>↗</font></p>");
         out.append("</div><p class='gap'>&nbsp;</p>");
     }
     private void glossaryCard(StringBuilder out, GlossaryEntry e) {

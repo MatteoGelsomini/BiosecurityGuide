@@ -33,6 +33,11 @@ REVIEWED_BINARIES = {
     'content/media/ethyl-formate-multiple-containers.png': 'a12ade567ca492de37a292e5979a2ed0fa93ef048af022a1f6ce2a067ffc1c2a',
     'content/media/brm-record-field-groups.png': '38514ba5316b4dac3e40a3a20ab3178db7dcd3b61a223cedbd9945edb6b2d942',
     'content/media/treatment-document-workflow.png': 'edb32e97e0a0229ee49d974f20d0495fd435ab502252dba506036b491a0fdf5f',
+    # Roboto 3.016, SIL OFL 1.1, unchanged from the official release; see licenses/Roboto.provenance.json.
+    'desktopApp/src/main/resources/fonts/Roboto-Regular.ttf': 'a6ec0ffaad7339c18c90c6a9728465e9003ae725a8769401af356a8afe523690',
+    'desktopApp/src/main/resources/fonts/Roboto-Bold.ttf': '07ee011e62fd0dd0639f730fe20f6a49e325ecc1110134fadfb0062acdee3772',
+    'desktopApp/src/main/resources/fonts/Roboto-Italic.ttf': '0efc07ef597e416675d3bb82585d78f93558d76f7aa692f12ff1e857a81c3db4',
+    'desktopApp/src/main/resources/fonts/Roboto-BoldItalic.ttf': '2c7542955f0edc8801e4c3aff3f3421af9c451f807081669902f93fddb900202',
 }
 PRIVATE_PARTS = {
     ".git", ".ssh", ".aws", ".azure", ".gnupg", ".gradle", ".idea",

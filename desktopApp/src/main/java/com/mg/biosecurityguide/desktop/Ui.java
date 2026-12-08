@@ -66,12 +66,22 @@ final class Ui {
     static Color amberTint(boolean dark) { return new Color(dark ? 0x33270f : 0xfbeed8); }
     static String hex(Color c) { return String.format("#%06x", c.getRGB() & 0xffffff); }
 
-    /** The platform's interface family where it is known to be good, otherwise the logical sans-serif. */
+    /** The family of the bundled typeface, the same one Android supplies, or the logical sans-serif if it cannot be loaded. */
     static String family() {
         if (family == null) {
             family = Font.SANS_SERIF;
-            if (System.getProperty("os.name", "").toLowerCase().contains("windows")
-                && "Segoe UI".equals(new Font("Segoe UI", Font.PLAIN, 12).getFamily())) family = "Segoe UI";
+            try {
+                GraphicsEnvironment environment = GraphicsEnvironment.getLocalGraphicsEnvironment(); String bundled = null;
+                for (String face : new String[]{"Regular", "Bold", "Italic", "BoldItalic"}) {
+                    try (java.io.InputStream stream = Ui.class.getResourceAsStream("/fonts/Roboto-" + face + ".ttf")) {
+                        if (stream == null) throw new java.io.IOException("Bundled typeface is missing");
+                        Font font = Font.createFont(Font.TRUETYPE_FONT, stream);
+                        // Registration is refused when the system already has the family installed; that copy is then used.
+                        environment.registerFont(font); bundled = font.getFamily();
+                    }
+                }
+                if (bundled != null && bundled.equals(new Font(bundled, Font.PLAIN, 12).getFamily())) family = bundled;
+            } catch (java.io.IOException | FontFormatException | RuntimeException unavailable) { family = Font.SANS_SERIF; }
         }
         return family;
     }

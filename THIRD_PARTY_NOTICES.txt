@@ -42,6 +42,11 @@ Android platform APIs on Android, and Java Swing/AWT in the bundled desktop JDK.
 Desktop controls use FlatLaf 3.8 (Copyright FormDev Software GmbH), Apache
 License 2.0. Its original JAR notices are retained; APACHE-2.0.txt is bundled.
 FlatLaf: https://github.com/JFormDesigner/FlatLaf
+The desktop app bundles the Roboto typeface, version 3.016 (regular, bold, italic
+and bold italic), Copyright 2011 The Roboto Project Authors, SIL Open Font License
+1.1; the full licence is bundled as OFL-1.1.txt and the font files are unchanged.
+Roboto is a trademark of Google. The Android app uses the system typeface instead.
+Roboto: https://github.com/googlefonts/roboto-3-classic
 There is no Kotlin, Compose, AndroidX or Skia application runtime dependency.
 Gson copyright 2008 Google Inc.
 Error Prone copyright The Error Prone Authors.

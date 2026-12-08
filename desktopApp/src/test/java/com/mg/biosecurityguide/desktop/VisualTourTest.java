@@ -27,7 +27,7 @@ public class VisualTourTest {
                     capture(panel.get(), "tour-" + route.replace(':', '-') + suffix, 1180, 820);
                 }
                 capture(panel.get(), "tour-quiz-wide" + suffix, 1680, 900);
-                SwingUtilities.invokeAndWait(() -> button(panel.get(), "Start practice").doClick());
+                SwingUtilities.invokeAndWait(() -> button(panel.get(), "Start quiz").doClick());
                 capture(panel.get(), "tour-quiz-question" + suffix, 1180, 820);
                 SwingUtilities.invokeAndWait(() -> {
                     AbstractButton first = firstOption(panel.get()); assertNotNull(first); first.doClick();
@@ -57,6 +57,11 @@ public class VisualTourTest {
                     capture(panel.get(), "tour-blocks-" + stop[0] + suffix, 1180, 820);
                 }
                 capture(panel.get(), "tour-blocks-narrow" + suffix, 760, 560);
+                capture(panel.get(), "tour-blocks-wide" + suffix, 1680, 900);
+                SwingUtilities.invokeAndWait(() -> reveal(panel.get(), "Fictional training extract only"));
+                capture(panel.get(), "tour-blocks-wide-reading" + suffix, 1680, 900);
+                viewer("treatment-document-workflow", appearance.equals("Dark"), "tour-illustration" + suffix);
+                icons(appearance.equals("Dark"), "tour-icons" + suffix);
             } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
         }
     }
@@ -74,6 +79,42 @@ public class VisualTourTest {
             if (c instanceof Container) { AbstractButton found = button((Container) c, name); if (found != null) return found; }
         }
         return null;
+    }
+    /** Every icon at the sizes the interfaces use, for reviewing the set as a whole. */
+    private static void icons(boolean dark, String name) throws Exception {
+        java.util.List<String> names = new java.util.ArrayList<>(com.mg.biosecurityguide.design.IconShapes.names());
+        int columns = 6, cell = 150, rows = (names.size() + columns - 1) / columns;
+        BufferedImage image = new BufferedImage(columns * cell, rows * 130 + 20, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g = Ui.smooth(image.createGraphics()); g.setColor(Ui.background(dark)); g.fillRect(0, 0, image.getWidth(), image.getHeight());
+        for (int i = 0; i < names.size(); i++) {
+            int x = (i % columns) * cell + 20, y = (i / columns) * 130 + 20;
+            new GuideIcon(names.get(i), 48, Ui.foreground(dark)).paintIcon(null, g, x, y);
+            new GuideIcon(names.get(i), 24, Ui.accent(dark)).paintIcon(null, g, x + 62, y);
+            new GuideIcon(names.get(i), 18, Ui.muted(dark)).paintIcon(null, g, x + 62, y + 30);
+            g.setFont(Ui.font(Font.PLAIN, 12)); g.setColor(Ui.muted(dark)); g.drawString(names.get(i), x, y + 70);
+        }
+        new Ui.Mark(48).paintIcon(null, g, image.getWidth() - 70, image.getHeight() - 70); g.dispose();
+        Path directory = Paths.get(System.getProperty("screenshots.dir")); Files.createDirectories(directory);
+        ImageIO.write(image, "png", directory.resolve(name + ".png").toFile());
+    }
+    /** The full-size illustration window, drawn without the window itself. */
+    private static void viewer(String id, boolean dark, String name) throws Exception {
+        GuideMedia media = GuideMedia.load(); MediaAsset asset = media.find(id); assertNotNull(asset);
+        BufferedImage bitmap; try (java.io.InputStream stream = media.open(id)) { bitmap = ImageIO.read(stream); }
+        Path directory = Paths.get(System.getProperty("screenshots.dir")); Files.createDirectories(directory);
+        AtomicReference<JPanel> viewer = new AtomicReference<>();
+        SwingUtilities.invokeAndWait(() -> { viewer.set(MediaViewer.content(asset, bitmap, dark, () -> { })); viewer.get().setSize(1100, 800); for (int i = 0; i < 3; i++) layout(viewer.get()); });
+        // The picture is fitted to the window by a resize event, which is delivered between these two steps.
+        SwingUtilities.invokeAndWait(() -> {
+            JPanel content = viewer.get(); for (int i = 0; i < 3; i++) layout(content);
+            AbstractButton close = button(content, "Close"); assertNotNull(close);
+            assertTrue("Close stays inside the window", close.getY() + close.getHeight() <= 800 && SwingUtilities.convertPoint(close, 0, 0, content).y < 120);
+            assertFits(content, name);
+            BufferedImage image = new BufferedImage(1100, 800, BufferedImage.TYPE_INT_RGB);
+            Graphics2D graphics = image.createGraphics(); content.printAll(graphics); graphics.dispose();
+            try { ImageIO.write(image, "png", directory.resolve(name + ".png").toFile()); }
+            catch (java.io.IOException e) { throw new RuntimeException(e); }
+        });
     }
     /** Scrolls the guide reader so the given passage sits in the upper part of the window. */
     private static void reveal(Container root, String passage) {

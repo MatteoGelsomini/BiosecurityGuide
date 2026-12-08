@@ -260,8 +260,8 @@ public final class MainActivity extends Activity {
         else if (route.startsWith("topic:")) topic(route.substring(6).split("#")[0]);
         else if (route.equals("search")) searchResults();
         else if (route.equals("bookmarks")) {
-            title("Saved for later", "Your bookmarks are kept on this device.");
-            if (user.bookmarks.isEmpty()) paragraph("No bookmarks yet. Open a topic and choose Save topic.");
+            title("Saved guides", "Saved guides stay on this device, ready when you need them.");
+            if (user.bookmarks.isEmpty()) paragraph("No saved guides yet. Open a guide and choose Save guide to keep it here.");
             for (String id : user.bookmarks) topicCard(library.topic(id));
         } else if (route.equals("glossary")) {
             glossaryScreen();
@@ -283,15 +283,16 @@ public final class MainActivity extends Activity {
         if (route.contains("#")) jump(route.substring(route.indexOf('#') + 1));
     }
     private void home() {
-        LinearLayout hero = vertical(); hero.setPadding(dp(22), dp(16), dp(22), dp(16)); hero.setBackground(skin.hero());
-        TextView eyebrow = text(hero, "OFFLINE REFERENCE · AUSTRALIA", 11, true); eyebrow.setTextColor(0xfff3c98b); eyebrow.setLetterSpacing(0.12f);
-        TextView welcome = text(hero, "Your field guide to biosecurity.", 25, true); welcome.setPadding(0, dp(2), 0, dp(6)); welcome.setTextColor(0xffffffff);
+        // Kept short so the first categories are visible without scrolling; the wording matches the desktop banner.
+        LinearLayout hero = vertical(); hero.setPadding(dp(20), dp(14), dp(20), dp(16)); hero.setBackground(skin.hero());
+        TextView eyebrow = text(hero, "AUSTRALIA · OFFLINE REFERENCE", 11, true); eyebrow.setTextColor(0xfff3c98b); eyebrow.setLetterSpacing(0.12f);
+        TextView welcome = text(hero, "Your offline field guide", 22, true); welcome.setPadding(0, dp(2), 0, dp(4)); welcome.setTextColor(0xffffffff);
         if (Build.VERSION.SDK_INT >= 28) welcome.setAccessibilityHeading(true);
-        TextView summary = text(hero, "Australian biosecurity, approved arrangements and customs storage — ready whenever you need it.", 15, false); summary.setTextColor(0xe6ffffff);
-        TextView stats = text(hero, library.bundle.topics.size() + " GUIDES  ·  " + library.bundle.glossary.size() + " TERMS  ·  OFFLINE", 11, true);
-        stats.setTextColor(0xffffffff); stats.setLetterSpacing(0.08f); stats.setPadding(0, dp(10), 0, dp(2));
-        LinearLayout.LayoutParams heroParams = new LinearLayout.LayoutParams(-1, -2); heroParams.bottomMargin = dp(8); content.addView(hero, heroParams);
+        TextView summary = text(hero, "Find the guidance you need for the goods you move.", 14, false); summary.setTextColor(0xe6ffffff);
+        content.addView(hero, new LinearLayout.LayoutParams(-1, -2));
         heading("Browse by category");
+        TextView stats = text(content, library.bundle.categories.size() + " categories  ·  " + library.bundle.topics.size() + " guides  ·  " + library.bundle.glossary.size() + " terms", 13, false);
+        stats.setTextColor(muted); stats.setPadding(0, 0, 0, dp(10));
         for (Category c : library.bundle.categories) card(c.title, c.description, library.topicsIn(c.id).size() + " guides", "category:" + c.id, c.icon);
         if (!user.recents.isEmpty()) { heading("Recently viewed"); for (String id : user.recents) topicCard(library.topic(id)); }
         paragraph("Independent reference. Check the applicable directions and source edition before acting.");
@@ -302,10 +303,10 @@ public final class MainActivity extends Activity {
         for (Topic t : library.topicsIn(id)) { if (!t.group.equals(group)) { group = t.group; heading(group); } card(t.title, t.summary, "", "topic:" + t.id, null); }
     }
     private void topic(String id) {
-        Topic t = library.topic(id); if (t == null) { title("Topic not found", "This topic is not in this edition."); return; }
+        Topic t = library.topic(id); if (t == null) { title("Guide not found", "This guide is not in this edition."); return; }
         title(t.title, t.summary); Category c = library.category(t.category);
         if (c != null) link(content, c.title, "category:" + c.id);
-        Button bookmark = button(user.isBookmarked(id) ? "Remove bookmark" : "Save topic", () -> { user.toggleBookmark(id); int y = scroll.getScrollY(); render(); scroll.post(() -> scroll.scrollTo(0, y)); }); content.addView(bookmark);
+        Button bookmark = button(user.isBookmarked(id) ? "Remove from saved" : "Save guide", () -> { user.toggleBookmark(id); int y = scroll.getScrollY(); render(); scroll.post(() -> scroll.scrollTo(0, y)); }); content.addView(bookmark);
         List<Markdown.Block> blocks = Markdown.parse(t.body);
         LinearLayout contents = vertical(); contents.setPadding(dp(18), dp(12), dp(18), dp(6)); contents.setBackground(box(surface, border));
         TextView contentsLabel = text(contents, "ON THIS PAGE", 11, true); contentsLabel.setTextColor(primary); contentsLabel.setLetterSpacing(0.12f);
@@ -317,7 +318,7 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams contentsParams = new LinearLayout.LayoutParams(-1, -2); contentsParams.topMargin = dp(10); contentsParams.bottomMargin = dp(6);
         content.addView(contents, contentsParams);
         renderBlocks(content, blocks, true);
-        if (!t.related.isEmpty()) { heading("Related topics"); for (String related : t.related) topicCard(library.topic(related)); }
+        if (!t.related.isEmpty()) { heading("Related guides"); for (String related : t.related) topicCard(library.topic(related)); }
         heading("Sources and attribution"); for (Source s : t.sources) source(s);
     }
     private void source(Source source) {
@@ -572,19 +573,7 @@ public final class MainActivity extends Activity {
                 case IMAGE:
                     illustration(parent, b); break;
                 case TABLE:
-                    HorizontalScrollView horizontal = new HorizontalScrollView(this); TableLayout table = new TableLayout(this); table.setBackground(box(surface, border));
-                    table.setClipToOutline(true); table.setPadding(dp(1), dp(1), dp(1), dp(1));
-                    GradientDrawable rule = new GradientDrawable(); rule.setColor(border); rule.setSize(0, dp(1));
-                    table.setDividerDrawable(rule); table.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
-                    for (int row = 0; row < b.rows.size(); row++) {
-                        TableRow line = new TableRow(this); if (row == 0) line.setBackgroundColor(skin.tint);
-                        for (String cell : b.rows.get(row)) {
-                            TextView view = makeText(cell, row == 0 ? 13 : 15, row == 0); view.setPadding(dp(14), dp(10), dp(14), dp(10)); view.setMaxWidth(dp(250)); view.setMinWidth(dp(120)); line.addView(view);
-                        }
-                        table.addView(line);
-                    }
-                    horizontal.addView(table); LinearLayout.LayoutParams tableParams = new LinearLayout.LayoutParams(-1, -2);
-                    tableParams.topMargin = dp(6); tableParams.bottomMargin = dp(10); parent.addView(horizontal, tableParams); break;
+                    table(parent, b); break;
                 case CALLOUT:
                     boolean caution = b.label.equalsIgnoreCase("Important"), example = b.label.equalsIgnoreCase("Example");
                     LinearLayout callout = vertical(); callout.setPadding(dp(16), dp(10), dp(16), dp(8));
@@ -595,6 +584,53 @@ public final class MainActivity extends Activity {
                     calloutParams.topMargin = dp(8); calloutParams.bottomMargin = dp(10); parent.addView(callout, calloutParams); break;
             }
         }
+    }
+    /**
+     * A table never scrolls sideways, because nothing on a phone shows that more columns are hidden.
+     * Where its columns have room it is drawn as a table across the full width; otherwise each row
+     * becomes a short record: the first cell as its title, the others under their column headings.
+     */
+    private void table(LinearLayout parent, Markdown.Block b) {
+        if (b.rows.isEmpty()) return;
+        List<String> headings = b.rows.get(0); int columns = Math.max(1, headings.size());
+        int available = getResources().getConfiguration().screenWidthDp - 40 - (parent == content ? 0 : 32);
+        GradientDrawable rule = new GradientDrawable(); rule.setColor(border); rule.setSize(0, dp(1));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(6); params.bottomMargin = dp(10);
+        if (available / columns >= 130) {
+            // Columns share the width in proportion to their longest cell, within limits, and line up because every row uses the same weights.
+            float[] weights = new float[columns];
+            for (List<String> row : b.rows) for (int column = 0; column < columns && column < row.size(); column++)
+                weights[column] = Math.max(weights[column], Math.max(10, Math.min(36, Markdown.stripInline(row.get(column)).length())));
+            LinearLayout table = vertical(); table.setBackground(box(surface, border)); table.setClipToOutline(true); table.setPadding(dp(1), dp(1), dp(1), dp(1));
+            table.setDividerDrawable(rule); table.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
+            for (int row = 0; row < b.rows.size(); row++) {
+                LinearLayout line = new LinearLayout(this); line.setOrientation(LinearLayout.HORIZONTAL); line.setBaselineAligned(false);
+                if (row == 0) line.setBackgroundColor(skin.tint);
+                List<String> cells = b.rows.get(row);
+                for (int column = 0; column < columns; column++) {
+                    TextView view = makeText(column < cells.size() ? cells.get(column) : "", row == 0 ? 13 : 15, row == 0); view.setPadding(dp(12), dp(10), dp(12), dp(10));
+                    line.addView(view, new LinearLayout.LayoutParams(0, -2, weights[column]));
+                }
+                table.addView(line);
+            }
+            parent.addView(table, params); return;
+        }
+        LinearLayout records = vertical(); records.setBackground(box(surface, border)); records.setClipToOutline(true); records.setPadding(dp(1), dp(1), dp(1), dp(1));
+        records.setDividerDrawable(rule); records.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
+        TextView first = makeText(headings.get(0), 13, true); first.setBackgroundColor(skin.tint); first.setPadding(dp(14), dp(9), dp(14), dp(9)); records.addView(first);
+        for (int row = 1; row < b.rows.size(); row++) {
+            List<String> cells = b.rows.get(row); LinearLayout record = vertical(); record.setPadding(dp(14), dp(10), dp(14), dp(6));
+            for (int column = 0; column < cells.size(); column++) {
+                if (cells.get(column).trim().isEmpty()) continue;
+                if (column > 0 && column < headings.size()) {
+                    TextView label = makeText(Markdown.stripInline(headings.get(column)).toUpperCase(Locale.ROOT), 11, true); label.setTextColor(muted); label.setLetterSpacing(0.08f);
+                    label.setPadding(0, dp(6), 0, 0); label.setTextIsSelectable(false); record.addView(label);
+                }
+                TextView value = makeText(cells.get(column), column == 0 ? 16 : 15, column == 0); value.setPadding(0, 0, 0, dp(4)); record.addView(value);
+            }
+            records.addView(record);
+        }
+        parent.addView(records, params);
     }
     private void illustration(LinearLayout parent, Markdown.Block block) {
         MediaAsset asset = media == null ? null : media.find(block.target);

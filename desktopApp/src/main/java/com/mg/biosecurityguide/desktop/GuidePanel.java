@@ -25,6 +25,17 @@ public final class GuidePanel extends JPanel {
     private final JScrollPane scroll = new JScrollPane(reader);
     private final JPanel sidebar = new JPanel(new BorderLayout());
     private final JPanel content = new JPanel(new BorderLayout());
+    private final ContentsRail rail = new ContentsRail();
+    private final Map<String, Integer> anchorTops = new HashMap<>();
+    /** Holds the pages and, above their right margin, the section list of the guide being read. */
+    private final JPanel stage = new JPanel(null) {
+        @Override public boolean isOptimizedDrawingEnabled() { return !rail.isVisible(); }
+        @Override public void doLayout() {
+            content.setBounds(0, 0, getWidth(), getHeight());
+            if (rail.isVisible()) rail.setBounds(getWidth() - Ui.pageInsets(getWidth()).right + ContentsRail.GAP, 34, ContentsRail.RAIL_WIDTH,
+                Math.min(rail.getPreferredSize().height, Math.max(0, getHeight() - 60)));
+        }
+    };
     private final Map<String, NavButton> navigation = new LinkedHashMap<>();
     private final JPanel menu = Ui.column();
     private final JPanel settings = Ui.column();
@@ -76,8 +87,8 @@ public final class GuidePanel extends JPanel {
         Ui.add(name, Ui.role(Ui.overline("AUSTRALIA", Ui.muted(dark)), "muted"), 0);
         name.add(Box.createVerticalGlue()); brand.add(name);
         brand.setBorder(BorderFactory.createEmptyBorder(0, 6, 22, 0)); sidebar.add(brand, BorderLayout.NORTH);
-        navButton("Overview", "home", "home"); navButton("Glossary", "glossary", "book");
-        navButton("Saved guides", "bookmarks", "bookmark"); navButton("Knowledge practice", "quiz", "quiz");
+        navButton("Home", "home", "home"); navButton("Glossary", "glossary", "book");
+        navButton("Saved guides", "bookmarks", "bookmark"); navButton("Quiz", "quiz", "quiz");
         menu.add(Box.createVerticalStrut(20));
         JLabel libraryLabel = Ui.role(Ui.overline("GUIDE LIBRARY", Ui.muted(dark)), "muted");
         libraryLabel.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 0)); Ui.add(menu, libraryLabel, 8);
@@ -114,7 +125,12 @@ public final class GuidePanel extends JPanel {
         clearSearch.putClientProperty("JButton.buttonType", "toolBarButton"); clearSearch.setCursor(Cursor.getDefaultCursor());
         clearSearch.addActionListener(e -> { search.setText(""); search.requestFocusInWindow(); });
         search.putClientProperty("JTextField.trailingComponent", clearSearch);
-        main.add(toolbar, BorderLayout.NORTH); main.add(content, BorderLayout.CENTER); add(main, BorderLayout.CENTER);
+        stage.add(rail); stage.add(content);
+        stage.addComponentListener(new ComponentAdapter() {
+            @Override public void componentResized(ComponentEvent event) { if (route.startsWith("topic:") && railFits() != rail.isVisible()) resizeReader.restart(); }
+        });
+        scroll.getViewport().addChangeListener(e -> followReading());
+        main.add(toolbar, BorderLayout.NORTH); main.add(stage, BorderLayout.CENTER); add(main, BorderLayout.CENTER);
         status.setBorder(BorderFactory.createEmptyBorder(6,12,6,12));status.setText(user.error());status.setVisible(user.error()!=null);main.add(status,BorderLayout.SOUTH);
         reader.setEditable(false);reader.setEditorKit(new GuideKit(() -> dark));reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
         reader.getAccessibleContext().setAccessibleName("Guide content");
@@ -263,6 +279,7 @@ public final class GuidePanel extends JPanel {
             }
             entry.getValue().current(selected);
         }
+        prepareRail();
         if(route.equals("quiz")) {
             if (quiz == null) quiz = new QuizView(library, user, dark, this::activate);
             else quiz.restyle(dark);
@@ -279,7 +296,7 @@ public final class GuidePanel extends JPanel {
             reader.setText(renderer.render(route,results,dark,highlights,columnWidth()));reader.setCaretPosition(0);content.add(scroll);
         }
         status.setText(user.error());status.setVisible(user.error()!=null);
-        content.revalidate();content.repaint();
+        stage.revalidate();content.revalidate();stage.repaint();
         String noticeToReveal = pendingNotice;
         pendingNotice = null;
         SwingUtilities.invokeLater(()->{
@@ -288,7 +305,38 @@ public final class GuidePanel extends JPanel {
                 ((AboutView)scroll.getViewport().getView()).reveal(noticeToReveal);
             else if(route.startsWith("topic:") && route.contains("#") && !route.endsWith("#b-1"))reader.scrollToReference(route.substring(route.indexOf('#')+1));
             else scroll.getVerticalScrollBar().setValue(0);
+            followReading();
         });
+    }
+    /** Lists the guide's sections beside the column when the margin and the window height allow it. */
+    private void prepareRail() {
+        rail.clear(); rail.restyle(dark); anchorTops.clear(); boolean show = false;
+        Topic topic = route.startsWith("topic:") ? library.topic(route.substring(6).split("#")[0]) : null;
+        if (topic != null && ContentsRail.fits(stage.getWidth())) {
+            List<Markdown.Block> blocks = Markdown.parse(topic.body);
+            for (int i = 0; i < blocks.size(); i++) if (blocks.get(i).kind == Markdown.Kind.HEADING)
+                rail.add("b" + i, Markdown.stripInline(blocks.get(i).text), blocks.get(i).level > 2, user.scale(), anchor -> activate("#" + anchor));
+            show = rail.count() >= 3 && rail.getPreferredSize().height <= stage.getHeight() - 60;
+        }
+        rail.setVisible(show); renderer.inlineContents = !show;
+    }
+    private boolean railFits() { return ContentsRail.fits(stage.getWidth()) && (!rail.isVisible() || rail.getPreferredSize().height <= stage.getHeight() - 60); }
+    /** Marks in the rail the section whose heading has most recently passed the top of the window. */
+    private void followReading() {
+        if (!rail.isVisible() || scroll.getViewport().getView() != reader || reader.getHeight() == 0) return;
+        if (anchorTops.isEmpty() && reader.getDocument() instanceof HTMLDocument) {
+            for (HTMLDocument.Iterator link = ((HTMLDocument) reader.getDocument()).getIterator(HTML.Tag.A); link.isValid(); link.next()) {
+                Object name = link.getAttributes().getAttribute(HTML.Attribute.NAME); if (name == null) continue;
+                try { java.awt.geom.Rectangle2D spot = reader.modelToView2D(link.getStartOffset()); if (spot != null) anchorTops.put(name.toString(), (int) spot.getY()); }
+                catch (javax.swing.text.BadLocationException ignored) { }
+            }
+        }
+        Rectangle view = scroll.getViewport().getViewRect(); String reading = rail.first();
+        for (String anchor : rail.anchors()) {
+            Integer top = anchorTops.get(anchor);
+            if (top != null && (top <= view.y + 96 || view.y > 0 && view.y + view.height >= reader.getHeight() - 2)) reading = anchor;
+        }
+        rail.current(reading);
     }
     private int columnWidth() {
         int width = scroll.getWidth(); Insets page = Ui.pageInsets(width);

@@ -11,7 +11,8 @@ public final class LicenceNotices {
         new Notice("mit", "MIT License", "Original application code and icons.", "clipboard", "LICENSE.txt"),
         new Notice("cc-by", "Creative Commons Attribution 4.0", "Original guide text and glossary, with attribution guidance and full legal terms.", "book", "CONTENT-LICENSE.txt"),
         new Notice("third-party", "Third-party notices", "Source attribution and notices for software included with the app.", "info", "THIRD_PARTY_NOTICES.txt"),
-        new Notice("apache", "Apache License 2.0", "Licence terms for the Apache-licensed software dependencies.", "layers", "APACHE-2.0.txt")
+        new Notice("apache", "Apache License 2.0", "Licence terms for the Apache-licensed software dependencies.", "layers", "APACHE-2.0.txt"),
+        new Notice("ofl", "SIL Open Font License 1.1", "Licence terms for the Roboto typeface bundled with the desktop app.", "book", "OFL-1.1.txt")
     ));
 
     private LicenceNotices() { }

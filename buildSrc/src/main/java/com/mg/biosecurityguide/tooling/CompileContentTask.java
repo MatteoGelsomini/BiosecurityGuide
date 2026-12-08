@@ -27,6 +27,7 @@ public abstract class CompileContentTask extends DefaultTask {
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getContentLegalCode();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getThirdPartyNotices();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getDependencyLicence();
+    @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getFontLicence();
     @OutputDirectory public abstract DirectoryProperty getOutputDir();
     private static String str(Map<String, Object> m, String key) {
         return m.get(key) instanceof String s ? s.trim() : "";
@@ -139,6 +140,7 @@ public abstract class CompileContentTask extends DefaultTask {
         Files.copy(getContentLegalCode().get().getAsFile().toPath(), out.resolve("CC-BY-4.0.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getThirdPartyNotices().get().getAsFile().toPath(), out.resolve("THIRD_PARTY_NOTICES.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getDependencyLicence().get().getAsFile().toPath(), out.resolve("APACHE-2.0.txt"), StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(getFontLicence().get().getAsFile().toPath(), out.resolve("OFL-1.1.txt"), StandardCopyOption.REPLACE_EXISTING);
         getLogger().lifecycle("Content: {} topics, {} glossary terms, {} practice questions", topics.size(), glossary.size(), quiz.size());
     }
 

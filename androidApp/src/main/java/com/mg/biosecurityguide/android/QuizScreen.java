@@ -43,7 +43,7 @@ final class QuizScreen {
         primary = skin.primary; border = skin.border;
         LinearLayout page = column();
         if (bank == null) {
-            heading(page, "Knowledge check", 27);
+            heading(page, "Test your knowledge", 27);
             text(page, "The bundled practice questions could not be loaded. You can still browse the guide.", 15, false, muted);
             return page;
         }
@@ -57,8 +57,8 @@ final class QuizScreen {
     }
 
     private void setup(LinearLayout page) {
-        overline(page, "OFFLINE PRACTICE");
-        heading(page, "Knowledge check", 27);
+        overline(page, "PRACTICE QUIZ");
+        heading(page, "Test your knowledge", 27);
         text(page, "Practise what you have read, one question at a time.", 15, false, muted);
         if (!restoreMessage.isEmpty()) text(page, restoreMessage, 14, false, muted);
         LinearLayout settings = card(page);
@@ -124,7 +124,7 @@ final class QuizScreen {
         text(page, sessionTitle(), 14, true, foreground);
         if (section != null) text(page, section.title, 13, false, muted);
         heading(page, question.prompt, 22);
-        text(page, question.multiple ? "Multiple choice · Select all answers that apply." : "Single choice · Select one answer.", 14, true, primary);
+        text(page, question.multiple ? "Multiple answers · Select all that apply" : "Single answer · Select one", 14, true, primary);
         if (submitted[position]) {
             showChoices(page, current, position);
             LinearLayout explanation = feedback(page, current, position);
@@ -215,12 +215,12 @@ final class QuizScreen {
         outcome.setLetterSpacing(0.1f); if (android.os.Build.VERSION.SDK_INT >= 28) outcome.setAccessibilityHeading(true);
         heading(score, String.format(Locale.ROOT, "%.1f%%", result.percentage), 38);
         text(score, result.correct + " / " + result.total + " correct", 17, true, foreground);
-        text(score, "Pass threshold: " + QuizResult.PASS_PERCENT + "% correct.", 14, true, muted);
-        text(score, "Questions answered correctly. Multiple-choice questions require the complete correct selection.", 14, false, muted);
+        text(score, "Pass mark: at least " + QuizResult.PASS_PERCENT + "% correct.", 14, true, muted);
+        text(score, "Questions answered correctly. Multiple-answer questions require the complete correct selection.", 14, false, muted);
         text(page, "Use the explanations and linked guides to review anything you missed.", 15, false, foreground);
         page.addView(skin.pill("Review answers", true, () -> { stage = Stage.REVIEW; refresh.run(); }));
         page.addView(button("Try new questions", this::retry));
-        page.addView(button("Change quiz settings", () -> { stage = Stage.SETUP; refresh.run(); }));
+        page.addView(button("Choose another quiz", () -> { stage = Stage.SETUP; refresh.run(); }));
         text(page, "This is a learning exercise, not an accreditation assessment or certificate.", 12, false, muted);
     }
 

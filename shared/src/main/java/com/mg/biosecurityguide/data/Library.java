@@ -23,7 +23,7 @@ public final class Library {
         }
     }
     public static String notice(String file) throws IOException {
-        if (!Arrays.asList("LICENSE.txt", "CONTENT-LICENSE.txt", "CC-BY-4.0.txt", "THIRD_PARTY_NOTICES.txt", "APACHE-2.0.txt").contains(file)) throw new IOException("Unknown notice");
+        if (!Arrays.asList("LICENSE.txt", "CONTENT-LICENSE.txt", "CC-BY-4.0.txt", "THIRD_PARTY_NOTICES.txt", "APACHE-2.0.txt", "OFL-1.1.txt").contains(file)) throw new IOException("Unknown notice");
         try (InputStream stream = Library.class.getResourceAsStream("/biosecurity/files/" + file)) {
             if (stream == null) throw new IOException("Notice is missing");
             ByteArrayOutputStream out = new ByteArrayOutputStream();

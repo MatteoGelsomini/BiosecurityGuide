@@ -27,14 +27,14 @@ final class BrowsePage {
                 Ui.add(page,Ui.link("Clear recent history","close",dark,()->open.accept("action:clear-recents")),22);
             }
         } else if(route.equals("bookmarks")) {
-            heading(page,"YOUR LIBRARY","Saved guides","Bookmarks stay on this device, ready when you need them.",dark);
+            heading(page,"YOUR LIBRARY","Saved guides","Saved guides stay on this device, ready when you need them.",dark);
             BrowseCard.Grid cards=new BrowseCard.Grid();
             for(String id:user.bookmarks){Topic t=library.topic(id);if(t!=null)cards.add(topic(t,dark,user.scale(),open));}
             if(cards.getComponentCount()==0) {
                 Ui.Surface empty=new Ui.Surface(8,Ui.surface(dark),Ui.line(dark));
                 JLabel title=Ui.label("No saved guides yet",16,true,Ui.foreground(dark));
                 title.setIcon(new GuideIcon("bookmark",20,Ui.accent(dark)));title.setIconTextGap(10);empty.add(title);
-                empty.add(Ui.text("Open a guide and select Save topic to keep it here.",14,false,Ui.muted(dark)));
+                empty.add(Ui.text("Open a guide and choose Save guide to keep it here.",14,false,Ui.muted(dark)));
                 Ui.add(page,empty,24);
             }
             Ui.add(page,cards,24);
