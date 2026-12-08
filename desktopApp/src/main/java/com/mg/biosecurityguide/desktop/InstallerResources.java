@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.zip.ZipFile;
+import java.lang.module.ModuleFinder;
 
 /** Build-time resources for the native Windows wizard and offline installers. */
 public final class InstallerResources {
@@ -58,16 +58,20 @@ public final class InstallerResources {
             // Use the installed JDK's template, retaining its native wizard and
             // upgrade behavior. overrides.wxi is included BEFORE Product, where
             // injecting a Fragment violates WiX 3's required root element order.
-            Path module = Path.of(System.getProperty("java.home"), "jmods", "jdk.jpackage.jmod");
-            try (ZipFile archive = new ZipFile(module.toFile())) {
-                var entry = archive.getEntry("classes/jdk/jpackage/internal/resources/main.wxs");
-                if (entry == null) throw new IOException("The selected JDK has no Windows jpackage main.wxs template");
-                String template;
-                try (var stream = archive.getInputStream(entry)) {
-                    template = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
-                }
-                Files.writeString(windows.resolve("main.wxs"), brandWindowsTemplate(template, windows), StandardCharsets.UTF_8);
-            }
+            Files.writeString(windows.resolve("main.wxs"),
+                brandWindowsTemplate(packagingResource("main.wxs"), windows), StandardCharsets.UTF_8);
+        }
+    }
+
+    static String packagingResource(String name) throws IOException {
+        var module = ModuleFinder.ofSystem().find("jdk.jpackage")
+            .orElseThrow(() -> new IOException("The selected JDK has no jdk.jpackage module"));
+        // JDK distributions may omit separate .jmod archives. The runtime image
+        // still contains the exact resources used by its jpackage executable.
+        try (var reader = module.open();
+             var stream = reader.open("jdk/jpackage/internal/resources/" + name)
+                 .orElseThrow(() -> new IOException("Missing native jpackage resource: " + name))) {
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         }
     }
 

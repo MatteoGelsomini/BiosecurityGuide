@@ -68,6 +68,11 @@ public class InstallerTest {
         assertThrows(java.io.IOException.class, () -> InstallerResources.brandWindowsTemplate("<Wix/>", windows));
     }
 
+    @Test public void packagingResourcesComeFromTheRunningJdkModule() throws Exception {
+        assertFalse(InstallerResources.packagingResource("MainResources.properties").isBlank());
+        assertThrows(java.io.IOException.class, () -> InstallerResources.packagingResource("missing-template.fixture"));
+    }
+
     @Test public void inspectingAndCancellingNeverCreateInstallationOrProfile() throws Exception {
         Path root = bundle(); Path data = temp.getRoot().toPath().resolve("untouched data");
         Set<Path> original = entries(root);
