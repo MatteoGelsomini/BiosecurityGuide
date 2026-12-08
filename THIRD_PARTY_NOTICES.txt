@@ -15,6 +15,12 @@ https://www.agriculture.gov.au/about/copyright
 CC BY 3.0 Australia: https://creativecommons.org/licenses/by/3.0/au/
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
+The complete Creative Commons Attribution 4.0 legal text is bundled unchanged
+for offline reading. Creative Commons makes its legal code available under CC0.
+Source: https://creativecommons.org/licenses/by/4.0/legalcode.txt
+Policy: https://creativecommons.org/policies/#license
+This does not change the CC BY 4.0 licence of the original guide content.
+
 Application runtime dependencies: Gson 2.15.0 and Error Prone annotations 2.50.0
 (Google, Apache License 2.0; full licence bundled as APACHE-2.0.txt),
 Android platform APIs on Android, and Java Swing/AWT in the bundled desktop JDK.

@@ -24,6 +24,7 @@ public abstract class CompileContentTask extends DefaultTask {
     @Input public abstract Property<Boolean> getStrictLinks();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getCodeLicence();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getContentLicence();
+    @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getContentLegalCode();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getThirdPartyNotices();
     @InputFile @PathSensitive(PathSensitivity.NONE) public abstract RegularFileProperty getDependencyLicence();
     @OutputDirectory public abstract DirectoryProperty getOutputDir();
@@ -133,6 +134,7 @@ public abstract class CompileContentTask extends DefaultTask {
         Files.writeString(out.resolve("content.json"), JsonOutput.toJson(bundle));
         Files.copy(getCodeLicence().get().getAsFile().toPath(), out.resolve("LICENSE.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getContentLicence().get().getAsFile().toPath(), out.resolve("CONTENT-LICENSE.txt"), StandardCopyOption.REPLACE_EXISTING);
+        Files.copy(getContentLegalCode().get().getAsFile().toPath(), out.resolve("CC-BY-4.0.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getThirdPartyNotices().get().getAsFile().toPath(), out.resolve("THIRD_PARTY_NOTICES.txt"), StandardCopyOption.REPLACE_EXISTING);
         Files.copy(getDependencyLicence().get().getAsFile().toPath(), out.resolve("APACHE-2.0.txt"), StandardCopyOption.REPLACE_EXISTING);
         getLogger().lifecycle("Content: {} topics, {} glossary terms", topics.size(), glossary.size());

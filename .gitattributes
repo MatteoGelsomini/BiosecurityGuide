@@ -3,3 +3,5 @@
 *.jar binary
 *.png binary
 *.ico binary
+# Keep the official legal text byte-for-byte, including its final blank line.
+licenses/CC-BY-4.0.txt whitespace=-blank-at-eof

@@ -25,6 +25,11 @@ public final class GuidePanel extends JPanel {
     private final Map<String, JButton> navigation = new LinkedHashMap<>();
     private final JPanel menu = Ui.column();
     private final JPanel settings = Ui.column();
+    private final JPanel toolbar = new JPanel(new BorderLayout(12, 0));
+    private final JButton backButton = new JButton();
+    private final JButton clearSearch = new JButton();
+    private final Set<String> expandedNotices = new LinkedHashSet<>();
+    private String pendingNotice;
     private final JLabel status = new JLabel();
     private GlossaryView glossary;
     private final boolean systemDark = Ui.systemDark();
@@ -61,18 +66,21 @@ public final class GuidePanel extends JPanel {
         Ui.add(settings,Ui.label("APPEARANCE",10,true,Ui.muted(dark)),6);
         theme = new JComboBox<>(new String[]{"System", "Light", "Dark"});theme.setSelectedItem(user.theme);
         theme.getAccessibleContext().setAccessibleName("Appearance");theme.setMaximumSize(new Dimension(Integer.MAX_VALUE,32));Ui.add(settings,theme,10);
+        Ui.add(settings,Ui.label("TEXT SIZE",10,true,Ui.muted(dark)),6);
         textSize = new JComboBox<>(new String[]{"Default", "Large", "Larger"});textSize.setSelectedItem(user.textSize);
         textSize.getAccessibleContext().setAccessibleName("Reading size");textSize.setToolTipText("Reading size");textSize.setMaximumSize(new Dimension(Integer.MAX_VALUE,32));Ui.add(settings,textSize,14);
         Ui.add(settings,Ui.label("Available offline",12,true,Ui.accent(dark)),0);sidebar.add(settings,BorderLayout.SOUTH);
         add(sidebar, BorderLayout.WEST);
-        JPanel main = new JPanel(new BorderLayout()); JPanel toolbar = new JPanel(new BorderLayout(12, 0)); toolbar.setBorder(BorderFactory.createEmptyBorder(16, 28, 16, 28));
-        JButton back = new JButton(new GuideIcon("back",18,Ui.accent(dark)));back.setToolTipText("Back (Alt+Left)");back.getAccessibleContext().setAccessibleName("Back");back.setPreferredSize(new Dimension(42,42));back.addActionListener(e -> back());toolbar.add(back,BorderLayout.WEST);
+        JPanel main = new JPanel(new BorderLayout());
+        backButton.setIcon(new GuideIcon("back",18,Ui.accent(dark)));backButton.setToolTipText("Back (Alt+Left)");backButton.getAccessibleContext().setAccessibleName("Back");backButton.setPreferredSize(new Dimension(42,42));backButton.addActionListener(e -> back());toolbar.add(backButton,BorderLayout.WEST);
         search.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 15));
         search.putClientProperty("JTextField.placeholderText","Search guides, AA classes and terms…");
         search.putClientProperty("JTextField.leadingIcon",new GuideIcon("search",18,Ui.muted(dark)));
         search.setToolTipText("Search the whole guide (Ctrl+F or Ctrl+K)");
         search.getAccessibleContext().setAccessibleName("Search the offline guide");toolbar.add(search,BorderLayout.CENTER);
-        JButton clear = new JButton("Clear");clear.putClientProperty("JButton.buttonType","borderless");clear.addActionListener(e->search.setText(""));toolbar.add(clear,BorderLayout.EAST);
+        clearSearch.setIcon(new GuideIcon("close",18,Ui.accent(dark)));clearSearch.setPreferredSize(new Dimension(36,36));
+        clearSearch.setToolTipText("Clear search");clearSearch.getAccessibleContext().setAccessibleName("Clear search");
+        clearSearch.putClientProperty("JButton.buttonType","borderless");clearSearch.addActionListener(e->search.setText(""));toolbar.add(clearSearch,BorderLayout.EAST);
         main.add(toolbar,BorderLayout.NORTH);main.add(content,BorderLayout.CENTER);add(main,BorderLayout.CENTER);
         status.setBorder(BorderFactory.createEmptyBorder(6,12,6,12));status.setText(user.error());status.setVisible(user.error()!=null);main.add(status,BorderLayout.SOUTH);
         reader.setEditable(false);reader.setContentType("text/html");reader.putClientProperty(JEditorPane.HONOR_DISPLAY_PROPERTIES,true);
@@ -85,7 +93,7 @@ public final class GuidePanel extends JPanel {
             public void insertUpdate(DocumentEvent e) { changed(); }
             public void removeUpdate(DocumentEvent e) { changed(); }
             public void changedUpdate(DocumentEvent e) { changed(); }
-            private void changed() { if (!editingSearch) debounce.restart(); }
+            private void changed() { clearSearch.setEnabled(!search.getText().isEmpty());if (!editingSearch) debounce.restart(); }
         });
         theme.addActionListener(e -> { user.setTheme((String) theme.getSelectedItem()); applyTheme(); refresh(true); });
         textSize.addActionListener(e -> { user.setTextSize((String) textSize.getSelectedItem()); refresh(true); });
@@ -106,6 +114,9 @@ public final class GuidePanel extends JPanel {
         Ui.theme(dark);SwingUtilities.updateComponentTreeUI(this);SwingUtilities.updateComponentTreeUI(scroll);
         SwingUtilities.updateComponentTreeUI(glossary);
         sidebar.setBackground(Ui.surface(dark));sidebar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0,0,0,1,Ui.line(dark)),BorderFactory.createEmptyBorder(24,16,18,16)));
+        toolbar.setBackground(Ui.surface(dark));
+        toolbar.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0,0,1,0,Ui.line(dark)),BorderFactory.createEmptyBorder(16,28,16,28)));
+        search.setBackground(Ui.background(dark));
         recolorLabels(this);
         reader.setBackground(Ui.background(dark));reader.setForeground(Ui.foreground(dark));reader.setCaretColor(Ui.foreground(dark));
         search.putClientProperty("JTextField.leadingIcon",new GuideIcon("search",18,Ui.muted(dark)));
@@ -141,6 +152,15 @@ public final class GuidePanel extends JPanel {
         }; worker.execute();
     }
     public void navigate(String destination) {
+        if (destination.startsWith("notice:")) {
+            LicenceNotices.Notice notice = LicenceNotices.forLegacyFile(destination.substring(7));
+            if (notice != null) destination = "about#licence:" + notice.id;
+        }
+        if (destination.startsWith("about#licence:")) {
+            LicenceNotices.Notice notice = LicenceNotices.find(destination.substring("about#licence:".length()));
+            if (notice != null) { expandedNotices.add(notice.id); pendingNotice = notice.id; }
+            destination = "about";
+        }
         cancelSearch(); if (!destination.equals(route)) history.push(route);
         route = destination;
         if (route.startsWith("topic:")) user.addRecent(route.substring(6).split("#")[0]);
@@ -167,13 +187,16 @@ public final class GuidePanel extends JPanel {
             } catch (Exception e) { JOptionPane.showMessageDialog(this, "Could not open your browser.\n" + target); }
             return;
         }
-        if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || Arrays.asList("home", "sources", "glossary", "about", "bookmarks").contains(target)) navigate(target);
+        if (target.startsWith("topic:") || target.startsWith("category:") || target.startsWith("notice:") || target.startsWith("about#licence:") || Arrays.asList("home", "sources", "glossary", "about", "bookmarks").contains(target)) navigate(target);
     }
     private void refresh(boolean keepPosition) {
         int position=scroll.getVerticalScrollBar().getValue();
         content.removeAll();
+        backButton.setEnabled(!history.isEmpty() || !route.equals("home"));
+        clearSearch.setEnabled(!search.getText().isEmpty());
         for(Map.Entry<String,JButton> entry:navigation.entrySet()){
             boolean selected=route.equals(entry.getKey());
+            if(entry.getKey().equals("about") && (route.equals("sources") || route.startsWith("about#licence:") || route.startsWith("notice:")))selected=true;
             if(route.startsWith("topic:") && entry.getKey().startsWith("category:")){
                 Topic t=library.topic(route.substring(6).split("#")[0]);selected=t!=null && entry.getKey().equals("category:"+t.category);
             }
@@ -182,7 +205,9 @@ public final class GuidePanel extends JPanel {
             button.putClientProperty("JButton.buttonType",selected?null:"borderless");
             button.setFont(button.getFont().deriveFont(selected?Font.BOLD:Font.PLAIN));
         }
-        if(route.equals("glossary")){
+        if(route.equals("about")) {
+            scroll.setViewportView(new AboutView(library,user,dark,expandedNotices,this::activate));content.add(scroll);
+        } else if(route.equals("glossary")){
             glossary.restyle(dark);content.add(glossary);
         } else if(route.equals("home") || route.startsWith("category:") || route.equals("bookmarks")) {
             scroll.setViewportView(BrowsePage.create(library,user,route,dark,this::activate));content.add(scroll);
@@ -193,9 +218,13 @@ public final class GuidePanel extends JPanel {
         }
         status.setText(user.error());status.setVisible(user.error()!=null);
         content.revalidate();content.repaint();
+        String noticeToReveal = pendingNotice;
+        pendingNotice = null;
         SwingUtilities.invokeLater(()->{
             if(keepPosition)scroll.getVerticalScrollBar().setValue(position);
-            else if(route.contains("#") && !route.endsWith("#b-1"))reader.scrollToReference(route.substring(route.indexOf('#')+1));
+            else if(noticeToReveal != null && scroll.getViewport().getView() instanceof AboutView)
+                ((AboutView)scroll.getViewport().getView()).reveal(noticeToReveal);
+            else if(route.startsWith("topic:") && route.contains("#") && !route.endsWith("#b-1"))reader.scrollToReference(route.substring(route.indexOf('#')+1));
             else scroll.getVerticalScrollBar().setValue(0);
         });
     }

@@ -16,6 +16,10 @@ and customs. Choose a category and topic group, or search across all 186 terms.
 Definitions can link to more than one category; category counts therefore overlap.
 Guide and category cards use original vector icons on both platforms.
 
+About contains expandable licence panels with complete, selectable offline text
+for MIT, Creative Commons Attribution 4.0, Apache 2.0 and third-party notices.
+No document viewer or internet connection is needed to read them.
+
 ## Current scope
 
 121 pages and 186 glossary entries across seven categories: basics, approved

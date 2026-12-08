@@ -46,6 +46,9 @@ public final class MainActivity extends Activity {
     private String restoreQuery = "", lastQuery = "";
     private String glossaryCategory = "", glossaryGroup = "", glossaryQuery = "";
     private boolean glossaryBrowseAll;
+    private final Set<String> expandedLicences = new LinkedHashSet<>();
+    private String licenceToReveal;
+
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -58,6 +61,8 @@ public final class MainActivity extends Activity {
             glossaryBrowseAll = state.getBoolean("glossaryBrowseAll");
             route = state.getString("route", "home"); restoreQuery = state.getString("query", ""); restoreScroll = state.getInt("scroll");
             ArrayList<String> stack = state.getStringArrayList("history"); if (stack != null) history.addAll(stack);
+            ArrayList<String> licences = state.getStringArrayList("expandedLicences");
+            if (licences != null) expandedLicences.addAll(licences);
         }
         buildChrome(); text(content, "Loading the offline guide…", 18, false);
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
@@ -164,6 +169,11 @@ public final class MainActivity extends Activity {
     }
     private void navigate(String destination) {
         if (library == null) return;
+        if (destination.startsWith("notice:")) {
+            LicenceNotices.Notice notice = LicenceNotices.forLegacyFile(destination.substring(7));
+            if (notice == null) return;
+            expandedLicences.add(notice.id); licenceToReveal = notice.id; destination = "about";
+        }
         cancelSearch(); if (!destination.equals(route)) history.push(route); route = destination;
         if (route.startsWith("topic:")) user.addRecent(route.substring(6).split("#")[0]);
         else if (!route.equals("search")) highlights = Collections.emptyList();
@@ -207,9 +217,10 @@ public final class MainActivity extends Activity {
                 for (Topic t : entry.getValue()) link(content, t.title, "topic:" + t.id);
             }
         } else if (route.startsWith("notice:")) {
-            title(route.substring(7), "Bundled licence notice");
-            try { text(content, Library.notice(route.substring(7)), 15, false).setTextIsSelectable(true); }
-            catch (IOException e) { paragraph("Notice could not be loaded."); }
+            // Preserve older saved routes while presenting licences as part of About.
+            LicenceNotices.Notice notice = LicenceNotices.forLegacyFile(route.substring(7));
+            if (notice != null) { expandedLicences.add(notice.id); licenceToReveal = notice.id; }
+            route = "about"; about();
         } else about();
         if (user.error() != null) paragraph(user.error());
         if (route.contains("#")) jump(route.substring(route.indexOf('#') + 1));
@@ -361,15 +372,112 @@ public final class MainActivity extends Activity {
         if (!results.glossary.isEmpty()) { heading("Glossary matches"); for (GlossaryEntry e : results.glossary) glossary(e); }
     }
     private void about() {
-        title("About this guide", "An independent, offline reference by MatteoGelsomini.");
-        paragraph("Version " + library.bundle.version + " · Content assembled " + library.bundle.snapshotDate + "\nBuild " + library.bundle.commit);
-        paragraph(library.bundle.topics.size() + " topics · " + library.bundle.glossary.size() + " glossary entries · " + library.bundle.categories.size() + " categories.");
-        heading("Scope and source editions");
-        paragraph("This is not an official government product. Some AA pages are scope overviews, not complete operational checklists. Source editions vary, including older customs manuals. The assembly date does not establish that every rule is current. Follow the applicable directions and approval conditions.");
-        link(content, "All source documents", "sources"); heading("Offline and private");
-        paragraph("No account, server, telemetry or background updates. External source links open in your browser. Install a newer version to update the guide; bookmarks and preferences stay local.");
-        heading("Licences"); paragraph("Original code: MIT. Original guide text: CC BY 4.0. Source documents retain their own licences and exclusions.");
-        for (String file : Arrays.asList("LICENSE.txt", "CONTENT-LICENSE.txt", "THIRD_PARTY_NOTICES.txt", "APACHE-2.0.txt")) link(content, file, "notice:" + file);
+        TextView eyebrow = text(content, "ABOUT THE APP", 11, true);
+        eyebrow.setTextColor(primary); eyebrow.setLetterSpacing(0.12f);
+        TextView title = text(content, "About this guide", 27, true);
+        if (Build.VERSION.SDK_INT >= 28) title.setAccessibilityHeading(true);
+        TextView introduction = text(content, "An independent Australian biosecurity reference by MatteoGelsomini.", 15, false);
+        introduction.setTextColor(muted); introduction.setPadding(0, dp(2), 0, dp(20));
+
+        LinearLayout identity = informationCard("Biosecurity Guide", "shield");
+        TextView version = text(identity, "Version " + library.bundle.version + "  ·  Available offline", 13, true);
+        version.setTextColor(primary);
+        text(identity, library.bundle.topics.size() + " guides  ·  " + library.bundle.glossary.size()
+            + " terms  ·  " + library.bundle.categories.size() + " categories", 14, false).setTextColor(muted);
+        TextView edition = text(identity, "Content assembled " + library.bundle.snapshotDate, 12, false);
+        edition.setTextColor(muted); edition.setPadding(0, dp(3), 0, dp(2));
+        String build = library.bundle.commit.equals("development") ? "Development build" : "Build " + library.bundle.commit;
+        TextView buildLabel = text(identity, build, 12, false);
+        buildLabel.setTextColor(muted); buildLabel.setPadding(0, dp(3), 0, 0);
+
+        heading("Licences & credits");
+        TextView description = text(content, "Read the complete licence texts here. Everything is included for offline use.", 14, false);
+        description.setTextColor(muted); description.setPadding(0, 0, 0, dp(16));
+        for (LicenceNotices.Notice notice : LicenceNotices.all()) licenceCard(notice);
+
+        LinearLayout privacy = informationCard("Offline and private", "shield");
+        text(privacy, "No account, server, telemetry or background updates. Bookmarks and preferences stay on this device.", 14, false);
+        text(privacy, "Install a newer version to update the guide. External source links open in your browser.", 14, false).setTextColor(muted);
+
+        LinearLayout scope = informationCard("Sources and scope", "book");
+        text(scope, "This is not an official government product. Some AA pages are scope overviews, not complete operational checklists.", 14, false);
+        text(scope, "Source editions vary, including older customs manuals. The assembly date does not establish that every rule is current. Follow the applicable directions and approval conditions.", 14, false).setTextColor(muted);
+        text(scope, "Original code: MIT. Original guide text: CC BY 4.0. Source documents retain their own licences and exclusions.", 13, false).setTextColor(muted);
+        TextView sources = link(scope, "Browse source documents", "sources");
+        sources.setCompoundDrawablesWithIntrinsicBounds(new GuideIcon("book", primary, dp(18)), null, null, null);
+        sources.setCompoundDrawablePadding(dp(9));
+    }
+    private LinearLayout informationCard(String title, String icon) {
+        LinearLayout card = vertical(); card.setPadding(dp(18), dp(17), dp(18), dp(16));
+        card.setBackground(box(surface, border));
+        LinearLayout heading = horizontal();
+        ImageView image = iconView(icon, primary, 22);
+        heading.addView(image, new LinearLayout.LayoutParams(dp(26), dp(26)));
+        TextView label = makeText(title, 18, true); label.setPadding(dp(10), 0, 0, 0);
+        if (Build.VERSION.SDK_INT >= 28) label.setAccessibilityHeading(true);
+        heading.addView(label, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(-1, -2);
+        headingParams.bottomMargin = dp(8); card.addView(heading, headingParams);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
+        params.topMargin = dp(4); params.bottomMargin = dp(12); content.addView(card, params); return card;
+    }
+    private void licenceCard(LicenceNotices.Notice notice) {
+        LinearLayout card = vertical(); card.setPadding(dp(16), dp(16), dp(16), dp(14));
+        card.setBackground(box(surface, border));
+        LinearLayout header = horizontal(); header.setMinimumHeight(dp(56));
+        ImageView image = iconView(notice.icon, primary, 23); image.setPadding(dp(9), dp(9), dp(9), dp(9));
+        image.setBackground(box(tint(), tint())); header.addView(image, new LinearLayout.LayoutParams(dp(43), dp(43)));
+        LinearLayout labels = vertical(); labels.setPadding(dp(12), 0, dp(10), 0);
+        TextView title = text(labels, notice.title, 17, true); title.setPadding(0, 0, 0, dp(5));
+        TextView subtitle = text(labels, notice.description, 13, false); subtitle.setTextColor(muted); subtitle.setPadding(0, 0, 0, dp(6));
+        TextView action = text(labels, "", 12, true); action.setTextColor(primary); action.setPadding(0, 0, 0, 0);
+        header.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+        ImageView arrow = iconView("down", primary, 18); header.addView(arrow, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        card.addView(header);
+        LinearLayout body = vertical(); body.setVisibility(View.GONE); card.addView(body);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12);
+        content.addView(card, params);
+        accessibleCardChildren(header); header.setFocusable(true); header.setClickable(true);
+        header.setAccessibilityDelegate(new View.AccessibilityDelegate() {
+            @Override public void onInitializeAccessibilityNodeInfo(View view, android.view.accessibility.AccessibilityNodeInfo info) {
+                super.onInitializeAccessibilityNodeInfo(view, info); info.setClassName(Button.class.getName());
+            }
+        });
+        Runnable update = () -> {
+            boolean expanded = expandedLicences.contains(notice.id);
+            if (expanded && body.getChildCount() == 0) {
+                TextView legal = new TextView(this); legal.setTextSize(14 * user.scale()); legal.setTextColor(fg);
+                legal.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL)); legal.setLineSpacing(dp(3), 1.1f);
+                legal.setPadding(0, dp(18), 0, dp(14)); legal.setTextIsSelectable(true);
+                // Licence punctuation is literal; never interpret it as guide Markdown or auto-open links.
+                try { legal.setText(notice.read()); }
+                catch (IOException error) { legal.setText(R.string.licence_load_error); }
+                legal.setContentDescription(notice.title + ". Full text. " + legal.getText());
+                body.addView(legal);
+                Button close = button("Close licence text", () -> {
+                    expandedLicences.remove(notice.id); body.setVisibility(View.GONE);
+                    updateLicenceHeader(header, arrow, action, notice, false);
+                    scroll.post(() -> scroll.smoothScrollTo(0, card.getTop()));
+                });
+                body.addView(close, new LinearLayout.LayoutParams(-1, -2));
+            }
+            body.setVisibility(expanded ? View.VISIBLE : View.GONE);
+            updateLicenceHeader(header, arrow, action, notice, expanded);
+        };
+        header.setOnClickListener(view -> {
+            if (!expandedLicences.remove(notice.id)) expandedLicences.add(notice.id);
+            update.run();
+        });
+        update.run();
+        if (notice.id.equals(licenceToReveal)) {
+            licenceToReveal = null; scroll.post(() -> scroll.scrollTo(0, card.getTop()));
+        }
+    }
+    private void updateLicenceHeader(LinearLayout header, ImageView arrow, TextView action, LicenceNotices.Notice notice, boolean expanded) {
+        action.setText(expanded ? "Hide full text" : "Read full text");
+        arrow.setImageDrawable(new GuideIcon(expanded ? "up" : "down", primary, dp(18)));
+        header.setContentDescription(notice.title + ". " + notice.description + ". " + (expanded ? "Expanded. Hide full text." : "Collapsed. Read full text."));
+        if (Build.VERSION.SDK_INT >= 30) header.setStateDescription(expanded ? "Expanded" : "Collapsed");
     }
     private void renderBlocks(LinearLayout parent, List<Markdown.Block> blocks, boolean trackAnchors) {
         for (int i = 0; i < blocks.size(); i++) {
@@ -484,7 +592,7 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(62), 1); params.leftMargin = dp(3); params.rightMargin = dp(3); parent.addView(item, params); navigation.put(key, item);
     }
     private void updateNavigation() {
-        globalSearchBar.setVisibility(route.equals("glossary") ? View.GONE : View.VISIBLE);
+        globalSearchBar.setVisibility(route.equals("glossary") || route.equals("about") || route.startsWith("notice:") ? View.GONE : View.VISIBLE);
         String selected = route.equals("bookmarks") || route.equals("glossary") ? route : route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
         for (Map.Entry<String, TextView> entry : navigation.entrySet()) {
             boolean active = selected.equals(entry.getKey()); TextView item = entry.getValue(); int ink = active ? primary : muted;
@@ -508,6 +616,7 @@ public final class MainActivity extends Activity {
         state.putString("lastQuery", lastQuery);
         state.putString("glossaryCategory", glossaryCategory); state.putString("glossaryGroup", glossaryGroup); state.putString("glossaryQuery", glossaryQuery); state.putBoolean("glossaryBrowseAll", glossaryBrowseAll);
         state.putStringArrayList("history", new ArrayList<>(history)); state.putInt("scroll", scroll.getScrollY());
+        state.putStringArrayList("expandedLicences", new ArrayList<>(expandedLicences));
     }
     @Override protected void onDestroy() { destroyed = true; cancelSearch(); background.shutdownNow(); main.removeCallbacksAndMessages(null); super.onDestroy(); }
 }

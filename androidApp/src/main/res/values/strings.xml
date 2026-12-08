@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Biosecurity Guide</string>
+    <string name="licence_load_error">The bundled licence could not be loaded. Reinstall the app without clearing its data.</string>
 </resources>

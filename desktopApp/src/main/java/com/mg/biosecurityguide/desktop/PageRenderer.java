@@ -33,8 +33,9 @@ final class PageRenderer {
                 body.append("</p>");
             }
         } else if (route.startsWith("notice:")) {
-            title(body, route.substring(7), "Bundled licence notice");
-            try { body.append("<p>").append(Html.escape(Library.notice(route.substring(7))).replace("\n", "<br>")).append("</p>"); }
+            LicenceNotices.Notice notice = LicenceNotices.forLegacyFile(route.substring(7));
+            title(body, notice == null ? "Notice unavailable" : notice.title, "Included in the app · Available offline");
+            try { if (notice != null) body.append("<p>").append(Html.escape(notice.read()).replace("\n", "<br>")).append("</p>"); }
             catch (IOException e) { body.append("<p>Notice could not be loaded.</p>"); }
         } else about(body);
         if (user.error() != null) body.append("<p><b>").append(Html.escape(user.error())).append("</b></p>");
@@ -138,6 +139,6 @@ final class PageRenderer {
             .append(Html.link("sources", "All source documents"))
             .append("<h2>Offline and private</h2><p>No account, server, telemetry or background updates. External source links open in your browser. Install a newer version to update the guide; bookmarks and preferences stay local.</p>")
             .append("<h2>Licences</h2><p>Original code: MIT. Original guide text: CC BY 4.0. Source documents retain their own licences and exclusions.</p>");
-        for (String file : Arrays.asList("LICENSE.txt", "CONTENT-LICENSE.txt", "THIRD_PARTY_NOTICES.txt", "APACHE-2.0.txt")) out.append("<p>").append(Html.link("notice:" + file, file)).append("</p>");
+        for (LicenceNotices.Notice notice : LicenceNotices.all()) out.append("<p>").append(Html.link("about#licence:" + notice.id, notice.title)).append("</p>");
     }
 }

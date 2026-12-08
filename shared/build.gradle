@@ -11,6 +11,7 @@ def compileContent = tasks.register('compileContent', CompileContentTask) {
     snapshotDate.set(providers.gradleProperty('content.snapshotDate'))
     codeLicence.set(rootProject.layout.projectDirectory.file('LICENSE.txt'))
     contentLicence.set(rootProject.layout.projectDirectory.file('content/LICENSE.txt'))
+    contentLegalCode.set(rootProject.layout.projectDirectory.file('licenses/CC-BY-4.0.txt'))
     dependencyLicence.set(rootProject.layout.projectDirectory.file('licenses/APACHE-2.0.txt'))
     thirdPartyNotices.set(rootProject.layout.projectDirectory.file('THIRD_PARTY_NOTICES.txt'))
     strictLinks.set(providers.gradleProperty('content.strictLinks').map { it.toBoolean() }.orElse(true))

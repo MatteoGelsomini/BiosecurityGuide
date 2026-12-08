@@ -29,7 +29,10 @@ final class GuideIcon implements Icon {
             case "home": path(g,2,11,12,2,22,11); path(g,5,9,5,22,10,22,10,15,14,15,14,22,19,22,19,9); break;
             case "bookmark": path(g,6,3,18,3,18,22,12,18,6,22,6,3); break;
             case "search": g.draw(new Ellipse2D.Double(3,3,13,13)); path(g,15,15,22,22); break;
+            case "close": path(g,6,6,18,18); path(g,18,6,6,18); break;
             case "arrow": path(g,4,12,20,12); path(g,14,6,20,12,14,18); break;
+            case "down": path(g,5,9,12,16,19,9); break;
+            case "up": path(g,5,15,12,8,19,15); break;
             case "back": path(g,20,12,4,12); path(g,10,6,4,12,10,18); break;
             case "info": g.draw(new Ellipse2D.Double(2,2,20,20)); path(g,12,11,12,17); g.fill(new Ellipse2D.Double(11,6,2,2)); break;
             default: path(g,12,5,7,3,2,3,2,20,7,20,12,22,17,20,22,20,22,3,17,3,12,5,12,22); break;
