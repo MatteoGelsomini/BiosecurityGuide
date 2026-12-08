@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 from release_contract import check_archive, digest, git, identity
+from smoke_native import smoke_native
 
 BUNDLETOOL_VERSION = '1.18.3'
 BUNDLETOOL_SHA256 = 'a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29'
@@ -28,7 +29,7 @@ def gradle(*tasks):
         '--project-cache-dir', str(Path(os.environ['BIOSECURITY_BUILD_ROOT'])/'project-cache'))
 
 
-def android_bundle(aab, expected, output):
+def android_bundle(aab, expected, output, mapping):
     """Produce a clearly unsigned artifact and receipt for a separate trusted signer."""
     tool = Path(os.environ['RUNNER_TEMP'])/f'bundletool-{BUNDLETOOL_VERSION}.jar'
     if not tool.exists():
@@ -43,6 +44,9 @@ def android_bundle(aab, expected, output):
         content = json.loads(archive.read('base/root/biosecurity/files/content.json'))
         if (content['version'], content['commit']) != (expected['version'], expected['commit']):
             raise ValueError('Bundled guide identity mismatch')
+        embedded_mapping = archive.read('BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map')
+        if not embedded_mapping or mapping.is_symlink() or not mapping.is_file() or mapping.read_bytes() != embedded_mapping:
+            raise ValueError('R8 mapping differs from the same unsigned Android bundle')
     java = Path(os.environ['JAVA_HOME'])/'bin'/('java.exe' if os.name == 'nt' else 'java')
     subprocess.run([str(java), '-jar', str(tool), 'validate', f'--bundle={aab}'], capture_output=True, text=True, check=True, timeout=120)
     manifest = subprocess.check_output([str(java), '-jar', str(tool), 'dump', 'manifest', f'--bundle={aab}', '--module=base'], text=True)
@@ -56,9 +60,16 @@ def android_bundle(aab, expected, output):
     output.mkdir()
     dest = output/f"BiosecurityGuide-{expected['version']}-android-unsigned.aab"
     shutil.copy2(aab, dest)
+    mapping_dest = output/'mapping.txt'
+    mapping_dest.write_bytes(embedded_mapping)
     receipt = {'schemaVersion': 1, **expected, 'tag': os.environ.get('RELEASE_TAG'), 'signed': False,
                'aab': {'file': dest.name, 'sha256': digest(dest), 'bytes': dest.stat().st_size},
+               'mapping': {'file': mapping_dest.name, 'sha256': digest(mapping_dest), 'bytes': mapping_dest.stat().st_size,
+                           'source': 'BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map'},
                'bundletool': {'version': BUNDLETOOL_VERSION, 'sha256': BUNDLETOOL_SHA256},
+               'validation': ['unsigned JAR signature check', 'bundled content version and commit',
+                              'bundletool validate', 'Android manifest package/version/versionCode',
+                              'release application is not debuggable', 'R8 mapping matches the same unsigned AAB'],
                'uploadPerformed': False, 'classification': 'unsigned-build-output-not-installable'}
     (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n', encoding='utf-8')
 
@@ -118,16 +129,17 @@ def main():
             entries.append({'file': dest.name, 'bytes': dest.stat().st_size, 'sha256': digest(dest)})
     if len(entries) != (3 if system == 'Windows' else 2):
         raise ValueError('Incomplete native desktop package set')
+    smoke = smoke_native(desktop, expected, build/'desktopApp/installer/notices')
     (desktop/f'release-{system.lower()}.json').write_text(json.dumps({
         'schemaVersion': 1, **expected, 'platform': system.lower(), 'architecture': platform.machine(),
-        'artifacts': entries, 'validation': ['Java shared and desktop tests', 'Android compilation and lint', 'native installer/portable packaging', 'archive identity and no user profile'],
-        'limits': ['Not code-signed', 'Interactive installer/update acceptance remains manual', 'Linux compatibility is not proven across every distribution']}, indent=2)+'\n', encoding='utf-8')
+        'artifacts': entries, 'validation': ['Java shared and desktop tests', 'Android compilation and lint', 'native installer/portable packaging', 'archive identity and no user profile', *smoke],
+        'limits': ['Not code-signed', 'Windows EXE wizard and interactive installer/update acceptance remain manual', 'Linux compatibility is not proven across every distribution']}, indent=2)+'\n', encoding='utf-8')
     if system == 'Linux':
         gradle(':androidApp:bundleRelease')
         candidates = list((build/'androidApp/outputs/bundle/release').glob('*.aab'))
         if len(candidates) != 1:
             raise ValueError('Expected exactly one unsigned Android bundle')
-        android_bundle(candidates[0], expected, artifacts/'android-unsigned')
+        android_bundle(candidates[0], expected, artifacts/'android-unsigned', build/'androidApp/outputs/mapping/release/mapping.txt')
     if git('status', '--porcelain') or git('rev-parse', 'HEAD') != commit:
         raise ValueError('Build changed the committed checkout')
     print(f'Validated native {system} packages for {version} / {commit}')

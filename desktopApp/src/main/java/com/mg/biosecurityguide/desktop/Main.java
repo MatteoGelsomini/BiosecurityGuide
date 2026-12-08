@@ -5,6 +5,9 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.nio.file.Path;
+import java.nio.file.Files;
+import java.nio.file.StandardOpenOption;
+import java.nio.charset.StandardCharsets;
 import java.util.Properties;
 
 public final class Main {
@@ -20,12 +23,20 @@ public final class Main {
         Library library = Library.load();
         Path preferences = DesktopPaths.preferences();
         // Read-only smoke check for packaged runtime/content; never opens the real profile.
-        if (args.length == 1 && args[0].equals("--verify")) {
-            System.out.println("version=" + library.bundle.version);
-            System.out.println("commit=" + library.bundle.commit);
-            System.out.println("topics=" + library.bundle.topics.size());
-            System.out.println("preferences=" + preferences);
+        if (args.length > 0 && args[0].equals("--verify")) {
+            if (args.length != 1 && !(args.length == 3 && args[1].equals("--output"))) {
+                throw new IllegalArgumentException("Expected --verify [--output <new report file>]");
+            }
             if (new SearchIndex(library).search("s77g").topics.isEmpty()) throw new IllegalStateException("Search verification failed");
+            String report = "version=" + library.bundle.version + "\n"
+                + "commit=" + library.bundle.commit + "\n"
+                + "topics=" + library.bundle.topics.size() + "\n"
+                + "preferences=" + preferences + "\n";
+            // A Windows GUI launcher may have no stdout handle. CI can request a
+            // new report file while still exercising this native launcher/runtime.
+            if (args.length == 3) Files.writeString(Path.of(args[2]), report, StandardCharsets.UTF_8,
+                StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+            System.out.print(report);
             return;
         }
         UserStore user = new UserStore(preferences);
