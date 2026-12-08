@@ -10,7 +10,7 @@ import tarfile
 import tempfile
 import zipfile
 from pathlib import Path
-from package_linux import ROOT, content_identity
+from package_linux import content_identity, copy_installer_notices
 
 
 def package_portable(image: Path, version: str, commit: str, output: Path, system=None):
@@ -40,9 +40,7 @@ def package_portable(image: Path, version: str, commit: str, output: Path, syste
         (stage / '.biosecurity-portable').write_text('Biosecurity Guide AU portable profile: data/user.json\n')
         (stage / 'VERSION').write_text(version + '\n')
         (stage / 'COMMIT').write_text(commit + '\n')
-        for source, dest in [('LICENSE.txt', 'LICENSE.txt'), ('content/LICENSE.txt', 'CONTENT-LICENSE.txt'),
-                             ('THIRD_PARTY_NOTICES.txt', 'THIRD_PARTY_NOTICES.txt')]:
-            shutil.copy2(ROOT / source, stage / dest)
+        copy_installer_notices(image, stage, system)
         launch = 'BiosecurityGuide.exe' if system == 'Windows' else './start.sh'
         (stage / 'PORTABLE.txt').write_text(
             f'Extract the whole archive to a writable folder, then run {launch}.\n'

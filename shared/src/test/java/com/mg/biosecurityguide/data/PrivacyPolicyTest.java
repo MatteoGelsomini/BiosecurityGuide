@@ -24,7 +24,7 @@ public class PrivacyPolicyTest {
         assertTrue(text.contains("including your answer selections"));
         assertTrue(text.contains("does not promise that those services can never transfer or restore app data"));
         assertTrue(text.contains("does not apply a separate encryption layer"));
-        assertTrue(text.contains("company Privacy Notice at https://matteogelsomini.com/privacy"));
+        assertTrue(text.contains("Matteo Gelsomini Privacy Notice: https://matteogelsomini.com/privacy"));
         assertTrue(text.contains("These website requests are separate from the offline app"));
     }
 }

@@ -13,10 +13,34 @@ tasks.named('test') {
     systemProperty 'screenshots.dir', layout.buildDirectory.dir('screenshots').get().asFile.path
 }
 def windows = System.getProperty('os.name').toLowerCase().contains('windows')
+tasks.register('windowTest', Test) {
+    dependsOn tasks.named('testClasses')
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/WindowNavigationTest.class'
+    useJUnit()
+    systemProperty 'java.awt.headless', 'false'
+    systemProperty 'screenshots.dir', layout.buildDirectory.dir('window-screenshots').get().asFile.path
+    doFirst {
+        if (!windows && !System.getenv('DISPLAY')) throw new GradleException('windowTest requires an explicitly configured DISPLAY')
+    }
+}
 def appVersion = providers.gradleProperty('app.version').get()
+def installerResourcesDir = layout.buildDirectory.dir('installer')
+def prepareInstallerResources = tasks.register('prepareInstallerResources', JavaExec) {
+    dependsOn tasks.named('classes')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'com.mg.biosecurityguide.desktop.InstallerResources'
+    systemProperty 'java.awt.headless', 'true'
+    inputs.files(sourceSets.main.runtimeClasspath)
+    outputs.dir(installerResourcesDir)
+    args installerResourcesDir.get().asFile.path
+}
 def packageInput = tasks.register('packageInput', Sync) {
+    dependsOn prepareInstallerResources
     from tasks.named('jar')
     from configurations.runtimeClasspath
+    from(installerResourcesDir.map { it.dir('notices') }) { into 'licences' }
     into layout.buildDirectory.dir('jpackage/input')
 }
 // Stable layout retained so the existing installers and release tooling remain compatible.
@@ -28,6 +52,7 @@ def packageInput = tasks.register('packageInput', Sync) {
         inputs.property('version', appVersion)
         inputs.property('runtimeVersion', providers.provider { javaToolchains.launcherFor(java.toolchain).get().metadata.javaRuntimeVersion })
         inputs.file(rootProject.file(windows ? 'packaging/windows/icon.ico' : 'packaging/linux/icon.png'))
+        inputs.dir(installerResourcesDir)
         outputs.dir(destination)
         doFirst {
             if (format != 'app-image' && !windows) throw new GradleException('MSI/EXE must be built on Windows with WiX installed')
@@ -47,7 +72,8 @@ def packageInput = tasks.register('packageInput', Sync) {
                 '--win-upgrade-uuid', 'a0fc714e-98d7-49ea-b0d5-bef6d53f214c',
                 '--win-per-user-install', '--win-dir-chooser', '--win-menu',
                 '--win-menu-group', 'Biosecurity Guide', '--win-shortcut',
-                '--license-file', rootProject.file('LICENSE.txt').path]
+                '--license-file', installerResourcesDir.get().file('notices/INSTALL-LICENCES.txt').asFile.path,
+                '--resource-dir', installerResourcesDir.get().dir('windows').asFile.path]
             commandLine args
         }
     }

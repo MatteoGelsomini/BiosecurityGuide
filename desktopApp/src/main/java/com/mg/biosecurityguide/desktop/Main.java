@@ -5,10 +5,18 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.nio.file.Path;
+import java.util.Properties;
 
 public final class Main {
     private Main() { }
     public static void main(String[] args) throws Exception {
+        configureRendering(System.getProperties());
+        // The installer must not read or create an installed/portable user profile.
+        if (args.length > 0 && args[0].equals("--installer")) {
+            if (args.length != 2) throw new IllegalArgumentException("Expected --installer <unpacked Linux bundle>");
+            InstallerWindow.open(Path.of(args[1]));
+            return;
+        }
         Library library = Library.load();
         Path preferences = DesktopPaths.preferences();
         // Read-only smoke check for packaged runtime/content; never opens the real profile.
@@ -31,5 +39,13 @@ public final class Main {
             window.addWindowListener(new WindowAdapter() { public void windowClosed(WindowEvent e) { panel.close(); } });
             window.setMinimumSize(new Dimension(760, 560)); window.pack(); window.setLocationRelativeTo(null); window.setVisible(true);
         });
+    }
+
+    /** Apply the Linux repaint workaround before AWT selects its rendering pipeline. */
+    static void configureRendering(Properties properties) {
+        if ("Linux".equals(properties.getProperty("os.name"))
+                && properties.getProperty("sun.java2d.xrender") == null) {
+            properties.setProperty("sun.java2d.xrender", "false");
+        }
     }
 }

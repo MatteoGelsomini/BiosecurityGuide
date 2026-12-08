@@ -23,6 +23,11 @@ class PortableTest(unittest.TestCase):
         launcher.parent.mkdir(exist_ok=True)
         launcher.write_bytes(b'native launcher fixture')
         launcher.chmod(0o755)
+        notices = jar.parent / 'licences'
+        notices.mkdir()
+        for name in ['LICENSE.txt', 'CONTENT-LICENSE.txt', 'CC-BY-4.0.txt', 'THIRD_PARTY_NOTICES.txt',
+                     'APACHE-2.0.txt', 'OFL-1.1.txt', 'INSTALL-LICENCES.txt']:
+            (notices / name).write_text('Packaged licence fixture: ' + name)
         return image
 
     def test_both_formats_include_marker_not_user_data_and_are_immutable(self):
@@ -38,6 +43,8 @@ class PortableTest(unittest.TestCase):
                         names = archive.getnames()
                 self.assertTrue(any(p.endswith('/.biosecurity-portable') for p in names))
                 self.assertTrue(any(p.endswith('/SHA256SUMS') for p in names))
+                for notice in ['CC-BY-4.0.txt', 'APACHE-2.0.txt', 'OFL-1.1.txt', 'INSTALL-LICENCES.txt']:
+                    self.assertTrue(any(p.endswith('/' + notice) for p in names), notice)
                 self.assertFalse(any('/data/' in p for p in names))
                 with self.assertRaises(FileExistsError):
                     package_portable(image, '0.3.0', 'test', self.root / 'output', system)
@@ -57,3 +64,9 @@ class PortableTest(unittest.TestCase):
         (image / 'outside').symlink_to(secret)
         with self.assertRaises(ValueError):
             package_portable(image, '0.3.0', 'test', self.root / 'output', 'Linux')
+
+    def test_missing_full_licence_blocks_packaging(self):
+        image = self.image('Windows')
+        (image / 'app/licences/CC-BY-4.0.txt').unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing packaged licence'):
+            package_portable(image, '0.3.0', 'test', self.root / 'output', 'Windows')

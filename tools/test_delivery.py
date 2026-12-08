@@ -20,6 +20,7 @@ class LinuxInstallerTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         self.data = self.root / 'data with spaces and %'
         self.env = dict(os.environ, XDG_DATA_HOME=str(self.data))
+        self.env.pop('DISPLAY', None)
 
     def bundle(self, version, label=None):
         dest = self.root / (label or version)
@@ -28,7 +29,9 @@ class LinuxInstallerTest(unittest.TestCase):
         (dest / 'BiosecurityGuide/bin/BiosecurityGuide').write_text('test app ' + version)
         (dest / 'BiosecurityGuide/lib/BiosecurityGuide.png').write_bytes(b'test icon')
         (dest / 'VERSION').write_text(version + '\n')
+        (dest / 'COMMIT').write_text('fixture\n')
         (dest / 'ARCH').write_text(os.uname().machine + '\n')
+        (dest / 'INSTALL-LICENCES.txt').write_text('Fixture licence notices. No extra licence terms.\n')
         shutil.copy2(ROOT / 'packaging/linux/install.sh', dest / 'install.sh')
         self.checksums(dest)
         return dest
@@ -39,7 +42,7 @@ class LinuxInstallerTest(unittest.TestCase):
         (dest / 'SHA256SUMS').write_text('\n'.join(rows) + '\n')
 
     def install(self, bundle, success=True):
-        result = subprocess.run(['bash', str(bundle / 'install.sh')], env=self.env, capture_output=True, text=True)
+        result = subprocess.run(['bash', str(bundle / 'install.sh'), '--console', '--yes'], env=self.env, capture_output=True, text=True)
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
 
     def test_upgrade_preserves_data_and_rejects_downgrade_or_conflicting_version(self):
@@ -70,6 +73,99 @@ class LinuxInstallerTest(unittest.TestCase):
         (broken / 'BiosecurityGuide/bin/BiosecurityGuide').write_text('tampered')
         self.install(broken, success=False)
         self.assertEqual((self.data / 'BiosecurityGuide-app/current/VERSION').read_text(), '1.0.0\n')
+
+    def test_unattended_install_requires_explicit_yes_before_any_directory_is_created(self):
+        bundle = self.bundle('1.0.0')
+        result = subprocess.run(['bash', str(bundle / 'install.sh'), '--console'], env=self.env,
+                                input='', capture_output=True, text=True)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertFalse(self.data.exists())
+        self.assertIn('--yes', result.stderr)
+
+    def test_console_cancel_does_not_create_installation_or_profile(self):
+        bundle = self.bundle('1.0.0')
+        master, slave = os.openpty()
+        try:
+            process = subprocess.Popen(['bash', str(bundle / 'install.sh'), '--console'], env=self.env,
+                                       stdin=slave, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            os.write(master, b'n\n')
+            stdout, stderr = process.communicate(timeout=15)
+            self.assertEqual(process.returncode, 0, stdout + stderr)
+            self.assertIn('Fixture licence notices', stdout)
+            self.assertIn('Installation cancelled', stdout)
+            self.assertFalse(self.data.exists())
+        finally:
+            os.close(master)
+            os.close(slave)
+
+    def test_gui_dispatch_uses_literal_bundle_path_and_cancel_leaves_no_data(self):
+        bundle = self.bundle('1.0.0', 'bundle with spaces $(not-a-command)')
+        launcher = bundle / 'BiosecurityGuide/bin/BiosecurityGuide'
+        launcher.write_text('#!/bin/bash\nprintf "<%s>\\n" "$@"\n')
+        launcher.chmod(0o755)
+        self.checksums(bundle)
+        result = subprocess.run(['bash', str(bundle / 'install.sh')], env=dict(self.env, DISPLAY=':fixture'),
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ['<--installer>', f'<{bundle}>'])
+        self.assertFalse(self.data.exists())
+
+    def test_corrupt_or_unlisted_launcher_is_never_executed(self):
+        bundle = self.bundle('1.0.0')
+        marker = self.root / 'executed'
+        launcher = bundle / 'BiosecurityGuide/bin/BiosecurityGuide'
+        launcher.write_text('#!/bin/bash\ntouch -- "$EXECUTION_MARKER"\n')
+        launcher.chmod(0o755)
+        self.checksums(bundle)
+        launcher.write_text(launcher.read_text() + '# corrupted\n')
+        command = ['bash', str(bundle / 'install.sh')]
+        env = dict(self.env, DISPLAY=':fixture', EXECUTION_MARKER=str(marker))
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
+        self.checksums(bundle)
+        sums = bundle / 'SHA256SUMS'
+        sums.write_text('\n'.join(row for row in sums.read_text().splitlines()
+                                  if not row.endswith('  BiosecurityGuide/bin/BiosecurityGuide')) + '\n')
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
+        self.assertFalse(self.data.exists())
+
+    def test_manifest_parent_traversal_is_rejected_without_installation(self):
+        bundle = self.bundle('1.0.0')
+        with (bundle / 'SHA256SUMS').open('a') as stream:
+            stream.write('0' * 64 + '  ../outside\n')
+        self.install(bundle, success=False)
+        self.assertFalse(self.data.exists())
+
+    def test_unlisted_dependency_and_external_symlink_block_gui_start(self):
+        bundle = self.bundle('1.0.0')
+        launcher = bundle / 'BiosecurityGuide/bin/BiosecurityGuide'
+        launcher.write_text('#!/bin/bash\ntouch -- "$EXECUTION_MARKER"\n')
+        launcher.chmod(0o755)
+        self.checksums(bundle)
+        dependency = bundle / 'BiosecurityGuide/lib/unlisted.jar'
+        dependency.write_text('omitted dependency')
+        marker = self.root / 'executed'
+        env = dict(self.env, DISPLAY=':fixture', EXECUTION_MARKER=str(marker))
+        command = ['bash', str(bundle / 'install.sh')]
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
+        dependency.unlink()
+        (bundle / 'outside').symlink_to(self.root)
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(marker.exists())
+        self.assertFalse(self.data.exists())
+
+    def test_duplicate_checksum_entries_are_rejected(self):
+        bundle = self.bundle('1.0.0')
+        sums = bundle / 'SHA256SUMS'
+        sums.write_text(sums.read_text() + sums.read_text().splitlines()[0] + '\n')
+        self.install(bundle, success=False)
+        self.assertFalse(self.data.exists())
 
 
 class ReleaseIdentityTest(unittest.TestCase):

@@ -1,0 +1,155 @@
+package com.mg.biosecurityguide.desktop;
+
+import com.mg.biosecurityguide.data.Library;
+import com.mg.biosecurityguide.data.UserStore;
+import org.junit.Assume;
+import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
+import org.junit.Rule;
+
+import javax.imageio.ImageIO;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.InputEvent;
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+
+import static org.junit.Assert.*;
+
+/** Opt-in native-window check: headless printAll tests cannot detect missed screen repaints. */
+public class WindowNavigationTest {
+    @Rule public TemporaryFolder temp = new TemporaryFolder();
+
+    @Test public void returningHomePaintsCardsWithoutHoverOrAnExtraRepaint() throws Exception {
+        Main.configureRendering(System.getProperties());
+        Assume.assumeFalse("Requires a graphical display (for example an isolated Xvfb)", GraphicsEnvironment.isHeadless());
+        Robot robot = new Robot();
+        robot.setAutoDelay(35);
+        Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice()
+            .getDefaultConfiguration().getBounds();
+        Assume.assumeTrue("Requires a display at least 1200 by 840", screen.width >= 1200 && screen.height >= 840);
+        Library library = Library.load();
+        UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
+        Path screenshots = Path.of(System.getProperty("screenshots.dir", temp.getRoot().toString()));
+        Files.createDirectories(screenshots);
+        AtomicReference<GuidePanel> panel = new AtomicReference<>();
+        AtomicReference<JFrame> frame = new AtomicReference<>();
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                user.setTheme("Light");
+                panel.set(new GuidePanel(library, user));
+                JFrame window = new JFrame("Biosecurity Guide AU navigation test");
+                window.setUndecorated(true);
+                window.setContentPane(panel.get());
+                window.setBounds(screen.x + 10, screen.y + 10, 1180, 820);
+                frame.set(window);
+                window.setVisible(true);
+            });
+            settle(robot);
+            for (int width : new int[]{1180, 760}) {
+                SwingUtilities.invokeAndWait(() -> frame.get().setSize(width, 820));
+                settle(robot);
+                for (String route : new String[]{"home", "category:aa-classes", "glossary", "topic:customs-depot-licence-s77g"}) {
+                    SwingUtilities.invokeAndWait(() -> panel.get().navigate(route));
+                    settle(robot);
+                    // Include the previous view's non-zero scroll position in the navigation transition.
+                    robot.mouseMove(screen.x + width - 60, screen.y + 600);
+                    robot.mouseWheel(12);
+                    settle(robot);
+                    clickHome(robot, panel.get());
+                    robot.mouseMove(screen.x + screen.width - 2, screen.y + screen.height - 2);
+                    settle(robot);
+
+                    AtomicReference<Rectangle> view = new AtomicReference<>();
+                    List<Rectangle> visibleCards = new ArrayList<>();
+                    SwingUtilities.invokeAndWait(() -> {
+                        BrowseCard.Grid grid = find(panel.get(), BrowseCard.Grid.class);
+                        assertNotNull(grid);
+                        assertEquals(library.bundle.categories.size(), grid.getComponentCount());
+                        JViewport viewport = (JViewport) SwingUtilities.getAncestorOfClass(JViewport.class, grid);
+                        view.set(new Rectangle(viewport.getLocationOnScreen(), viewport.getSize()));
+                        for (Component card : grid.getComponents()) {
+                            assertTrue("Every category remains reachable", card.getY() + card.getHeight() <= grid.getHeight());
+                            Rectangle visible = new Rectangle(card.getLocationOnScreen(), card.getSize()).intersection(view.get());
+                            if (visible.width > 0 && visible.height > 30) {
+                                visible.translate(-view.get().x, -view.get().y);
+                                visibleCards.add(visible);
+                            }
+                        }
+                    });
+                    BufferedImage before = robot.createScreenCapture(view.get());
+                    String name = "home-" + width + "-from-" + route.replace(':', '-');
+                    ImageIO.write(before, "png", screenshots.resolve(name + ".png").toFile());
+                    assertFalse("At least one category is visible without moving over it", visibleCards.isEmpty());
+                    for (Rectangle card : visibleCards) {
+                        long surfacePixels = 0;
+                        for (int y = card.y; y < card.y + card.height; y++)
+                            for (int x = card.x; x < card.x + card.width; x++)
+                                if (before.getRGB(x, y) == Ui.surface(false).getRGB()) surfacePixels++;
+                        assertTrue("Card surface must already be painted: " + name, surfacePixels > card.width * card.height / 2);
+                    }
+                    SwingUtilities.invokeAndWait(() -> panel.get().repaint());
+                    settle(robot);
+                    BufferedImage after = robot.createScreenCapture(view.get());
+                    long changed = 0;
+                    for (int y = 0; y < before.getHeight(); y++)
+                        for (int x = 0; x < before.getWidth(); x++)
+                            if (before.getRGB(x, y) != after.getRGB(x, y)) changed++;
+                    if (changed != 0) ImageIO.write(after, "png", screenshots.resolve(name + "-after-repaint.png").toFile());
+                    assertEquals("Home content must not need an extra repaint: " + name, 0, changed);
+                }
+            }
+        } finally {
+            SwingUtilities.invokeAndWait(() -> {
+                if (panel.get() != null) panel.get().close();
+                if (frame.get() != null) frame.get().dispose();
+            });
+        }
+    }
+
+    private static void settle(Robot robot) throws Exception {
+        robot.waitForIdle();
+        Thread.sleep(350);
+        robot.waitForIdle();
+    }
+
+    private static void clickHome(Robot robot, GuidePanel panel) throws Exception {
+        AtomicReference<Point> position = new AtomicReference<>();
+        SwingUtilities.invokeAndWait(() -> {
+            AbstractButton home = homeButton(panel);
+            assertNotNull(home);
+            Point point = home.getLocationOnScreen();
+            point.translate(home.getWidth() / 2, home.getHeight() / 2);
+            position.set(point);
+        });
+        robot.mouseMove(position.get().x, position.get().y);
+        robot.mousePress(InputEvent.BUTTON1_DOWN_MASK);
+        robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+    }
+
+    private static AbstractButton homeButton(Container root) {
+        for (Component child : root.getComponents()) {
+            if (child instanceof AbstractButton && "Home".equals(((AbstractButton) child).getText())) return (AbstractButton) child;
+            if (child instanceof Container) {
+                AbstractButton result = homeButton((Container) child);
+                if (result != null) return result;
+            }
+        }
+        return null;
+    }
+
+    private static <T> T find(Container root, Class<T> type) {
+        for (Component child : root.getComponents()) {
+            if (type.isInstance(child)) return type.cast(child);
+            if (child instanceof Container) {
+                T result = find((Container) child, type);
+                if (result != null) return result;
+            }
+        }
+        return null;
+    }
+}

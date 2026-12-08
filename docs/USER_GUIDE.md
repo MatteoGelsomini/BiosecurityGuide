@@ -50,6 +50,10 @@ Public downloads and the Google Play listing are being prepared. Use only verifi
 
 Desktop editions include Java. Linux also needs compatible system libraries; its installer uses Bash, coreutils and util-linux (`flock`). Portable updates should not be extracted over a running app. Keep the previous folder until the updated app and preferences have been checked.
 
+On Linux, `bash install.sh` opens the graphical installer when a graphical desktop is available. Review **Licences and notices**, check the acknowledgement and select **Install**. **Cancel** leaves the installation and profile unchanged. Use `bash install.sh --console` for the interactive terminal installer, or `bash install.sh --console --yes` only when deliberately requesting an unattended install. Do not use `sudo` for this per-user installer.
+
+Windows retains the native MSI/EXE wizard, with the app's icon and colours and a licence page. Interactive installers display the complete MIT, CC BY 4.0, Apache 2.0, Roboto OFL and source notices; these do not introduce an additional licence agreement. Silent Windows installation can bypass the wizard's licence page. All desktop editions retain the full application notices in `INSTALL-LICENCES.txt` and separate licence files, as well as their Java runtime's own legal directory.
+
 The display name is Biosecurity Guide AU; archive/launcher and profile identifiers may retain the shorter `BiosecurityGuide` name for compatibility. Desktop updating is installer-based. The app has no background update service.
 
 ## Local data

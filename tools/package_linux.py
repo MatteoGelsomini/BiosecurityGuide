@@ -14,6 +14,19 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def copy_installer_notices(image: Path, destination: Path, system: str):
+    """Use the same generated, complete notices as the native Windows installer."""
+    source = image / ('lib/app/licences' if system == 'Linux' else 'app/licences')
+    files = ('LICENSE.txt', 'CONTENT-LICENSE.txt', 'CC-BY-4.0.txt', 'THIRD_PARTY_NOTICES.txt',
+             'APACHE-2.0.txt', 'OFL-1.1.txt', 'INSTALL-LICENCES.txt')
+    for name in files:
+        if not (source / name).is_file():
+            raise ValueError(f'Missing packaged licence notice: {name}')
+        (source / name).resolve(strict=True).relative_to(image.resolve())
+    for name in files:
+        shutil.copy2(source / name, destination / name)
+
+
 def content_identity(image):
     bundles = []
     for jar in image.rglob('*.jar'):
@@ -45,14 +58,17 @@ def package(image: Path, version: str, commit: str, output: Path):
         shutil.copytree(image, stage / 'BiosecurityGuide', symlinks=True)
         shutil.copy2(ROOT / 'packaging/linux/install.sh', stage / 'install.sh')
         (stage / 'install.sh').chmod(0o770)
-        for source, dest in [('LICENSE.txt', 'LICENSE.txt'), ('content/LICENSE.txt', 'CONTENT-LICENSE.txt'),
-                             ('THIRD_PARTY_NOTICES.txt', 'THIRD_PARTY_NOTICES.txt')]:
-            shutil.copy2(ROOT / source, stage / dest)
+        copy_installer_notices(image, stage, 'Linux')
         (stage / 'VERSION').write_text(version + '\n')
         (stage / 'COMMIT').write_text(commit + '\n')
         (stage / 'ARCH').write_text(platform.machine() + '\n')
         (stage / 'INSTALL.txt').write_text(
             'Close Biosecurity Guide AU, extract this archive, then run: bash install.sh\n'
+            'The graphical installer shows the app licence notices before you choose Install.\n'
+            'Cancel leaves your installation and profile unchanged.\n'
+            'For a terminal use: bash install.sh --console\n'
+            'For an explicit unattended install use: bash install.sh --console --yes\n'
+            'All licence notices are in INSTALL-LICENCES.txt and the separate licence files.\n'
             'No root privileges, internet connection or separate Java installation are needed.\n'
             'Requires Bash, coreutils, util-linux (flock) and compatible Linux system libraries.\n'
             'Install newer versions the same way. Saved pages and settings remain in\n'

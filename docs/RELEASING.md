@@ -31,6 +31,7 @@ The Android output is an explicitly unsigned AAB in a separate Actions artifact.
 
 - Review source editions, guide coverage, citations and reuse permissions. Compilation checks structure, not legal currency or every explanation's correctness.
 - Install and launch the native Windows and Linux editions. Test an upgrade with existing bookmarks/preferences and verify the reported version/commit afterwards.
+- Inspect the Windows banner, welcome/finish artwork and complete licence page in both MSI and EXE. On Linux, check the graphical licence page, Cancel before installation, a confirmed install, and `--console`; unattended tests must pass `--yes` explicitly. Confirm all delivered notice files and runtime legal files remain present.
 - Test portable launch from a path containing spaces, profile isolation and an update by copying only `data` into a newly extracted edition.
 - Test Android through the chosen Play testing track, including updates that retain the same application ID/signing relationship and increase versionCode.
 - Confirm release metadata and actual artifact hashes agree. An off-screen render or successful package build alone is not full platform acceptance.

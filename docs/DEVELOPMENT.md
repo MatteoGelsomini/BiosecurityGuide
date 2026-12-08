@@ -18,6 +18,8 @@ On a Linux graphical desktop with X11/XWayland:
 
 Close the window and rerun after editing. No installer, release version increment or GitHub connection is required. `dev.sh` uses a private per-user Gradle cache and a separate development profile. `BIOSECURITY_DEV_ROOT`, `BIOSECURITY_DEV_GRADLE_HOME` and `BIOSECURITY_DEV_DATA_HOME` override its build, cache and profile locations; keep the Gradle cache private to the current user.
 
+On Linux, desktop startup defaults `sun.java2d.xrender` to `false` before AWT initialises. This works around Home cards disappearing until hovered on an affected Linux graphical session: the issue occurred with a normal launch and stopped with XRender disabled. The underlying driver or compositor cause has not been established. The same startup default applies to development, installed and portable launches; other operating systems keep their defaults. An explicit JVM property takes precedence, so `JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:+$JAVA_TOOL_OPTIONS }-Dsun.java2d.xrender=true" ./dev.sh` can temporarily re-enable XRender for diagnosis. Normal use needs only `./dev.sh`.
+
 The default Gradle cache is `${XDG_CACHE_HOME:-~/.cache}/BiosecurityGuide/gradle`. `dev.sh` deliberately overrides an inherited `GRADLE_USER_HOME` so it cannot reuse another account's daemon registry; a `BIOSECURITY_DEV_GRADLE_HOME` override must be an absolute path owned by the current user. The default development data root is `${XDG_DATA_HOME:-~/.local/share}/BiosecurityGuide-development`, with `BiosecurityGuide/user.json` inside it. Installed and portable profiles remain separate.
 
 Use `BIOSECURITY_DEV_ROOT` for an explicit generated-output location. Without an override, the script uses its writable workstation artifact location when available, otherwise `.dev-build` inside the checkout. No browser refresh or Angular server is involved; rerun after source/content edits.
@@ -75,6 +77,14 @@ export BIOSECURITY_BUILD_ROOT="$PWD/.dev-build"
 
 Release Android builds remain unsigned when no private signing configuration is supplied. An unsigned APK cannot be installed. Public build jobs must never receive signing credentials; see [release guidance](RELEASING.md).
 
+## Desktop installer resources
+
+`:desktopApp:prepareInstallerResources` generates complete licence notices and Windows wizard bitmaps from the existing application resources. Packaging copies the notices into every application image. The native Windows wizard uses `--resource-dir` with a small `overrides.wxi` fragment; it retains the JDK's own `main.wxs`, native controls and stable upgrade identifier. No generated bitmap, machine-specific resource path or installer binary belongs in Git.
+
+The Linux launcher verifies the full extracted package inventory and hashes before starting its bundled native executable in `--installer` mode. That mode does not open a user profile. The Swing window reuses the desktop design and delegates installation to the same shell engine only after confirmation; it rechecks the original manifest and package immediately before starting the engine. These checks detect incomplete or changed packages, but a checksum manifest is not a publisher signature or protection against a hostile local account changing files concurrently.
+
+Installer regressions cover cancellation without installation/profile writes, explicit unattended mode, literal paths, omitted or corrupted dependencies, full licence inclusion and upgrade preservation. Test the native Windows wizard on Windows before release; successful resource generation on Linux does not verify Windows rendering or installation.
+
 ## Project map
 
 | Location | Responsibility |
@@ -95,5 +105,7 @@ Keep Java package names under `com.mg.biosecurityguide`. The Android installatio
 ## Scope of test evidence
 
 Headless desktop tests and generated screenshots catch rendering/layout regressions; they do not replace a real GUI review. Android needs device/emulator checks. Native packaging success does not prove install/uninstall or upgrade behaviour. Record the platform, version/commit, exact checks and remaining gaps.
+
+The opt-in `:desktopApp:windowTest` task requires a graphical display (an explicit `DISPLAY` on Linux). It opens a temporary-profile test window and drives the mouse to check Home navigation using actual screen pixels. The normal headless test task skips this check. An isolated Xvfb run cannot establish that a platform-specific rendering problem is absent on the affected desktop.
 
 The public repository uses only standard GitHub-hosted CI runners. Android signing credentials and Play delivery are outside these jobs. See [RELEASING.md](RELEASING.md).
