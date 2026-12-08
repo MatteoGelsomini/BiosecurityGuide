@@ -86,6 +86,12 @@ and rerun for changes that the debugger cannot reload.
 `./dev.sh verify` checks the build and content without opening a window. Build
 outputs go to `/work/artifacts/biosecurity-dev-<current-user>` on this workstation
 (or `.dev-build` inside another checkout). Set `BIOSECURITY_DEV_ROOT` to override.
+Gradle itself uses a private per-user cache at
+`${XDG_CACHE_HOME:-~/.cache}/BiosecurityGuide/gradle`; the first run may download
+Gradle and dependencies. `dev.sh` intentionally overrides inherited
+`GRADLE_USER_HOME` values so that it never reuses another user's daemon registry.
+Set `BIOSECURITY_DEV_GRADLE_HOME` to use a different absolute cache path owned by
+the current user. Do not share this directory between user accounts.
 Preferences use `${XDG_DATA_HOME:-~/.local/share}/BiosecurityGuide-development/`
 with `BiosecurityGuide/user.json` inside; set `BIOSECURITY_DEV_DATA_HOME` to override
 that development data root. Installed and portable profiles are left untouched.

@@ -44,8 +44,17 @@ fi
 mkdir -p -- "$dev_root"
 dev_root="$(cd -- "$dev_root" && pwd)"
 export BIOSECURITY_BUILD_ROOT="$dev_root"
-if [[ -z "${GRADLE_USER_HOME:-}" && -w /work/tools/gradle-user-home ]]; then
-    export GRADLE_USER_HOME=/work/tools/gradle-user-home
+# Gradle daemon registries are private (0700); a writable shared parent is not enough.
+# Ignore an inherited shared GRADLE_USER_HOME. A dedicated override must belong to this user.
+export GRADLE_USER_HOME="${BIOSECURITY_DEV_GRADLE_HOME:-${XDG_CACHE_HOME:-$HOME/.cache}/BiosecurityGuide/gradle}"
+if [[ "$GRADLE_USER_HOME" != /* ]]; then
+    printf '%s\n' 'BIOSECURITY_DEV_GRADLE_HOME (or XDG_CACHE_HOME) must be an absolute path.' >&2
+    exit 1
+fi
+(umask 0077; mkdir -p -- "$GRADLE_USER_HOME")
+if [[ ! -O "$GRADLE_USER_HOME" || ! -w "$GRADLE_USER_HOME" ]]; then
+    printf 'Gradle needs a private cache owned by %s: %s\n' "$(id -un)" "$GRADLE_USER_HOME" >&2
+    exit 1
 fi
 # Development preferences belong to the current user, apart from the installed application.
 export XDG_DATA_HOME="${BIOSECURITY_DEV_DATA_HOME:-${XDG_DATA_HOME:-$HOME/.local/share}/BiosecurityGuide-development}"
