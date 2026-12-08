@@ -1,6 +1,7 @@
 package com.mg.biosecurityguide.desktop;
 
 import com.mg.biosecurityguide.data.*;
+import com.mg.biosecurityguide.design.BrandMark;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.geom.RoundRectangle2D;
@@ -96,7 +97,10 @@ final class BrowsePage {
             RoundRectangle2D shape=new RoundRectangle2D.Float(0,0,w,h,26,26);
             g.setPaint(new GradientPaint(0,0,new Color(dark?0x17493e:0x14705e),w,h,new Color(dark?0x0c2721:0x0a3f35)));g.fill(shape);
             Shape clip=g.getClip();g.clip(shape);
-            new GuideIcon("shield",Math.max(200,h+40),new Color(255,255,255,20)).paintIcon(this,g,w-Math.max(200,h+40)+30,-6);
+            // The brand mark as a watermark: shield and leaf only, bleeding off the banner's right edge.
+            Graphics2D mark=(Graphics2D)g.create();float side=1.2f*Math.max(200,h+40);
+            mark.translate(w-0.904f*side+30,-6-0.09f*side);mark.scale(side/BrandMark.GRID,side/BrandMark.GRID);
+            BrandMark.draw(Ui.brush(mark),0x16ffffff,0,0,1f);mark.dispose();
             g.setClip(clip);
             if(dark){g.setColor(Ui.line(true));g.draw(new RoundRectangle2D.Float(0.5f,0.5f,w-1,h-1,26,26));}
             int y=PAD;g.setFont(Ui.overlineFont(11));g.setColor(new Color(0xf3c98b));g.drawString(OVERLINE,PAD,y+11);y+=14+16;

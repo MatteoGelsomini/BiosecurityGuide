@@ -4,9 +4,10 @@ Android and desktop share a visual system while retaining native controls: warm 
 
 ## Where the design lives
 
-- Desktop tokens and shared controls are in [`Ui.java`](../desktopApp/src/main/java/com/mg/biosecurityguide/desktop/Ui.java): colours, fonts, `Pill`, `Surface`, `Page` and the vector brand mark.
+- Desktop tokens and shared controls are in [`Ui.java`](../desktopApp/src/main/java/com/mg/biosecurityguide/desktop/Ui.java): colours, fonts, `Pill`, `Surface`, `Page` and the brand mark's tile.
 - Android equivalents are in [`Skin.java`](../androidApp/src/main/java/com/mg/biosecurityguide/android/Skin.java). Keep shared colour values aligned when changing either platform.
 - Desktop guide text is styled by [`PageRenderer.java`](../desktopApp/src/main/java/com/mg/biosecurityguide/desktop/PageRenderer.java). [`GuideKit.java`](../desktopApp/src/main/java/com/mg/biosecurityguide/desktop/GuideKit.java) paints guide boxes and callouts that Swing's HTML renderer cannot represent faithfully.
+- The brand mark (shield, leaf and amber dot) is defined once in [`BrandMark.java`](../shared/src/main/java/com/mg/biosecurityguide/design/BrandMark.java) on the grid of `design/icon.svg`, so the mark inside both apps matches the launcher, installer and banner artwork. `Ui.Mark` and Android's `BrandDrawable` only supply the drawing adapter and the tile; small in-app tiles enlarge the mark and thicken its veins. Change the shape there and in `design/icon.svg` together.
 - Category/guide icons are defined once on a 24-unit grid in [`IconShapes.java`](../shared/src/main/java/com/mg/biosecurityguide/design/IconShapes.java); each platform's `GuideIcon` supplies the drawing adapter. Change shapes in the shared definition, not separately per platform. Content illustrations have separate attribution and binary-review requirements.
 
 ## Typography

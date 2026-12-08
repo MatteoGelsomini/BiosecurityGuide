@@ -93,7 +93,10 @@ public class VisualTourTest {
             new GuideIcon(names.get(i), 18, Ui.muted(dark)).paintIcon(null, g, x + 62, y + 30);
             g.setFont(Ui.font(Font.PLAIN, 12)); g.setColor(Ui.muted(dark)); g.drawString(names.get(i), x, y + 70);
         }
-        new Ui.Mark(48).paintIcon(null, g, image.getWidth() - 70, image.getHeight() - 70); g.dispose();
+        // The brand mark at the sizes the apps use (sidebar 38, About 44) and large enough to check its detail.
+        int right = image.getWidth() - 20;
+        for (int size : new int[]{96, 44, 38}) { right -= size; new Ui.Mark(size).paintIcon(null, g, right, image.getHeight() - 20 - size); right -= 16; }
+        g.dispose();
         Path directory = Paths.get(System.getProperty("screenshots.dir")); Files.createDirectories(directory);
         ImageIO.write(image, "png", directory.resolve(name + ".png").toFile());
     }
