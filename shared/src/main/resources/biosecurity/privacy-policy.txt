@@ -4,7 +4,7 @@ Last updated: 8 December 2026
 
 1. About this policy
 
-Biosecurity Guide AU is an offline reference and learning app provided under the Matteo Gelsomini brand. This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
+Biosecurity Guide AU is an offline reference and learning app provided by Matteo Gelsomini (MG). This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
 
 2. Offline use and information sent by the app
 
@@ -40,7 +40,7 @@ Android, Google Play, your device manufacturer and services you choose to use ma
 
 If you email support@matteogelsomini.com, we receive the sender details and any information you choose to include in your message. We use that information to respond to your enquiry and resolve the issue. Our email service provider handles the message as part of delivering and storing email. You do not need to send personal certificates, shipment documents or sensitive workplace information to use the app.
 
-Support correspondence follows the retention and access, correction and deletion practices in the company Privacy Notice at https://matteogelsomini.com/privacy. You can send a privacy request to the support address above. This correspondence is separate from information kept only in the app on your device.
+Support correspondence follows the retention and access, correction and deletion practices described in the Matteo Gelsomini Privacy Notice: https://matteogelsomini.com/privacy. You can send a privacy request to the support address above. This correspondence is separate from information kept only in the app on your device.
 
 8. Changes
 
@@ -48,4 +48,4 @@ We will update this policy when the app's data practices change. The published p
 
 9. Reading this policy online
 
-This standalone policy page does not load analytics, advertising or other scripts. Visiting it still sends a normal web request to our hosting service, which can include your IP address and browser information in security and access logs. These website requests are separate from the offline app. See the company Privacy Notice for website and business communication practices.
+This standalone policy page does not load analytics, advertising or other scripts. Visiting it still sends a normal web request to our hosting service, which can include your IP address and browser information in security and access logs. These website requests are separate from the offline app. See the Matteo Gelsomini Privacy Notice for website and business communication practices.
