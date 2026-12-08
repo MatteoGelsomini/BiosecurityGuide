@@ -31,12 +31,13 @@ public class InstallerTest {
             assertTrue(file + " must be complete in the installer", aggregate.contains(expected));
         }
         assertTrue(aggregate.contains("do not add an end-user licence agreement"));
-        String overrides = Files.readString(output.resolve("windows/overrides.wxi"));
-        assertTrue(overrides.contains("<Fragment>"));
-        assertTrue(overrides.contains("WixUIBannerBmp"));
-        assertTrue(overrides.contains("WixUIDialogBmp"));
-        assertTrue(overrides.contains("&amp;"));
-        assertFalse(overrides.contains("JpProductUpgradeCode"));
+        assertFalse(Files.exists(output.resolve("windows/overrides.wxi")));
+        if (System.getProperty("os.name").startsWith("Windows")) {
+            String template = Files.readString(output.resolve("windows/main.wxs"));
+            assertTrue(template.contains("WixUIBannerBmp"));
+            assertTrue(template.contains("WixUIDialogBmp"));
+            assertTrue(template.contains("JpProductUpgradeCode"));
+        }
         for (String file : List.of("banner.bmp", "dialog.bmp")) {
             Path bitmap = output.resolve("windows").resolve(file);
             BufferedImage image = ImageIO.read(bitmap.toFile());
@@ -47,6 +48,29 @@ public class InstallerTest {
             assertEquals('B', bytes[0]); assertEquals('M', bytes[1]);
             assertEquals("Native wizard bitmap should be 24-bit RGB", 24, bytes[28] & 0xff);
         }
+    }
+
+    @Test public void windowsBrandingPreservesNativeTemplateAndUsesProductScope() throws Exception {
+        String original = "<Wix xmlns=\"http://schemas.microsoft.com/wix/2006/wi\">"
+            + "<?include $(var.JpConfigDir)/overrides.wxi ?>"
+            + "<Product Id=\"$(var.JpProductCode)\" UpgradeCode=\"$(var.JpProductUpgradeCode)\">"
+            + "<Package/><UIRef Id=\"JpUI\"/></Product></Wix>";
+        Path windows = temp.newFolder("branding & spaces").toPath();
+        String branded = InstallerResources.brandWindowsTemplate(original, windows);
+        var factory = javax.xml.parsers.DocumentBuilderFactory.newInstance(); factory.setNamespaceAware(true);
+        var document = factory.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(branded.getBytes(StandardCharsets.UTF_8)));
+        var variables = document.getElementsByTagNameNS("http://schemas.microsoft.com/wix/2006/wi", "WixVariable");
+        assertEquals(2, variables.getLength());
+        for (int i = 0; i < variables.getLength(); i++) assertEquals("Product", variables.item(i).getParentNode().getLocalName());
+        assertTrue(branded.contains("&amp;"));
+        assertEquals(original, branded.replaceAll("    <WixVariable[^>]+/>\\n", ""));
+        assertThrows(java.io.IOException.class, () -> InstallerResources.brandWindowsTemplate(branded, windows));
+        assertThrows(java.io.IOException.class, () -> InstallerResources.brandWindowsTemplate("<Wix/>", windows));
+    }
+
+    @Test public void packagingResourcesComeFromTheRunningJdkModule() throws Exception {
+        assertFalse(InstallerResources.packagingResource("MainResources.properties").isBlank());
+        assertThrows(java.io.IOException.class, () -> InstallerResources.packagingResource("missing-template.fixture"));
     }
 
     @Test public void inspectingAndCancellingNeverCreateInstallationOrProfile() throws Exception {
@@ -75,7 +99,7 @@ public class InstallerTest {
     @Test public void invocationTreatsBundlePathAsOneLiteralArgument() throws Exception {
         Path root = bundle(); Path data = temp.getRoot().toPath().resolve("data");
         List<String> command = InstallerWindow.installCommand(inspect(root, data));
-        assertEquals(List.of("/bin/bash", root.resolve("install.sh").toString(), "--console", "--yes"), command);
+        assertEquals(List.of("/bin/bash", root.toRealPath().resolve("install.sh").toString(), "--console", "--yes"), command);
         assertFalse(command.contains("-c"));
         assertFalse(Files.exists(data));
     }

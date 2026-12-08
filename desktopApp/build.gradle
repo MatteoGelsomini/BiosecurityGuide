@@ -9,6 +9,7 @@ tasks.named('run', JavaExec) {
 dependencies { implementation project(':shared'); implementation libs.flatlaf; testImplementation libs.junit }
 tasks.named('test') {
     useJUnit()
+    testLogging { exceptionFormat = 'full' }
     systemProperty 'java.awt.headless', 'true'
     systemProperty 'screenshots.dir', layout.buildDirectory.dir('screenshots').get().asFile.path
 }
@@ -69,6 +70,7 @@ def packageInput = tasks.register('packageInput', Sync) {
                 '--add-modules', 'java.desktop,java.logging,jdk.unsupported',
                 '--icon', rootProject.file(windows ? 'packaging/windows/icon.ico' : 'packaging/linux/icon.png').path]
             if (windows && format != 'app-image') args += [
+                '--verbose',
                 '--win-upgrade-uuid', 'a0fc714e-98d7-49ea-b0d5-bef6d53f214c',
                 '--win-per-user-install', '--win-dir-chooser', '--win-menu',
                 '--win-menu-group', 'Biosecurity Guide', '--win-shortcut',

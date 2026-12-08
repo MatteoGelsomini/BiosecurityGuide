@@ -52,9 +52,15 @@ def verify_image(image, expected, environment, preferences, windows, log):
 
 def run_msi(msi, destination, log, *, uninstall=False):
     command = ['msiexec.exe', '/x' if uninstall else '/i', str(msi), '/qn', '/norestart', '/L*v', str(log)]
+    command_line = subprocess.list2cmdline(command)
     if not uninstall:
-        command.append(f'INSTALLDIR={destination}')
-    result = subprocess.run(command, timeout=600)
+        if any(char in str(destination) for char in ('"', '\r', '\n', '\0')):
+            raise ValueError('Invalid Windows installation path')
+        # msiexec parses PROPERTY="value with spaces", unlike the CRT argument
+        # quoting used by Python lists (which quotes the entire PROPERTY=value).
+        command_line += f' INSTALLDIR="{destination}"'
+    print(f'Native MSI {"uninstall" if uninstall else "install"}: {log}', flush=True)
+    result = subprocess.run(command_line, shell=False, timeout=600)
     if result.returncode != 0:
         raise RuntimeError(f'MSI {"uninstall" if uninstall else "install"} returned {result.returncode}; see {log}')
 
@@ -89,12 +95,21 @@ def smoke_native(desktop, expected, notices):
         if len(candidates) != 1:
             raise ValueError('Expected exactly one MSI installer')
         installed = work/'installed application'
+        failure = None
         try:
             run_msi(candidates[0].resolve(), installed, work/'msi-install.log')
             check_notices(installed/'app/licences', notices)
             verify_image(installed, expected, environment, data/'BiosecurityGuide/user.json', True, work/'installed.log')
+        except Exception as error:
+            failure = error
+            raise
         finally:
-            run_msi(candidates[0].resolve(), installed, work/'msi-uninstall.log', uninstall=True)
+            try:
+                run_msi(candidates[0].resolve(), installed, work/'msi-uninstall.log', uninstall=True)
+            except Exception as cleanup_error:
+                if failure is None:
+                    raise
+                failure.add_note(f'MSI cleanup also failed: {cleanup_error}')
         if (installed/'BiosecurityGuide.exe').exists():
             raise ValueError('MSI uninstall left the application launcher installed')
         validations.append('native MSI unattended install, installed launcher/runtime, full licences and uninstall')
