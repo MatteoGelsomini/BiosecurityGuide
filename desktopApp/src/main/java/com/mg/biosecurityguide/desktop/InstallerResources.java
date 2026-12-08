@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.lang.module.ModuleFinder;
 
 /** Build-time resources for the native Windows wizard and offline installers. */
 public final class InstallerResources {
@@ -52,14 +53,37 @@ public final class InstallerResources {
         Path windows = Files.createDirectories(output.resolve("windows"));
         writeBitmap(windows.resolve("banner.bmp"), 493, 58, false);
         writeBitmap(windows.resolve("dialog.bmp"), 493, 312, true);
-        // A Fragment is valid at the Wix root, where jpackage includes overrides.wxi.
-        // Keep jpackage's own main.wxs, upgrade rules and native dialog controls.
-        String overrides = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n"
-            + "<Include xmlns=\"http://schemas.microsoft.com/wix/2006/wi\">\n  <Fragment>\n"
-            + "    <WixVariable Id=\"WixUIBannerBmp\" Value=\"" + xml(windows.resolve("banner.bmp").toString()) + "\"/>\n"
-            + "    <WixVariable Id=\"WixUIDialogBmp\" Value=\"" + xml(windows.resolve("dialog.bmp").toString()) + "\"/>\n"
-            + "  </Fragment>\n</Include>\n";
-        Files.writeString(windows.resolve("overrides.wxi"), overrides, StandardCharsets.UTF_8);
+        Files.deleteIfExists(windows.resolve("overrides.wxi"));
+        if (System.getProperty("os.name").startsWith("Windows")) {
+            // Use the installed JDK's template, retaining its native wizard and
+            // upgrade behavior. overrides.wxi is included BEFORE Product, where
+            // injecting a Fragment violates WiX 3's required root element order.
+            Files.writeString(windows.resolve("main.wxs"),
+                brandWindowsTemplate(packagingResource("main.wxs"), windows), StandardCharsets.UTF_8);
+        }
+    }
+
+    static String packagingResource(String name) throws IOException {
+        var module = ModuleFinder.ofSystem().find("jdk.jpackage")
+            .orElseThrow(() -> new IOException("The selected JDK has no jdk.jpackage module"));
+        // JDK distributions may omit separate .jmod archives. The runtime image
+        // still contains the exact resources used by its jpackage executable.
+        try (var reader = module.open();
+             var stream = reader.open("jdk/jpackage/internal/resources/" + name)
+                 .orElseThrow(() -> new IOException("Missing native jpackage resource: " + name))) {
+            return new String(stream.readAllBytes(), StandardCharsets.UTF_8);
+        }
+    }
+
+    static String brandWindowsTemplate(String template, Path windows) throws IOException {
+        int end = template.indexOf("</Product>");
+        if (end < 0 || end != template.lastIndexOf("</Product>") || !template.contains("<Product")
+                || template.contains("WixUIBannerBmp") || template.contains("WixUIDialogBmp")) {
+            throw new IOException("Unsupported jpackage Windows template; review its native branding insertion point");
+        }
+        String branding = "    <WixVariable Id=\"WixUIBannerBmp\" Value=\"" + xml(windows.resolve("banner.bmp").toString()) + "\"/>\n"
+            + "    <WixVariable Id=\"WixUIDialogBmp\" Value=\"" + xml(windows.resolve("dialog.bmp").toString()) + "\"/>\n";
+        return template.substring(0, end) + branding + template.substring(end);
     }
 
     private static String xml(String value) {

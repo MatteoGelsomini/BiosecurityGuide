@@ -1,6 +1,6 @@
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import subprocess
 import tempfile
 import unittest
@@ -97,15 +97,34 @@ class NativeSmokeTests(unittest.TestCase):
             smoke_native.check_notices(actual, original)
 
     def test_msi_arguments_preserve_spaces_and_always_suppress_reboot(self):
+        msi = PureWindowsPath('D:/runner temp/a package.msi')
+        destination = PureWindowsPath('D:/runner temp/an install')
+        log = PureWindowsPath('D:/runner temp/a log')
         with patch.object(smoke_native.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0)) as run:
-            smoke_native.run_msi(self.root/'a package.msi', self.root/'an install', self.root/'a log')
+            smoke_native.run_msi(msi, destination, log)
             args = run.call_args.args[0]
-            self.assertEqual(args[0:2], ['msiexec.exe', '/i'])
-            self.assertIn('/qn', args)
-            self.assertIn('/norestart', args)
-            self.assertIn(f'INSTALLDIR={self.root/"an install"}', args)
-            smoke_native.run_msi(self.root/'a package.msi', self.root/'an install', self.root/'a log', uninstall=True)
-            self.assertEqual(run.call_args.args[0][1], '/x')
+            self.assertEqual(args, f'msiexec.exe /i "{msi}" /qn /norestart /L*v "{log}" INSTALLDIR="{destination}"')
+            self.assertFalse(run.call_args.kwargs['shell'])
+            smoke_native.run_msi(msi, destination, log, uninstall=True)
+            self.assertEqual(run.call_args.args[0], f'msiexec.exe /x "{msi}" /qn /norestart /L*v "{log}"')
+            with self.assertRaisesRegex(ValueError, 'installation path'):
+                smoke_native.run_msi(msi, 'bad"path', log)
+
+    def test_msi_cleanup_never_hides_the_original_install_failure(self):
+        desktop = self.root/'desktop'; desktop.mkdir()
+        (desktop/'app-portable.zip').write_bytes(b'fixture')
+        (desktop/'app.msi').write_bytes(b'fixture')
+        portable = self.root/'portable'; portable.mkdir()
+        initial = subprocess.TimeoutExpired('MSI install fixture', 600)
+        with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'RUNNER_ENVIRONMENT': 'github-hosted', 'RUNNER_TEMP': str(self.root)}), \
+             patch.object(smoke_native.platform, 'system', return_value='Windows'), \
+             patch.object(smoke_native, 'unpack', return_value=portable), \
+             patch.object(smoke_native, 'check_notices'), patch.object(smoke_native, 'verify_image'), \
+             patch.object(smoke_native, 'run_msi', side_effect=[initial, RuntimeError('cleanup 1605')]):
+            with self.assertRaises(subprocess.TimeoutExpired) as raised:
+                smoke_native.smoke_native(desktop, {}, self.root)
+        self.assertIs(raised.exception, initial)
+        self.assertIn('cleanup 1605', raised.exception.__notes__[0])
 
     def test_runtime_verification_rejects_profile_writes_and_wrong_identity(self):
         preferences = self.root/'profile/user.json'

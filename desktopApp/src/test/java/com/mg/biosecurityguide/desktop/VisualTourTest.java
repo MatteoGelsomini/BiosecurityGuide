@@ -15,6 +15,22 @@ import java.util.concurrent.atomic.AtomicReference;
 public class VisualTourTest {
     @Rule public TemporaryFolder temp = new TemporaryFolder();
 
+    @Test public void illustratedGuideFitsDifferentNativeScrollbarWidths() throws Exception {
+        Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("scrollbar-user.json"));
+        user.setTheme("Light"); AtomicReference<GuidePanel> panel = new AtomicReference<>();
+        SwingUtilities.invokeAndWait(() -> panel.set(new GuidePanel(library, user)));
+        try {
+            for (int scrollbarWidth : new int[]{12, 15, 22}) {
+                SwingUtilities.invokeAndWait(() -> {
+                    panel.get().navigate("topic:methyl-bromide-fumigation-record");
+                    JScrollPane scroll = (JScrollPane) panel.get().reader.getParent().getParent();
+                    scroll.getVerticalScrollBar().setPreferredSize(new Dimension(scrollbarWidth, 48));
+                });
+                capture(panel.get(), "tour-native-scrollbar-" + scrollbarWidth, 760, 560);
+            }
+        } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
+    }
+
     @Test public void everyScreenRendersInBothAppearancesAndAtWindowExtremes() throws Exception {
         Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
         for (String appearance : new String[]{"Light", "Dark"}) {
@@ -136,7 +152,9 @@ public class VisualTourTest {
         for (Component c : root.getComponents()) {
             if (!c.isVisible()) continue;
             if (c instanceof JViewport && ((JViewport) c).getView() != null)
-                assertTrue(name + ": content overflows horizontally by " + (((JViewport) c).getView().getWidth() - c.getWidth()) + " px",
+                assertTrue(name + ": " + ((JViewport) c).getView().getClass().getName()
+                    + " content overflows horizontally by " + (((JViewport) c).getView().getWidth() - c.getWidth())
+                    + " px (view=" + ((JViewport) c).getView().getSize() + ", viewport=" + c.getSize() + ")",
                     ((JViewport) c).getView().getWidth() <= c.getWidth());
             if (c instanceof Container) assertFits((Container) c, name);
         }
@@ -151,11 +169,11 @@ public class VisualTourTest {
         Thread.sleep(260);
         SwingUtilities.invokeAndWait(() -> {
             for (int i = 0; i < 3; i++) layout(panel);
-            assertFits(panel, name);
             BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
             Graphics2D graphics = image.createGraphics(); panel.printAll(graphics); graphics.dispose();
             try { ImageIO.write(image, "png", directory.resolve(name + ".png").toFile()); }
             catch (java.io.IOException e) { throw new RuntimeException(e); }
+            assertFits(panel, name);
         });
         assertTrue(Files.size(directory.resolve(name + ".png")) > 10000);
     }
