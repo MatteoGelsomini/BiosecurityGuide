@@ -15,13 +15,19 @@ https://www.agriculture.gov.au/about/copyright
 CC BY 3.0 Australia: https://creativecommons.org/licenses/by/3.0/au/
 CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 
-Runtime dependencies include Kotlin and kotlinx libraries, Jetpack Compose,
-Compose Multiplatform and AndroidX (Apache License 2.0), Skiko/Skia (Apache/BSD
-components), and a Java runtime for desktop packages. Dependency JARs retain
-their META-INF licence notices; desktop runtimes retain their legal directory.
-The Java runtime is subject to its own notices, including the GPL with Classpath
-Exception where applicable. Inspect the legal directory of the delivered runtime
-for the actual distribution. Do not remove dependency or runtime notices.
+Application runtime dependencies: Gson 2.15.0 and Error Prone annotations 2.50.0
+(Google, Apache License 2.0; full licence bundled as APACHE-2.0.txt),
+Android platform APIs on Android, and Java Swing/AWT in the bundled desktop JDK.
+There is no Kotlin, Compose, AndroidX or Skia application runtime dependency.
+Gson copyright 2008 Google Inc.
+Error Prone copyright The Error Prone Authors.
+Existing dependency JAR notices are retained. Desktop runtimes retain their legal
+and release files, including GPL with Classpath Exception where applicable.
+Inspect the delivered runtime's legal directory for its actual distribution.
+Do not remove dependency or runtime notices.
+Gson: https://github.com/google/gson
+Gson licence: https://github.com/google/gson/blob/main/LICENSE
+
 The Gradle wrapper is third-party build tooling under Apache License 2.0; its
 original copyright and licence notices are retained in the wrapper files.
 

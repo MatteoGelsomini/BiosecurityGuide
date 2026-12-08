@@ -15,8 +15,8 @@ Review and commit all intended source changes first. No external publishing occu
 in these commands; a GitHub remote is not needed.
 
 ```bash
-python3 tools/release.py prepare --expected 0.1.0 --bump minor
-python3 tools/release.py build --expected 0.2.0 --tag
+python3 tools/release.py prepare --expected 0.2.1 --bump minor
+python3 tools/release.py build --expected 0.3.0 --tag
 ```
 
 The first command requires a clean checkout, rejects stale versions and an unfinished
@@ -31,7 +31,7 @@ version, content assembly date and short commit. The generated
 `dist/<version>/<platform>/release-manifest.json` records full identity and hashes.
 
 On Windows, check out the same commit and run `build` without `prepare`; it creates
-MSI/EXE using the same version and stable upgrade UUID. All eventual CI jobs must
+MSI/EXE and a portable ZIP using the same version and stable upgrade UUID. All eventual CI jobs must
 use self-hosted runners; do not use a privileged deployment runner for unreviewed
 PR code. No CI workflow is configured here.
 
@@ -83,3 +83,15 @@ cover data preservation, repeat installation, corrupt input and downgrade reject
 The source documents include older editions. Editorial and licensing review is
 required before public distribution; compiling the guide validates structure,
 not legal currency or the correctness of every existing explanation.
+
+## Portable packages
+
+`build` packages the same tested jpackage image as an installed edition and a
+portable archive. Linux uses TAR.GZ; Windows uses ZIP. Both include the runtime.
+The packager rejects a mismatched content identity, user data in the input image,
+external symlinks and an existing output artifact. It includes SHA256SUMS and an
+explicit `.biosecurity-portable` marker. The installed image never receives that
+marker. Test portable startup from a path containing spaces, profile isolation,
+and updating by copying only the `data` folder into a freshly extracted version.
+`BiosecurityGuide --verify` prints packaged version, commit, topic count and profile
+path without creating a profile or opening a GUI.

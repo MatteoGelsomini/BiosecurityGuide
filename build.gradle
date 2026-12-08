@@ -1,0 +1,5 @@
+plugins { alias(libs.plugins.android.application) apply false }
+allprojects {
+    def output = providers.environmentVariable('BIOSECURITY_BUILD_ROOT').orNull
+    if (output) layout.buildDirectory.set(file("${output}/${project.name}"))
+}

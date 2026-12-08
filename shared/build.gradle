@@ -1,0 +1,20 @@
+import com.mg.biosecurityguide.tooling.CompileContentTask
+
+plugins { id 'java-library' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+dependencies { implementation libs.gson; testImplementation libs.junit }
+def compileContent = tasks.register('compileContent', CompileContentTask) {
+    contentDir.set(rootProject.layout.projectDirectory.dir('content'))
+    appVersion.set(providers.gradleProperty('app.version'))
+    releaseCommit.set(providers.gradleProperty('release.commit').orElse('development'))
+    snapshotDate.set(providers.gradleProperty('content.snapshotDate'))
+    codeLicence.set(rootProject.layout.projectDirectory.file('LICENSE.txt'))
+    contentLicence.set(rootProject.layout.projectDirectory.file('content/LICENSE.txt'))
+    dependencyLicence.set(rootProject.layout.projectDirectory.file('licenses/APACHE-2.0.txt'))
+    thirdPartyNotices.set(rootProject.layout.projectDirectory.file('THIRD_PARTY_NOTICES.txt'))
+    strictLinks.set(providers.gradleProperty('content.strictLinks').map { it.toBoolean() }.orElse(true))
+    outputDir.set(layout.buildDirectory.dir('generated/content/biosecurity'))
+}
+tasks.named('processResources') { from(compileContent) { into 'biosecurity' } }
+tasks.named('test') { useJUnit() }

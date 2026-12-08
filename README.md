@@ -1,8 +1,8 @@
 # Biosecurity Guide
 
 An offline, English-language reference for people handling or coordinating imported
-goods in Australia. Android uses Kotlin and Jetpack Compose; Windows and Linux use
-the shared Compose Multiplatform UI with a bundled Java runtime. No server, account,
+goods in Australia. Android uses Java and native platform Views; Windows and Linux use Java Swing
+with a bundled Java runtime. Shared Java code handles content, search and preferences. No server, account,
 telemetry, embedded browser or background update service is required.
 
 The guide includes live local search, category browsing, section search results,
@@ -30,13 +30,13 @@ The project remains local, with no GitHub remote or publication configured.
 
 ## Build and run
 
-Requirements: JDK 21, the checked-in Gradle wrapper, Android SDK platform 37.2 and
+Requirements: JDK 25, the checked-in Gradle wrapper, Android SDK platform 37.2 and
 build tools required by AGP, plus internet for the first dependency download.
 Subsequent application use is offline. `local.properties` is untracked and contains
 the local `sdk.dir`. Dependency versions are in `gradle/libs.versions.toml`.
 
 ```bash
-./gradlew :shared:desktopTest :androidApp:assembleDebug
+./gradlew :shared:test :desktopApp:test :androidApp:assembleDebug
 ./gradlew :desktopApp:run
 ./gradlew :desktopApp:createDistributable
 python3 -m unittest discover -s tools -p 'test_*.py' -v
@@ -45,9 +45,10 @@ python3 -m unittest discover -s tools -p 'test_*.py' -v
 For this shared workspace, isolate generated output from files owned by another user:
 
 ```bash
+export JAVA_HOME=/usr/lib/jvm/java-25-openjdk
 export GRADLE_USER_HOME=/work/tools/gradle-user-home
-export BIOSECURITY_BUILD_ROOT=/work/artifacts/biosecurity-build-20261208
-./gradlew :shared:desktopTest :androidApp:assembleRelease :desktopApp:createDistributable \
+export BIOSECURITY_BUILD_ROOT=/work/artifacts/biosecurity-java-build-20261208
+./gradlew :shared:test :desktopApp:test :androidApp:assembleRelease :desktopApp:createDistributable \
   --project-cache-dir "$BIOSECURITY_BUILD_ROOT/project-cache"
 ```
 
@@ -55,6 +56,23 @@ Android debug packages use `com.matteogelsomini.biosecurityguide.debug`, so test
 does not replace the production application. Release builds are unsigned unless
 the private signing configuration described in [RELEASING.md](docs/RELEASING.md) is
 provided. An unsigned APK cannot be installed as an application.
+
+## Java project structure
+
+All application packages start with `com.mg.biosecurityguide`:
+
+- `shared/src/main/java/.../data`: JSON models, Markdown parser, search and preferences.
+- `androidApp/src/main/java/.../android`: native Android Activity and Views.
+- `desktopApp/src/main/java/.../desktop`: Swing interface and portable profile detection.
+- `buildSrc/src/main/java`: strict content compiler.
+
+Gradle uses Groovy `.gradle` files, not Kotlin DSL. The application and tests contain
+no Kotlin or Compose code or runtime dependencies. Android's build plugin may still
+use Kotlin internally; that is tooling, not an application dependency.
+The Android installation ID remains `com.matteogelsomini.biosecurityguide` (plus
+`.debug` for previews), independently of the Java package names. Changing that ID
+would create a different app and would not preserve existing private storage.
+The previous implementation is retained by the immutable Git tag `v0.2.1`.
 
 ## Install and update
 
@@ -65,7 +83,7 @@ provided. An unsigned APK cannot be installed as an application.
   The script requires Bash, coreutils and util-linux (`flock`). Linux binaries must
   be compatible with the target CPU and system libraries; verification here is on
   Arch Linux x86_64, not every distribution.
-- **Windows:** build MSI/EXE on Windows with JDK 21 and the WiX version supported by
+- **Windows:** build MSI/EXE on Windows with JDK 25 and the WiX version supported by
   that JDK’s jpackage. Run the newer installer over the installed version. The
   upgrade UUID and application name must stay fixed. Windows packaging and native
   upgrade acceptance have not yet been performed.
@@ -73,7 +91,21 @@ provided. An unsigned APK cannot be installed as an application.
   key and a greater versionCode. Do not uninstall first: that removes app data.
   Device installation and upgrade acceptance remain to be done with the release key.
 
-Bookmarks and settings live outside the application files: Android private app
+- **Portable Linux:** extract the `*-portable.tar.gz` archive to a writable folder
+  and run `./start.sh`. The filesystem must permit execution.
+- **Portable Windows:** extract the entire `*-portable.zip` archive and open
+  `BiosecurityGuide.exe`. This archive is generated on Windows, alongside MSI/EXE.
+  Native Windows build and acceptance are still pending.
+
+Portable packages include Java, require no installation and create `data/user.json`
+inside the extracted app folder. Keep the `.biosecurity-portable` marker. For an
+update, close the app, extract the new archive into a **new** folder and copy the
+old `data` directory into it. Keep the old copy until verified. Portable and
+installed profiles are independent; they do not synchronise. To switch formats,
+copy `user.json` to the destination profile while both applications are closed.
+Do not launch two copies against the same profile simultaneously.
+
+For installed editions, bookmarks and settings live outside the application files: Android private app
 storage, `%APPDATA%/BiosecurityGuide/user.json` on Windows, and
 `${XDG_DATA_HOME:-~/.local/share}/BiosecurityGuide/user.json` on Linux. There is no
 cross-device sync. Updating the app also updates its bundled guide.

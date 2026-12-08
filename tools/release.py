@@ -12,6 +12,7 @@ import subprocess
 from pathlib import Path
 
 from package_linux import package
+from package_portable import package_portable
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -110,8 +111,9 @@ def build(expected, make_tag):
     env = dict(os.environ)
     # Signed Android builds must not persist signing credentials in a configuration cache.
     gradle = str(ROOT / ('gradlew.bat' if system == 'Windows' else 'gradlew'))
-    tasks = [':shared:desktopTest', ':androidApp:assembleRelease']
-    tasks += [':desktopApp:createDistributable'] if system == 'Linux' else [':desktopApp:packageMsi', ':desktopApp:packageExe']
+    tasks = [':shared:test', ':desktopApp:test', ':androidApp:assembleRelease', ':androidApp:lintRelease', ':desktopApp:createDistributable']
+    if system == 'Windows':
+        tasks += [':desktopApp:packageMsi', ':desktopApp:packageExe']
     command = [gradle, *tasks, '--console=plain', '--no-configuration-cache',
                '-Pcontent.strictLinks=true', f'-Prelease.commit={commit}']
     if env.get('BIOSECURITY_BUILD_ROOT'):
@@ -130,6 +132,7 @@ def build(expected, make_tag):
             if len(candidates) != 1:
                 raise ValueError(f'Expected one {suffix} installer')
             shutil.copy2(candidates[0], output / candidates[0].name)
+    package_portable(build_dir('desktopApp') / 'compose/binaries/main/app/BiosecurityGuide', version, commit, output)
     apks = list((build_dir('androidApp') / 'outputs/apk/release').glob('*.apk'))
     if len(apks) != 1:
         raise ValueError('Expected one Android release APK')
@@ -140,7 +143,7 @@ def build(expected, make_tag):
                   'sha256': hashlib.sha256(p.read_bytes()).hexdigest()} for p in sorted(output.iterdir()) if p.is_file()]
     manifest = {'version': version, 'versionCode': code, 'commit': commit, 'platform': system,
                 'architecture': platform.machine(), 'androidSigned': signed,
-                'validation': ['strict content validation', 'desktop unit and rendering tests', 'Android release compilation and vital lint'],
+                'validation': ['strict content validation', 'Java shared and desktop tests with off-screen Swing rendering', 'Android release compilation and full lint'],
                 'limits': ['No native Windows acceptance on Linux', 'No Android device acceptance',
                            'Editorial review required before public distribution'], 'artifacts': artifacts}
     (output / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

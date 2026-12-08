@@ -1,0 +1,50 @@
+plugins { id 'application' }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+application { mainClass = 'com.mg.biosecurityguide.desktop.Main' }
+dependencies { implementation project(':shared'); testImplementation libs.junit }
+tasks.named('test') {
+    useJUnit()
+    systemProperty 'java.awt.headless', 'true'
+    systemProperty 'screenshots.dir', layout.buildDirectory.dir('screenshots').get().asFile.path
+}
+def windows = System.getProperty('os.name').toLowerCase().contains('windows')
+def appVersion = providers.gradleProperty('app.version').get()
+def packageInput = tasks.register('packageInput', Sync) {
+    from tasks.named('jar')
+    from configurations.runtimeClasspath
+    into layout.buildDirectory.dir('jpackage/input')
+}
+// Stable layout retained so the existing installers and release tooling remain compatible.
+['app-image': 'createDistributable', 'msi': 'packageMsi', 'exe': 'packageExe'].each { format, taskName ->
+    tasks.register(taskName, Exec) {
+        dependsOn packageInput
+        def destination = layout.buildDirectory.dir('compose/binaries/main/' + (format == 'app-image' ? 'app' : format))
+        inputs.files(packageInput)
+        inputs.property('version', appVersion)
+        inputs.property('runtimeVersion', providers.provider { javaToolchains.launcherFor(java.toolchain).get().metadata.javaRuntimeVersion })
+        inputs.file(rootProject.file(windows ? 'packaging/windows/icon.ico' : 'packaging/linux/icon.png'))
+        outputs.dir(destination)
+        doFirst {
+            if (format != 'app-image' && !windows) throw new GradleException('MSI/EXE must be built on Windows with WiX installed')
+            delete destination
+            def javaHome = javaToolchains.launcherFor(java.toolchain).get().metadata.installationPath.asFile
+            def args = [new File(javaHome, 'bin/jpackage' + (windows ? '.exe' : '')).path,
+                '--type', format, '--dest', destination.get().asFile.path,
+                '--input', layout.buildDirectory.dir('jpackage/input').get().asFile.path,
+                '--name', 'BiosecurityGuide', '--app-version', appVersion,
+                '--main-jar', tasks.named('jar').get().archiveFileName.get(),
+                '--main-class', application.mainClass.get(), '--vendor', 'MatteoGelsomini',
+                '--description', 'Offline Australian biosecurity and customs reference',
+                '--copyright', 'Copyright 2026 MatteoGelsomini',
+                '--add-modules', 'java.desktop,java.logging,jdk.unsupported',
+                '--icon', rootProject.file(windows ? 'packaging/windows/icon.ico' : 'packaging/linux/icon.png').path]
+            if (windows && format != 'app-image') args += [
+                '--win-upgrade-uuid', 'a0fc714e-98d7-49ea-b0d5-bef6d53f214c',
+                '--win-per-user-install', '--win-dir-chooser', '--win-menu',
+                '--win-menu-group', 'Biosecurity Guide', '--win-shortcut',
+                '--license-file', rootProject.file('LICENSE.txt').path]
+            commandLine args
+        }
+    }
+}

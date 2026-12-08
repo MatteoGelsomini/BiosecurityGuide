@@ -1,0 +1,6 @@
+plugins { id 'java' }
+dependencies { implementation gradleApi(); implementation localGroovy() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
+def output = providers.environmentVariable('BIOSECURITY_BUILD_ROOT').orNull
+if (output) layout.buildDirectory.set(file("${output}/buildSrc"))
