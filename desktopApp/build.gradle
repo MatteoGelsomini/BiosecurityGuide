@@ -38,7 +38,7 @@ def packageInput = tasks.register('packageInput', Sync) {
                 '--input', layout.buildDirectory.dir('jpackage/input').get().asFile.path,
                 '--name', 'BiosecurityGuide', '--app-version', appVersion,
                 '--main-jar', tasks.named('jar').get().archiveFileName.get(),
-                '--main-class', application.mainClass.get(), '--vendor', 'MatteoGelsomini',
+                '--main-class', application.mainClass.get(), '--vendor', 'Matteo Gelsomini',
                 '--description', 'Offline Australian biosecurity and customs reference',
                 '--copyright', 'Copyright 2026 Matteo Gelsomini',
                 '--add-modules', 'java.desktop,java.logging,jdk.unsupported',

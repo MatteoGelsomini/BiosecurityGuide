@@ -4,7 +4,7 @@ Last updated: 8 December 2026
 
 1. About this policy
 
-Biosecurity Guide AU is an offline reference and learning app provided by Matteo Gelsomini (MG). This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
+Biosecurity Guide AU is an offline reference and learning app provided under the Matteo Gelsomini brand. This policy describes the Android app identified as com.mg.biosecurityguide. For privacy questions, contact support@matteogelsomini.com.
 
 2. Offline use and information sent by the app
 

@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 
 /** The reviewed privacy policy is a separate, literal offline document, not a licence. */
 public final class PrivacyPolicy {
-    public static final String ONLINE_URL = "https://matteogelsomini.com/apps/biosecurity-guide-au/privacy.html";
+    public static final String ONLINE_URL = "https://matteogelsomini.com/apps/biosecurity-guide-au/privacy";
     public static final String LOAD_ERROR = "The bundled privacy policy could not be loaded. Please reinstall this version of the app.";
 
     private PrivacyPolicy() { }

@@ -30,7 +30,7 @@ This is an independent reference, with no government endorsement or affiliation.
 
 ## Privacy
 
-Read the [Android app privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy.html). Its complete text is also available offline in **About → Read privacy policy** on Android and desktop. Reading the bundled policy does not open a browser; the separate online action does.
+Read the [Android app privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy). Its complete text is also available offline in **About → Read privacy policy** on Android and desktop. Reading the bundled policy does not open a browser; the separate online action does.
 
 ## Contributing and support
 

@@ -13,7 +13,7 @@ public class PrivacyPolicyTest {
         assertTrue(text.contains("9. Reading this policy online"));
         assertTrue(text.length() > 4500);
         assertFalse(text.contains("DRAFT"));
-        assertEquals("https://matteogelsomini.com/apps/biosecurity-guide-au/privacy.html", PrivacyPolicy.ONLINE_URL);
+        assertEquals("https://matteogelsomini.com/apps/biosecurity-guide-au/privacy", PrivacyPolicy.ONLINE_URL);
         assertNull("Privacy is separate from licensing", LicenceNotices.find("privacy-policy"));
     }
 
