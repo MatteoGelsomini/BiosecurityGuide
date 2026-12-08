@@ -339,7 +339,11 @@ public final class GuidePanel extends JPanel {
         rail.current(reading);
     }
     private int columnWidth() {
-        int width = scroll.getWidth(); Insets page = Ui.pageInsets(width);
+        // Native scrollbar widths differ. Use the actual reading area and the
+        // same clamped insets as the pane, so fixed-size illustrations fit it.
+        int width = scroll.getViewport().getWidth();
+        if (width <= 0) width = scroll.getWidth();
+        Insets page = reader.getInsets();
         return Math.max(180, width - page.left - page.right);
     }
     public void close(){cancelSearch();resizeReader.stop();glossary.close();}

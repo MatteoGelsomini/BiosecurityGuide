@@ -15,6 +15,22 @@ import java.util.concurrent.atomic.AtomicReference;
 public class VisualTourTest {
     @Rule public TemporaryFolder temp = new TemporaryFolder();
 
+    @Test public void illustratedGuideFitsDifferentNativeScrollbarWidths() throws Exception {
+        Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("scrollbar-user.json"));
+        user.setTheme("Light"); AtomicReference<GuidePanel> panel = new AtomicReference<>();
+        SwingUtilities.invokeAndWait(() -> panel.set(new GuidePanel(library, user)));
+        try {
+            for (int scrollbarWidth : new int[]{12, 15, 22}) {
+                SwingUtilities.invokeAndWait(() -> {
+                    panel.get().navigate("topic:methyl-bromide-fumigation-record");
+                    JScrollPane scroll = (JScrollPane) panel.get().reader.getParent().getParent();
+                    scroll.getVerticalScrollBar().setPreferredSize(new Dimension(scrollbarWidth, 48));
+                });
+                capture(panel.get(), "tour-native-scrollbar-" + scrollbarWidth, 760, 560);
+            }
+        } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
+    }
+
     @Test public void everyScreenRendersInBothAppearancesAndAtWindowExtremes() throws Exception {
         Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
         for (String appearance : new String[]{"Light", "Dark"}) {
