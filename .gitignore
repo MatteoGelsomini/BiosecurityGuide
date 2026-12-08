@@ -21,3 +21,6 @@ release-signing.properties
 /.release.lock
 __pycache__/
 *.pyc
+
+# Fallback development outputs outside the shared workstation.
+/.dev-build/

@@ -57,6 +57,47 @@ does not replace the production application. Release builds are unsigned unless
 the private signing configuration described in [RELEASING.md](docs/RELEASING.md) is
 provided. An unsigned APK cannot be installed as an application.
 
+## Local development without installation
+
+From a terminal in your Linux graphical desktop session (X11/XWayland):
+
+```bash
+cd /work/projects/BiosecurityGuide
+./dev.sh
+```
+
+This compiles the changed sources/content and opens the Swing desktop window.
+Close the window and rerun after editing. There is no Angular server or browser
+refresh. Development does not require an installer, a version increment, GitHub,
+or a network connection after dependencies have been downloaded.
+
+For Java breakpoints:
+
+```bash
+./dev.sh debug
+```
+
+In IntelliJ IDEA, open the project as Gradle with JDK 25 and create a **Remote JVM
+Debug** configuration: **Attach to remote JVM**, host `localhost`, port `5005`.
+Start that debugger to open the waiting app. Set breakpoints in
+`com.mg.biosecurityguide.desktop` or the shared `data` package. Stop the process
+and rerun for changes that the debugger cannot reload.
+
+`./dev.sh verify` checks the build and content without opening a window. Build
+outputs go to `/work/artifacts/biosecurity-dev-<current-user>` on this workstation
+(or `.dev-build` inside another checkout). Set `BIOSECURITY_DEV_ROOT` to override.
+Preferences use `${XDG_DATA_HOME:-~/.local/share}/BiosecurityGuide-development/`
+with `BiosecurityGuide/user.json` inside; set `BIOSECURITY_DEV_DATA_HOME` to override
+that development data root. Installed and portable profiles are left untouched.
+
+Android has its own native Views: use Android Studio, select the `androidApp`
+**debug** variant and a device/emulator, then Run or Debug. The IDE builds and
+updates the test app directly; no release installer or release version bump is
+needed. The Swing window is for the desktop interface, not an Android preview.
+
+Manual update checking and GitHub publication are deferred while development
+remains local.
+
 ## Java project structure
 
 All application packages start with `com.mg.biosecurityguide`:

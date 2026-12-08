@@ -2,6 +2,10 @@ plugins { id 'application' }
 java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
 tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
 application { mainClass = 'com.mg.biosecurityguide.desktop.Main' }
+// Enabled only by run --debug-jvm; keep the development debugger on loopback.
+tasks.named('run', JavaExec) {
+    debugOptions { host = '127.0.0.1'; port = 5005; server = true; suspend = true }
+}
 dependencies { implementation project(':shared'); testImplementation libs.junit }
 tasks.named('test') {
     useJUnit()
