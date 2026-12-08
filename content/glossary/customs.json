@@ -1,0 +1,496 @@
+[
+  {
+    "term": "Depot",
+    "definition": "In relation to a depot licence, the place to which the licence relates (s 77F(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 77F(1)",
+    "topics": [
+      "customs-depots-and-warehouses-overview",
+      "customs-depot-licence-s77g"
+    ]
+  },
+  {
+    "term": "Depot licence",
+    "definition": "A licence granted under section 77G, including one that has been renewed under section 77T. It lets the holder use a described place to hold, unpack or pack goods subject to customs control and to have them examined by officers of Customs (ss 77F(1), 77G(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 77F(1), 77G",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ]
+  },
+  {
+    "term": "Depot operator",
+    "definition": "A person who holds a depot licence as defined by subsection 77F(1) (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ]
+  },
+  {
+    "term": "Warehouse",
+    "definition": "A place at which a person or partnership is authorised by a warehouse licence under section 79 to warehouse goods (s 4(1)). In Part V, in relation to a warehouse licence, a warehouse covered by the licence (s 78(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 78(1)",
+    "topics": [
+      "customs-depots-and-warehouses-overview",
+      "customs-warehouse-licence-s79"
+    ]
+  },
+  {
+    "term": "Warehouse licence",
+    "definition": "A licence granted under section 79, including one that has been renewed under section 84 (s 78(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 78(1)",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ]
+  },
+  {
+    "term": "Excise-equivalent warehouse licence",
+    "definition": "A warehouse licence that authorises the warehousing of excise-equivalent goods, but not a licence that covers an outwards or inwards duty free shop or that authorises the storage of goods (other than fuel) to be supplied as aircraft's stores or ship's stores (s 78(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 78(1)",
+    "topics": [
+      "customs-warehouse-licence-s79",
+      "customs-warehouse-licence-suspension-cancellation"
+    ]
+  },
+  {
+    "term": "Excise-equivalent goods",
+    "abbr": "EEG",
+    "definition": "Goods prescribed by the regulations for the purposes of the definition in section 4(1) of the Customs Act 1901. The 2016 depot guidelines use the abbreviation EEGs.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1); Applying for a Depot Licence – Application Guidelines (1NOV2016), section 1.4",
+    "topics": [
+      "customs-warehouse-licence-s79"
+    ]
+  },
+  {
+    "term": "Warehoused goods",
+    "definition": "Goods received into a warehouse in pursuance of an entry for warehousing or a permission granted under section 71E, or goods blended or packaged in a warehouse in compliance with the Act (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-warehoused-goods-handling"
+    ]
+  },
+  {
+    "term": "Subject to customs control",
+    "definition": "The status of goods during the periods set out in section 30. For most imported goods it runs from importation until the goods are delivered into home consumption in accordance with an authority to deal (or a permission under section 69, 70 or 162A) or are exported, whichever happens first (s 30(1)(a)(ii)). Goods for export are under control from the time they are made or prepared in, or brought into, a prescribed place for export until they are exported (s 30(1)(d)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 30",
+    "topics": [
+      "customs-depots-and-warehouses-overview"
+    ]
+  },
+  {
+    "term": "Comptroller-General of Customs",
+    "definition": "The person who is the Comptroller-General of Customs in accordance with subsection 11(3) or 14(2) of the Australian Border Force Act 2015 (s 4(1)). The Infringement Notice Scheme Guide describes it as a designated role of the ABF Commissioner. The Comptroller-General grants, suspends and cancels depot and warehouse licences.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1); Infringement Notice Scheme Guide (November 2024), section 2",
+    "topics": [
+      "customs-depots-and-warehouses-overview",
+      "customs-infringement-notice-scheme"
+    ]
+  },
+  {
+    "term": "Collector",
+    "definition": "The Comptroller-General of Customs, or any officer doing duty in the matter in relation to which the expression is used (s 8(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 8(1)",
+    "topics": [
+      "customs-depots-and-warehouses-overview",
+      "customs-depot-licence-conditions",
+      "customs-warehouse-licence-conditions"
+    ]
+  },
+  {
+    "term": "Officer of Customs",
+    "definition": "Includes the Secretary of the Department, the Australian Border Force Commissioner (including in his or her capacity as the Comptroller-General of Customs), an APS employee in the Department, and persons authorised or holding specified offices under section 4 (s 4(1)). \"Officer\" means an officer of Customs.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-depots-and-warehouses-overview"
+    ]
+  },
+  {
+    "term": "Authorised officer",
+    "definition": "In relation to a provision of the Act, an officer of Customs authorised in writing by the Comptroller-General of Customs under subsection 4(1AA) to exercise the powers or perform the functions of an authorised officer under that provision (s 4(1), (1AA)). A depot licence holder need not comply with certain requests unless the person produces written evidence of being an authorised officer (s 77N(11)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 4(1AA), 77N(11)",
+    "topics": [
+      "customs-depot-licence-conditions"
+    ]
+  },
+  {
+    "term": "Customs Acts",
+    "definition": "The Customs Act 1901 and any instruments (including rules, regulations or by-laws) made under it, and any other Act, and instruments made under any other Act, relating to customs in force within the Commonwealth or any part of the Commonwealth (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-depot-licence-conditions",
+      "customs-warehouse-licence-conditions"
+    ]
+  },
+  {
+    "term": "Customs-related law",
+    "definition": "The Customs Act 1901; the Excise Act 1901 and regulations made under it; section 72.13 and Division 307 of the Criminal Code; and any other Act or regulations so far as they relate to the importation or exportation of goods that is subject to compliance with any condition or restriction or to any tax, duty, levy or charge (s 4B).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4B",
+    "topics": [
+      "customs-depot-additional-conditions",
+      "customs-depot-goods-and-reporting-conditions",
+      "customs-warehouse-additional-conditions"
+    ]
+  },
+  {
+    "term": "Place",
+    "definition": "In Parts IVA and V of the Customs Act 1901, includes an area, a building and a part of a building (ss 77F(1), 78(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 77F(1), 78(1)",
+    "topics": [
+      "customs-depot-licence-s77g",
+      "customs-warehouse-licence-s79"
+    ]
+  },
+  {
+    "term": "Receptacle",
+    "definition": "A shipping or airline container, a pallet or other similar article (s 77F(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 77F(1)",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ]
+  },
+  {
+    "term": "Participating in the management or control",
+    "definition": "A person is taken to participate in the management or control of a depot or warehouse if the person has authority to direct the operations (or an important or substantial part of them), to direct activities there, or to remove goods from it, or has authority to direct a person who has that authority (ss 77F(4), 78(3)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 77F(4), 78(3)",
+    "topics": [
+      "customs-fit-and-proper-person",
+      "customs-depot-licence-applying"
+    ]
+  },
+  {
+    "term": "Fit and proper person",
+    "definition": "Not defined in Parts IVA and V. The Act lists matters the Comptroller-General of Customs must have regard to when deciding whether a person or company is fit and proper, including convictions for offences committed within the last 10 years, insolvency, misleading statements in the application, and refusal, suspension or cancellation of a transport security identification card (ss 77K(2), (3), 81(2), (3)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 77K, 81",
+    "topics": [
+      "customs-fit-and-proper-person",
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Transport security identification card",
+    "definition": "An aviation security identification card issued under the Aviation Transport Security Regulations 2005 and a maritime security identification card issued under the Maritime Transport and Offshore Facilities Security Regulations 2003 (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-fit-and-proper-person"
+    ]
+  },
+  {
+    "term": "Aviation security identification card",
+    "abbr": "ASIC",
+    "definition": "One of the two kinds of transport security identification card (s 4(1)). Under the 2022 licence conditions a person may display an ASIC instead of a Warehouse and Depot Security Identification Card.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1); Australian Customs Notice No. 2022/46, Attachment A condition 46, Attachment B condition 51",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Maritime security identification card",
+    "abbr": "MSIC",
+    "definition": "One of the two kinds of transport security identification card (s 4(1)). Under the 2022 licence conditions a person may display an MSIC instead of a Warehouse and Depot Security Identification Card.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1); Australian Customs Notice No. 2022/46, Attachment A condition 46, Attachment B condition 51",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Warehouse and Depot Security Identification Card",
+    "abbr": "WADSIC",
+    "definition": "A tamper proof card, in a form approved by the Comptroller-General of Customs, that the licence holder must issue to every person who participates in the operations of the licensed place within seven (7) days of verifying the person's identity. It bears the person's photo and name and the day, month and year of issue or expiry.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment A condition 45, Attachment B condition 50",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Tobacco products",
+    "definition": "Goods classified to heading 2401, 2402 or 2403 or subheading 2404.11.00 of Schedule 3 to the Customs Tariff Act 1995, except goods classified to subheading 2402.90.00 or 2403.99.10 (s 4(1)). They cannot be entered for warehousing or warehoused (ss 68(2), 71DG, 82(2)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 68(2), 71DG, 82(2)",
+    "topics": [
+      "customs-warehouse-licence-conditions",
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Duty refunded tobacco",
+    "definition": "In the 2022 warehouse licence conditions, tobacco products on which duty has been or will be refunded. Only duty free shops and holders authorised to provide ship's stores or aircraft's stores may purchase it.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment B condition 59",
+    "topics": [
+      "customs-duty-free-and-stores-warehouse-conditions"
+    ]
+  },
+  {
+    "term": "Days",
+    "definition": "In the Customs Act 1901, \"days\" does not include Sundays or holidays, except where otherwise clearly intended (s 4(1)). In the Infringement Notice Scheme Guide, \"days\" means all days except Sundays and public holidays.",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1); Infringement Notice Scheme Guide (November 2024), section 2",
+    "topics": [
+      "customs-depot-licence-conditions",
+      "customs-warehouse-licence-conditions",
+      "customs-infringement-notice-scheme"
+    ]
+  },
+  {
+    "term": "Month",
+    "definition": "One of the 12 months of the calendar year (s 4(1)). For the depot removal condition, \"month\" means month of a year (s 77P(2)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 77P(2)",
+    "topics": [
+      "customs-depot-licence-conditions"
+    ]
+  },
+  {
+    "term": "Owner (of goods)",
+    "definition": "Includes any person (other than an officer of Customs) being or holding himself or herself out to be the owner, importer, exporter, consignee, agent, or person possessed of, or beneficially interested in, or having any control of, or power of disposition over the goods (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-warehoused-goods-handling",
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Authority to deal",
+    "definition": "For goods the subject of a warehouse declaration, an authority of the kind referred to in subsection 71DJ(4), that is, an authority to take the goods into warehousing. For goods the subject of an import declaration, an authority of the kind referred to in subsection 71C(4); for an export declaration, of the kind mentioned in paragraph 114C(1)(a) (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 71DJ(4)",
+    "topics": [
+      "customs-warehouse-declarations",
+      "customs-warehoused-goods-handling"
+    ]
+  },
+  {
+    "term": "Warehouse declaration",
+    "abbr": "N20",
+    "definition": "A communication to the Department, by document or electronically under section 71DH, of information about imported goods that are intended to be entered for warehousing (ss 4(1), 71DH). The ABF fact sheet calls it a Nature 20 (N20) declaration.",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 71DH; Correct Use of Warehouse Declarations (N20)",
+    "topics": [
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Warehouse declaration advice",
+    "definition": "The advice a Collector must give after a warehouse declaration is communicated. It states either that the goods are cleared for warehousing, or that they are directed to be held in their current location or directed for further examination (ss 4(1), 71DJ).",
+    "source": "Customs Act 1901, Compilation No. 195, ss 4(1), 71DJ",
+    "topics": [
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Nature 30 declaration",
+    "abbr": "N30",
+    "definition": "The declaration on which imported goods are removed from a licensed warehouse for home consumption, at which point duty and taxes become payable.",
+    "source": "Correct Use of Warehouse Declarations (N20)",
+    "topics": [
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Nature 10 declaration",
+    "definition": "The declaration on which goods that meet all border import requirements are cleared for entry into home consumption.",
+    "source": "Correct Use of Warehouse Declarations (N20)",
+    "topics": [
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Underbond movement request",
+    "abbr": "UBMR",
+    "definition": "A request used to move goods subject to customs control to a depot licensed under section 77G, for example after a warehouse declaration has been withdrawn before finalisation.",
+    "source": "Correct Use of Warehouse Declarations (N20)",
+    "topics": [
+      "customs-warehouse-declarations"
+    ]
+  },
+  {
+    "term": "Underbond movement",
+    "definition": "A term still used administratively for the movement of goods subject to customs control. \"Bond\" and \"bonded warehouse\" are legacy terms from the use of bonds as security for licensed premises and have no meaning under the current legislation.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), section 1.3",
+    "topics": [
+      "customs-depots-and-warehouses-overview"
+    ]
+  },
+  {
+    "term": "Blending",
+    "definition": "A mixing together of 2 or more substances in order to obtain a commercial product (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-warehoused-goods-handling",
+      "customs-warehouse-licence-s79"
+    ]
+  },
+  {
+    "term": "Outwards duty free shop",
+    "definition": "A warehouse in respect of which the relevant warehouse licence authorises the sale in the warehouse of goods to relevant travellers, being persons who intend to make an international flight or voyage (s 96A(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 96A(1)",
+    "topics": [
+      "customs-warehoused-goods-handling",
+      "customs-duty-free-and-stores-warehouse-conditions"
+    ]
+  },
+  {
+    "term": "Inwards duty free shop",
+    "definition": "A warehouse in respect of which the relevant warehouse licence authorises the sale in the warehouse of airport shop goods to relevant travellers, being persons who have arrived in Australia on an international flight and have not been questioned by an officer of Customs in respect of goods carried on that flight (s 96B(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 96B(1)",
+    "topics": [
+      "customs-warehoused-goods-handling",
+      "customs-duty-free-and-stores-warehouse-conditions"
+    ]
+  },
+  {
+    "term": "Airport shop goods",
+    "definition": "Goods, or goods in a class of goods, declared by the regulations to be airport shop goods for the purposes of section 96B (s 4(1)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 4(1)",
+    "topics": [
+      "customs-warehoused-goods-handling"
+    ]
+  },
+  {
+    "term": "International Mail Centre",
+    "definition": "A place approved in writing by the Comptroller-General of Customs as a place for the examination of international mail (s 77F(1), (1A)).",
+    "source": "Customs Act 1901, Compilation No. 195, s 77F(1), (1A)",
+    "topics": [
+      "customs-depot-licence-s77g"
+    ]
+  },
+  {
+    "term": "Penalty unit",
+    "definition": "The unit in which the Act expresses penalties. A penalty at the foot of a section or subsection is the maximum on conviction (s 5). The Infringement Notice Scheme Guide says the value of a penalty unit is set by section 4AA of the Crimes Act 1914, changes periodically, and is taken at the time the offence was committed. The sources used here do not state a dollar value.",
+    "source": "Customs Act 1901, Compilation No. 195, s 5; Infringement Notice Scheme Guide (November 2024), section 11",
+    "topics": [
+      "customs-infringement-notice-scheme"
+    ]
+  },
+  {
+    "term": "Infringement notice",
+    "definition": "An administrative enforcement remedy the Australian Border Force may issue when it has reasonable grounds to believe a person has committed a prescribed offence. The recipient may pay the stated penalty to resolve the matter or have it determined by a court.",
+    "source": "Infringement Notice Scheme Guide (November 2024), sections 3 and 5",
+    "topics": [
+      "customs-infringement-notice-scheme"
+    ]
+  },
+  {
+    "term": "Corporate multiplier",
+    "definition": "The factor applied to an infringement notice amount for a body corporate. The Australian Border Force has set it at three times the amount payable by an individual and says it can increase it up to five times.",
+    "source": "Infringement Notice Scheme Guide (November 2024), section 11.2",
+    "topics": [
+      "customs-infringement-notice-scheme"
+    ]
+  },
+  {
+    "term": "Deadhouse",
+    "definition": "A secure storage area in a depot: a fully enclosed, locked cage (including a roof) for high-risk or high value goods such as firearms, prohibited imports, damaged cargo and packages showing signs of possible pillage.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), Appendix 2; Australian Customs Notice No. 2022/46, Attachment A conditions 11 and 26",
+    "topics": [
+      "customs-depot-site-and-security-standards",
+      "customs-depot-additional-conditions"
+    ]
+  },
+  {
+    "term": "Free goods",
+    "definition": "Goods not subject to customs control. They must be stored in a separate and distinct area from goods subject to customs control.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), question 27",
+    "topics": [
+      "customs-depot-site-and-security-standards"
+    ]
+  },
+  {
+    "term": "Integrated Cargo System",
+    "abbr": "ICS",
+    "definition": "An electronic system used to facilitate and record the movement of goods into and out of Australia. Depot applicants must register as a client in it, and licence holders must use it to communicate with the Australian Border Force unless other arrangements are approved.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), section 1.2; Australian Customs Notice No. 2022/46, Attachment A condition 19",
+    "topics": [
+      "customs-depot-licence-applying",
+      "customs-depot-goods-and-reporting-conditions"
+    ]
+  },
+  {
+    "term": "Full container load",
+    "abbr": "FCL",
+    "definition": "A full container load. An FCL container park depot may only hold imported goods subject to customs control.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), question 14",
+    "topics": [
+      "customs-depot-licence-applying"
+    ]
+  },
+  {
+    "term": "Less than full container load",
+    "abbr": "LCL",
+    "definition": "Less than full container load. One of the cargo types in the \"Sea Cargo – Containerised general cargo\" depot category.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), question 14",
+    "topics": [
+      "customs-depot-licence-applying"
+    ]
+  },
+  {
+    "term": "Freight all kinds",
+    "abbr": "FAK",
+    "definition": "Freight all kinds. One of the cargo types in the \"Sea Cargo – Containerised general cargo\" depot category.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), question 14",
+    "topics": [
+      "customs-depot-licence-applying"
+    ]
+  },
+  {
+    "term": "Cargo Terminal Operator",
+    "abbr": "CTO",
+    "definition": "The meaning the depot guidelines give to the abbreviation CTO, used in the depot category \"Air Cargo – CTO functions\". Off-airport cargo terminal operators have specific depot licence conditions.",
+    "source": "Applying for a Depot Licence – Application Guidelines (1NOV2016), question 14; Australian Customs Notice No. 2022/46, Attachment A conditions 52 to 58",
+    "topics": [
+      "customs-depot-licence-applying",
+      "customs-depot-goods-and-reporting-conditions"
+    ]
+  },
+  {
+    "term": "Prescribed Warehoused Goods",
+    "abbr": "PWG",
+    "definition": "Goods for which a depot must send the Australian Border Force a Depot Receival Notice within 3 hours of receipt and a Depot Release Notice within 3 hours of release when they are received or delivered for export. The notice says they may be dutiable or excisable goods, often referred to as underbond goods.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment A condition 24",
+    "topics": [
+      "customs-depot-goods-and-reporting-conditions"
+    ]
+  },
+  {
+    "term": "Statutory, additional and specific conditions",
+    "definition": "The three types of licence condition in Australian Customs Notice No. 2022/46. Statutory conditions are set out in the Act (sections 77N and 77P for depots, section 82 for warehouses). Additional conditions are imposed under section 77Q or 82A on all licence holders. Specific conditions are imposed under the same sections but only on certain categories of licence.",
+    "source": "Australian Customs Notice No. 2022/46, \"Types of Conditions\"",
+    "topics": [
+      "customs-new-licence-obligations"
+    ]
+  },
+  {
+    "term": "B301",
+    "definition": "The Australian Border Force form \"Consent to obtain personal information\", completed by every individual in a position of management or control of licensed premises so that background checks can be made for the fit and proper person assessment.",
+    "source": "B301 (Design date 07/21)",
+    "topics": [
+      "customs-fit-and-proper-person"
+    ]
+  },
+  {
+    "term": "B1555",
+    "definition": "The Australian Border Force form \"Consent form – Fit and Proper Checks\", completed by persons who participate in the operations of a licensed customs broker, warehouse or depot and who have not provided a B195, 1538 or B301. The licensee retains it for a minimum of 5 years.",
+    "source": "B1555 (Design date 07/24)",
+    "topics": [
+      "customs-fit-and-proper-person",
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "National Police Check",
+    "definition": "For the 2022 licence conditions, a criminal history check conducted by the Australian Federal Police, a State Police Force or a body accredited by the Australian Criminal Intelligence Commission.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment A condition 42, Attachment B condition 47",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Right to Work Check",
+    "definition": "For the 2022 licence conditions, an entitlement to work check of a visa holder using the Visa Entitlement Verification Online (VEVO) system, or through an accredited agency that can access VEVO.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment A condition 42, Attachment B condition 47",
+    "topics": [
+      "customs-licence-staff-checks-and-identity-cards"
+    ]
+  },
+  {
+    "term": "Visitor Log",
+    "definition": "The record a licence holder must make of every visitor's entry to and exit from the licensed place, including full name, date of birth, residential address, photo identification details, reason for the visit and the person visited. It must be kept for a minimum of five years unless the Australian Border Force approves a shorter period in writing.",
+    "source": "Australian Customs Notice No. 2022/46, Attachment A condition 4, Attachment B condition 53",
+    "topics": [
+      "customs-depot-additional-conditions",
+      "customs-warehouse-additional-conditions"
+    ]
+  }
+]

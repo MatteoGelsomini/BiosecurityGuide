@@ -1,0 +1,23 @@
+.gradle/
+build/
+local.properties
+.kotlin/
+.idea/
+*.iml
+/.source-text/
+/dist/
+*.keystore
+*.jks
+keystore.properties
+
+# Personal accreditation certificates and source dumps never belong in this repository.
+[Cc]erts/
+[Cc]ertificates/
+*.p12
+*.pfx
+*.pem
+*.key
+release-signing.properties
+/.release.lock
+__pycache__/
+*.pyc

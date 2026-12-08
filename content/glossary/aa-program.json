@@ -1,0 +1,435 @@
+[
+  {
+    "term": "Approved arrangement",
+    "abbr": "AA",
+    "definition": "An arrangement approved under Chapter 7 of the Biosecurity Act 2015 under which the department entrusts a biosecurity industry participant with the performance of specific biosecurity activities (Summary; Introduction).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ]
+  },
+  {
+    "term": "Biosecurity industry participant",
+    "abbr": "BIP",
+    "definition": "The person approved to operate an approved arrangement. The department entrusts biosecurity industry participants with the performance of specific biosecurity activities covered by the arrangement (Introduction).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-what-is-an-approved-arrangement"
+    ]
+  },
+  {
+    "term": "Key arrangement outcome",
+    "abbr": "KAO",
+    "definition": "An outcome the biosecurity industry participant is responsible for meeting under an approved arrangement. Each class condition is linked with a KAO, and the KAOs are met by complying with the class conditions. Table 2 lists the KAOs for classes 1 to 14 (section 1.6).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-key-arrangement-outcomes"
+    ]
+  },
+  {
+    "term": "Accredited person (classes 1 to 14)",
+    "definition": "A person carrying out biosecurity activities under an approved arrangement who has achieved the biosecurity training accreditation required by the class, through online accredited person training or in-house training, plus any specialist qualification the class conditions require (section 1.9).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-training-and-accreditation"
+    ]
+  },
+  {
+    "term": "Accredited person (class 19)",
+    "definition": "A person who, under approved arrangement class 19, assesses import documentation to identify and manage biosecurity risk, entering the appropriate codes into the Integrated Cargo System or approved third-party software when completing an import declaration (section 2.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons"
+    ]
+  },
+  {
+    "term": "In-house training",
+    "definition": "One of two options for biosecurity accreditation for most classes 1 to 14. It must cover the listed biosecurity topics, and a person accredited this way is only considered accredited while employed by the biosecurity industry participant who delivered the training (section 1.9.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-training-and-accreditation"
+    ]
+  },
+  {
+    "term": "Re-accreditation",
+    "definition": "Further accreditation training that the department advises must be undertaken. It may be required as a result of changes to conditions, serious or repeated non-compliance, or a failed audit (section 1.9.3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-training-and-accreditation"
+    ]
+  },
+  {
+    "term": "Continued Biosecurity Competency",
+    "abbr": "CBC",
+    "definition": "Mandatory training listed among the engagement and education tools for managing compliance under approved arrangement class 19. Audits may check that accredited persons are up to date with it (sections 2.7, 2.8.10).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons"
+    ]
+  },
+  {
+    "term": "Fit and proper person assessment",
+    "definition": "The department's consideration, required by the Biosecurity Act, of whether an applicant or biosecurity industry participant is a fit and proper person to hold an approved arrangement. It includes associates that are relevant to the operation of the arrangement (sections 1.7, 2.5, 3.6).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-fit-and-proper-person"
+    ]
+  },
+  {
+    "term": "Audit",
+    "definition": "A regulatory assessment of the biosecurity industry participant's ability to meet and maintain relevant approved arrangement conditions, and a way by which the department monitors compliance with departmental requirements (section 1.11.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Pre-approval audit",
+    "definition": "For classes 1 to 14, an audit conducted prior to approval of a new approved arrangement or approved arrangement site, addition of a new approved arrangement class, or approval of a variation to an existing approved arrangement. It is always pre-arranged with the applicant (section 1.11.1, Table 3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Probation audit",
+    "definition": "For classes 1 to 14, an audit conducted following a failed audit, a department-imposed suspension period, detection of a critical non-compliance, approval of a new approved arrangement, addition of a substantially different biosecurity activity or class, or approval of a significant variation (Table 3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Regular audit",
+    "definition": "For classes 1 to 14, an audit conducted to monitor ongoing compliance of an approved arrangement. It may also be conducted to assess compliance prior to the end of a period of suspension (Table 3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Close out audit",
+    "definition": "For classes 1 to 14, an audit conducted when an approved arrangement site is revoked to ensure that associated biosecurity risk is managed appropriately. It may be conducted on site or as a remote audit (Table 3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Probationary audit rate",
+    "definition": "For classes 1 to 14, the audit rate under which at least two probation audits will be conducted on any business day within the 180-day probation period (Table 6).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Low audit rate",
+    "definition": "For classes 1 to 14, the lowest level of regulatory intervention, under which at least one regular audit will be conducted on any business day within any 365-day period. It recognises a good history of compliance (Table 6; section 1.11.7).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  },
+  {
+    "term": "Compliance matrix",
+    "definition": "Table 5 of the general policies, used to determine whether a class 1 to 14 audit result is a pass or a fail from the number of minor, major and critical non-compliance detected (sections 1.11.3, 1.11.4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-noncompliance"
+    ]
+  },
+  {
+    "term": "Critical non-compliance (classes 1 to 14)",
+    "definition": "Any action, inaction or contravention of departmental requirements that results in the release or the imminent removal of goods subject to biosecurity control without prior written direction or approval from the department, or any deliberate failure to comply with a departmental direction (Table 4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-noncompliance"
+    ]
+  },
+  {
+    "term": "Major non-compliance (classes 1 to 14)",
+    "definition": "Any action, inaction or contravention of departmental requirements that results in a situation that may lead to the removal of goods subject to biosecurity control without prior written direction or approval; that impedes departmental officers' ability to effectively monitor and manage compliance; or that results in cross-contamination between goods subject to biosecurity control and other goods or the environment. Also any removal of such goods from the biosecurity area without prior written direction or approval (Table 4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-noncompliance"
+    ]
+  },
+  {
+    "term": "Minor non-compliance (classes 1 to 14)",
+    "definition": "Any action, inaction or contravention of departmental requirements that results in a situation that may compromise the integrity of systems, processes or premises that are designed to manage and contain goods subject to biosecurity control (Table 4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-noncompliance"
+    ]
+  },
+  {
+    "term": "Critical non-compliance (class 19)",
+    "definition": "Action, inaction or contravention of requirements which has led to goods being assessed for release or released from biosecurity control without the required biosecurity intervention, or deliberate failure to comply with a departmental direction (Table 11).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Major non-compliance (class 19)",
+    "definition": "Action, inaction or contravention of requirements which has led to the requirements not being met for a consignment, but the goods are being sent for further biosecurity intervention (that is, inspection or treatment of commodity/non commodity) (Table 11).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Minor non-compliance (class 19)",
+    "definition": "Administrative errors that do not impact biosecurity integrity (Table 11).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Critical non-compliance (class 43.1)",
+    "definition": "A deviation (or multiple deviations) from departmental requirements that will almost certainly compromise the effectiveness and/or integrity of the approved arrangement in such a way that immediate corrective action/regulatory investigation is required by the department (Table 16).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-compliance"
+    ]
+  },
+  {
+    "term": "Major non-compliance (class 43.1)",
+    "definition": "A deviation (or multiple deviations) from departmental requirements that may compromise the overall effectiveness and/or integrity of the approved arrangement (Table 16).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-compliance"
+    ]
+  },
+  {
+    "term": "Minor non-compliance (class 43.1)",
+    "definition": "A deviation from departmental requirements which does not, by itself, compromise the overall effectiveness and/or integrity of the approved arrangement (Table 16).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-compliance"
+    ]
+  },
+  {
+    "term": "Audit result matrix for disinsection",
+    "definition": "Table 17 of the general policies, used to assess a class 43.1 audit as pass or fail on the basis of the number and classification of each non-compliance detected. It is also used for non-compliance detected outside of an audit (sections 3.9.2, 3.10).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-compliance"
+    ]
+  },
+  {
+    "term": "Corrective action request",
+    "definition": "For class 43.1, a notice to rectify non-compliance. It is issued if non-compliance is rated as minor, major or critical, and specifies a date by which the non-compliance must be rectified (sections 3.9.6, 3.9.7, 3.10).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-noncompliance"
+    ]
+  },
+  {
+    "term": "Non-audit event",
+    "definition": "For class 43.1, how non-compliance detected outside of an audit is recorded. It does not count towards the next audit result (section 3.10).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-disinsection-noncompliance"
+    ]
+  },
+  {
+    "term": "Show cause process",
+    "definition": "A process in which the department, by written notice specifying its grounds, requests a biosecurity industry participant to show cause as to why their arrangement should not be suspended or revoked, and the participant provides information and evidence to support their case (sections 2.8.2, 3.8.3).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-audits-and-enforcement",
+      "aa-disinsection-compliance"
+    ]
+  },
+  {
+    "term": "Notice of intention to suspend",
+    "definition": "A written notice typically provided before a department-imposed suspension. It specifies the grounds for the suspension and requests the biosecurity industry participant to show cause as to why the approved arrangement should not be suspended (sections 1.14.2, 2.11.2, 3.12.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-suspension-variation-revocation",
+      "aa-class-19-suspension-variation-revocation"
+    ]
+  },
+  {
+    "term": "Suspension",
+    "definition": "The suspending of an approved arrangement, or part of one, for a period, under Chapter 7, Part 4 of the Biosecurity Act. It may be requested by the biosecurity industry participant or imposed by the department (sections 1.14, 2.11, 3.12).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-suspension-variation-revocation",
+      "aa-ending-a-suspension"
+    ]
+  },
+  {
+    "term": "Variation",
+    "definition": "A change to how an approved arrangement operates or to any of the conditions that apply to it, made under Chapter 7, Part 3 of the Biosecurity Act. It may be requested by the biosecurity industry participant or imposed or required by the department (sections 1.15, 2.12, 3.13).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-suspension-variation-revocation",
+      "aa-class-19-suspension-variation-revocation"
+    ]
+  },
+  {
+    "term": "Revocation",
+    "definition": "The revoking (cancelling) of an approved arrangement under Chapter 7, Part 5 of the Biosecurity Act, at the request of the biosecurity industry participant or by the department (sections 1.16, 2.13, 3.14).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-suspension-variation-revocation",
+      "aa-class-19-suspension-variation-revocation"
+    ]
+  },
+  {
+    "term": "Reviewable decision",
+    "definition": "A decision the department may make under the Biosecurity Act for which a dissatisfied relevant person may apply for review. The decisions are set out under section 574 of the Act (sections 1.13, 2.10, 3.11).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-reviewable-decisions"
+    ]
+  },
+  {
+    "term": "Relevant person",
+    "definition": "The person who may apply for review of a reviewable decision: either the person who applied for the approval, or the biosecurity industry participant that is covered by the approved arrangement, depending on the decision (Tables 8, 13 and 18).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-reviewable-decisions"
+    ]
+  },
+  {
+    "term": "Biosecurity incident",
+    "definition": "An act, omission or event. Certain incidents pose significant biosecurity risk if they occur (sections 1.18, 2.14, 3.16).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-reportable-biosecurity-incidents"
+    ]
+  },
+  {
+    "term": "Reportable biosecurity incident",
+    "definition": "A biosecurity incident that must be reported. Part 3 lists the events that are reportable biosecurity incidents in relation to relevant goods, for example goods that have been lost or stolen, or goods infested with a live pest (section 3.16.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-reportable-biosecurity-incidents"
+    ]
+  },
+  {
+    "term": "Co-location",
+    "definition": "An optional policy for classes 1 to 14 that links multiple approved arrangement sites at a common location, so that goods subject to biosecurity control can move between the sites without a movement direction from the department (sections 1.19, 1.19.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-co-location"
+    ]
+  },
+  {
+    "term": "Co-located network",
+    "definition": "The approved arrangement sites, assessed and approved by the department, that are linked by co-location. They must share a common approved arrangement manager, be at the one physical address and be operated by the same entity (sections 1.19, 1.19.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-co-location"
+    ]
+  },
+  {
+    "term": "Approved arrangement manager",
+    "definition": "The person nominated by the organisation as responsible for the management of biosecurity activities at the approved arrangement sites. Notices from the department are directed to the approved arrangement manager (sections 1.2, 1.19.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-co-location",
+      "aa-contacting-the-department"
+    ]
+  },
+  {
+    "term": "Class 19.1 non-commodity for containerised cargo clearance",
+    "abbr": "NCCC",
+    "definition": "The class 19 subclass that allows an accredited person to assess documentation associated with containerised sea freight against the non-commodity import conditions (section 2.1.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons",
+      "aa-class-19-1"
+    ]
+  },
+  {
+    "term": "Class 19.2 entry processing for commodities",
+    "definition": "The class 19 subclass that allows an accredited person to assess commodity import documentation associated with in scope approved arrangement class 19.2 commodities (section 2.1.1).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons",
+      "aa-class-19-2"
+    ]
+  },
+  {
+    "term": "Category 1 lodgement",
+    "definition": "For class 19 monitoring, an import declaration lodged under class 19.1 where the accredited person has not entered a class 19.1 concern type to declare any non-commodity concerns (section 2.8.4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Category 2 lodgement",
+    "definition": "For class 19 monitoring, an import declaration lodged under class 19.1 or class 19.2 where the accredited person enters a class 19.1 concern type and/or class 19.2 AEPCOMM code to generate a biosecurity notice (section 2.8.4).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Review level",
+    "definition": "For class 19, the level that sets how often the department monitors a biosecurity industry participant's lodgements. Category 1 levels are standard, increased, heightened, probation and census; category 2 levels are reduced, standard, heightened, probation and census (section 2.8.4; Figures 7 and 8).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Census review level",
+    "definition": "The highest class 19 review level, at which 100% of lodgements are monitored until the advice letter is addressed. A biosecurity industry participant who fails an audit is placed on it for category 1 and category 2 lodgements (Figures 7 and 8; section 2.8.14).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance",
+      "aa-class-19-audits-and-enforcement"
+    ]
+  },
+  {
+    "term": "Advice letter",
+    "definition": "For class 19, a letter issued, in addition to the non-compliance advice notice, when a biosecurity industry participant reaches the census review level. Failure to action advice letters will result in a notice of intention as to why the arrangement should not be suspended or revoked, or civil sanctions (section 2.8.7).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Proportionate compliance response model",
+    "definition": "The model the department operates for class 19: it assesses how a regulated entity engages with its regulatory obligations and tailors its response, by supporting compliant behaviour or by taking proportionate regulatory actions in response to suspected or actual breaches (section 2.7).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons"
+    ]
+  },
+  {
+    "term": "Integrated Cargo System",
+    "abbr": "ICS",
+    "definition": "The system into which class 19 accredited persons input the appropriate codes when completing an import declaration (approved third-party software may also be used). The codes trigger notices that address biosecurity concerns (section 2.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-accredited-persons"
+    ]
+  },
+  {
+    "term": "Cargo Online Lodgement System",
+    "abbr": "COLS",
+    "definition": "The system in which documents are initially presented for class 19 lodgements. When reviewing a non-compliance result, the department relies on the documents initially presented in it (section 2.8.9).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-class-19-compliance"
+    ]
+  },
+  {
+    "term": "Person Conducting a Business or Undertaking",
+    "abbr": "PCBU",
+    "definition": "What biosecurity industry participants are considered to be under the Work, Health and Safety Act 2011. They have a primary duty of care to ensure the health and safety of workers and others at their approved arrangement site, so far as is reasonably practical (section 1.10.2).",
+    "source": "Approved arrangements general policies v7.4",
+    "topics": [
+      "aa-audits"
+    ]
+  }
+]

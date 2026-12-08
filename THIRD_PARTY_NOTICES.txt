@@ -1,0 +1,28 @@
+Biosecurity Guide
+
+Original code and icons: MatteoGelsomini, MIT (LICENSE.txt).
+Original guide content: MatteoGelsomini, CC BY 4.0 (content/LICENSE.txt).
+
+Official source attribution is embedded in every guide page and available under
+About > All source documents. These notices identify the edition actually used.
+The collection includes CC BY 4.0, CC BY 3.0 Australia, and documents without an
+express Creative Commons licence. None of those documents is relicensed by the
+application's MIT licence. No source PDF, personal certificate, government logo
+or Coat of Arms is bundled.
+
+DAFF copyright and exclusions:
+https://www.agriculture.gov.au/about/copyright
+CC BY 3.0 Australia: https://creativecommons.org/licenses/by/3.0/au/
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+Runtime dependencies include Kotlin and kotlinx libraries, Jetpack Compose,
+Compose Multiplatform and AndroidX (Apache License 2.0), Skiko/Skia (Apache/BSD
+components), and a Java runtime for desktop packages. Dependency JARs retain
+their META-INF licence notices; desktop runtimes retain their legal directory.
+The Java runtime is subject to its own notices, including the GPL with Classpath
+Exception where applicable. Inspect the legal directory of the delivered runtime
+for the actual distribution. Do not remove dependency or runtime notices.
+The Gradle wrapper is third-party build tooling under Apache License 2.0; its
+original copyright and licence notices are retained in the wrapper files.
+
+This is an independent reference, not an official government product.

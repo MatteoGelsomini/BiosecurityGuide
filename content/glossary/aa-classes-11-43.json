@@ -1,0 +1,331 @@
+[
+  {
+    "term": "Non-commodity for containerised cargo clearance",
+    "abbr": "NCCC",
+    "definition": "Approved arrangement class 19.1. It allows accredited persons to assess non-commodity documentation and manage non-commodity biosecurity concerns associated with containerised sea freight, such as risks related to container origin, packaging, transport and unpack destination. The version history of the class document calls the arrangement NCCC.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1", "aa-class-19-1-reporting-guide"]
+  },
+  {
+    "term": "Automatic entry processing for commodities",
+    "abbr": "AEPCOMM",
+    "definition": "Approved arrangement class 19.2. It allows accredited persons to assess commodity documentation for in-scope commodities and enter a class 19.2 AEPCOMM code in the import declaration so that an automated biosecurity direction is generated.",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3",
+    "topics": ["aa-class-19-2"]
+  },
+  {
+    "term": "Concern type",
+    "definition": "A code that an accredited person enters in the AQIS concern type field in the Integrated Cargo System to declare a non-commodity biosecurity concern. Each code is outcome based and generates a biosecurity notice, for example RURL (rural tailgate inspection), PCIN (cargo inspection) or TFUM (fumigation).",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1-reporting-guide", "aa-class-19-1"]
+  },
+  {
+    "term": "Concern type hierarchy",
+    "definition": "The ranking that decides which biosecurity notice applies when two or more concern types are selected: 1 BNCC; 2 KPRA; 3 RURL, RUAA, REAA; 4 TINS, PCIN, PDIN; 5 PCTG, PDTG; 6 TFUM, TDIS. 1 is highest and 6 is lowest.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1-reporting-guide"]
+  },
+  {
+    "term": "Self-declaring a consignment",
+    "definition": "Volunteering a consignment for department intervention so it is assessed by a biosecurity officer. Accredited persons must do this when a biosecurity concern cannot be managed using the available class 19.1 concern types, or a commodity concern cannot be adequately reported through existing control measures. BCOM refers commodity concerns and BNCC refers non-commodity concerns.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1-reporting-guide"]
+  },
+  {
+    "term": "Postcode classification",
+    "definition": "The department's classification of unpack destination postcodes, used to manage the risk associated with unpack destinations for sea containers. There are 3 classifications: metropolitan, rural (including rural khapra), and split (part metropolitan, part rural).",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1-reporting-guide", "aa-class-14-4"]
+  },
+  {
+    "term": "Full container load",
+    "abbr": "FCL",
+    "definition": "A sea freight cargo type. The class 19.2 document describes FCL as full container single supplier – single importer.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "Full container multiple house bills",
+    "abbr": "FCX",
+    "definition": "A sea freight cargo type. The class 19.1 document expands FCX as full container multiple house bills; the class 19.2 document describes it as full container multiple suppliers-single importer. FCL and FCX together are written FCL/X.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "Less than a container load",
+    "abbr": "LCL",
+    "definition": "A sea freight cargo type covered by class 19.1 document assessment, alongside FCL and FCX.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "Integrated Cargo System",
+    "abbr": "ICS",
+    "definition": "The Department of Home Affairs system in which import declarations are lodged. Accredited persons answer the general declaration questions and enter concern types, AEPCOMM codes and premises IDs in the ICS.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "Agriculture Import Management System",
+    "abbr": "AIMS",
+    "definition": "The department system that generates the biosecurity notices and directions used to assess and manage biosecurity risk for a consignment. The class 14.4 informative text calls it the Automated Import Management System and says rural tailgate inspection outcomes are automatically assessed and recorded in it.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3; Class 14.4 informative text v1.0",
+    "topics": ["aa-class-19-1", "aa-class-19-2", "aa-class-14-4-inspection-procedure"]
+  },
+  {
+    "term": "Cargo online lodgement system",
+    "abbr": "COLS",
+    "definition": "The system in which accredited persons provide the documentation they assessed when the department makes its initial request for documentation.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "AQIS/agriculture entity identifier",
+    "abbr": "AEI",
+    "definition": "The identifier of an offshore treatment provider. Accredited persons must enter it in the AEI field in the Integrated Cargo System where a consignment has been treated by an offshore treatment provider to address BICON conditions for the relevant biosecurity concern.",
+    "source": "Requirements and conditions for approved arrangement class 19.1 v6.2; class 19.2 v9.3",
+    "topics": ["aa-class-19-1", "aa-class-19-2"]
+  },
+  {
+    "term": "Biosecurity import conditions system",
+    "abbr": "BICON",
+    "definition": "The department's system setting out import conditions. Commodities covered by class 19.2 must be managed in accordance with it, and it lists the approved class 19.2 AEPCOMM pathways and onshore outcomes. The class 14.4 conditions call it the Biosecurity Import Conditions Database.",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3; Class 14.4 conditions v4.0",
+    "topics": ["aa-class-19-2", "aa-class-19-1", "aa-class-14-4"]
+  },
+  {
+    "term": "Continued biosecurity competency",
+    "abbr": "CBC",
+    "definition": "Training that accredited persons must complete to maintain their class 19 accreditation. For class 19.2 it must be completed each annual CBC period (1 April to 31 March). The biosecurity industry participant must keep current CBC completion records.",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3; class 19.1 v6.2",
+    "topics": ["aa-class-19-1", "aa-class-19-2", "aa-class-19-accredited-persons"]
+  },
+  {
+    "term": "AQIS commodity code",
+    "abbr": "ACC",
+    "definition": "A code that, if required, an accredited person enters in the ACC field in the Integrated cargo system against the relevant lines, as specified in the BICON onshore outcomes.",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3",
+    "topics": ["aa-class-19-2"]
+  },
+  {
+    "term": "Electronic certificate",
+    "abbr": "eCert",
+    "definition": "A government to government electronic certificate. Class 19.2 conditions 14, 16, 26 and 28 do not apply to eCerts, which can be accessed through the department's External Verification for eCertificates system.",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3",
+    "topics": ["aa-class-19-2"]
+  },
+  {
+    "term": "External Verification for eCertificates system",
+    "abbr": "EVE system",
+    "definition": "The department's system for looking up government to government electronic certificates (eCerts).",
+    "source": "Requirements and conditions for approved arrangement class 19.2 v9.3",
+    "topics": ["aa-class-19-2"]
+  },
+  {
+    "term": "Rural tailgate inspection",
+    "definition": "An inspection, comprising an external inspection and an internal inspection, of a container subject to biosecurity control that is intended for delivery to a postcode the department classifies as a rural area. Under class 14.4 the biosecurity industry participant performs it at its own approved arrangement site under a biosecurity direction titled Approved Arrangement – AA Rural Tailgate Inspection or Approved Arrangement – AA Rural Tailgate Ext. Inspection.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4", "aa-class-14-4-inspection-procedure"]
+  },
+  {
+    "term": "External inspection",
+    "definition": "Activity conducted to inspect external surfaces of the container for the presence of biosecurity risk material.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4", "aa-class-14-4-inspection-procedure"]
+  },
+  {
+    "term": "Internal inspection",
+    "definition": "Activity conducted to inspect the internal of the container for the presence of biosecurity risk material. This involves opening the container door and inspecting internal areas of the container (including goods, packaging and dunnage) that are visible from the door, including for the presence of unacceptable packaging.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4", "aa-class-14-4-inspection-procedure"]
+  },
+  {
+    "term": "Dry box",
+    "definition": "Containers including non-operational reefers used to transport unstable goods, general goods and cargo.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Reefer",
+    "definition": "Temperature controlled refrigerated containers used for goods required to be hard frozen or refrigerated.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "ISO tanker",
+    "definition": "Steel cylindrical containers mounted in a rigid steel framework used to carry bulk liquids or chemicals. Also known as tank containers, tanktainers, bulk liquid containers (BL) or ISOtainer.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Open top",
+    "definition": "Container with solid sides and no solid roof.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Dangerous goods",
+    "definition": "Substances or articles which present a potential work health and safety risk; for example, explosives, gases, flammable liquids, flammable solids, oxidising substances, toxic and infectious substances, radioactive material, corrosives and other hazardous material. Under class 14.4, an internal inspection must not be performed on a container carrying dangerous goods.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4", "aa-class-14-4-inspection-procedure"]
+  },
+  {
+    "term": "Diplomatic goods",
+    "definition": "Containers that are consigned to government representatives of diplomatic missions or consular posts.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Record of release from biosecurity control",
+    "definition": "A record created by a class 14.4 biosecurity industry participant that details the biosecurity direction number, the container number, and the date and time it was created, and declares that the container has been inspected and determined to be free of biosecurity risk material in accordance with the approved arrangement. It provides the release from biosecurity control under the Biosecurity Act 2015 and the permission for the container to leave the biosecurity area and the site.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Key arrangement outcome",
+    "abbr": "KAO",
+    "definition": "A high-level outcome the biosecurity industry participant is responsible for meeting under an approved arrangement. Each class condition is assigned a key arrangement outcome, and the outcomes are met by complying with the class conditions.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-key-arrangement-outcomes", "aa-class-14-4"]
+  },
+  {
+    "term": "Frass",
+    "definition": "The powdery sawdust-like substance produced from borers. Holes in timber and frass are indications of borer or termite activity.",
+    "source": "Class 14.4: Rural tailgate inspection informative text v1.0",
+    "topics": ["aa-class-14-4-inspection-procedure", "aa-class-13-1"]
+  },
+  {
+    "term": "Approved Arrangement Management Product",
+    "abbr": "AAMP",
+    "definition": "A product that, where functionality exists, a biosecurity industry participant may use to notify the department of a change in the persons who control, direct, enforce or monitor people performing biosecurity activities, or in its entity details.",
+    "source": "Class 14.4: rural tailgate inspection approved arrangement v4.0",
+    "topics": ["aa-class-14-4"]
+  },
+  {
+    "term": "Accredited person",
+    "definition": "In class 13.1, a person who has successfully completed either the online biosecurity awareness training or in-house training. An accredited person must personally conduct or directly supervise activities involving physical contact with, or handling of, items subject to biosecurity control.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1", "aa-class-11-2", "aa-training-and-accreditation"]
+  },
+  {
+    "term": "Directly supervise",
+    "definition": "The accredited person must be present in the area where the items subject to biosecurity control are being handled and must be able to visually verify for themselves that the items are being handled in accordance with the department's requirements, and communicate immediately and effectively with the persons being supervised.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1", "aa-class-14-4"]
+  },
+  {
+    "term": "Second conveyance",
+    "definition": "An international conveyance to which a vessel that commenced its journey in Australian territory is exposed. For the purposes of class 13.1, a second conveyance is an installation or Petroleum Industry Vessel subject to the arrangement.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "Exempt exposed conveyance",
+    "definition": "A domestic conveyance that departs Australian Territory, interacts only with a second conveyance, then re-enters Australian Territory to end its journey.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "International goods",
+    "definition": "In class 13.1, goods of international origin, either new or used machinery and equipment, as defined in the department's BICON database, or of a tariff description/nature not of interest to the department, as determined by systems profiles, or ship's stores.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "International person",
+    "definition": "In class 13.1, any person not defined in the definition for domestic person under the Biosecurity (Exposed Conveyances – Exceptions from Biosecurity Control) Determination 2016.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "Ship's stores",
+    "definition": "Any internationally provisioned foodstuffs brought onboard the second conveyance for human consumption. Includes packaged, processed, raw and unprocessed foods. Excludes foodstuffs located within personal effects.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "Biosecurity waste (second conveyance)",
+    "definition": "In class 13.1, biosecurity risk material derived from the transfer, inspection and processing and handling of international goods, and international persons and their effects.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "Listed human health disease",
+    "definition": "Diseases listed on the Australian Government Department of Health website. Examples given are human influenza, plague, severe acute respiratory syndrome (SARS) and smallpox.",
+    "source": "Approved Arrangements For 13.1—Second conveyance Requirements v3.3",
+    "topics": ["aa-class-13-1"]
+  },
+  {
+    "term": "External container treatment",
+    "definition": "Under class 11.2, the removal of external contamination from imported shipping containers leaving the port, including the domestic transport (conveyance) used to move the container. In-scope containers and conveyances do not require re-inspection by a biosecurity officer following cleaning; the biosecurity industry participant assesses their cleanliness.",
+    "source": "Approved Arrangements For 11.2—External container treatments Requirements v1.0",
+    "topics": ["aa-class-11-2"]
+  },
+  {
+    "term": "Disinsection",
+    "definition": "Treatment of international aircraft to prevent the introduction of potential disease vectors and harmful pests. Under class 43.1 it must be conducted in accordance with the Schedule of Aircraft Disinsection Procedures for Flights into Australia and New Zealand.",
+    "source": "Approved Arrangement for 43.1 – Disinsection treatments Requirements v2.0",
+    "topics": ["aa-class-43-1", "aa-disinsection-compliance", "aa-class-13-1"]
+  },
+  {
+    "term": "Schedule of Aircraft Disinsection Procedures for Flights into Australia and New Zealand",
+    "definition": "A schedule issued as a guide to enable airline personnel to develop detailed cabin and hold procedures appropriate for destroying pest and disease vectors that could be present on aircraft flying into Australia and New Zealand. It was prepared in cooperation between the department and the Ministry for Primary Industries New Zealand.",
+    "source": "Approved Arrangement for 43.1 – Disinsection treatments Requirements v2.0",
+    "topics": ["aa-class-43-1", "aa-class-13-1"]
+  },
+  {
+    "term": "Appropriately trained person",
+    "definition": "A person deemed to have completed training in relation to the appropriate disinsection treatment of aircraft as per the Schedule of Aircraft Disinsection Procedures for Flights into Australia and New Zealand.",
+    "source": "Approved Arrangement for 43.1 – Disinsection treatments Requirements v2.0",
+    "topics": ["aa-class-43-1"]
+  },
+  {
+    "term": "Certificate of disinsection",
+    "definition": "A certificate issued by a person authorised to issue the certificate, stating that the appropriate disinsection treatment of the aircraft was conducted in accordance with the class 43.1 requirements and the Schedule of Aircraft Disinsection Procedures for Flights into Australia and New Zealand.",
+    "source": "Approved Arrangement for 43.1 – Disinsection treatments Requirements v2.0",
+    "topics": ["aa-class-43-1"]
+  },
+  {
+    "term": "Contract of services",
+    "definition": "An agreement between the biosecurity industry participant and a third party for services pertaining to the disinsection treatment of aircraft.",
+    "source": "Approved Arrangement for 43.1 – Disinsection treatments Requirements v2.0",
+    "topics": ["aa-class-43-1"]
+  },
+  {
+    "term": "Sea freight container inspection stand",
+    "definition": "A support structure for sea freight containers, provided by site/premises authorities at Australian ports and other premises such as approved arrangement sites, used by biosecurity officers to inspect the undersides of freight containers for potential biosecurity risk material, that is, soil, animal and plant material and exotic pests.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands", "aa-class-14-4"]
+  },
+  {
+    "term": "Safe working limit",
+    "abbr": "SWL",
+    "definition": "The maximum dead load of a container that can be placed on a container inspection stand. The minimum SWL of new stands must be the dead load of 30,480kg. Loading of a stand must not exceed the SWL marked on it.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands"]
+  },
+  {
+    "term": "Certification plate",
+    "definition": "A permanent, non-corrosive plate clearly displayed on each container inspection stand. It must show a unique stand number, the date of manufacture, the stand's safe working limit, and the month and date of last inspection engraved or stamped.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands"]
+  },
+  {
+    "term": "Qualified engineer",
+    "definition": "For container inspection stands, an engineer registered on the National Engineering Register in the Occupational Category of Professional Engineer, with a minimum of 5 years demonstrable experience in the design and inspection of steel stands of a similar nature, who is independent of the site/premises authorities and recognised by Engineers Australia.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands"]
+  },
+  {
+    "term": "Structural inspector",
+    "definition": "For container inspection stands, a person with competency in steel structures who conducts visual inspections and is recognised by Engineers Australia. A structural inspector is not required to be independent of the site/premises authorities.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands"]
+  },
+  {
+    "term": "Gathering guide",
+    "definition": "A guide, one for each of the container's corners, used to locate the container on a container inspection stand. Containers are not required to be tied down to stands. Stacking cones can be used in place of, or in conjunction with, gathering guides.",
+    "source": "Specifications for sea freight container inspection stands v6.0",
+    "topics": ["container-inspection-stands"]
+  }
+]

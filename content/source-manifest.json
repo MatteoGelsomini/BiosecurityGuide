@@ -1,0 +1,627 @@
+{
+  "scope": "Public documents cited by the guide. Personal certificates excluded.",
+  "sources": [
+    {
+      "file": "AA Classes/1.1-class-sea-air-freight-depot-unrestricted-conditions-v6.0.pdf",
+      "sha256": "86aec9e4c6055bf2430449413505f09bf6125bc9b7aa62022d9f8b343e2ea899",
+      "topics": [
+        "aa-class-1-1-hygiene-and-monitoring",
+        "aa-class-1-1-receiving-goods",
+        "aa-class-1-1-site-and-security",
+        "aa-class-1-1-waste-records-compliance",
+        "aa-class-1-1",
+        "aa-class-1-3-hygiene-and-monitoring",
+        "aa-class-1-3-receiving-goods",
+        "aa-class-1-3-site-and-security",
+        "aa-class-1-3-waste-records-compliance",
+        "aa-class-1-3"
+      ]
+    },
+    {
+      "file": "AA Classes/1.2-requirements.pdf",
+      "sha256": "a3cea1e7c236c60a07340faac1668c98fb185b485fd1056f66699c4d295a7eb4",
+      "topics": [
+        "aa-class-1-2-site-and-treatment",
+        "aa-class-1-2-waste-records-general",
+        "aa-class-1-2"
+      ]
+    },
+    {
+      "file": "AA Classes/1.3-class-sea-air-freight-depot-restricted-conditions-v7.0.pdf",
+      "sha256": "c7b43fa73f47f3a4f0685ad0ebb71e2284e83d18e9928108f25189fea3accc02",
+      "topics": [
+        "aa-class-1-1-hygiene-and-monitoring",
+        "aa-class-1-1-receiving-goods",
+        "aa-class-1-1-site-and-security",
+        "aa-class-1-1-waste-records-compliance",
+        "aa-class-1-1",
+        "aa-class-1-3-hygiene-and-monitoring",
+        "aa-class-1-3-receiving-goods",
+        "aa-class-1-3-site-and-security",
+        "aa-class-1-3-waste-records-compliance",
+        "aa-class-1-3"
+      ]
+    },
+    {
+      "file": "AA Classes/10.2-requirements.pdf",
+      "sha256": "b94dfe66f54745b6bf3d9ca63a6b6781f7f99ef7913842e8e787a31984d6dbd5",
+      "topics": [
+        "aa-class-10-2"
+      ]
+    },
+    {
+      "file": "AA Classes/10.5-requirements.pdf",
+      "sha256": "96dff5b337d230b9842a384f92cb8c67c179faf87b36cc7c76d7e15a9bc0f5aa",
+      "topics": [
+        "aa-class-10-5"
+      ]
+    },
+    {
+      "file": "AA Classes/10.6-requirements.pdf",
+      "sha256": "a25ae59d1cc8a7fea78af2953c2260edcb232b0878c4f333b8da31e937e6a04b",
+      "topics": [
+        "aa-class-10-6"
+      ]
+    },
+    {
+      "file": "AA Classes/11.2-requirements.pdf",
+      "sha256": "80de170ee6f4a329724bd9e32c5b4ab8ed90f8cbb567f54fdaf1a8ad0c909776",
+      "topics": [
+        "aa-class-11-2"
+      ]
+    },
+    {
+      "file": "AA Classes/12.1-approved-arrangement-methyl-bromide-fumigation-conditions-version-4.0.pdf",
+      "sha256": "036a0ed9be7a82e01976d4216997ea2c5aa30926cbd63668a762b919e328ddc6",
+      "topics": [
+        "aa-class-12-1"
+      ]
+    },
+    {
+      "file": "AA Classes/12.2-for-sulfuryl-fluoride-fumigation-conditions-version-2.0_0.pdf",
+      "sha256": "a0ebf519661e38a694f835923c7f540bacfde6610fe00f57151117b16efd7fff",
+      "topics": [
+        "aa-class-12-2",
+        "treatment-sulfuryl-fluoride-ventilation-and-records"
+      ]
+    },
+    {
+      "file": "AA Classes/12.3-requirements.pdf",
+      "sha256": "1e588b703b5b164bb683c7771a1b47b7eaa7f448ba87046069866da5707737ee",
+      "topics": [
+        "aa-class-12-3"
+      ]
+    },
+    {
+      "file": "AA Classes/13.1-requirements.pdf",
+      "sha256": "2d85eb79273e1ab2e279829ee0ec2e1a2a0115973b43f10f405b5a4a14ec29a2",
+      "topics": [
+        "aa-class-13-1"
+      ]
+    },
+    {
+      "file": "AA Classes/14.4-class-Informative-text.pdf",
+      "sha256": "b5f4b46aeeaf1bb3686092887db81db3b0f227f63a8ccdc060bf8e34c50cc3ce",
+      "topics": [
+        "aa-class-14-4-inspection-procedure",
+        "aa-class-14-4"
+      ]
+    },
+    {
+      "file": "AA Classes/14.4-rtg-container-inspection-record-f1-5.pdf",
+      "sha256": "41ce9b6f5789db39de0865f6dfba306573662ff525bb3b51ecc6b6ee29b59f8d",
+      "topics": [
+        "aa-class-14-4-inspection-procedure",
+        "aa-class-14-4"
+      ]
+    },
+    {
+      "file": "AA Classes/14.4-rural-tailgate-inspections-conditions-version-4.pdf",
+      "sha256": "2ddcda273ef6fce42c2977044247602cf990343ccd60ebfc7c0a3ed45c67078b",
+      "topics": [
+        "aa-class-14-4-inspection-procedure",
+        "aa-class-14-4",
+        "container-inspection-stands"
+      ]
+    },
+    {
+      "file": "AA Classes/19.1-requirements-conditions.pdf",
+      "sha256": "dbef35e4c173bc430e3893fd56a014ee54a0d9ca1c000f6e597352e853b61814",
+      "topics": [
+        "aa-class-19-1-reporting-guide",
+        "aa-class-19-1"
+      ]
+    },
+    {
+      "file": "AA Classes/19.2-requirements-conditions.pdf",
+      "sha256": "42e9a2d533c86b378e80db756c92b6e0785de7cf481f9f4414265e55c1f09842",
+      "topics": [
+        "aa-class-19-2"
+      ]
+    },
+    {
+      "file": "AA Classes/2.1-conditions-revised.pdf",
+      "sha256": "60d996d243f6d9fabb116f1e11490b545ef90efd5fe73dff9d69c8d65eec2da3",
+      "topics": [
+        "aa-class-2-1"
+      ]
+    },
+    {
+      "file": "AA Classes/2.2-conditions-revised.pdf",
+      "sha256": "068f17478763a9511b06a80be8b0f9a3e38984bd27ba8da382324f986064c642",
+      "topics": [
+        "aa-class-2-2"
+      ]
+    },
+    {
+      "file": "AA Classes/2.3-requirements.pdf",
+      "sha256": "cafa0050bc5a8ee685819df730b1203089de508993e7daa86462fdbae51b0e21",
+      "topics": [
+        "aa-class-2-3"
+      ]
+    },
+    {
+      "file": "AA Classes/2.4.0-conditions-revised.pdf",
+      "sha256": "6057621477657a5e62c429dafe4aaa47a3609b7e823a6b1994ab25ced427d2a8",
+      "topics": [
+        "aa-class-2-4-0"
+      ]
+    },
+    {
+      "file": "AA Classes/2.4.1-requirements.pdf",
+      "sha256": "3eb5185d65e124149a0ccee3747a67d62ea761ea24f8d6d072c4f52a29c27791",
+      "topics": [
+        "aa-class-2-4-1"
+      ]
+    },
+    {
+      "file": "AA Classes/2.5.0-requirements.pdf",
+      "sha256": "12e9c111ee5fde13cdf7712f875af92a7f500b7e8390955ec014b4d63ed19ed2",
+      "topics": [
+        "aa-class-2-5-0"
+      ]
+    },
+    {
+      "file": "AA Classes/2.5.1-requirements.pdf",
+      "sha256": "b6cfdaa5edbe547b89d6f0f7c2a820012c52e97a528249d1210dd9f737607d84",
+      "topics": [
+        "aa-class-2-5-1"
+      ]
+    },
+    {
+      "file": "AA Classes/2.5.2-requirements.pdf",
+      "sha256": "b141df9e2aae095c4457b762ec0d34f0ada404c71d1bebff1f1ffa27bac8b718",
+      "topics": [
+        "aa-class-2-5-2"
+      ]
+    },
+    {
+      "file": "AA Classes/2.6-conditions-revised.pdf",
+      "sha256": "62e10157ba0a1c6b04b1b56af9c80e741e154c93de3c823638957fd52c77a17e",
+      "topics": [
+        "aa-class-2-6"
+      ]
+    },
+    {
+      "file": "AA Classes/2.7-conditions.pdf",
+      "sha256": "cc2f0f4ff730f7747d8d460db8f59b376ab602bc61bb125745dc1d4340efdd5c",
+      "topics": [
+        "aa-class-2-7"
+      ]
+    },
+    {
+      "file": "AA Classes/2.8-requirements.pdf",
+      "sha256": "29bac3cc1e6cd55a03a82e41607a128e73ddf6243bd68e088970708f4b2cda85",
+      "topics": [
+        "aa-class-2-8"
+      ]
+    },
+    {
+      "file": "AA Classes/3.0-class-processing-version-4.0.pdf",
+      "sha256": "7f3fe7588da5651f16a8d6837735cbbfb62bb10d6f89bc85a5a44fd924ea3145",
+      "topics": [
+        "aa-class-3-0"
+      ]
+    },
+    {
+      "file": "AA Classes/3.1-conditions.pdf",
+      "sha256": "56bd69d80c9a9912f1c63224cea89e455c44533be53588e505430992d2943182",
+      "topics": [
+        "aa-class-3-1"
+      ]
+    },
+    {
+      "file": "AA Classes/3.2-requirements.pdf",
+      "sha256": "64e543ccf5cdad1a9718005b2315b9cde69ba37708a94f4785cd60eebbc9f18a",
+      "topics": [
+        "aa-class-3-2"
+      ]
+    },
+    {
+      "file": "AA Classes/3.3-requirements.pdf",
+      "sha256": "8eed631ddb7a398ff0992a3ae1092531bef498ce58ebca6c6e3cc41b631b0cc1",
+      "topics": [
+        "aa-class-3-3"
+      ]
+    },
+    {
+      "file": "AA Classes/3.4-requirements.pdf",
+      "sha256": "90bd3a0dadc09d166a1bca13efe198d71d40e75184c996b0846171d09684d474",
+      "topics": [
+        "aa-class-3-4"
+      ]
+    },
+    {
+      "file": "AA Classes/4.1-requirements-revised.pdf",
+      "sha256": "6b263cb078659a37fa3ed823d4dbb8086e98839ddc6db22525c6395ea6f20c45",
+      "topics": [
+        "aa-class-4-1"
+      ]
+    },
+    {
+      "file": "AA Classes/4.2-requirements.pdf",
+      "sha256": "c913bb01f6e97f965fd46b08d5ba85e1fefc373ba9dfdc4d368cdf14b585cd1b",
+      "topics": [
+        "aa-class-4-2"
+      ]
+    },
+    {
+      "file": "AA Classes/4.3-requirements.pdf",
+      "sha256": "bcd52f309e866f7c38de08e488be0f66db87b19d2d197095cc62a2f5171061fb",
+      "topics": [
+        "aa-class-4-3"
+      ]
+    },
+    {
+      "file": "AA Classes/4.4-requirements.pdf",
+      "sha256": "b5e8ba4252f1852274dcfed5c76cbe690be4a24342a13fb8bad7fb2c3dcf05d5",
+      "topics": [
+        "aa-class-4-4"
+      ]
+    },
+    {
+      "file": "AA Classes/4.6-class-fumigation-site-v6.0.pdf",
+      "sha256": "0ed03426c7a546d65490a3abcc10d0e793801765718b32ab0e54fdbd577f7b09",
+      "topics": [
+        "aa-class-4-6"
+      ]
+    },
+    {
+      "file": "AA Classes/4.7-class-secure-unpack-treatment-seasonal-hitchhikers-v3.0.pdf",
+      "sha256": "6c40e8c087a48fc600246575487661ac98aba0e180e54cf607c8954cae03d3b6",
+      "topics": [
+        "aa-class-4-7"
+      ]
+    },
+    {
+      "file": "AA Classes/43.1-requirements.pdf",
+      "sha256": "60507ab682262fc9c0ec7d6d5441a1c46b8508df7af4ce1485baa324bb092bd3",
+      "topics": [
+        "aa-class-43-1"
+      ]
+    },
+    {
+      "file": "AA Classes/5.1-class-requirements.pdf",
+      "sha256": "57aa705afa2efb220f76648addd013447f81cf291c906073911a02320130a0af",
+      "topics": [
+        "aa-class-5-1"
+      ]
+    },
+    {
+      "file": "AA Classes/5.2-biosecurity-containment-level-2-bc2-conditions.pdf",
+      "sha256": "5b75b0ed9681305bfc767e3125a5a83839ff60f8c36731f267eae866461ca365",
+      "topics": [
+        "aa-class-5-2"
+      ]
+    },
+    {
+      "file": "AA Classes/5.3-class.pdf",
+      "sha256": "3d911d564eb8537ce72f5e4d4311481524b20502fd8ccf0c259eb14f3fa43677",
+      "topics": [
+        "aa-class-5-3"
+      ]
+    },
+    {
+      "file": "AA Classes/5.4-class.pdf",
+      "sha256": "969d1dbb77e4e21029b521e7d57a3607762de044ba6ba59d0da65b0adf2f97bc",
+      "topics": [
+        "aa-class-5-4"
+      ]
+    },
+    {
+      "file": "AA Classes/6.1-requirements.pdf",
+      "sha256": "fcb61a9e45d277ece8575df196297150b29978a217430873ffd9b493f8c98c33",
+      "topics": [
+        "aa-class-6-1"
+      ]
+    },
+    {
+      "file": "AA Classes/6.11-requirements.pdf",
+      "sha256": "d43d4c7debd8ecd56a198ee205f6d7364c22e848108f544fed9563500c36c63c",
+      "topics": [
+        "aa-class-6-11"
+      ]
+    },
+    {
+      "file": "AA Classes/7.1-conditions-for-class-aquarium-fish-version 6.0.pdf",
+      "sha256": "178dea1f3d5e50dc39b8ff87ae9892a4aedec8cf34abaa5835723b0b7211ef2a",
+      "topics": [
+        "aa-class-7-1"
+      ]
+    },
+    {
+      "file": "AA Classes/7.10-requirements.pdf",
+      "sha256": "58bdd43b4f81ab6040247a6b31ba5ea40b21502b1d5b8e2dbd51b3a26524c7d1",
+      "topics": [
+        "aa-class-7-10"
+      ]
+    },
+    {
+      "file": "AA Classes/7.11-requirements.pdf",
+      "sha256": "0cc91048eef97858c6c2bec94b514f77fa3571ed76a0dc3aa5ec57ff45e34618",
+      "topics": [
+        "aa-class-7-11"
+      ]
+    },
+    {
+      "file": "AA Classes/7.12-conditions.pdf",
+      "sha256": "b8166deaf8e6712424af49fe6d9092570e5956e24b537d072c94dfc41af14749",
+      "topics": [
+        "aa-class-7-12"
+      ]
+    },
+    {
+      "file": "AA Classes/7.2-requirements.pdf",
+      "sha256": "8cd0537ef3f24c3ea730922ebe84957c8a959dd16b6aed9bb6f07d5851b6fc7a",
+      "topics": [
+        "aa-class-7-2"
+      ]
+    },
+    {
+      "file": "AA Classes/7.3-requirements.pdf",
+      "sha256": "442869449c7b52bed8d00291eb07d5318312feb313a2b5da6701fe610e6f0ff1",
+      "topics": [
+        "aa-class-7-3"
+      ]
+    },
+    {
+      "file": "AA Classes/7.4-requirements.pdf",
+      "sha256": "b8a1e625d4c922d029521dc1915629725ba8b8ccc06972758aad403c601a192b",
+      "topics": [
+        "aa-class-7-4"
+      ]
+    },
+    {
+      "file": "AA Classes/7.8-requirements.pdf",
+      "sha256": "021c65f7cdcf7446478dc866874751aee6df15d06a1e1c8c1e7ce970f0f48893",
+      "topics": [
+        "aa-class-7-8"
+      ]
+    },
+    {
+      "file": "AA Classes/7.9-requirements.pdf",
+      "sha256": "bed3c67c08d47c84fe1e54d4d1f0e33f8f0233280e1b7b75a36440eef2b47c54",
+      "topics": [
+        "aa-class-7-9"
+      ]
+    },
+    {
+      "file": "AA Classes/8.1-requirements.pdf",
+      "sha256": "4887f41c9220c78a15d653972694f8c5c9e85dedcbf180f61355840df0af7ca4",
+      "topics": [
+        "aa-class-8-1"
+      ]
+    },
+    {
+      "file": "AA Classes/8.2-requirements.pdf",
+      "sha256": "2926aad6fc8ea36eb87e2308d3da5dba52ec64acfd799708b9928bc3e76488a9",
+      "topics": [
+        "aa-class-8-2"
+      ]
+    },
+    {
+      "file": "AA Classes/8.3-requirements.pdf",
+      "sha256": "14310ba40e357309bb18584ec861500afe14f2223380abcce4d6b47229626b4b",
+      "topics": [
+        "aa-class-8-3"
+      ]
+    },
+    {
+      "file": "AA Classes/FUMO/heat-treatment-methodology.pdf",
+      "sha256": "bbd96ad76a910d35f102c5da5bc00cefa4ac41816ffc90936948269b071e822c",
+      "topics": [
+        "treatment-heat"
+      ]
+    },
+    {
+      "file": "AA Classes/brm-record-template.pdf",
+      "sha256": "44153ef6351261b6e1abec40a052ec51100c17712a84692c8681ad9ed03d4d20",
+      "topics": [
+        "biosecurity-risk-material-record"
+      ]
+    },
+    {
+      "file": "AA Classes/factsheet2-bmsb-seasonal-measures.pdf",
+      "sha256": "504ac85e35598939b06800d16b5cbc29e759098e2cd407d8ddd7e49b6f1b3729",
+      "topics": [
+        "bmsb-seasonal-measures"
+      ]
+    },
+    {
+      "file": "AA Classes/guide-to-packaging-suitability-for-fumigation-treatments-v4.0.pdf",
+      "sha256": "3e973e2bd7b29319267444741797bcfd4f95a50e4a9e6f35f83a617583d3ac54",
+      "topics": [
+        "treatment-packaging-suitability"
+      ]
+    },
+    {
+      "file": "AA Classes/khapra-beetle-phases.pdf",
+      "sha256": "1ee3428e225609433da44580e5742b15bd35f5911a75d29dc809cf1bc0b9830e",
+      "topics": [
+        "khapra-beetle-source-dates"
+      ]
+    },
+    {
+      "file": "AA Classes/list-of-target-risk-countries-for-host-of-khapra-beetle-30-april-2026.pdf",
+      "sha256": "09251c433a1b473d72f6770392c512bf4c700aed2d45176c3c0816d8a68c8d00",
+      "topics": [
+        "khapra-beetle-source-dates"
+      ]
+    },
+    {
+      "file": "AA Classes/sf-fumigation-methodology.pdf",
+      "sha256": "38dee460485ae96fce5a79a46ef85a1412baaf5b42230162e7e480a32935ffba",
+      "topics": [
+        "treatment-sulfuryl-fluoride-dosing-and-monitoring",
+        "treatment-sulfuryl-fluoride-ventilation-and-records",
+        "treatment-sulfuryl-fluoride"
+      ]
+    },
+    {
+      "file": "AA Classes/specifications-for-sea-freight-container-inspection-stands.pdf",
+      "sha256": "ba1338b46b08921241071aa1b73580cdddcfb2d4ee610a3eac17544319f93727",
+      "topics": [
+        "container-inspection-stands"
+      ]
+    },
+    {
+      "file": "AA-general-policies-version-7.4.pdf",
+      "sha256": "2bb90e8cb18dae6de591944263e8b33c54849046e13a2803640ab792b7109599",
+      "topics": [
+        "aa-audits",
+        "aa-class-19-accredited-persons",
+        "aa-class-19-audits-and-enforcement",
+        "aa-class-19-compliance",
+        "aa-class-19-suspension-variation-revocation",
+        "aa-co-location",
+        "aa-contacting-the-department",
+        "aa-disinsection-compliance",
+        "aa-disinsection-noncompliance",
+        "aa-ending-a-suspension",
+        "aa-fees-and-charges",
+        "aa-fit-and-proper-person",
+        "aa-key-arrangement-outcomes",
+        "aa-noncompliance",
+        "aa-reportable-biosecurity-incidents",
+        "aa-reviewable-decisions",
+        "aa-suspension-variation-revocation",
+        "aa-training-and-accreditation",
+        "aa-what-is-an-approved-arrangement",
+        "customs-and-biosecurity-controls"
+      ]
+    },
+    {
+      "file": "C2026C00403VOL01.pdf",
+      "sha256": "7bc9f48678245d246adb4c308308ee1d213452d3d9179a43f60cff3c8b4fffef",
+      "topics": [
+        "biosecurity-basics",
+        "biosecurity-control-and-release",
+        "biosecurity-directions",
+        "customs-and-biosecurity-controls"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/2022-46.pdf",
+      "sha256": "0d63c29d5313b2ac330d2b8cb8848b9fafd1f33c9ce8afff96aaa7cbf375b358",
+      "topics": [
+        "customs-depot-additional-conditions",
+        "customs-depot-goods-and-reporting-conditions",
+        "customs-depot-licence-applying",
+        "customs-depot-licence-conditions",
+        "customs-depot-licence-s77g",
+        "customs-depots-and-warehouses-overview",
+        "customs-duty-free-and-stores-warehouse-conditions",
+        "customs-fit-and-proper-person",
+        "customs-infringement-notice-scheme",
+        "customs-licence-staff-checks-and-identity-cards",
+        "customs-new-licence-obligations",
+        "customs-warehouse-additional-conditions",
+        "customs-warehouse-licence-conditions",
+        "customs-warehoused-goods-handling"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/b1555.pdf",
+      "sha256": "af00c5f0ed7320b4f501ad9964ec88aacee45dc8a6f4f0f95d2ba248b3cc1159",
+      "topics": [
+        "customs-fit-and-proper-person",
+        "customs-licence-staff-checks-and-identity-cards"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/b301.pdf",
+      "sha256": "8efdaadc1921f99dadb0b3c7b1e66db32e8061d449b70424e8d7a7c577010ee6",
+      "topics": [
+        "customs-fit-and-proper-person"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/ca1901124.rtf",
+      "sha256": "111c2372c9d73e58e3a75e9f29a36b3b7344ba56b727ba0eeaf96c644b23159c",
+      "topics": [
+        "customs-and-biosecurity-controls",
+        "customs-depot-additional-conditions",
+        "customs-depot-goods-and-reporting-conditions",
+        "customs-depot-licence-applying",
+        "customs-depot-licence-conditions",
+        "customs-depot-licence-s77g",
+        "customs-depot-licence-suspension-cancellation",
+        "customs-depot-site-and-security-standards",
+        "customs-depots-and-warehouses-overview",
+        "customs-duty-free-and-stores-warehouse-conditions",
+        "customs-fit-and-proper-person",
+        "customs-infringement-notice-scheme",
+        "customs-new-licence-obligations",
+        "customs-warehouse-additional-conditions",
+        "customs-warehouse-declarations",
+        "customs-warehouse-licence-conditions",
+        "customs-warehouse-licence-s79",
+        "customs-warehouse-licence-suspension-cancellation",
+        "customs-warehoused-goods-handling"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/correct-use-warehouse-declarations.pdf",
+      "sha256": "837c01290d2874074218869d5e4f15cc9ce7ba96f869217210048d30d30cb674",
+      "topics": [
+        "customs-warehouse-declarations"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/depot-application-guidelines.pdf",
+      "sha256": "a501ba96f1e87a84e26779d7000c80d727226f2ddc219d50d822384086596a41",
+      "topics": [
+        "customs-depot-licence-applying",
+        "customs-depot-licence-s77g",
+        "customs-depot-site-and-security-standards",
+        "customs-depots-and-warehouses-overview",
+        "customs-fit-and-proper-person",
+        "customs-warehouse-licence-s79"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/import-cargo-reporting-module-12.pdf",
+      "sha256": "5d9b460d334e4a1d46f3677899f460c942196341d4ce65daf8dcf5bd63d10434",
+      "topics": [
+        "customs-cargo-reporting-outturns",
+        "customs-sea-cargo-outturns"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/import-cargo-reporting-module-5.pdf",
+      "sha256": "4d8d65666538e8b61ea923ed1f00742511a39f21857f204951374213eac48fc3",
+      "topics": [
+        "customs-air-waybill-outturn-reports",
+        "customs-cargo-reporting-outturns"
+      ]
+    },
+    {
+      "file": "Section 77G and 79/infringement-notice-scheme-guide.pdf",
+      "sha256": "dfe3dfa724d62f38efbf6764f003fab96dfd29d65f9744e31afeb69cb1deabea",
+      "topics": [
+        "customs-depot-licence-applying",
+        "customs-infringement-notice-scheme"
+      ]
+    }
+  ]
+}

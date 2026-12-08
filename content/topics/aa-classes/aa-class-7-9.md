@@ -1,0 +1,54 @@
+---
+{
+  "id": "aa-class-7-9",
+  "title": "Class 7.9 — Zoo animals",
+  "category": "aa-classes",
+  "group": "7 — Animals and insectaries",
+  "order": 790,
+  "summary": "Isolation, examination and testing of live imported zoo animals under import permit conditions.",
+  "keywords": [
+    "zoo",
+    "wildlife",
+    "animals",
+    "quarantine",
+    "7.9"
+  ],
+  "sources": [
+    {
+      "title": "Approved arrangement 7.9 — Zoo animals",
+      "publisher": "Department of Agriculture, Water and the Environment",
+      "version": "3.0",
+      "date": "",
+      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "licence": "CC BY 3.0 Australia",
+      "file": "AA Classes/7.9-requirements.pdf"
+    }
+  ],
+  "related": [
+    "aa-what-is-an-approved-arrangement"
+  ]
+}
+---
+
+## At a glance
+
+| Item | Detail |
+| --- | --- |
+| Class | 7.9 |
+| Subject | Zoo animals |
+| Source edition | Version 3.0 |
+| Coverage here | Scope overview |
+
+## What this class is for
+
+Isolation, examination and testing of live imported zoo animals under import permit conditions. (Source: Purpose and/or Scope.)
+
+## Scope and boundaries
+
+The area must be within a registered zoo or wildlife park approved to hold the permitted species. Only species covered by the relevant registration may be held (requirements 1.1–1.2, 1.5).
+
+> **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
+
+## Where to go next
+
+Read [how approved arrangements work](topic:aa-what-is-an-approved-arrangement). The source details below identify the document used for this overview; opening the official website needs an internet connection.

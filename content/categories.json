@@ -1,0 +1,44 @@
+[
+  {
+    "id": "basics",
+    "title": "Biosecurity basics",
+    "description": "The Biosecurity Act 2015, who does what, and the ideas everything else builds on.",
+    "icon": "shield"
+  },
+  {
+    "id": "aa-program",
+    "title": "Approved arrangements",
+    "description": "How the approved arrangement scheme works: approval, audits, noncompliance and accredited persons.",
+    "icon": "badge"
+  },
+  {
+    "id": "aa-classes",
+    "title": "AA classes",
+    "description": "Class scopes and practical guides, from depots and storage to containment facilities.",
+    "icon": "layers"
+  },
+  {
+    "id": "pests",
+    "title": "Pests and seasonal measures",
+    "description": "Brown marmorated stink bug, khapra beetle and other hitchhiker pests.",
+    "icon": "bug"
+  },
+  {
+    "id": "treatments",
+    "title": "Treatments and fumigation",
+    "description": "Methyl bromide, sulfuryl fluoride, heat and other treatments, and how to record them.",
+    "icon": "flask"
+  },
+  {
+    "id": "customs",
+    "title": "Customs depots and warehouses",
+    "description": "Customs Act 1901 section 77G depot licences and section 79 warehouse licences.",
+    "icon": "warehouse"
+  },
+  {
+    "id": "records",
+    "title": "Forms and records",
+    "description": "Templates, certificates and what each record has to show.",
+    "icon": "clipboard"
+  }
+]

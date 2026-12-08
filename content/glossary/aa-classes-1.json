@@ -1,0 +1,161 @@
+[
+  {
+    "term": "Key arrangement outcome",
+    "abbr": "KAO",
+    "definition": "A high-level outcome the biosecurity industry participant is responsible for meeting under an approved arrangement. Each class condition is assigned a key arrangement outcome, and the outcomes are met by complying with the class conditions.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3", "aa-key-arrangement-outcomes"]
+  },
+  {
+    "term": "Noncompliance guide",
+    "definition": "The noncompliance classification shown against each condition in a class document. It is a guide only: if more than one classification is listed, the one applied will correspond to the gravity of the issue, and the noncompliance recorded remains at the discretion of the biosecurity officer.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3", "aa-noncompliance"]
+  },
+  {
+    "term": "Nonconformity guide",
+    "definition": "The nonconformity classification shown against each requirement in the class 1.2 document. It is a guide only: if more than one classification is listed, the one applied will correspond to the gravity of the issue, and the nonconformity recorded remains at the discretion of the biosecurity officer.",
+    "source": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1",
+    "topics": ["aa-class-1-2", "aa-noncompliance"]
+  },
+  {
+    "term": "Unauthorised persons",
+    "definition": "People not authorised by the biosecurity industry participant and the conditions of the arrangement or biosecurity directions to access, handle or remove goods subject to biosecurity control.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Loss of goods subject to biosecurity control",
+    "definition": "In relation to security at the approved arrangement site, loss includes theft, misplaced goods, unauthorised removal and unauthorised use. The department must be notified immediately when a loss is detected.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Impervious barrier",
+    "definition": "A physical barrier used to separate goods subject to biosecurity control from other goods. Impervious barriers include, but are not limited to, building or structure walls and six-sided shrink wrapping, which can also be achieved through use of top and tail pallet liners in conjunction with a 4-sided wrap.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Pallet width (Australian standard)",
+    "definition": "The Australian standard pallet width is 1165mm. A minimum of one pallet width, or an impervious physical barrier, must be maintained between goods subject to biosecurity control and other goods.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Biosecurity area",
+    "definition": "An area approved under the approved arrangement. Biosecurity areas include areas used for the storage, inspection, treatment and processing of goods subject to biosecurity control. They are established to prevent the goods and their contaminants from accidental or deliberate release or escape into the Australian environment.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Vegetation",
+    "definition": "Includes, but is not limited to, any weeds, grasses or shrubbery growing from or through the biosecurity area floor, or vegetation contained in pots and planters. Vegetation does not include goods that are, contain or are made of plant material.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Unkempt vegetation",
+    "definition": "Vegetation that is uncared for or neglected or in an untidy state.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Ponding water",
+    "definition": "Standing (or pooled) water generated from a rain event or a tap/hose that has not drained away or evaporated within 5 days. Rainfall that has settled across the surface of hardstand (concrete/asphalt) is not considered to be ponding water and is not required to be addressed.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Resident animals",
+    "definition": "The examples given are rodents, reptiles and nesting birds. Resident animals also include any pets. Service animals such as assistance dogs are exceptions.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Accessible (goods for inspection)",
+    "definition": "Goods must be able to be inspected as directed by a biosecurity officer. This will require that goods be stored no more than 2.5 m high unless racks are used. Generally, block stacking will not be regarded as being accessible.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Contamination",
+    "definition": "Includes contaminants such as soil, seeds or other plant material, water and mould. The class documents say the term is defined in the Approved arrangements glossary.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Evidence of animal or invertebrate activity",
+    "definition": "Examples include mosquito \"wrigglers\" in ponding and other water sources, ant nests, termite tracks on timber surfaces, birds nesting or sleeping within the site, accumulations of bird droppings, rodent droppings, food scraps dragged into nesting areas, sightings of reptiles such as geckos, snail trails or excrement on concrete pathways, and frass on or under timber items.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Equipment (isolation conditions)",
+    "definition": "Includes, but is not limited to, trolleys, pallet jacks and other equipment used to transport goods subject to biosecurity control; dustpans, brushes and vacuums used for general hygiene or for removing low level soil, plant or seed contamination; personal protective equipment such as footwear, gloves and coveralls; receptacles used to hold and store goods; and other equipment used to treat or process the goods.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Personnel",
+    "definition": "Employees and others working (paid or unpaid) for the biosecurity industry participant.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "2-way traceability",
+    "definition": "Record keeping that lets you go from the records to the physical goods, and from the physical goods to the records.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Biosecurity Risk Material Record",
+    "definition": "The record sheet on which detections of biosecurity risk material on goods subject to biosecurity control (including the associated container, dunnage and packaging) must be recorded: animals or evidence of animal activity, live invertebrates or evidence of their activity, plants/plant material, soil, water, mould, and bark on timber packaging/dunnage that exceeds the bark tolerance accepted by the department.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Sea container inspection stand",
+    "definition": "A stand used to inspect the underside of fully laden containers. It must be suitable for the types of containers being inspected and certified according to the department's Specifications for Sea Freight Container Inspection Stands.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Rural tailgate inspection",
+    "definition": "An inspection that all shipping containers destined to be unpacked in rural areas are subject to, carried out in the metropolitan area of the port of discharge.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Biosecurity Import Conditions Database",
+    "abbr": "BICON",
+    "definition": "The department's database in which import conditions are specified. Goods subject to biosecurity control must be maintained and processed in accordance with those import conditions.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0; Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1",
+    "topics": ["aa-class-1-1", "aa-class-1-2", "aa-class-1-3"]
+  },
+  {
+    "term": "Approved Arrangement Management Product",
+    "abbr": "AAMP",
+    "definition": "A product that, where functionality exists, the biosecurity industry participant may use to notify the department of changes to responsible persons or to biosecurity industry participant details.",
+    "source": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement v6.0; Class 1.3: sea and air freight depot (restricted) approved arrangement v7.0",
+    "topics": ["aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Directly supervise",
+    "definition": "The Accredited Person must be present in the area where the items subject to biosecurity control are being handled and must be able to visually verify that the items are being handled in accordance with the department's requirements, and communicate immediately and effectively with the persons being supervised.",
+    "source": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1",
+    "topics": ["aa-class-1-2", "aa-training-and-accreditation"]
+  },
+  {
+    "term": "Knockdown spray",
+    "definition": "Standard household aerosol insecticide spray.",
+    "source": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1",
+    "topics": ["aa-class-1-2", "aa-class-1-1", "aa-class-1-3"]
+  },
+  {
+    "term": "Live animal holding area",
+    "definition": "An area at a class 1.2 site for the receival, inspection and holding of dogs and cats prior to trans-shipment or pick-up and delivery to a quarantine station.",
+    "source": "Approved Arrangements For 1.2—Air cargo terminals: Requirements v4.1",
+    "topics": ["aa-class-1-2"]
+  }
+]
