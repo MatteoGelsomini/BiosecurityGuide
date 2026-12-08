@@ -33,6 +33,10 @@ REVIEWED_BINARIES = {
     'content/media/ethyl-formate-multiple-containers.png': 'a12ade567ca492de37a292e5979a2ed0fa93ef048af022a1f6ce2a067ffc1c2a',
     'content/media/brm-record-field-groups.png': '38514ba5316b4dac3e40a3a20ab3178db7dcd3b61a223cedbd9945edb6b2d942',
     'content/media/treatment-document-workflow.png': 'edb32e97e0a0229ee49d974f20d0495fd435ab502252dba506036b491a0fdf5f',
+    # Public product artwork and screenshots, reviewed before first publication.
+    "docs/images/android-glossary.png": "910cb70f216e37a0544ed7469d581153800b955ffd08166e2a09b9369e09d605",
+    "docs/images/biosecurity-guide-au.png": "be3f66c5167a91b2a133bb90d5e5b030c82a898265aa1d37ca8394a9b9d55c8b",
+    "docs/images/desktop-home.png": "764c288ca0ddd9d2fdd5ade931f433c593c2f7000da109e62ba82a25d5721a9a",
     # Roboto 3.016, SIL OFL 1.1, unchanged from the official release; see licenses/Roboto.provenance.json.
     'desktopApp/src/main/resources/fonts/Roboto-Regular.ttf': 'a6ec0ffaad7339c18c90c6a9728465e9003ae725a8769401af356a8afe523690',
     'desktopApp/src/main/resources/fonts/Roboto-Bold.ttf': '07ee011e62fd0dd0639f730fe20f6a49e325ecc1110134fadfb0062acdee3772',

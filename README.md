@@ -1,43 +1,44 @@
+<p align="center"><img src="docs/images/biosecurity-guide-au.png" width="760" alt="Biosecurity Guide AU by Matteo Gelsomini"></p>
+
 # Biosecurity Guide AU
 
-A free, offline reference and learning app for people handling or coordinating imported goods in Australia. It covers general biosecurity awareness, approved arrangements and AA classes, and customs depots and warehouses under sections 77G and 79.
+An offline field guide for people coordinating, handling and storing imported goods in Australia. Look up an approved arrangement (AA) class, check the meaning of a freight term, or practise the requirements for customs depots and warehouses under sections 77G and 79.
 
-Android uses a native Java interface. Windows and Linux use a Java desktop interface with a bundled runtime. No account or server is required to consult the guide.
+[Desktop releases](https://github.com/MatteoGelsomini/BiosecurityGuide/releases) · [User guide](docs/USER_GUIDE.md) · [Build from source](docs/DEVELOPMENT.md) · [Privacy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy)
 
-## What you can do
+## Get the app
 
-- Find topics as you type, or browse guides and a glossary grouped by category and topic.
-- Read illustrated explanations and form/record guides, with source attribution beside the content.
-- Keep bookmarks and recent pages, and choose light/dark appearance and text size.
-- Practise with three separate quizzes: **General Biosecurity Awareness**, **AA Classes**, and **Sections 77G & 79**.
-- Answer single-choice and multiple-choice questions, then review explanations and related guides. A score of **80% or higher** passes.
+| Platform | Edition |
+| --- | --- |
+| Windows x64 | MSI or EXE installer, or a portable ZIP with its own profile |
+| Linux x86-64 | Installer archive for your user account, or a portable archive |
+| Android | Native Android app. Google Play availability is pending. |
 
-Quiz questions and choices are shuffled. Questions do not repeat within a round; later rounds prefer unseen questions. The question bank is finite, so repetition across later sessions remains possible. Practice results are not an accreditation or an official assessment.
+Desktop downloads include Java. To update an installed copy, close the app and run the newer installer. For a portable edition, extract the new version into a fresh folder and follow the [profile transfer instructions](docs/USER_GUIDE.md). To run the desktop app from source on Linux, use `./dev.sh` after installing the [development prerequisites](docs/DEVELOPMENT.md).
 
-## Availability
+## Inside the guide
 
-The project is being prepared for its first public distribution. Windows and Linux installers and portable editions, and Android distribution through Google Play, are planned. Verified download and store links will be added when published.
+<table>
+<tr><td width="69%" valign="top"><img src="docs/images/desktop-home.png" alt="Desktop Home with guide categories, search and navigation"></td><td width="31%" valign="top"><img src="docs/images/android-glossary.png" alt="Android glossary showing Full container load under the AA classes filter"></td></tr>
+<tr><td>Browse seven categories on desktop.</td><td>Look up a term on Android.</td></tr>
+</table>
 
-The app is free. Building from source requires development tools and an initial dependency download; normal guide and quiz use is offline.
+- **129 guides** cover biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs storage, and forms and records. Illustrations and fictional examples explain how to read documents such as the Biosecurity Risk Material Record.
+- **186 glossary entries** can be searched as you type or filtered by category and topic. Save guides for your next shift and adjust the theme or text size.
+- **198 practice questions** are split across General Biosecurity Awareness, AA Classes, and Sections 77G & 79. Choose a round of 10 or 20, answer single or multiple choice questions, and review the explanation. The pass mark is 80%. Questions and choices are shuffled, and recent history helps reduce repeats between rounds.
 
-## Using the guide
+The guide, glossary and quizzes work offline without an account. External source links open in your browser. Read the full [Android privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy) online or in the app under **About → Read privacy policy**.
 
-Start with the [user guide](docs/USER_GUIDE.md). Developers can use the [build and debugging guide](docs/DEVELOPMENT.md). The [documentation index](docs/README.md) links to content authoring, visual design and release guidance.
+## Sources and scope
 
-The current collection contains 129 guide pages, 186 glossary entries and 198 practice questions. See [content scope and source limitations](docs/CONTENT_SCOPE.md) for coverage, illustrations and gaps.
+Matteo Gelsomini publishes this independent educational guide. It has no Australian Government affiliation or endorsement. A practice quiz does not confer accreditation. Each guide identifies the official source and edition used. Some AA class pages provide only a scope overview. Check the current official requirements and the directions for your site or consignment before acting. See the [coverage notes](docs/CONTENT_SCOPE.md).
 
-This is an independent reference, with no government endorsement or affiliation. Source editions vary, and some pages are explicitly limited scope overviews. The content assembly date does not certify that every rule is current. Check the cited official source and the directions that apply to your work before acting. Fictional form examples are learning aids, not completed certificates or submissions.
+## Contribute or get help
 
-## Privacy
+Use the [issue forms](https://github.com/MatteoGelsomini/BiosecurityGuide/issues/new/choose) for content corrections, bugs or feature requests. Include the guide title and official source when suggesting a correction. Keep personal certificates and shipment or customer records private. For security issues, follow the [private reporting instructions](SECURITY.md). General support is available at [support@matteogelsomini.com](mailto:support@matteogelsomini.com).
 
-Read the [Android app privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy). Its complete text is also available offline in **About → Read privacy policy** on Android and desktop. Reading the bundled policy does not open a browser; the separate online action does.
-
-## Contributing and support
-
-Use the issue forms for bugs, content corrections and feature requests. For general support, contact [support@matteogelsomini.com](mailto:support@matteogelsomini.com). Do not attach personal certificates, customer records, shipment details or credentials.
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Report suspected vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+[Contributor guide](CONTRIBUTING.md) · [Developer documentation](docs/README.md)
 
 ## Licences
 
-Code and original interface icons: [MIT](LICENSE.txt). Original guide text: [CC BY 4.0](content/LICENSE.txt). The bundled desktop Roboto fonts use [SIL OFL 1.1](licenses/OFL-1.1-Roboto.txt). Official source material retains its own terms, attributions and exclusions; government publication does not automatically grant a Creative Commons licence. See [third-party notices](THIRD_PARTY_NOTICES.txt) and the attribution on each guide page.
+The code and original interface icons use the [MIT licence](LICENSE.txt). Original guide text uses [CC BY 4.0](content/LICENSE.txt). Third-party sources and artwork retain their individual terms. Roboto is available under the [SIL Open Font License](licenses/OFL-1.1-Roboto.txt). See the [credits and third-party notices](THIRD_PARTY_NOTICES.txt).
