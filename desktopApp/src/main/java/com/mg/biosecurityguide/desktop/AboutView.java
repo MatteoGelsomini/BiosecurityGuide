@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
 
-/** Product information and full, selectable licence texts in one offline page. */
+/** Product information, privacy policy and selectable licence texts in one offline page. */
 final class AboutView extends FlowColumn implements Scrollable {
     private final Map<String, LicenceCard> licences = new LinkedHashMap<>();
     private final Set<String> expanded;
@@ -25,11 +25,11 @@ final class AboutView extends FlowColumn implements Scrollable {
         scale = user.scale();
         setOpaque(true);
         setBackground(Ui.background(dark));
-        getAccessibleContext().setAccessibleName("About Biosecurity Guide and licences");
+        getAccessibleContext().setAccessibleName("About Biosecurity Guide AU, privacy and licences");
 
         add(Ui.overline("ABOUT THE APP", Ui.accent(dark)));
         RoundedColumn identity = new RoundedColumn(8);
-        JLabel brand = Ui.label("Biosecurity Guide", 25, true, Ui.foreground(dark));
+        JLabel brand = Ui.label("Biosecurity Guide AU", 25, true, Ui.foreground(dark));
         brand.setIcon(new Ui.Mark(44));
         brand.setIconTextGap(14);
         identity.add(brand);
@@ -60,6 +60,26 @@ final class AboutView extends FlowColumn implements Scrollable {
         RoundedColumn privacy = new RoundedColumn(10);
         privacy.add(section("Offline & private", "shield"));
         privacy.add(copy("No account, server, telemetry or background updates. External source links open in your browser. Install a newer version to update the guide; bookmarks and preferences stay local.", 14, false));
+        privacy.add(copy("The complete Android app privacy policy is included for offline reading.", 14, true));
+        FlowColumn policyBody = new FlowColumn(10);
+        String policy;
+        try { policy = PrivacyPolicy.read(); }
+        catch (IOException error) { policy = PrivacyPolicy.LOAD_ERROR; }
+        JTextArea policyText = copy(policy, 14, false);
+        policyText.getAccessibleContext().setAccessibleName("Full privacy policy for Biosecurity Guide AU");
+        policyBody.add(policyText);
+        policyBody.setVisible(false);
+        JButton readPolicy = Ui.link("Read privacy policy", "shield", dark, () -> {
+            policyBody.setVisible(true); revalidate(); repaint(); policyText.requestFocusInWindow();
+        });
+        readPolicy.getAccessibleContext().setAccessibleDescription("Read the full Android app privacy policy offline without opening a browser.");
+        privacy.add(readPolicy);
+        privacy.add(policyBody);
+        policyBody.add(Ui.link("Close privacy policy", "up", dark, () -> {
+            policyBody.setVisible(false); revalidate(); repaint(); readPolicy.requestFocusInWindow();
+            readPolicy.scrollRectToVisible(new Rectangle(0, 0, readPolicy.getWidth(), readPolicy.getHeight()));
+        }));
+        privacy.add(Ui.link("Open privacy policy online", "arrow", dark, () -> open.accept(PrivacyPolicy.ONLINE_URL)));
         add(privacy);
         add(copy("Content assembled " + library.bundle.snapshotDate + "  ·  Build " + library.bundle.commit, 12, true));
     }

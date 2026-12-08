@@ -1,0 +1,42 @@
+name: Feature request
+description: Describe a user task the application could support better.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the task and a concrete example. Keep examples fictional and do not attach internal procedures, private forms or real shipment records.
+  - type: input
+    id: version
+    attributes:
+      label: Version and platform considered
+      description: Give the app version/commit from About and Android, Linux or Windows. Say not installed if you have not used a build yet.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User task or problem
+      description: What are you trying to do, and what currently gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: Describe an observable outcome, including how it should work offline.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and scope (optional)
+      description: Mention a current workaround, affected platforms and any official source needed for new reference content.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked for a similar request and removed personal, employer/customer and credential information from the examples.
+          required: true

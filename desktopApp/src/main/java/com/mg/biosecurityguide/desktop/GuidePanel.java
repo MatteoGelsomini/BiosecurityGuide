@@ -83,7 +83,7 @@ public final class GuidePanel extends JPanel {
         JPanel brand = new JPanel(new BorderLayout(12, 0)); brand.setOpaque(false);
         brand.add(brandMark, BorderLayout.WEST);
         JPanel name = Ui.column(); name.add(Box.createVerticalGlue());
-        Ui.add(name, Ui.role(Ui.label("Biosecurity Guide", 16, true, Ui.foreground(dark)), "fg"), 3);
+        Ui.add(name, Ui.role(Ui.label("Biosecurity Guide AU", 14, true, Ui.foreground(dark)), "fg"), 3);
         Ui.add(name, Ui.role(Ui.overline("AUSTRALIA", Ui.muted(dark)), "muted"), 0);
         name.add(Box.createVerticalGlue()); brand.add(name);
         brand.setBorder(BorderFactory.createEmptyBorder(0, 6, 22, 0)); sidebar.add(brand, BorderLayout.NORTH);

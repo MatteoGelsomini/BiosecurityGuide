@@ -6,7 +6,7 @@ android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     buildFeatures { resValues = true }
     defaultConfig {
-        applicationId = 'com.matteogelsomini.biosecurityguide'
+        applicationId = 'com.mg.biosecurityguide'
         minSdk = 26
         targetSdk = 36
         versionCode = providers.gradleProperty('app.versionCode').get().toInteger()
@@ -26,7 +26,7 @@ android {
         debug {
             applicationIdSuffix = '.debug'
             versionNameSuffix = '-debug'
-            resValue 'string', 'app_name', 'Biosecurity Guide (Debug)'
+            resValue 'string', 'app_name', 'Biosecurity Guide AU (Debug)'
         }
         release {
             minifyEnabled = false

@@ -37,7 +37,7 @@ def package_portable(image: Path, version: str, commit: str, output: Path, syste
     with tempfile.TemporaryDirectory(prefix='.portable-', dir=output) as temp:
         stage = Path(temp) / name
         shutil.copytree(image, stage, symlinks=system != 'Windows')
-        (stage / '.biosecurity-portable').write_text('Biosecurity Guide portable profile: data/user.json\n')
+        (stage / '.biosecurity-portable').write_text('Biosecurity Guide AU portable profile: data/user.json\n')
         (stage / 'VERSION').write_text(version + '\n')
         (stage / 'COMMIT').write_text(commit + '\n')
         for source, dest in [('LICENSE.txt', 'LICENSE.txt'), ('content/LICENSE.txt', 'CONTENT-LICENSE.txt'),

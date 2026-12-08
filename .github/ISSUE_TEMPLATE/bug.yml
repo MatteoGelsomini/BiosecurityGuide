@@ -1,0 +1,66 @@
+name: Bug report
+description: Report an application behaviour or interface problem.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public issues are visible to everyone. Use fictional examples and remove private information from screenshots or diagnostics.
+        For a suspected vulnerability or exposed credential, use SECURITY.md and the private reporting route instead.
+  - type: input
+    id: version
+    attributes:
+      label: App version and commit
+      description: Copy the version and commit from About. For a source build, give the Git commit. Do not paste a full diagnostic dump.
+      placeholder: Version / commit / content assembly date
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Android
+        - Linux installed
+        - Linux portable
+        - Windows installed
+        - Windows portable
+        - Development build
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating system and device details
+      description: OS version and CPU architecture if known. Omit device serials, account names and employer details.
+      placeholder: Android version, Windows version, or Linux distribution/version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Use a small example with topic/question titles or IDs and fictional data.
+      placeholder: "1. Open…\n2. Select…\n3. Observe…"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behaviour
+      description: Include whether the problem also occurs offline, if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitised evidence (optional)
+      description: Add a cropped screenshot or short redacted error excerpt only. No full logs, local profiles, personal certificates, completed forms or shipment/customer records.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked for an existing report and removed credentials, personal information and employer/customer data from this issue and attachments.
+          required: true

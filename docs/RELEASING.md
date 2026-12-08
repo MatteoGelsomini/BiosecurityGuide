@@ -1,97 +1,46 @@
 # Preparing a release
 
-`gradle.properties` is authoritative for `app.version` and `app.versionCode`.
-Android, desktop packages and the embedded content bundle use that version. This
-is one release unit across platforms. A new release increments once; retries and
-builds for another operating system retain the same version and Git commit.
+`gradle.properties` is authoritative for `app.version` and Android `app.versionCode`; `release.json` records the matching preparation. Android, desktop packages and embedded content share one release version and source commit. Increment once for a new release. Retries and builds on another platform retain that identity.
 
-Pre-1.0 convention: patch for compatible fixes, minor for new features/content
-coverage, major for an explicitly approved breaking stable release. Existing topic
-IDs and the `user.json` format must remain compatible for bookmarks to survive.
+Prepare from a clean, reviewed main checkout. Choose patch for compatible fixes, minor for new features/content coverage, and major for a deliberate breaking release. Preserve topic IDs and profile compatibility so bookmarks and settings survive updates.
 
-## Prepare, then build the committed revision
+## Prepare once and identify the commit
 
-Review and commit all intended source changes first. No external publishing occurs
-in these commands; a GitHub remote is not needed.
+Use the actual current and next versions rather than copying an old example:
 
 ```bash
-python3 tools/release.py prepare --expected 0.2.1 --bump minor
-python3 tools/release.py build --expected 0.3.0 --tag
+python3 tools/release.py prepare --expected CURRENT_VERSION --bump minor
+python3 tools/release.py build --expected NEW_VERSION --tag
 ```
 
-The first command requires a clean checkout, rejects stale versions and an unfinished
-previous release, increments the authoritative version and Android versionCode,
-writes `release.json`, and commits those files. The second builds that exact commit,
-runs strict content validation and desktop tests, builds Android and the current
-desktop platform, records SHA-256 artifact metadata, then optionally creates the
-immutable `v<version>` tag. It never replaces a tag or pushes anything.
+Preparation updates and commits the version/reservation. Build tests that exact revision, creates native packages for the current OS and records hashes. `--tag` creates the version tag after successful checks; it does not replace an existing tag or push anything. Required native CI checks must pass for the reviewed revision before public delivery.
 
-`release.commit` embeds the full tested revision in the guide. About shows the
-version, content assembly date and short commit. The generated
-`dist/<version>/<platform>/release-manifest.json` records full identity and hashes.
+Before the first public tag, verify the selected Android ID `com.mg.biosecurityguide`, display name Biosecurity Guide AU and support address. Android debug remains separate. Existing prototype IDs are not compatible in-place updates to this public application ID.
 
-On Windows, check out the same commit and run `build` without `prepare`; it creates
-MSI/EXE and a portable ZIP using the same version and stable upgrade UUID. All eventual CI jobs must
-use self-hosted runners; do not use a privileged deployment runner for unreviewed
-PR code. No CI workflow is configured here.
+## Public build and desktop release
+
+The public workflows use standard GitHub-hosted Ubuntu and Windows runners. Public jobs receive no Android upload key, signing password or Google Play credential. Pull-request builds have read-only repository permissions.
+
+After the reviewed commit and immutable tag exist on the public main history, run **Build reviewed release** from main with that tag and full 40-character SHA. The workflow verifies tag/commit/ancestry and version agreement, then builds Linux installer/portable archives and Windows MSI/EXE/portable packages on their native runners. It never increments a version or creates/moves a tag.
+
+A separate job rechecks artifact hashes, embedded archive identities and profile boundaries before creating a draft desktop release. Review the draft and native acceptance evidence before publishing it. The GitHub release contains desktop packages, manifests and checksums. Signing an executable for Windows distribution is not currently part of this workflow.
+
+The Android output is an explicitly unsigned AAB in a separate Actions artifact. It is not an installable download and is not attached to the desktop release. A separate maintainer-controlled process verifies the reviewed source/artifact, signs with the dedicated upload key and handles Google Play delivery. Never move that key or process into public CI.
+
+## Acceptance before publication
+
+- Review source editions, guide coverage, citations and reuse permissions. Compilation checks structure, not legal currency or every explanation's correctness.
+- Install and launch the native Windows and Linux editions. Test an upgrade with existing bookmarks/preferences and verify the reported version/commit afterwards.
+- Test portable launch from a path containing spaces, profile isolation and an update by copying only `data` into a newly extracted edition.
+- Test Android through the chosen Play testing track, including updates that retain the same application ID/signing relationship and increase versionCode.
+- Confirm release metadata and actual artifact hashes agree. An off-screen render or successful package build alone is not full platform acceptance.
+
+About reports version, content assembly date and commit. `BiosecurityGuide --verify` prints packaged identity and the resolved profile path without opening the GUI or creating a profile. Treat that profile path as potentially private when sharing logs.
 
 ## Failures and retries
 
-Do not bump the version again after a build failure. Fix a build-environment problem
-and rerun `build` against the prepared commit. If source changes are required before
-the first tag, review and commit them, then rebuild the still-unpublished prepared
-version. Once tagged, use a new version for any source change.
+Do not bump a version again for an environment failure. Preserve diagnostics and retry the same committed identity in a clean checkout. If source must change after a tag, prepare a new version rather than moving the tag. Never replace published artifacts silently.
 
-Artifacts are never silently overwritten. If an interrupted packaging run left
-partial output, retain it in a separate diagnostic directory before retrying.
-After successful delivery, reuse the original artifacts; a separately required
-rebuild belongs in a separate clean checkout and needs its own checksums.
+The local `.release.lock` serialises preparation/build. Remove a stale lock only after confirming no release command remains active. An untagged reservation blocks another preparation until the existing release is completed or deliberately abandoned through a reviewed change.
 
-A `.release.lock` prevents concurrent preparations/builds. If the process was killed,
-confirm no release command remains active before manually removing a stale lock.
-An untagged reservation deliberately blocks preparing another release; abandonment
-requires an explicit reviewed Git change, not an automatic increment.
-
-## Android signing
-
-The final signing key is an owner decision and must be kept outside shared roots,
-source control and artifacts. It is required for future Android updates. Supply:
-
-- `BIOSECURITY_KEYSTORE`: absolute path to the private release keystore.
-- `BIOSECURITY_STORE_PASSWORD`: keystore password.
-- `BIOSECURITY_KEY_ALIAS`: signing key alias.
-- `BIOSECURITY_KEY_PASSWORD`: key password.
-
-Use a private secret-injection mechanism; do not put literal passwords in shell
-history, this document, logs or repository files. The release script disables
-Gradle’s configuration cache to avoid serialising signing configuration.
-Without these variables it produces a clearly named **unsigned** APK and marks
-`androidSigned: false` in the manifest. That artifact is not installable.
-
-Debug builds have a separate application ID and are for testing only. Do not use a
-debug key for a public release. Release and debug APKs are not interchangeable updates.
-
-## Acceptance before distribution
-
-Record actual platform evidence separately: a successful Linux build or off-screen
-phone render is not Windows or Android device acceptance. Install one version,
-create bookmarks/preferences, close it, install the next version and check that
-version/commit and user data are correct. Android must retain the same signature;
-Windows must retain the upgrade UUID and per-user scope. Linux's installer tests
-cover data preservation, repeat installation, corrupt input and downgrade rejection.
-
-The source documents include older editions. Editorial and licensing review is
-required before public distribution; compiling the guide validates structure,
-not legal currency or the correctness of every existing explanation.
-
-## Portable packages
-
-`build` packages the same tested jpackage image as an installed edition and a
-portable archive. Linux uses TAR.GZ; Windows uses ZIP. Both include the runtime.
-The packager rejects a mismatched content identity, user data in the input image,
-external symlinks and an existing output artifact. It includes SHA256SUMS and an
-explicit `.biosecurity-portable` marker. The installed image never receives that
-marker. Test portable startup from a path containing spaces, profile isolation,
-and updating by copying only the `data` folder into a freshly extracted version.
-`BiosecurityGuide --verify` prints packaged version, commit, topic count and profile
-path without creating a profile or opening a GUI.
+Close installed/portable applications before updating. Portable editions include Java and a `.biosecurity-portable` marker; extract a new version to a new folder and copy the old `data` folder while both copies are closed. Keep old data until the update is verified.

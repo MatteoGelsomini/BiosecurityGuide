@@ -52,7 +52,7 @@ def package(image: Path, version: str, commit: str, output: Path):
         (stage / 'COMMIT').write_text(commit + '\n')
         (stage / 'ARCH').write_text(platform.machine() + '\n')
         (stage / 'INSTALL.txt').write_text(
-            'Close Biosecurity Guide, extract this archive, then run: bash install.sh\n'
+            'Close Biosecurity Guide AU, extract this archive, then run: bash install.sh\n'
             'No root privileges, internet connection or separate Java installation are needed.\n'
             'Requires Bash, coreutils, util-linux (flock) and compatible Linux system libraries.\n'
             'Install newer versions the same way. Saved pages and settings remain in\n'

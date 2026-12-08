@@ -66,7 +66,7 @@ if [[ "$mode" == debug ]]; then
 elif [[ "$mode" == verify ]]; then
     arguments+=(--args=--verify)
 else
-    printf '%s\n' 'Opening Biosecurity Guide from source. Close the window or press Ctrl+C to stop.'
+    printf '%s\n' 'Opening Biosecurity Guide AU from source. Close the window or press Ctrl+C to stop.'
 fi
 cd -- "$project_dir"
 exec "$project_dir/gradlew" "${arguments[@]}"

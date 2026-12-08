@@ -23,7 +23,7 @@ public final class Main {
         UserStore user = new UserStore(preferences);
         SwingUtilities.invokeLater(() -> {
             Ui.theme(user.theme.equals("Dark") || user.theme.equals("System") && Ui.systemDark());
-            JFrame window = new JFrame("Biosecurity Guide");
+            JFrame window = new JFrame("Biosecurity Guide AU");
             java.net.URL icon = Main.class.getResource("/icon.png");
             if (icon != null) window.setIconImage(new ImageIcon(icon).getImage());
             GuidePanel panel = new GuidePanel(library, user); window.setContentPane(panel);

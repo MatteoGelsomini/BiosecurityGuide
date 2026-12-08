@@ -15,6 +15,32 @@ import java.util.concurrent.atomic.AtomicReference;
 public class AboutViewTest {
     @Rule public TemporaryFolder temp = new TemporaryFolder();
 
+    @Test public void privacyIsSelectableOfflineAndOnlyTheOnlineActionOpensItsUrl() throws Exception {
+        Library library = Library.load();
+        UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
+        String expected = PrivacyPolicy.read();
+        for (boolean dark : new boolean[]{false, true}) {
+            AtomicReference<String> opened = new AtomicReference<>();
+            SwingUtilities.invokeAndWait(() -> {
+                AboutView view = new AboutView(library, user, dark, new LinkedHashSet<>(), opened::set);
+                view.setSize(760, 1200); layout(view);
+                JTextArea policy = findText(view, expected); assertNotNull(policy);
+                assertFalse(policy.getParent().isVisible());
+                AbstractButton read = button(view, "Read privacy policy"); assertNotNull(read);
+                assertTrue(read.isFocusable()); read.doClick(); layout(view);
+                assertTrue(policy.getParent().isVisible()); assertFalse(policy.isEditable());
+                policy.selectAll(); assertEquals(expected, policy.getSelectedText());
+                assertEquals(Ui.foreground(dark), policy.getForeground());
+                assertNull("Offline reading must not open a browser", opened.get());
+                assertNotNull(button(view, "MIT License")); assertFalse(view.isExpanded("mit"));
+                button(view, "Close privacy policy").doClick(); layout(view);
+                assertFalse(policy.getParent().isVisible());
+                button(view, "Open privacy policy online").doClick();
+                assertEquals(PrivacyPolicy.ONLINE_URL, opened.get());
+            });
+        }
+    }
+
     @Test public void everyLicenceOpensInPlaceWithItsCompleteSelectableText() throws Exception {
         Library library = Library.load();
         UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));

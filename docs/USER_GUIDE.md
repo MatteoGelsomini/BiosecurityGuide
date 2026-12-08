@@ -1,0 +1,63 @@
+# User guide
+
+Biosecurity Guide AU is a free, independent reference for Australian imported-goods work. It supports learning and finding source material; it does not grant accreditation or replace official requirements and directions.
+
+## Find and read a topic
+
+Type in search to see matching topics and sections, or browse the guide by category and topic group. Use the glossary for definitions, either within a category/group or across the whole glossary. Some terms belong to several categories, so counts can overlap.
+
+On desktop, **Ctrl+F** or **Ctrl+K** focuses search. **Escape** or **Alt+Left** goes back. Use **Save guide** to keep useful pages under **Saved guides** (Saved in Android navigation), and use recent pages to return to earlier reading. Light/dark appearance and text size are adjustable.
+
+Guide images are available offline; select one for a larger view. Captions identify official extracts, original diagrams and generated illustrations. Illustrations are not species-identification evidence or a substitute for the cited procedure.
+
+Read the source title, edition and condition/section references on a page. Some AA pages are scope overviews, and older source editions remain identified. The assembly date shown in About is not a certification of current law. Opening an external source link uses your device's browser and may require internet access.
+
+See [content scope](CONTENT_SCOPE.md) for the current page, glossary and question counts, specific form guides and known coverage gaps.
+
+## Forms and records
+
+The forms/records section explains field groups and supporting information for selected inspection and treatment records. Examples are fictional training notes. They are not completed certificates, official submissions or a substitute for an authorised person's work.
+
+Do not enter real personal, customer or consignment information into an issue or screenshot when asking about an example. Cite the page and field name instead.
+
+## Practise your knowledge
+
+Open **Quiz**, then choose one of three independent tracks:
+
+| Track | Focus |
+| --- | --- |
+| General Biosecurity Awareness | General concepts and pest awareness |
+| AA Classes | Approved arrangements, class conditions, treatments and records |
+| Sections 77G & 79 | Customs depots, warehouses and related procedures |
+
+Choose a 10- or 20-question round. A single-answer question has one correct selection; a multiple-answer question requires every correct option and no incorrect option. Each checked answer provides an explanation and related guide.
+
+The final result is **SUCCESS** at 80% or above and **FAIL** below 80%. Scoring uses the exact number correct, not the rounded displayed percentage. Questions and options are shuffled once per round; questions do not repeat within that round. Later rounds prefer unseen questions, but a finite question bank will eventually repeat.
+
+Recent question history is stored locally. Only questions actually displayed enter that history. There is no online exam, submitted result or qualification. An attempt can survive in-app navigation while the desktop app remains open; Android also restores it after activity recreation. Do not rely on an unfinished attempt surviving every application restart.
+
+## Editions and updates
+
+Public downloads and the Google Play listing are being prepared. Use only verified links added by the maintainers when distribution starts.
+
+| Edition | Installation or launch | Updating |
+| --- | --- | --- |
+| Linux installer | Extract the installer archive and run `bash install.sh` | Close the app, then run the new version's installer |
+| Windows installer | Run the MSI or EXE installer | Close the app and install the newer version |
+| Linux portable | Extract the entire portable archive to a writable, executable filesystem; run `./start.sh` | Extract to a new folder, then copy the old `data` folder while both copies are closed |
+| Windows portable | Extract the entire portable ZIP and open `BiosecurityGuide.exe` | Extract to a new folder, then copy the old `data` folder while both copies are closed |
+| Android | Install through Google Play when available | Use Google Play updates; do not uninstall first if you need to retain app data |
+
+Desktop editions include Java. Linux also needs compatible system libraries; its installer uses Bash, coreutils and util-linux (`flock`). Portable updates should not be extracted over a running app. Keep the previous folder until the updated app and preferences have been checked.
+
+The display name is Biosecurity Guide AU; archive/launcher and profile identifiers may retain the shorter `BiosecurityGuide` name for compatibility. Desktop updating is installer-based. The app has no background update service.
+
+## Local data
+
+Bookmarks, recent pages, preferences and quiz history stay in the local profile. There is no account, telemetry service or cross-device synchronisation in the application. Opening an official source website is a separate browser action.
+
+Installed desktop profile locations are `%APPDATA%/BiosecurityGuide/user.json` on Windows and `${XDG_DATA_HOME:-~/.local/share}/BiosecurityGuide/user.json` on Linux. Android uses private app storage. Portable editions create `data/user.json` beside the `.biosecurity-portable` marker in the extracted application folder.
+
+Installed and portable profiles are independent. Keep the portable marker, close all copies before copying a profile, and never run two copies against the same profile. Preserve a backup before replacing data. Clearing Android app storage removes the local profile; uninstalling normally does so too. Device migration or restoration behaviour can depend on Android and the device manufacturer, as explained in the privacy policy.
+
+About includes the app version, content assembly date, commit identifier, licence text, source notices and the complete [Android app privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy.html). Select **Read privacy policy** for selectable offline text; **Open privacy policy online** explicitly opens your browser. The policy is separate from the licences. Include the version/commit when reporting a problem, and remove personal information from any evidence.

@@ -17,7 +17,7 @@ data_root=${XDG_DATA_HOME:-"$HOME/.local/share"}
 app_root="$data_root/BiosecurityGuide-app"
 mkdir -p -- "$app_root/releases" "$data_root/applications"
 exec 9>"$app_root/install.lock"
-flock -n 9 || { echo 'Another Biosecurity Guide install is running' >&2; exit 1; }
+flock -n 9 || { echo 'Another Biosecurity Guide AU install is running' >&2; exit 1; }
 
 if [[ -e "$app_root/current/VERSION" ]]; then
     read -r installed < "$app_root/current/VERSION"
@@ -64,7 +64,7 @@ exec_path=${exec_path//%/%%}
 cat > "$desktop_tmp" <<EOF
 [Desktop Entry]
 Type=Application
-Name=Biosecurity Guide
+Name=Biosecurity Guide AU
 Comment=Offline Australian biosecurity and customs reference
 Exec="$exec_path"
 Icon=$icon
@@ -72,5 +72,5 @@ Terminal=false
 Categories=Education;Reference;
 EOF
 mv -f -- "$desktop_tmp" "$data_root/applications/biosecurity-guide.desktop"
-printf 'Installed Biosecurity Guide %s\nLaunch from your application menu or run:\n%s\n' "$version" "$launcher"
+printf 'Installed Biosecurity Guide AU %s\nLaunch from your application menu or run:\n%s\n' "$version" "$launcher"
 printf 'Bookmarks and preferences preserved in %s/BiosecurityGuide/\n' "$data_root"

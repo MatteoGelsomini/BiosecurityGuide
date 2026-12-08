@@ -40,7 +40,7 @@ def packageInput = tasks.register('packageInput', Sync) {
                 '--main-jar', tasks.named('jar').get().archiveFileName.get(),
                 '--main-class', application.mainClass.get(), '--vendor', 'MatteoGelsomini',
                 '--description', 'Offline Australian biosecurity and customs reference',
-                '--copyright', 'Copyright 2026 MatteoGelsomini',
+                '--copyright', 'Copyright 2026 Matteo Gelsomini',
                 '--add-modules', 'java.desktop,java.logging,jdk.unsupported',
                 '--icon', rootProject.file(windows ? 'packaging/windows/icon.ico' : 'packaging/linux/icon.png').path]
             if (windows && format != 'app-image') args += [

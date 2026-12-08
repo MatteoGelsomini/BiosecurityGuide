@@ -1,0 +1,58 @@
+name: Content correction
+description: Report incorrect, unclear, missing or outdated guide/quiz content.
+title: "[Content] "
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Identify the guide wording and the official source that supports the correction.
+        Do not attach source PDFs, accreditation certificates, completed records or private operational material.
+        Use the private security route if the report would expose personal information or credentials.
+  - type: input
+    id: version
+    attributes:
+      label: App version, commit and content assembly date
+      description: These are shown in About; use the source commit for a development build.
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic, glossary entry or quiz question
+      description: Give its title/ID and section, or the question wording needed to identify it.
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type of correction
+      options:
+        - Incorrect explanation or answer
+        - Outdated or superseded source
+        - Missing scope or limitation
+        - Unclear wording or spelling
+        - Attribution or reuse concern
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needs to change, and why?
+      description: Distinguish a confirmed error from something that needs source verification. Quote only the short passage necessary to identify the issue.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Official source and exact reference
+      description: Include public URL, publisher/title, edition or date, and relevant page/condition/section where available. For spelling-only changes, say not applicable. Do not upload the full document.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before submitting
+      options:
+        - label: This report contains no personal certificates, signatures, completed forms, employer/customer records or credentials.
+          required: true

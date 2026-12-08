@@ -79,7 +79,7 @@ def prepare(expected, increment):
     reservation.write_text(json.dumps({'version': next_version, 'versionCode': code + 1,
                                       'previousVersion': current}, indent=2) + '\n')
     subprocess.run(['git', 'add', '--', 'gradle.properties', 'release.json'], cwd=ROOT, check=True)
-    subprocess.run(['git', 'commit', '-m', f'Prepare Biosecurity Guide {next_version}'], cwd=ROOT, check=True)
+    subprocess.run(['git', 'commit', '-m', f'Prepare Biosecurity Guide AU {next_version}'], cwd=ROOT, check=True)
     print(f'Prepared {next_version} at {run("git", "rev-parse", "HEAD")}; build without bumping again.')
 
 
@@ -148,7 +148,7 @@ def build(expected, make_tag):
                            'Editorial review required before public distribution'], 'artifacts': artifacts}
     (output / 'release-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     if make_tag and existing is None:
-        subprocess.run(['git', 'tag', '-a', f'v{version}', commit, '-m', f'Biosecurity Guide {version}'], cwd=ROOT, check=True)
+        subprocess.run(['git', 'tag', '-a', f'v{version}', commit, '-m', f'Biosecurity Guide AU {version}'], cwd=ROOT, check=True)
     print(output / 'release-manifest.json')
 
 

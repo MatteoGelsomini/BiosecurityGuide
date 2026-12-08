@@ -124,7 +124,7 @@ public final class MainActivity extends Activity {
         backButton = iconButton("back", "Go back", this::goBack); titlebar.addView(backButton, new LinearLayout.LayoutParams(dp(44), dp(48)));
         ImageView brand = new ImageView(this); brand.setImageDrawable(skin.mark(34)); brand.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         titlebar.addView(brand, new LinearLayout.LayoutParams(dp(34), dp(34)));
-        TextView name = text(titlebar, "Biosecurity Guide", 18, true); name.setTextColor(fg); name.setPadding(dp(12), 0, 0, 0);
+        TextView name = text(titlebar, "Biosecurity Guide AU", 18, true); name.setTextColor(fg); name.setPadding(dp(12), 0, 0, 0);
         name.setTextIsSelectable(false); name.setMovementMethod(null);
         name.setLayoutParams(new LinearLayout.LayoutParams(compact ? -2 : 0, -2, compact ? 0 : 1)); root.addView(titlebar);
         // In the compact row the search field needs the width more than the name does; the mark still identifies the app.
@@ -161,7 +161,7 @@ public final class MainActivity extends Activity {
         view.setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
     private void more() {
-        menu("Biosecurity Guide", new String[]{"Appearance: " + user.theme, "Text size: " + user.textSize, "About & licences", "Source documents", "Clear recent history"}, -1, which -> {
+        menu("Biosecurity Guide AU", new String[]{"Appearance: " + user.theme, "Text size: " + user.textSize, "About & licences", "Source documents", "Clear recent history"}, -1, which -> {
             if (which == 0) choose("Appearance", new String[]{"System", "Light", "Dark"}, true);
             if (which == 1) choose("Text size", new String[]{"Default", "Large", "Larger"}, false);
             if (which == 2) navigate("about");
@@ -452,7 +452,7 @@ public final class MainActivity extends Activity {
         TextView introduction = text(content, "An independent Australian biosecurity reference by MatteoGelsomini.", 15, false);
         introduction.setTextColor(muted); introduction.setPadding(0, dp(2), 0, dp(20));
 
-        LinearLayout identity = informationCard("Biosecurity Guide", "mark");
+        LinearLayout identity = informationCard("Biosecurity Guide AU", "mark");
         TextView version = text(identity, "Version " + library.bundle.version + "  ·  Available offline", 13, true);
         version.setTextColor(primary);
         text(identity, library.bundle.topics.size() + " guides  ·  " + library.bundle.glossary.size()
@@ -471,6 +471,25 @@ public final class MainActivity extends Activity {
         LinearLayout privacy = informationCard("Offline and private", "shield");
         text(privacy, "No account, server, telemetry or background updates. Bookmarks and preferences stay on this device.", 14, false);
         text(privacy, "Install a newer version to update the guide. External source links open in your browser.", 14, false).setTextColor(muted);
+        LinearLayout policyBody = vertical(); policyBody.setVisibility(View.GONE);
+        TextView policyText = new TextView(this); policyText.setTextSize(14 * user.scale()); policyText.setTextColor(fg);
+        policyText.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL)); policyText.setLineSpacing(dp(3), 1.1f);
+        policyText.setPadding(0, dp(14), 0, dp(14)); policyText.setTextIsSelectable(true);
+        // Keep the reviewed policy literal; its links open only through an explicit action below.
+        try { policyText.setText(PrivacyPolicy.read()); }
+        catch (IOException error) { policyText.setText(PrivacyPolicy.LOAD_ERROR); }
+        policyBody.addView(policyText);
+        Button readPolicy = button("Read privacy policy", () -> {
+            policyBody.setVisibility(View.VISIBLE); policyText.requestFocus();
+        });
+        readPolicy.setContentDescription("Read the full privacy policy offline");
+        privacy.addView(readPolicy, new LinearLayout.LayoutParams(-1, -2));
+        privacy.addView(policyBody);
+        policyBody.addView(button("Close privacy policy", () -> {
+            policyBody.setVisibility(View.GONE); readPolicy.requestFocus();
+            scroll.post(() -> scroll.smoothScrollTo(0, privacy.getTop()));
+        }), new LinearLayout.LayoutParams(-1, -2));
+        link(privacy, "Open privacy policy online", PrivacyPolicy.ONLINE_URL);
 
         LinearLayout scope = informationCard("Sources and scope", "book");
         text(scope, "This is not an official government product. Some AA pages are scope overviews, not complete operational checklists.", 14, false);
