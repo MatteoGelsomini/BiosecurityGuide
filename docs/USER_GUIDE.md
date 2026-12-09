@@ -32,7 +32,7 @@ Open **Quiz**, then choose one of three independent tracks:
 
 Choose a 10- or 20-question round. A single-answer question has one correct selection; a multiple-answer question requires every correct option and no incorrect option. Each checked answer provides an explanation and related guide.
 
-The final result is **SUCCESS** at 80% or above and **FAIL** below 80%. Scoring uses the exact number correct, not the rounded displayed percentage. Questions and options are shuffled once per round; questions do not repeat within that round. Later rounds prefer unseen questions, but a finite question bank will eventually repeat.
+The final result is **SUCCESS** at 80% or above and **NOT YET PASSED** below 80%. From the results you can retry only the questions you missed, in a new order, before starting another round. Scoring uses the exact number correct, not the rounded displayed percentage. Questions and options are shuffled once per round; questions do not repeat within that round. Later rounds prefer unseen questions, but a finite question bank will eventually repeat.
 
 Recent question history is stored locally. Only questions actually displayed enter that history. There is no online exam, submitted result or qualification. An attempt can survive in-app navigation while the desktop app remains open; Android also restores it after activity recreation. Do not rely on an unfinished attempt surviving every application restart.
 

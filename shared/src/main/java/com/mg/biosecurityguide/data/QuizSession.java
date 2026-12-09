@@ -49,6 +49,24 @@ public final class QuizSession {
         }
         return new QuizSession(views);
     }
+    /** A new round of exactly the given questions, for example those missed in the round just finished. */
+    public static QuizSession retry(QuizBank bank, List<String> questionIds, Random random) {
+        Objects.requireNonNull(bank); Objects.requireNonNull(questionIds); Objects.requireNonNull(random);
+        Set<String> seen = new HashSet<>(); List<QuizQuestion> selected = new ArrayList<>();
+        for (String id : questionIds) {
+            QuizQuestion question = bank.question(id);
+            if (question == null || !seen.add(id)) throw new IllegalArgumentException("Unknown or repeated question");
+            selected.add(question);
+        }
+        if (selected.isEmpty()) throw new IllegalArgumentException("Choose at least one question");
+        Collections.shuffle(selected, random);
+        List<QuestionView> views = new ArrayList<>();
+        for (QuizQuestion question : selected) {
+            List<QuizQuestion.Choice> choices = new ArrayList<>(question.choices); Collections.shuffle(choices, random);
+            views.add(new QuestionView(question, choices));
+        }
+        return new QuizSession(views);
+    }
     /** Restores saved order only, without changing history or drawing random numbers. */
     public static QuizSession restore(QuizBank bank, List<String> questionIds, List<List<String>> choiceIds) {
         Objects.requireNonNull(bank); Objects.requireNonNull(questionIds); Objects.requireNonNull(choiceIds);
