@@ -95,8 +95,17 @@ final class QuizScreen {
     }
 
     private void start() {
-        session = QuizSession.createForTrack(bank, trackId, requestedCount, new Random(), user.quizHistory());
         sessionTrackId = trackId; sessionCount = requestedCount;
+        begin(QuizSession.createForTrack(bank, trackId, requestedCount, new Random(), user.quizHistory()));
+    }
+    /** A round of only the missed questions; the track and round size stay those of the round it follows. */
+    private void retryMissed() {
+        List<String> missed = new ArrayList<>();
+        for (int i = 0; i < submitted.length; i++) if (!session.check(i, selections.get(i)).correct) missed.add(session.questions().get(i).question.id);
+        if (!missed.isEmpty()) begin(QuizSession.retry(bank, missed, new Random()));
+    }
+    private void begin(QuizSession next) {
+        session = next;
         selections.clear(); recorded.clear();
         for (int i = 0; i < session.questions().size(); i++) selections.add(new LinkedHashSet<>());
         submitted = new boolean[session.questions().size()]; position = 0; restoreMessage = "";
@@ -211,7 +220,7 @@ final class QuizScreen {
         text(page, sessionTitle(), 15, true, muted);
         LinearLayout score = card(page);
         score.setBackground(skin.shape(result.passed ? skin.tint : skin.amberTint, result.passed ? primary : skin.amber, Skin.CARD));
-        TextView outcome = text(score, result.passed ? "SUCCESS" : "FAIL", 22, true, result.passed ? primary : skin.amber);
+        TextView outcome = text(score, result.passed ? "SUCCESS" : "NOT YET PASSED", 22, true, result.passed ? primary : skin.amber);
         outcome.setLetterSpacing(0.1f); if (android.os.Build.VERSION.SDK_INT >= 28) outcome.setAccessibilityHeading(true);
         heading(score, String.format(Locale.ROOT, "%.1f%%", result.percentage), 38);
         text(score, result.correct + " / " + result.total + " correct", 17, true, foreground);
@@ -219,6 +228,8 @@ final class QuizScreen {
         text(score, "Questions answered correctly. Multiple-answer questions require the complete correct selection.", 14, false, muted);
         text(page, "Use the explanations and linked guides to review anything you missed.", 15, false, foreground);
         page.addView(skin.pill("Review answers", true, () -> { stage = Stage.REVIEW; refresh.run(); }));
+        int missed = result.total - result.correct;
+        if (missed > 0) page.addView(button(missed == 1 ? "Retry the question you missed" : "Retry the " + missed + " questions you missed", this::retryMissed));
         page.addView(button("Try new questions", this::retry));
         page.addView(button("Choose another quiz", () -> { stage = Stage.SETUP; refresh.run(); }));
         text(page, "This is a learning exercise, not an accreditation assessment or certificate.", 12, false, muted);

@@ -85,7 +85,17 @@ public class QuizViewTest {
                     button(panel, wrong).doClick(); button(panel, "Check answer").doClick();
                     button(panel, n == 9 ? "See results" : "Next question").doClick();
                 }
-                assertTrue(text(panel).contains("FAIL")); assertTrue(text(panel).contains("0.0%"));
+                assertTrue(text(panel).contains("NOT YET PASSED")); assertTrue(text(panel).contains("0.0%"));
+                // A retry round holds exactly the missed questions and can be passed without drawing new ones.
+                Set<String> missed = new HashSet<>(user.quizHistory().subList(0, 10)), retried = new HashSet<>();
+                button(panel, "Retry the 10 questions you missed").doClick();
+                for (int n = 0; n < 10; n++) {
+                    QuizQuestion q = bank.question(user.quizHistory().get(0)); retried.add(q.id);
+                    for (QuizQuestion.Choice c : q.choices) if (q.answers.contains(c.id)) button(panel, c.text).doClick();
+                    button(panel, "Check answer").doClick(); button(panel, n == 9 ? "See results" : "Next question").doClick();
+                }
+                assertEquals(missed, retried);
+                assertTrue(text(panel).contains("SUCCESS")); assertNull(button(panel, "Retry the 10 questions you missed"));
             });
         } finally { SwingUtilities.invokeAndWait(() -> ref.get().close()); }
     }
