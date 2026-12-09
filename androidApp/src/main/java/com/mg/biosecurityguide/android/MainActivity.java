@@ -53,12 +53,14 @@ public final class MainActivity extends Activity {
     private boolean glossaryBrowseAll;
     private final Set<String> expandedLicences = new LinkedHashSet<>();
     private String licenceToReveal;
+    private String draftAccent, draftBackground;
 
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         user = new UserStore(getFilesDir().toPath().resolve("user.json"));
         if (state != null) {
+            draftAccent = state.getString("draftAccent"); draftBackground = state.getString("draftBackground");
             lastQuery = state.getString("lastQuery", "");
             restoredQuiz = state.getBundle("quiz");
             glossaryCategory = state.getString("glossaryCategory", "");
@@ -99,7 +101,7 @@ public final class MainActivity extends Activity {
     private void palette() {
         boolean systemDark = (getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES;
         dark = user.theme.equals("Dark") || user.theme.equals("System") && systemDark;
-        skin = new Skin(this, dark);
+        skin = new Skin(this, dark, user.colours(dark));
         bg = skin.bg; fg = skin.fg; surface = skin.surface; muted = skin.muted; primary = skin.primary; border = skin.border; highlight = skin.highlight;
     }
     private void buildChrome() {
@@ -161,12 +163,11 @@ public final class MainActivity extends Activity {
         view.setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
     private void more() {
-        menu("Biosecurity Guide AU", new String[]{"Appearance: " + user.theme, "Text size: " + user.textSize, "About & licences", "Source documents", "Clear recent history"}, -1, which -> {
-            if (which == 0) choose("Appearance", new String[]{"System", "Light", "Dark"}, true);
-            if (which == 1) choose("Text size", new String[]{"Default", "Large", "Larger"}, false);
-            if (which == 2) navigate("about");
-            if (which == 3) navigate("sources");
-            if (which == 4) { user.clearRecents(); render(); }
+        menu("Biosecurity Guide AU", new String[]{"Settings", "About & licences", "Source documents", "Clear recent history"}, -1, which -> {
+            if (which == 0) navigate("settings");
+            if (which == 1) navigate("about");
+            if (which == 2) navigate("sources");
+            if (which == 3) { user.clearRecents(); render(); }
         });
     }
     private AlertDialog.Builder dialog() {
@@ -183,6 +184,10 @@ public final class MainActivity extends Activity {
     }
     /** A list of choices in the application's own style; {@code selected} is -1 for a plain menu. */
     private void menu(String title, String[] labels, int selected, java.util.function.IntConsumer pick) {
+        menu(title, labels, selected, null, pick);
+    }
+
+    private void menu(String title, String[] labels, int selected, String[] colours, java.util.function.IntConsumer pick) {
         LinearLayout list = vertical(); list.setPadding(dp(8), dp(18), dp(8), dp(10));
         TextView heading = makeText(title, 19, true); heading.setTextIsSelectable(false); heading.setMovementMethod(null);
         heading.setPadding(dp(16), 0, dp(16), dp(10)); if (Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true); list.addView(heading);
@@ -193,19 +198,120 @@ public final class MainActivity extends Activity {
             TextView row = makeText(labels[i], 16, current); row.setTextIsSelectable(false); row.setMovementMethod(null);
             row.setMinHeight(dp(52)); row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(16), dp(8), dp(16), dp(8)); row.setFocusable(true);
             row.setBackground(skin.pressable(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT, Skin.CONTROL));
-            if (current) { row.setTextColor(primary); row.setCompoundDrawablesWithIntrinsicBounds(null, null, new GuideIcon("check", primary, dp(20)), null); }
+            GradientDrawable swatch = null;
+            if (colours != null) {
+                swatch = skin.shape(Skin.color(colours[i]), skin.control, Skin.PILL);
+                swatch.setSize(dp(24), dp(24)); row.setCompoundDrawablePadding(dp(12));
+            }
+            if (current) row.setTextColor(primary);
+            row.setCompoundDrawablesRelativeWithIntrinsicBounds(swatch, null, current ? new GuideIcon("check", primary, dp(20)) : null, null);
             if (selected >= 0) row.setContentDescription(labels[i] + (current ? ", selected" : ""));
             row.setOnClickListener(view -> { dialog.dismiss(); pick.accept(index); });
             list.addView(row, new LinearLayout.LayoutParams(-1, -2));
         }
         present(dialog);
     }
-    private void choose(String title, String[] options, boolean theme) {
-        menu(title, options, Arrays.asList(options).indexOf(theme ? user.theme : user.textSize), which -> {
-            if (theme) user.setTheme(options[which]); else user.setTextSize(options[which]);
-            int y = scroll.getScrollY(); restoreQuery = search.getText().toString(); buildChrome(); render(); scroll.post(() -> scroll.scrollTo(0, y));
-        });
+    private void settings() {
+        title("Settings", "Preferences are saved on this device.");
+        LinearLayout appearance = informationCard("Appearance", "settings");
+        String[] modes = {"System", "Light", "Dark"};
+        setting(appearance, "Theme mode", user.theme, () ->
+            menu("Theme mode", modes, Arrays.asList(modes).indexOf(user.theme), which -> {
+                user.setTheme(modes[which]); refreshAppearance();
+            }));
+        List<String> palettes = new ArrayList<>(AppPalette.PRESETS);
+        palettes.add(AppPalette.CUSTOM);
+        setting(appearance, "Colour palette", user.palette, () ->
+            menu("Colour palette", palettes.toArray(new String[0]), palettes.indexOf(user.palette), which -> {
+                String palette = palettes.get(which);
+                if (AppPalette.CUSTOM.equals(palette)) {
+                    draftAccent = user.customAccent; draftBackground = user.customBackground;
+                    navigate("custom-colours");
+                } else { user.setPalette(palette); refreshAppearance(); }
+            }));
+        LinearLayout reading = informationCard("Reading", "book");
+        String[] sizes = {"Default", "Large", "Larger"};
+        setting(reading, "Text size", user.textSize, () ->
+            menu("Text size", sizes, Arrays.asList(sizes).indexOf(user.textSize), which -> {
+                user.setTextSize(sizes[which]); refreshAppearance();
+            }));
     }
+
+    private void setting(LinearLayout parent, String label, String value, Runnable choose) {
+        Button row = skin.pill(label + " · " + value, false, choose);
+        row.setTextSize(15 * user.scale()); row.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
+        row.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, new GuideIcon("chevron", primary, dp(18)), null);
+        parent.addView(row);
+    }
+
+    private void refreshAppearance() {
+        int y = scroll.getScrollY(); restoreQuery = search.getText().toString();
+        buildChrome(); render(); scroll.post(() -> scroll.scrollTo(0, y));
+    }
+
+    private void customColours() {
+        title("Custom colours", "Choose a swatch or enter a six-digit hex colour, for example #245C83.");
+        LinearLayout editor = informationCard("Colours", "layers");
+        EditText accent = colourField(editor, "Accent colour", draftAccent == null ? user.customAccent : draftAccent,
+            new String[]{"Eucalyptus", "Ocean", "Plum", "Ochre", "Teal", "Slate"},
+            new String[]{"#0F5C4D", "#175B82", "#743D71", "#88500F", "#007A80", "#475569"});
+        EditText background = colourField(editor, "Background colour", draftBackground == null ? user.customBackground : draftBackground,
+            new String[]{"Warm paper", "Mist blue", "Soft plum", "Pale sage", "Sand", "Charcoal"},
+            new String[]{"#F6F4EE", "#E0ECF6", "#EEE1EF", "#E1ECDF", "#F2E4CD", "#374151"});
+        background.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
+        LinearLayout preview = vertical(); preview.setPadding(dp(18), dp(15), dp(18), dp(15)); editor.addView(preview);
+        TextView sample = text(preview, "Guide preview", 18, true);
+        TextView sampleLink = text(preview, "Related guides", 15, true);
+        TextView hint = text(editor, "", 13, false); hint.setTextColor(muted);
+        hint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        Button apply = skin.pill("Apply colours", true, () -> {
+            user.setCustomColours(draftAccent, draftBackground); hideKeyboard(); goBack(); refreshAppearance();
+        });
+        editor.addView(apply);
+        editor.addView(skin.pill("Cancel", false, () -> { hideKeyboard(); goBack(); }));
+        Runnable update = () -> {
+            draftAccent = accent.getText().toString(); draftBackground = background.getText().toString();
+            boolean accentValid = AppPalette.isHexColour(draftAccent);
+            boolean backgroundValid = AppPalette.isHexColour(draftBackground);
+            boolean valid = accentValid && backgroundValid;
+            apply.setEnabled(valid); apply.setAlpha(valid ? 1f : 0.5f);
+            hint.setVisibility(valid ? View.GONE : View.VISIBLE);
+            hint.setText(valid ? "" : (accentValid ? "Background colour" : "Accent colour") + " needs six hexadecimal digits.");
+            preview.setVisibility(valid ? View.VISIBLE : View.GONE);
+            if (valid) {
+                AppPalette colours = AppPalette.resolve(AppPalette.CUSTOM, draftAccent, draftBackground, dark);
+                preview.setBackground(box(colours.background, colours.control));
+                sample.setTextColor(colours.foreground); sampleLink.setTextColor(colours.accent);
+            }
+        };
+        TextWatcher watcher = new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            public void onTextChanged(CharSequence s, int start, int before, int count) { update.run(); }
+            public void afterTextChanged(Editable s) { }
+        };
+        accent.addTextChangedListener(watcher); background.addTextChangedListener(watcher); update.run();
+    }
+
+    private EditText colourField(LinearLayout parent, String label, String value, String[] names, String[] colours) {
+        TextView caption = text(parent, label, 15, true);
+        EditText field = new EditText(this); field.setId(View.generateViewId()); caption.setLabelFor(field.getId());
+        field.setSingleLine(true); field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_NEXT);
+        field.setTextSize(16 * user.scale()); field.setTextColor(fg); field.setHintTextColor(muted);
+        field.setText(value); field.setSelectAllOnFocus(true); field.setMinHeight(dp(48));
+        field.setPadding(dp(14), dp(8), dp(14), dp(8)); field.setBackground(skin.shape(surface, skin.control, Skin.CONTROL));
+        parent.addView(field, new LinearLayout.LayoutParams(-1, -2));
+        String pickerTitle = "Choose " + label.toLowerCase(Locale.ROOT);
+        Button picker = skin.pill(pickerTitle, false, () -> {
+            hideKeyboard();
+            String current = field.getText().toString();
+            int selected = AppPalette.isHexColour(current) ? Arrays.asList(colours).indexOf(AppPalette.canonicalHex(current)) : -1;
+            menu(pickerTitle, names, selected, colours, index -> field.setText(colours[index]));
+        });
+        picker.setTextSize(15 * user.scale()); parent.addView(picker);
+        return field;
+    }
+
     private void cancelSearch() {
         generation++; if (pendingSearch != null) main.removeCallbacks(pendingSearch);
         if (searchTask != null) searchTask.cancel(true);
@@ -256,6 +362,8 @@ public final class MainActivity extends Activity {
         if (library == null) return;
         content.removeAllViews(); anchors.clear(); glossaryResults = null; scroll.scrollTo(0, 0); updateNavigation();
         if (route.equals("home")) home();
+        else if (route.equals("settings")) settings();
+        else if (route.equals("custom-colours")) customColours();
         else if (route.startsWith("category:")) category(route.substring(9));
         else if (route.startsWith("topic:")) topic(route.substring(6).split("#")[0]);
         else if (route.equals("search")) searchResults();
@@ -824,8 +932,9 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(compact ? 44 : 62), 1); params.leftMargin = dp(1); params.rightMargin = dp(1); parent.addView(item, params); navigation.put(key, item);
     }
     private void updateNavigation() {
-        globalSearchBar.setVisibility(route.equals("glossary") || route.equals("quiz") || route.equals("about") || route.startsWith("notice:") ? View.GONE : View.VISIBLE);
-        String selected = route.equals("bookmarks") || route.equals("glossary") || route.equals("quiz") ? route : route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
+        boolean inSettings = route.equals("settings") || route.equals("custom-colours");
+        globalSearchBar.setVisibility(inSettings || route.equals("glossary") || route.equals("quiz") || route.equals("about") || route.startsWith("notice:") ? View.GONE : View.VISIBLE);
+        String selected = route.equals("bookmarks") || route.equals("glossary") || route.equals("quiz") ? route : inSettings || route.equals("about") || route.equals("sources") || route.startsWith("notice:") ? "more" : "home";
         for (Map.Entry<String, TextView> entry : navigation.entrySet()) {
             boolean active = selected.equals(entry.getKey()); TextView item = entry.getValue();
             item.setTextColor(active ? fg : muted); item.setSelected(active);
@@ -846,6 +955,7 @@ public final class MainActivity extends Activity {
     @Override protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state); state.putString("route", route); state.putString("query", search.getText().toString());
         state.putString("lastQuery", lastQuery);
+        if (route.equals("custom-colours")) { state.putString("draftAccent", draftAccent); state.putString("draftBackground", draftBackground); }
         state.putString("glossaryCategory", glossaryCategory); state.putString("glossaryGroup", glossaryGroup); state.putString("glossaryQuery", glossaryQuery); state.putBoolean("glossaryBrowseAll", glossaryBrowseAll);
         state.putStringArrayList("history", new ArrayList<>(history)); state.putInt("scroll", scroll.getScrollY());
         state.putStringArrayList("expandedLicences", new ArrayList<>(expandedLicences));

@@ -188,20 +188,20 @@ final class QuizScreen {
             boolean correct = result.correctChoiceIds.contains(option.id), chosen = selections.get(index).contains(option.id);
             LinearLayout row = card(parent);
             // The outline repeats the verdict that the label below states in words.
-            if (correct) row.setBackground(skin.shape(skin.tint, primary, Skin.CONTROL, 2));
+            if (correct) row.setBackground(skin.shape(skin.successTint, skin.success, Skin.CONTROL, 2));
             else if (chosen) row.setBackground(skin.shape(skin.amberTint, skin.amber, Skin.CONTROL, 2));
             else row.setBackground(skin.shape(surface, border, Skin.CONTROL));
             text(row, option.text, 15, chosen, foreground);
             String label = correct ? (chosen ? "Your selection · Correct answer" : "Correct answer · Not selected")
                 : (chosen ? "Your selection · Incorrect" : "Not selected");
-            text(row, label, 12, correct || chosen, correct ? primary : chosen ? skin.amber : muted);
+            text(row, label, 12, correct || chosen, correct ? skin.success : chosen ? skin.amber : muted);
         }
     }
 
     private LinearLayout feedback(LinearLayout parent, QuizSession.QuestionView view, int index) {
         QuizSession.Answer answer = session.check(index, selections.get(index));
         LinearLayout feedback = card(parent);
-        TextView verdict = text(feedback, answer.correct ? "Correct" : "Review this answer", 18, true, answer.correct ? primary : skin.amber);
+        TextView verdict = text(feedback, answer.correct ? "Correct" : "Review this answer", 18, true, answer.correct ? skin.success : skin.amber);
         if (android.os.Build.VERSION.SDK_INT >= 28) verdict.setAccessibilityHeading(true);
         text(feedback, answer.explanation, 15, false, foreground);
         text(feedback, view.question.reference, 12, false, muted);
@@ -219,8 +219,8 @@ final class QuizScreen {
         heading(page, "Your results", 27);
         text(page, sessionTitle(), 15, true, muted);
         LinearLayout score = card(page);
-        score.setBackground(skin.shape(result.passed ? skin.tint : skin.amberTint, result.passed ? primary : skin.amber, Skin.CARD));
-        TextView outcome = text(score, result.passed ? "SUCCESS" : "NOT YET PASSED", 22, true, result.passed ? primary : skin.amber);
+        score.setBackground(skin.shape(result.passed ? skin.successTint : skin.amberTint, result.passed ? skin.success : skin.amber, Skin.CARD));
+        TextView outcome = text(score, result.passed ? "SUCCESS" : "NOT YET PASSED", 22, true, result.passed ? skin.success : skin.amber);
         outcome.setLetterSpacing(0.1f); if (android.os.Build.VERSION.SDK_INT >= 28) outcome.setAccessibilityHeading(true);
         heading(score, String.format(Locale.ROOT, "%.1f%%", result.percentage), 38);
         text(score, result.correct + " / " + result.total + " correct", 17, true, foreground);

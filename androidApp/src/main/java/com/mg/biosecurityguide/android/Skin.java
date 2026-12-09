@@ -1,6 +1,7 @@
 package com.mg.biosecurityguide.android;
 
 import android.app.Activity;
+import com.mg.biosecurityguide.data.AppPalette;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -18,16 +19,15 @@ final class Skin {
     static final int CARD = 18, CONTROL = 14, PILL = 26;
     private final Activity activity;
     final boolean dark;
-    final int bg, fg, surface, muted, primary, onPrimary, border, control, tint, highlight, amber, amberTint;
+    final AppPalette palette;
+    final int bg, fg, surface, muted, primary, onPrimary, border, control, tint, highlight, amber, amberTint, success, successTint;
 
-    Skin(Activity activity, boolean dark) {
-        this.activity = activity; this.dark = dark;
-        // Warm paper and eucalyptus, shared with the launcher icon and the splash background.
-        bg = color(dark ? "#0f1412" : "#f6f4ee"); fg = color(dark ? "#e7edea" : "#1b2a26");
-        surface = color(dark ? "#171e1b" : "#ffffff"); muted = color(dark ? "#9fb0aa" : "#56655f");
-        primary = color(dark ? "#7fd6be" : "#0f5c4d"); onPrimary = color(dark ? "#06231c" : "#ffffff");
-        border = color(dark ? "#27322e" : "#e1ddd1"); control = color(dark ? "#3d4c46" : "#c4bfb0");
-        tint = color(dark ? "#1b322c" : "#dcebe4"); highlight = color(dark ? "#6b5200" : "#ffe08a");
+    Skin(Activity activity, boolean dark, AppPalette palette) {
+        this.activity = activity; this.dark = dark; this.palette = palette;
+        bg = palette.background; fg = palette.foreground; surface = palette.surface; muted = palette.muted;
+        primary = palette.accent; onPrimary = palette.onAccent; border = palette.line; control = palette.control;
+        tint = palette.tint; highlight = color(dark ? "#6b5200" : "#ffe08a");
+        success = color(dark ? "#7fd6be" : "#0f5c4d"); successTint = color(dark ? "#1b322c" : "#dcebe4");
         amber = color(dark ? "#f3b766" : "#8f4505"); amberTint = color(dark ? "#33270f" : "#fbeed8");
     }
     static int color(String value) { return Color.parseColor(value); }
@@ -68,7 +68,7 @@ final class Skin {
     }
     Drawable hero() {
         GradientDrawable drawable = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
-            new int[]{dark ? 0xff17493e : 0xff14705e, dark ? 0xff0c2721 : 0xff0a3f35});
+            new int[]{palette.heroStart, palette.heroEnd});
         drawable.setCornerRadius(dp(22)); if (dark) drawable.setStroke(dp(1), border); return drawable;
     }
     /** Bottom-navigation icon with the tinted pill that marks the current destination. */
