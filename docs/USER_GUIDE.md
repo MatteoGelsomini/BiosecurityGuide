@@ -4,7 +4,7 @@ Biosecurity Guide AU is a free, independent reference for Australian imported-go
 
 ## Find and read a topic
 
-Type in search to see matching topics and sections, or browse the guide by category and topic group. Use the glossary for definitions, either within a category/group or across the whole glossary. Some terms belong to several categories, so counts can overlap.
+Type in search to see matching topics and sections, or browse the guide by category and topic group. Search matches word forms ("fumigate" finds "fumigation"), American spellings such as "license", and compounds written either way ("air freight" and "airfreight"). A complete word is not matched inside a different word. When nothing matches, search retries once with likely typing errors corrected and says which words it used. Use the glossary for definitions, either within a category/group or across the whole glossary. Some terms belong to several categories, so counts can overlap.
 
 On desktop, **Ctrl+F** or **Ctrl+K** focuses search. **Escape** or **Alt+Left** goes back. Use **Save guide** to keep useful pages under **Saved guides** (Saved in Android navigation), and use recent pages to return to earlier reading. Light/dark appearance and text size are adjustable.
 
