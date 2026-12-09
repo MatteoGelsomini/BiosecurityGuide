@@ -19,7 +19,7 @@ See [content scope](CONTENT_SCOPE.md) for the current page, glossary and questio
 Open **Settings** in the desktop sidebar or **More → Settings** on Android.
 
 - Under **Appearance**, choose **System**, **Light** or **Dark**. The **Eucalyptus**, **Ocean** and **Plum** palettes each support both light and dark mode.
-- Choose **Custom** to set the accent and background. Use the colour picker or enter a six-digit value such as `#275A84`. Check the preview, then select **Apply colours**. The app adjusts the displayed colours as needed to keep text readable in the current mode. **Cancel** discards the draft. Choosing another palette keeps your custom colours for next time.
+- Choose **Custom** to set the accent and background. Pick one of the ready-made colours or enter a six-digit value such as `#275A84`; on desktop, **More colours…** opens a full colour picker. Check the preview, then select **Apply colours**. The app adjusts the displayed colours as needed to keep text readable in the current mode. **Cancel** discards the draft. Choosing another palette keeps your custom colours for next time.
 - Under **Reading**, choose **Default**, **Large** or **Larger** text.
 
 Changes are saved on this device. Existing profiles keep their theme mode and text size and start with the Eucalyptus palette.

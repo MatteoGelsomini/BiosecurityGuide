@@ -44,6 +44,29 @@ public class AppPaletteTest {
         assertEquals(0xff121428, AppPalette.resolve("Custom", "ddeeff", "121428", true).background);
     }
 
+    @Test public void aLightPaperBecomesADeepNightThatKeepsTheAccentHue() {
+        AppPalette ocean = AppPalette.resolve("Ocean", null, null, true), plum = AppPalette.resolve("Plum", null, null, true);
+        for (AppPalette night : new AppPalette[]{ocean, plum}) {
+            assertTrue(String.format("%08x is too light for a night background", night.background),
+                    1.05 / (luminance(night.background) + .05) >= 17.5);
+        }
+        assertTrue("Ocean's night leans blue", (ocean.background & 255) > ((ocean.background >> 16) & 255));
+        assertTrue("Plum's night leans away from green", ((plum.background >> 16) & 255) > ((plum.background >> 8) & 255));
+        // A background the reader chose dark is theirs to keep.
+        assertEquals(0xff121428, AppPalette.resolve("Custom", "ddeeff", "121428", true).background);
+    }
+
+    @Test public void swatchesAndEmblemsAreColoursBothInterfacesCanShow() {
+        for (java.util.List<String[]> list : java.util.List.of(AppPalette.ACCENT_SWATCHES, AppPalette.BACKGROUND_SWATCHES)) {
+            assertEquals(6, list.size());
+            for (String[] swatch : list) { assertFalse(swatch[0].isEmpty()); assertEquals(swatch[1], AppPalette.canonicalHex(swatch[1])); }
+        }
+        assertEquals(AppPalette.DEFAULT_ACCENT, AppPalette.emblem("Eucalyptus", "#123456"));
+        assertEquals("#123456", AppPalette.emblem("Custom", "123456"));
+        assertEquals(AppPalette.DEFAULT_ACCENT, AppPalette.emblem("Custom", "broken"));
+        assertNotEquals(AppPalette.emblem("Ocean", null), AppPalette.emblem("Plum", null));
+    }
+
     private static void assertReadable(AppPalette palette) {
         for (int background : new int[]{palette.background, palette.sidebar, palette.surface, palette.tint, palette.hover}) {
             for (int text : new int[]{palette.foreground, palette.muted, palette.accent}) {
