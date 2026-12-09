@@ -8,4 +8,6 @@ public final class Topic {
     public int order;
     public List<String> keywords = new ArrayList<>(), related = new ArrayList<>();
     public List<Source> sources = new ArrayList<>();
+    /** True for an AA class page that summarises scope only; such pages carry the row "Coverage here | Scope overview". */
+    public boolean isScopeOverview() { return body.contains("| Coverage here | Scope overview |"); }
 }

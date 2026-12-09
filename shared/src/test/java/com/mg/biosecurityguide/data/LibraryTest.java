@@ -12,6 +12,9 @@ public class LibraryTest {
         assertEquals(new HashSet<>(Arrays.asList("basics", "aa-program", "aa-classes", "customs", "pests", "treatments", "records")), library.bundle.categories.stream().map(c -> c.id).collect(Collectors.toSet()));
         String[][] queries = {{"s77g", "customs-depot-licence-s77g"}, {"s79", "customs-warehouse-licence-s79"}, {"class 2.41", "aa-class-2-4-1"}, {"class 2.4.1", "aa-class-2-4-1"}, {"class 7.10", "aa-class-7-10"}};
         for (String[] pair : queries) assertTrue(pair[0], index.search(pair[0]).topics.stream().limit(5).anyMatch(h -> h.topic.id.equals(pair[1])));
+        assertEquals(43, library.bundle.topics.stream().filter(Topic::isScopeOverview).count());
+        assertTrue(library.bundle.topics.stream().filter(Topic::isScopeOverview).allMatch(t -> t.category.equals("aa-classes") && t.body.contains("not a complete checklist")));
+        assertFalse(library.topic("aa-class-1-1").isScopeOverview());
         for (Topic t : library.bundle.topics) {
             assertFalse(t.sources.isEmpty());
             for (String id : t.related) assertNotNull(library.topic(id));

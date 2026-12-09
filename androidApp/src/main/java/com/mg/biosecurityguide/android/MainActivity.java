@@ -295,6 +295,7 @@ public final class MainActivity extends Activity {
         stats.setTextColor(muted); stats.setPadding(0, 0, 0, dp(10));
         for (Category c : library.bundle.categories) card(c.title, c.description, library.topicsIn(c.id).size() + " guides", "category:" + c.id, c.icon);
         if (!user.recents.isEmpty()) { heading("Recently viewed"); for (String id : user.recents) topicCard(library.topic(id)); }
+        paragraph("Guide content assembled " + library.bundle.snapshotDate + "  ·  Version " + library.bundle.version + ". Install a newer version to update the guide.");
         paragraph("Independent reference. Check the applicable directions and source edition before acting.");
     }
     private void category(String id) {
@@ -320,6 +321,7 @@ public final class MainActivity extends Activity {
         renderBlocks(content, blocks, true);
         if (!t.related.isEmpty()) { heading("Related guides"); for (String related : t.related) topicCard(library.topic(related)); }
         heading("Sources and attribution"); for (Source s : t.sources) source(s);
+        paragraph(Feedback.REPORT_HINT); link(content, Feedback.REPORT_LABEL + " ↗", Feedback.REPORT_URL);
     }
     private void source(Source source) {
         LinearLayout card = vertical(); card.setPadding(dp(18), dp(12), dp(18), dp(8)); card.setBackground(box(surface, border));
@@ -469,6 +471,10 @@ public final class MainActivity extends Activity {
         TextView description = text(content, "Read the complete licence texts here. Everything is included for offline use.", 14, false);
         description.setTextColor(muted); description.setPadding(0, 0, 0, dp(16));
         for (LicenceNotices.Notice notice : LicenceNotices.all()) licenceCard(notice);
+
+        LinearLayout feedback = informationCard("Corrections", "clipboard");
+        text(feedback, Feedback.REPORT_HINT, 14, false);
+        link(feedback, Feedback.REPORT_LABEL + " ↗", Feedback.REPORT_URL);
 
         LinearLayout privacy = informationCard("Offline and private", "shield");
         text(privacy, "No account, server, telemetry or background updates. Bookmarks and preferences stay on this device.", 14, false);
@@ -736,7 +742,7 @@ public final class MainActivity extends Activity {
         view.setMinHeight(dp(48)); view.setGravity(Gravity.CENTER_VERTICAL); view.setOnClickListener(v -> activate(target)); view.setFocusable(true);
         view.setContentDescription(label); return view;
     }
-    private void topicCard(Topic topic) { if (topic != null) card(topic.title, topic.summary, topic.group, "topic:" + topic.id, null); }
+    private void topicCard(Topic topic) { if (topic != null) card(topic.title, topic.summary, topic.isScopeOverview() ? topic.group + "  ·  Overview" : topic.group, "topic:" + topic.id, null); }
     private void card(String title, String summary, String detail, String target) { card(title, summary, detail, target, null); }
     private void card(String title, String summary, String detail, String target, String icon) { addCard(content, title, summary, detail, icon, () -> activate(target)); }
     /** With an icon this is a category card; without one, a compact guide row. */

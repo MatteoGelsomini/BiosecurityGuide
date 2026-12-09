@@ -42,6 +42,12 @@ public class VisualTourTest {
                     SwingUtilities.invokeAndWait(() -> panel.get().navigate(route));
                     capture(panel.get(), "tour-" + route.replace(':', '-') + suffix, 1180, 820);
                 }
+                // Tall captures show what sits below the first screen: overview labels, the content date and the correction links.
+                for (String[] tall : new String[][]{{"home", "1750"}, {"category:aa-classes", "2600"}, {"topic:aa-class-4-4", "1500"}, {"about", "2000"}}) {
+                    SwingUtilities.invokeAndWait(() -> panel.get().navigate(tall[0]));
+                    capture(panel.get(), "tour-tall-" + tall[0].replace(':', '-') + suffix, 1180, Integer.parseInt(tall[1]));
+                }
+                SwingUtilities.invokeAndWait(() -> panel.get().navigate("quiz"));
                 capture(panel.get(), "tour-quiz-wide" + suffix, 1680, 900);
                 SwingUtilities.invokeAndWait(() -> button(panel.get(), "Start quiz").doClick());
                 capture(panel.get(), "tour-quiz-question" + suffix, 1180, 820);
