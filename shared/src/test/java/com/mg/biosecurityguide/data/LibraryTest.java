@@ -8,7 +8,7 @@ import java.util.stream.Collectors;
 public class LibraryTest {
     @Test public void bundledGuideRetainsContentAndCoordinatorQueries() throws Exception {
         Library library = Library.load(); SearchIndex index = new SearchIndex(library);
-        assertEquals(129, library.bundle.topics.size()); assertEquals(186, library.bundle.glossary.size());
+        assertEquals(129, library.bundle.topics.size()); assertEquals(194, library.bundle.glossary.size());
         assertEquals(new HashSet<>(Arrays.asList("basics", "aa-program", "aa-classes", "customs", "pests", "treatments", "records")), library.bundle.categories.stream().map(c -> c.id).collect(Collectors.toSet()));
         String[][] queries = {{"s77g", "customs-depot-licence-s77g"}, {"s79", "customs-warehouse-licence-s79"}, {"class 2.41", "aa-class-2-4-1"}, {"class 2.4.1", "aa-class-2-4-1"}, {"class 7.10", "aa-class-7-10"}};
         for (String[] pair : queries) assertTrue(pair[0], index.search(pair[0]).topics.stream().limit(5).anyMatch(h -> h.topic.id.equals(pair[1])));

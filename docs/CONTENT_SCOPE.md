@@ -1,8 +1,8 @@
 # Content scope and source limitations
 
-This snapshot contains 129 guide pages and 186 glossary entries across seven categories: biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs depots and warehouses under sections 77G and 79, and forms and records.
+This snapshot contains 129 guide pages and 194 glossary entries across seven categories: biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs depots and warehouses under sections 77G and 79, and forms and records.
 
-The glossary groups terms under approved arrangements, AA classes and customs, with topic filters and its own search. Definitions can belong to more than one category, so category counts overlap.
+The glossary groups terms under approved arrangements, AA classes, pests and seasonal measures, treatments and fumigation, customs depots and warehouses, and forms and records, with topic filters and its own search. Definitions can belong to more than one category, so category counts overlap.
 
 ## Coverage and editions
 
