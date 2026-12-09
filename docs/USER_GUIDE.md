@@ -38,7 +38,9 @@ Recent question history is stored locally. Only questions actually displayed ent
 
 ## Editions and updates
 
-Public downloads and the Google Play listing are being prepared. Use only verified links added by the maintainers when distribution starts.
+Desktop downloads are published on the project's [GitHub releases page](https://github.com/MatteoGelsomini/BiosecurityGuide/releases). To ask about joining the Google Play test for Android, email support@matteogelsomini.com. Use only these sources.
+
+The desktop app does not update itself. Home shows the date the guide content was assembled and a **Check for a newer version** link, which opens the releases page in your browser. To report an error in a guide, use **Report a correction** at the end of the guide or in About.
 
 | Edition | Installation or launch | Updating |
 | --- | --- | --- |

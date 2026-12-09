@@ -140,6 +140,8 @@ final class PageRenderer {
             for (String related : t.related) { Topic r = library.topic(related); if (r != null) topicCard(out, r); }
         }
         out.append("<h2>Sources and attribution</h2>"); for (Source s : t.sources) source(out, s);
+        out.append("<p class='small' style='margin-top:18px'>").append(Html.escape(Feedback.REPORT_HINT)).append("</p><p style='margin-top:4px'>")
+            .append(Html.action(Feedback.REPORT_URL, Feedback.REPORT_LABEL)).append(" <font face='SansSerif' color='").append(Ui.hex(Ui.accent(dark))).append("'>↗</font></p>");
     }
     private void source(StringBuilder out, Source s) {
         out.append("<div class='box'><p class='tight'><b>").append(Html.escape(s.title)).append("</b></p><p class='tight'>").append(Html.escape(s.publisher)).append("<br>")
