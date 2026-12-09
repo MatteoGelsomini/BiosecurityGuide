@@ -117,4 +117,16 @@ public class QuizSessionTest {
         assertFalse(session.check(1, Set.of("a", "b")).correct);
         assertThrows(IllegalArgumentException.class, () -> session.check(0, Set.of("missing")));
     }
+    @Test public void retryHoldsExactlyTheGivenQuestionsAndRejectsUnknownOnes() throws Exception {
+        QuizBank bank = QuizBank.load(Library.load());
+        List<String> ids = new ArrayList<>(); for (QuizQuestion q : bank.questions().subList(0, 6)) ids.add(q.id);
+        QuizSession retry = QuizSession.retry(bank, ids, new Random(7));
+        assertEquals(new HashSet<>(ids), new HashSet<>(retry.questionIds())); assertEquals(6, retry.questions().size());
+        List<List<String>> order = new ArrayList<>();
+        for (QuizSession.QuestionView view : retry.questions()) { List<String> choiceIds = new ArrayList<>(); for (QuizQuestion.Choice c : view.choices) choiceIds.add(c.id); order.add(choiceIds); }
+        assertEquals(retry.questionIds(), QuizSession.restore(bank, retry.questionIds(), order).questionIds());
+        try { QuizSession.retry(bank, Arrays.asList(ids.get(0), ids.get(0)), new Random(1)); fail(); } catch (IllegalArgumentException expected) { }
+        try { QuizSession.retry(bank, Collections.singletonList("no-such-question"), new Random(1)); fail(); } catch (IllegalArgumentException expected) { }
+        try { QuizSession.retry(bank, Collections.<String>emptyList(), new Random(1)); fail(); } catch (IllegalArgumentException expected) { }
+    }
 }

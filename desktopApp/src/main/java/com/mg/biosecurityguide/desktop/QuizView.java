@@ -116,9 +116,9 @@ final class QuizView extends JPanel {
         return available + " questions available · This round: " + Math.min(available, requestedCount);
     }
     private String stageForSession() { return finished ? "results" : "question"; }
-    private void start() {
-        session = QuizSession.createForTrack(bank, trackId, requestedCount, random, user.quizHistory());
-        sessionTrack = trackId;
+    private void start() { begin(QuizSession.createForTrack(bank, trackId, requestedCount, random, user.quizHistory()), trackId); }
+    private void begin(QuizSession next, String track) {
+        session = next; sessionTrack = track;
         selections.clear(); displayed.clear();
         for (int i = 0; i < session.questions().size(); i++) selections.add(new LinkedHashSet<>());
         submitted = new boolean[session.questions().size()]; current = 0; finished = false; stage = "question";
@@ -187,7 +187,7 @@ final class QuizView extends JPanel {
         Ui.Surface score = card();
         QuizResult result = QuizResult.of(correct, submitted.length);
         score.add(copy(QuizTrack.find(sessionTrack).title, 16, true, false));
-        JTextArea outcome = copy(result.passed ? "SUCCESS" : "FAIL", 30, true, false);
+        JTextArea outcome = copy(result.passed ? "SUCCESS" : "NOT YET PASSED", 30, true, false);
         outcome.setFont(Ui.overlineFont(30 * scale)); outcome.setForeground(result.passed ? Ui.accent(dark) : Ui.amber(dark));
         score.colors(result.passed ? Ui.tint(dark) : Ui.amberTint(dark), result.passed ? Ui.accent(dark) : Ui.amber(dark));
         score.add(outcome);
@@ -196,7 +196,12 @@ final class QuizView extends JPanel {
             + (result.passed ? "Quiz completed successfully." : "Review the explanations and try another quiz."), 14, false, true));
         score.add(copy("For multiple-answer questions, every correct choice must be selected and no incorrect choice selected. Review the explanations below.", 14, false, true));
         JButton another = pill("Choose another quiz", "arrow", Ui.Pill.Kind.PRIMARY, () -> { stage = "setup"; render(false); });
-        score.add(another); preferredFocus = another; page.add(score);
+        score.add(another); preferredFocus = another;
+        List<String> missed = new ArrayList<>();
+        for (int i = 0; i < submitted.length; i++) if (!session.check(i, selections.get(i)).correct) missed.add(session.questions().get(i).question.id);
+        if (!missed.isEmpty()) score.add(pill(missed.size() == 1 ? "Retry the question you missed" : "Retry the " + missed.size() + " questions you missed", "arrow", Ui.Pill.Kind.TONAL,
+            () -> begin(QuizSession.retry(bank, missed, random), sessionTrack)));
+        page.add(score);
         for (int i = 0; i < submitted.length; i++) {
             QuizQuestion q = session.questions().get(i).question;
             FlowColumn review = card();
