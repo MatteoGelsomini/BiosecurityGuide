@@ -118,7 +118,9 @@ The matters to consider are similar, but the look-back period changes (ss 77V(2)
 - if the licence has not been renewed: offences committed, or card refusals, after the grant or within 10 years immediately before the grant (depots) or before the making of the application (warehouses)
 - if the licence has been renewed: after the latest renewal or within 10 years immediately before that renewal.
 
-You must also report certain events within 30 days, including a conviction of a relevant person and a refused, suspended or cancelled transport security identification card (ss 77N(2)(d), 82(1)(c)). See [Depot licence conditions](topic:customs-depot-licence-conditions) and [Warehouse licence conditions](topic:customs-warehouse-licence-conditions).
+You must also report certain events within 30 days, including a conviction of a relevant person and a refused, suspended or cancelled transport security identification card (ss 77N(2)(d), 82(1)(c)).
+
+Under ACN 2022/46, the licence holder must also notify the Comptroller-General within **24 hours** of learning that someone participating in operations at the licensed place has been convicted of an offence, has had a transport security identification card refused, suspended or cancelled, has breached a visa condition, or is an unlawful non-citizen (Attachment A, condition 37 and Attachment B, condition 42). The notice excludes Australian Taxation Office-administered warehouses. See [Depot licence conditions](topic:customs-depot-licence-conditions) and [Warehouse licence conditions](topic:customs-warehouse-licence-conditions).
 
 ## Form B301 — Consent to obtain personal information
 

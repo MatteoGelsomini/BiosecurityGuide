@@ -35,7 +35,7 @@
 
 - A warehouse licence is subject to the statutory conditions in section 82, any conditions specified in the licence, and any additional conditions imposed under section 82A.
 - Breaching a condition is a strict liability offence. Penalty: 60 penalty units (s 82C).
-- You must report listed changes in people and company status within 30 days (s 82(1)) and give 30 days' notice before a substantial change to security, plant, records or procedures (s 82(1A)).
+- You must report listed changes in people and company status within 30 days (s 82(1)) and give 30 days' notice before a substantial change to security, plant, records or procedures (s 82(1A)). For warehouses covered by ACN 2022/46, specified security or personnel events also carry 24-hour reporting duties (Attachment B, conditions 12 and 42). The notice excludes Australian Taxation Office-administered warehouses.
 - No tobacco products may be warehoused (s 82(2)).
 - Section 90 separately requires you to stack goods for access and to provide examination space, measuring and weighing devices, labour and materials. Penalty: 30 penalty units.
 - A Collector can give written directions (s 87C) and can enter at any time, if necessary by force (s 91).
@@ -66,6 +66,8 @@ You must give the Comptroller-General of Customs particulars in writing within 3
 
 For paragraph (c), a "relevant person" is a person who participates in the management or control of, or in the operations carried out at, a warehouse covered by the licence, the holder of the licence or, for a partnership, a member of the partnership (s 82(1)(c)).
 
+Under ACN 2022/46, Attachment B, condition 42, a separate **24-hour** period starts when the licence holder learns that someone participating in warehouse operations has been convicted of an offence, has had a transport security identification card refused, suspended or cancelled, has breached a visa condition, or is an unlawful non-citizen. Notify the Comptroller-General within that period. See [Staff checks and identity cards](topic:customs-licence-staff-checks-and-identity-cards).
+
 ### Give 30 days' notice before a substantial change (s 82(1A))
 
 You must not cause or permit a substantial change to be made to any of the following unless you have given the Comptroller-General 30 days' notice of the proposed change:
@@ -75,7 +77,7 @@ You must not cause or permit a substantial change to be made to any of the follo
 - the keeping of accounts or records in relation to the warehouse
 - your operating procedures or processes that apply at the warehouse in relation to goods there.
 
-The 2022 customs notice says a substantial change in a matter affecting physical security includes a change to the approved site plan (Australian Customs Notice (ACN) No. 2022/46, Attachment B, note 1).
+The 2022 customs notice says a substantial change in a matter affecting physical security includes a change to the approved site plan (Australian Customs Notice (ACN) No. 2022/46, Attachment B, note 1). Condition 12 also requires the licensee to notify the ABF within 24 hours of becoming aware of a substantial change affecting security. Before making a substantial security change, apply for a variation and obtain written ABF approval (condition 14). See [Additional warehouse licence conditions](topic:customs-warehouse-additional-conditions).
 
 ### No tobacco products (s 82(2))
 

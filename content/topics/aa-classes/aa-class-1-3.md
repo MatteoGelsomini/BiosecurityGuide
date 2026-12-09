@@ -174,7 +174,7 @@ On these pages "you" means the biosecurity industry participant and "the goods" 
 - Record detections on the Biosecurity Risk Material Record (condition 11.1).
 - Clean up residues and spillages immediately and put them in the biosecurity waste container. Keep its lid closed (conditions 6.5 and 14.4).
 - Monitor the goods in the biosecurity area for animals and invertebrates at least once per day, and record each check (conditions 7.1 and 7.7).
-- Check for vegetation at least once per week while the goods are on site, and dispose of any you find as biosecurity waste (conditions 7.5 and 7.6).
+- Check the specified areas for vegetation at least weekly while goods under biosecurity control are on site. Continue weekly for three consecutive weeks starting on the date the last such consignment is released from control or removed from the site. The accredited person must immediately collect and dispose of vegetation found in those areas as biosecurity waste (conditions 7.5 and 7.6).
 - Do not let the goods leave the biosecurity area without prior biosecurity direction or approval from the department (condition 5.12).
 
 ## Terms used on this page

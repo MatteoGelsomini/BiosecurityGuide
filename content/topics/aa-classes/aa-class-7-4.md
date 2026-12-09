@@ -18,7 +18,7 @@
       "title": "Approved arrangement 7.4 — Biosecurity insectary containment level 4",
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.0",
-      "date": "",
+      "date": "16 June 2016",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.4-requirements.pdf"

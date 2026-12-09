@@ -101,7 +101,7 @@ The notice says the form contains a declaration that the person (conditions 39 /
 
 A person who cannot attest to all of these must instead give a statutory declaration that explains the circumstances and sets out, as relevant, the offences and conviction dates, the date a card was refused, suspended or cancelled, and a list of all visa conditions breached (conditions 39 / 44). "Convicted of an offence" has the same meaning as in section 85ZM(1) of the *Crimes Act 1914* (conditions 39 / 44).
 
-The form itself, design date 07/24, asks these as questions and adds that a form with any "yes" answer is to be emailed to `licensing@abf.gov.au` (B1555, page 2). More on the form is on [Fit and proper person](topic:customs-fit-and-proper-person).
+On B1555 (design 07/24, page 2), the questions cover pending criminal charges, convictions and findings of guilt subject to the age and sentence limits printed on the form, and MSIC or ASIC ineligibility, refusal, suspension or cancellation. Non-Australian citizens are asked about visa breaches. There is no separate checkbox for unlawful non-citizen status. The form directs users with a reportable “yes” answer to email the completed form to `licensing@abf.gov.au`. More on the form is on [Fit and proper person](topic:customs-fit-and-proper-person).
 
 ### Ongoing duties
 

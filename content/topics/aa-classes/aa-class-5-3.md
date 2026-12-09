@@ -18,7 +18,7 @@
       "title": "Approved arrangement 5.3 — Biosecurity containment level 3 (BC3)",
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.1",
-      "date": "",
+      "date": "4 July 2016",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/5.3-class.pdf"

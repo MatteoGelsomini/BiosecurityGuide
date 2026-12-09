@@ -32,7 +32,7 @@
 | Typical sites or operators | Sites that provide the infrastructure for heat treatment of imported goods and packaging material (Objective) |
 | Prerequisite or companion classes | The treatment must be performed by a provider operating under [class 12.3 – heat treatment](topic:aa-class-12-3) (Scope). Solid waste disposal needs a class 8 – waste disposal site (condition 5.7). |
 
-> **Note:** This document is dated 2019. It names the Department of Agriculture, a superseded department name, and condition 7.25 still refers to the *Quarantine Act 1908*, quarantine approved premises and compliance agreements. Check the department's website for the current version.
+> **Note:** This document is dated 2019. It names the Department of Agriculture, a superseded department name, and condition 7.25 still refers to the *Quarantine Act 1908*, quarantine approved premises and compliance agreements. Conditions 7.15 and 7.19 print the historical address aa.canberra@agriculture.gov.au. DAFF lists aa.canberra@aff.gov.au on its [approved arrangements contacts page](https://www.agriculture.gov.au/about/contact/phone/approved-arrangements).
 
 ## What this class is for
 
@@ -60,7 +60,7 @@ Heat treatment is used to mitigate risks such as (Scope):
 
 ## Conditions you must meet
 
-Each condition is assigned a [key arrangement outcome](topic:aa-key-arrangement-outcomes) (KAO) and a nonconformity classification. The classification is a guide only; what is recorded remains at the discretion of the biosecurity officer (Nonconformity guide). Classifications are shown below where they are critical or may be critical.
+Each condition is assigned a [key arrangement outcome](topic:aa-key-arrangement-outcomes) (KAO) and a nonconformity classification. The classification is a guide only; what is recorded remains at the discretion of the biosecurity officer (Nonconformity guide). This guide gives selected classifications. The source tables give the possible nonconformity ratings for every condition.
 
 ### Site personnel (Table 1)
 
@@ -156,12 +156,12 @@ Your records and systems must be able to track goods through receipt, handling, 
   - the boundary of any areas shared with or under the control of other entities (including under subleasing arrangements)
   - traffic zones for vehicles/machinery, emergency assembly areas, first aid points and car parking for departmental officers.
 - Departmental approval, displayed on the site map, must be obtained before implementing any change to the location and/or construction of the site boundary, a biosecurity area boundary or the boundary of areas shared with or controlled by other entities, or to the identity of those entities (condition 7.14; major or critical).
-- Submit site maps to aa.canberra@agriculture.gov.au on application for a new site or for approval of those boundary changes, and within 14 days of implementing changes to the locations or functions of structures/areas that do not change those boundaries (condition 7.15).
+- Email site maps to the department (see the contact note above) on application for a new site or for approval of those boundary changes, and within 14 days of implementing changes to the locations or functions of structures/areas that do not change those boundaries (condition 7.15).
 - The most recent department-approved site map, displaying the department's approval, must be prominently displayed at all biosecurity areas where inspection of goods is performed, and be a minimum of A3 size, readable and legible (condition 7.16).
 
 ### Notifications and movement (conditions 7.19 to 7.26)
 
-- Notify the department by email to aa.canberra@agriculture.gov.au of any proposed change to the boundaries or shared-area entities listed in condition 7.14 (condition 7.19).
+- Notify the department by email (see the contact note above) of any proposed change to the boundaries or shared-area entities listed in condition 7.14 (condition 7.19).
 - Notify the department of any reportable biosecurity incident as soon as practicable, in accordance with the determination made by the Director of Biosecurity (condition 7.20; critical). See [reportable biosecurity incidents](topic:aa-reportable-biosecurity-incidents).
 - Notify the department at least 15 working days before the intended closure of the site, relocation of the business (including the class function), or ceasing to operate as an approved arrangement site (condition 7.21).
 - Goods must not be moved outside the site except directly and securely to another site of the appropriate class with prior written approval from the department, or to a co-located site of the same class (or the same class but a higher biosecurity containment level sub-class) (condition 7.22; critical).

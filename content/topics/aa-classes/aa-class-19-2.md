@@ -120,7 +120,7 @@ Appendix 1 sets out the lodgement steps:
 4. Assess commodity documentation against the commodity conditions in BICON and determine if the import scenario is applicable for class 19.2.
 5. If it is, enter the correct AEPCOMM code and all other relevant information (e.g. ACC, eCert number, VIN) in the ICS and nominate a suitable approved arrangement site.
 
-> **Note:** The source figure also has "No" branches at steps 2 and 5. Check the figure for where they lead.
+> **Note:** If the commodity is outside the scope of class 19.2 (step 2), or if you cannot assess and process its documents under the class conditions (before step 5), present the consignment to the department for assessment (Appendix 1, Figure 1).
 
 ## Records to keep
 

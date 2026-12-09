@@ -18,7 +18,7 @@
       "title": "Approved arrangement 3.4 — Imported salmonid product processing",
       "publisher": "Department of Agriculture",
       "version": "1.0",
-      "date": "",
+      "date": "11 September 2019",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/3.4-requirements.pdf"

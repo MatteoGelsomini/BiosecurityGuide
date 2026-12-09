@@ -69,7 +69,7 @@ A client name alone is not a clear consignment link. Keep the document identifie
 
 ## Target, enclosure and treatment schedule
 
-The template asks you to tick all applicable targets: commodity, container, packaging or other. Its enclosure choices describe the treatment setup separately. Methodology 12.3.3(e) and 12.3.3(p) require the target and enclosure type respectively (template, Target of fumigation and Type of fumigation enclosure).
+The template asks you to tick all applicable targets: commodity, container, packaging or other. Its enclosure choices describe the treatment setup separately. Methodology 12.3.3(e) and 12.3.3(p) require the target and enclosure type respectively (template, Target of fumigation and Enclosure type).
 
 | Template field group | What must stay distinct |
 | --- | --- |
@@ -83,9 +83,9 @@ The formula, prescribed dose, exposure and temperature are covered by methodolog
 
 ## Times, endpoint readings and final readings
 
-Record the fumigation start and completion date/time. The template also supplies a separate ventilation-start field; do not replace one event with another (requirements 12.3.3(m–n); template, Treatment details).
+Record the fumigation start and completion date/time. The template also supplies a separate ventilation-start field; do not replace one event with another (requirements 12.3.3(m–n); template, Fumigation details).
 
-The template's lowest endpoint columns use **g/m³** for ethyl formate and carbon dioxide. Its final threshold limit value columns use **ppm**. Methodology 12.3.3(t) requires the final ethyl formate reading; requirement 12.3.4 requires the final carbon dioxide reading for an ethyl formate and carbon dioxide fumigation. Keep the gas and unit with each value (template, Treatment details).
+The template's lowest endpoint columns use **g/m³** for ethyl formate and carbon dioxide. Its final threshold limit value columns use **ppm**. Methodology 12.3.3(t) requires the final ethyl formate reading; requirement 12.3.4 requires the final carbon dioxide reading for an ethyl formate and carbon dioxide fumigation. Keep the gas and unit with each value (template, Fumigation details).
 
 ## Worked training example: check the gas and unit
 

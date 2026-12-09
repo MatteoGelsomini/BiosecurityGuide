@@ -5,7 +5,7 @@
   "category": "aa-classes",
   "group": "10 — Biosecurity waste",
   "order": 105,
-  "summary": "Secure storage of biosecurity waste before its next approved handling step.",
+  "summary": "Storage of biosecurity waste.",
   "keywords": [
     "waste",
     "storage",
@@ -16,9 +16,9 @@
   "sources": [
     {
       "title": "Approved arrangement 10.5 — Biosecurity waste storage",
-      "publisher": "Department of Agriculture",
+      "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "6 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/10.5-requirements.pdf"
@@ -41,7 +41,7 @@
 
 ## What this class is for
 
-Secure storage of biosecurity waste before its next approved handling step. (Source: Purpose and/or Scope.)
+Storage of biosecurity waste. (Source: Purpose and/or Scope.)
 
 ## Scope and boundaries
 

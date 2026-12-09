@@ -17,9 +17,9 @@
   "sources": [
     {
       "title": "Approved arrangement 2.4 — Fresh produce, nursery stock and cut flowers",
-      "publisher": "Department of Agriculture",
+      "publisher": "Department of Agriculture, Water and the Environment",
       "version": "3.0",
-      "date": "",
+      "date": "15 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/2.4.0-conditions-revised.pdf"

@@ -16,9 +16,9 @@
   "sources": [
     {
       "title": "Approved arrangement 8.2 — Burial of biosecurity waste",
-      "publisher": "Department of Agriculture",
+      "publisher": "Department of Agriculture, Water and the Environment",
       "version": "4.0",
-      "date": "",
+      "date": "1 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/8.2-requirements.pdf"

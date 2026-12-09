@@ -18,7 +18,7 @@
       "title": "Approved arrangement 4.4 — Seed cleaning",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "3.0",
-      "date": "",
+      "date": "25 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/4.4-requirements.pdf"

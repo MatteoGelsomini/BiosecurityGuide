@@ -18,7 +18,7 @@
       "title": "Approved arrangement 10.2 — Biosecurity waste collection",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "6 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/10.2-requirements.pdf"

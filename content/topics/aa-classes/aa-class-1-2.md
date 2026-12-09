@@ -26,8 +26,8 @@
     {
       "title": "Approved Arrangements For 1.2—Air cargo terminals: Requirements",
       "publisher": "Department of Agriculture, Water and the Environment",
-      "version": "4.1",
-      "date": "",
+      "version": "5.0 (cover prints 4.1)",
+      "date": "18 November 2021",
       "url": "https://www.agriculture.gov.au",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence, save for content supplied by third parties, logos and the Commonwealth Coat of Arms",
       "file": "AA Classes/1.2-requirements.pdf"
@@ -108,7 +108,7 @@ The document calls its conditions "requirements" and rates each one in a nonconf
 - Keep knockdown spray onsite and record each periodic pest inspection (requirement 6.1).
 - Store overseas dunnage, including pallets, in a clearly defined biosecurity area or dunnage container for no more than 14 days, and have it treated in that time (requirement 10.1).
 - Do not remove animals or their waste from their crate or cage (requirement 8.3).
-- Do not use a biosecurity area as a thoroughfare (requirement 8.5).
+- At terminals that receive or handle imported dogs or cats, keep the animal holding area clear of through traffic. It must also be kept separate from access routes to non-control areas and unrelated biosecurity areas (Table 8, requirement 8.5).
 - Wash down the wash bay after cleaning operations each day, and clean equipment, footwear and protective clothing before it leaves the wash bay (requirements 9.11 and 9.14).
 - Do not let the goods leave the biosecurity area without prior written direction or approval from the department (requirement 14.11).
 - If in doubt whether goods are subject to biosecurity control, handle them as if they are (requirement 14.21).

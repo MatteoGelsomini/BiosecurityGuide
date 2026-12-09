@@ -65,7 +65,7 @@ The supplied guide requires the letterhead address to match the approved-list en
 | Field | What it describes | Common distinction |
 | --- | --- | --- |
 | Treatment completed | Date/time at the end of heat treatment | Not automatically the certificate's signing date |
-| Place of treatment | Actual treatment location | Not simply the exporter's office |
+| Place of heat treatment | General location where treatment took place | Town or city (source, page 2) |
 | Required temperature | Temperature prescribed by the treatment requirement | The target to satisfy |
 | Actual minimum temperature | Minimum maintained during treatment | Evidence of what occurred |
 | Unit | °C or °F as applicable | Keep the value with its stated unit |

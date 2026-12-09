@@ -5,7 +5,7 @@
   "category": "aa-classes",
   "group": "7 — Animals and insectaries",
   "order": 710,
-  "summary": "Post-arrival quarantine isolation, testing and treatment of fertile hatching eggs and birds, including specified sentinel birds.",
+  "summary": "Post-arrival quarantine isolation, testing and treatment of fertile hatching eggs and birds, including specific pathogen-free sentinel birds.",
   "keywords": [
     "poultry",
     "eggs",
@@ -16,9 +16,9 @@
   "sources": [
     {
       "title": "Approved arrangement 7.10 — Fertile poultry hatching eggs",
-      "publisher": "Department of Agriculture",
+      "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "1 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.10-requirements.pdf"
@@ -41,7 +41,7 @@
 
 ## What this class is for
 
-Post-arrival quarantine isolation, testing and treatment of fertile hatching eggs and birds, including specified sentinel birds. (Source: Purpose and/or Scope.)
+Post-arrival quarantine isolation, testing and treatment of fertile hatching eggs and birds, including specific pathogen-free sentinel birds. (Source: Purpose and/or Scope.)
 
 ## Scope and boundaries
 

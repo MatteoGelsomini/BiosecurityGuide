@@ -18,7 +18,7 @@
       "title": "Approved arrangement 7.2 — Biosecurity insectary containment level 2",
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.0",
-      "date": "",
+      "date": "16 June 2016",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.2-requirements.pdf"
@@ -45,7 +45,7 @@ Insectary containment of goods presenting a moderate hazard to personnel or the 
 
 ## Scope and boundaries
 
-The source includes insects with limited dispersal that are readily detected visually; insects at this level must not act as vectors for pathogens held above biosecurity containment level 2 (requirement 1.1).
+The class covers some endemic insects and some exotic insects. See requirement 1.1 for the eligibility criteria for each group.
 
 > **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
 

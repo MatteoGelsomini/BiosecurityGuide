@@ -25,8 +25,8 @@
     {
       "title": "Approved Arrangements For 1.2—Air cargo terminals: Requirements",
       "publisher": "Department of Agriculture, Water and the Environment",
-      "version": "4.1",
-      "date": "",
+      "version": "5.0 (cover prints 4.1)",
+      "date": "18 November 2021",
       "url": "https://www.agriculture.gov.au",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence, save for content supplied by third parties, logos and the Commonwealth Coat of Arms",
       "file": "AA Classes/1.2-requirements.pdf"

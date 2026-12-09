@@ -18,7 +18,7 @@
       "title": "Approved arrangement 12.1 — Methyl bromide fumigation",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "4.0",
-      "date": "",
+      "date": "1 May 2025",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.1-approved-arrangement-methyl-bromide-fumigation-conditions-version-4.0.pdf"

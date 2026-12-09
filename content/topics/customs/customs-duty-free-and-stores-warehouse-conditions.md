@@ -68,7 +68,7 @@ Tobacco products cannot be warehoused under the Act (s 82(2)). These conditions 
 | 59(b) | Sell it only to a "relevant traveller" (duty free shop) or provide it only as aircraft's or ship's stores, if authorised |
 | 59(c), (d) | Store it only, and securely, in a warehouse licensed as a duty free shop or other approved licensed premises |
 | 59(e) | Do not move it from or to a licensed warehouse without an approval sought and given by the same means as a section 71E approval |
-| 59(f) | Keep an electronic register of all duty refunded tobacco received and on-sold or provided as stores. Provide records to the ABF quarterly, and at any other time on a Collector's request. The register should record tobacco that cannot be accounted for and any loss, theft, diversion or unauthorised removal |
+| 59(f) | Keep an electronic register of all duty refunded tobacco received and on-sold or provided as stores. Provide records to the ABF quarterly and without delay whenever a Collector requests them. The register should record tobacco that cannot be accounted for and any loss, theft, diversion or unauthorised removal |
 | 59(g) | Pay on a Collector's written demand an amount equal to the duty refunded on any duty refunded tobacco not kept safely or not accounted for |
 
 Condition 60 applies to all three licence types: do not enter into, allow or facilitate an arrangement that would infringe the Act or any other law of the Commonwealth.

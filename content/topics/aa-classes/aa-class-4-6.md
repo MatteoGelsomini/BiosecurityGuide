@@ -19,7 +19,7 @@
       "title": "Approved arrangement 4.6 — Fumigation site",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
-      "date": "",
+      "date": "10 August 2026",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/4.6-class-fumigation-site-v6.0.pdf"
@@ -46,7 +46,7 @@ Sites used to fumigate imported goods under biosecurity control. (Source: Purpos
 
 ## Scope and boundaries
 
-The scope lists methyl bromide under class 12.1, sulfuryl fluoride under class 12.2, ethyl formate under class 12.4, ethylene oxide and phosphine. Site approval and the relevant treatment-provider approval serve different purposes (Scope). Class 12.4 conditions were not supplied in this source collection.
+The scope lists methyl bromide under class 12.1, sulfuryl fluoride under class 12.2, ethyl formate under class 12.4, ethylene oxide and phosphine. Class 4.6 approves the site. The fumigator must be accredited and work under a class 12.1, 12.2 or 12.4 approved arrangement (Scope and condition 1.8). Class 12.4 conditions were not supplied in this source collection.
 
 > **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
 

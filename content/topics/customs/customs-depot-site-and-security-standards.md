@@ -135,7 +135,7 @@ Appendix 2 also sets these procedures:
 - Containers must be stacked door to door, with separate areas for full and empty containers.
 - Containers and pallets that are part-unpacked are to be stored inside the building when the depot is closed.
 - Report lost or stolen keys or passes, and attempts at illegal entry, to the Department without delay.
-- Keys and passes are to be returned before an employee leaves the company.
+- Return keys and passes to depot management before the employee leaves the company. Notify the department immediately if this requirement is not met (Appendix 2).
 
 ## Records and recording systems
 

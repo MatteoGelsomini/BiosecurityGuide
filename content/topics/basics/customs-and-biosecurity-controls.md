@@ -57,7 +57,7 @@
 
 - Biosecurity controls and customs controls come from different Acts (Biosecurity Act 2015, ss 119, 162; Customs Act 1901, s 30).
 - A section 77G depot licence authorises specified depot uses; a section 79 warehouse licence authorises warehousing and any other activities covered by the licence (Customs Act, ss 77G, 79).
-- A biosecurity approved arrangement concerns specified biosecurity activities and conditions (Approved arrangements general policies, approved arrangements overview).
+- A biosecurity approved arrangement concerns specified biosecurity activities and conditions (Approved arrangements general policies, Introduction and section 1.1.1).
 - A premises description such as “bond store” does not establish all of its biosecurity approvals.
 
 ## Compare the authorities

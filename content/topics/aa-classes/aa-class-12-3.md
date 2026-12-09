@@ -18,7 +18,7 @@
       "title": "Approved arrangement 12.3 — Heat treatment",
       "publisher": "Department of Agriculture",
       "version": "1.0",
-      "date": "",
+      "date": "27 August 2019",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.3-requirements.pdf"

@@ -18,7 +18,7 @@
       "title": "Approved arrangement 2.1 — Non-agricultural products",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "15 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/2.1-conditions-revised.pdf"

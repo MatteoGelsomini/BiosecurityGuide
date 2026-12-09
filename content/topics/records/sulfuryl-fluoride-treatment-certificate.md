@@ -65,7 +65,7 @@ The supplied guide requires the letterhead address to match the approved-list en
 | --- | --- | --- |
 | Completed date/time | End of the exposure period | Separate from ventilation start |
 | Ventilation start | When ventilation started | Separate event |
-| Place of treatment | Treatment location | Applies to the actual treatment |
+| Place of fumigation | General location where fumigation took place | Town or city (source, page 2) |
 | Exposure period | Prescribed exposure | Match the required schedule |
 | Applied dose rate | Fumigant rate in g/m³ | Guide excepts the approved third-party program route |
 | Minimum temperature | Forecast minimum for unheated treatment; enclosure minimum for heated treatment | Use the correct basis |
