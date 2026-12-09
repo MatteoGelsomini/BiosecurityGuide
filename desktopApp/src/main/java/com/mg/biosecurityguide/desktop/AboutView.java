@@ -57,6 +57,14 @@ final class AboutView extends FlowColumn implements Scrollable {
         scope.add(Ui.link("Browse source documents", "arrow", dark, () -> open.accept("sources")));
         add(scope);
 
+        RoundedColumn feedback = new RoundedColumn(10);
+        feedback.add(section("Corrections & updates", "clipboard"));
+        feedback.add(copy(Feedback.REPORT_HINT, 14, false));
+        feedback.add(Ui.link(Feedback.REPORT_LABEL, "arrow", dark, () -> open.accept(Feedback.REPORT_URL)));
+        feedback.add(copy("The app does not update itself. Newer versions are published on the releases page.", 14, false));
+        feedback.add(Ui.link("Check for a newer version", "arrow", dark, () -> open.accept(Feedback.RELEASES_URL)));
+        add(feedback);
+
         RoundedColumn privacy = new RoundedColumn(10);
         privacy.add(section("Offline & private", "shield"));
         privacy.add(copy("No account, server, telemetry or background updates. External source links open in your browser. Install a newer version to update the guide; bookmarks and preferences stay local.", 14, false));

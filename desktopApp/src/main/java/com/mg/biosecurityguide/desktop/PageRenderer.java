@@ -140,6 +140,8 @@ final class PageRenderer {
             for (String related : t.related) { Topic r = library.topic(related); if (r != null) topicCard(out, r); }
         }
         out.append("<h2>Sources and attribution</h2>"); for (Source s : t.sources) source(out, s);
+        out.append("<p class='small' style='margin-top:18px'>").append(Html.escape(Feedback.REPORT_HINT)).append("</p><p style='margin-top:4px'>")
+            .append(Html.action(Feedback.REPORT_URL, Feedback.REPORT_LABEL)).append(" <font face='SansSerif' color='").append(Ui.hex(Ui.accent(dark))).append("'>↗</font></p>");
     }
     private void source(StringBuilder out, Source s) {
         out.append("<div class='box'><p class='tight'><b>").append(Html.escape(s.title)).append("</b></p><p class='tight'>").append(Html.escape(s.publisher)).append("<br>")
@@ -162,7 +164,8 @@ final class PageRenderer {
         if (!e.topics.isEmpty()) out.append("</p>");
     }
     private void search(StringBuilder out, SearchIndex.Results results) {
-        title(out, "Search the guide", results == null ? "Searching…" : "Results for “" + results.query + "”");
+        title(out, "Search the guide", results == null ? "Searching…" : results.corrected == null ? "Results for “" + results.query + "”"
+            : "No results for “" + results.query + "”. Showing results for “" + results.corrected + "”.");
         if (results == null) return;
         if (results.terms.isEmpty()) { out.append("<p>Enter a topic, class number or term, such as s77g, fumigation or class 2.4.1.</p>"); return; }
         if (results.isEmpty()) { out.append("<p>No matches. Try fewer words or another abbreviation.</p>"); return; }

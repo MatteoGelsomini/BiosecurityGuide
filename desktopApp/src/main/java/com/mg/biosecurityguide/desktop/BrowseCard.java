@@ -30,7 +30,7 @@ final class BrowseCard extends JButton {
         FontMetrics titles = getFontMetrics(titleFont()), body = getFontMetrics(bodyFont());
         int titleHeight = lines(title, titles, titleWidth(width)).size() * titles.getHeight();
         int bodyHeight = lines(description, body, bodyWidth(width)).size() * body.getHeight();
-        if (compact()) return 18 + titleHeight + 5 + bodyHeight + 21;
+        if (compact()) return 18 + titleHeight + 5 + bodyHeight + (detail.isEmpty() ? 0 : 8 + getFontMetrics(Ui.overlineFont(11)).getHeight()) + 21;
         return 24 + Math.max(44, titleHeight) + 14 + bodyHeight + 54;
     }
     public Dimension getPreferredSize() { return new Dimension(340,heightForWidth(getWidth()>0?getWidth():340)); }
@@ -48,6 +48,7 @@ final class BrowseCard extends JButton {
             y = 18 + titles.size() * fm.getHeight() + 5;
             g.setFont(bodyFont()); fm = g.getFontMetrics(); g.setColor(Ui.muted(dark)); y += fm.getAscent();
             for (String line : lines(description, fm, bodyWidth(w))) { g.drawString(line, 22, y); y += fm.getHeight(); }
+            if (!detail.isEmpty()) { g.setFont(Ui.overlineFont(11)); g.setColor(Ui.accent(dark)); g.drawString(detail, 22, y - fm.getAscent() + 8 + g.getFontMetrics().getAscent()); }
             new GuideIcon("chevron", 18, over || focus ? Ui.accent(dark) : Ui.muted(dark)).paintIcon(this, g, w - 38, (bottom - 18) / 2);
         } else {
             g.setColor(Ui.tint(dark)); g.fillRoundRect(24, 24, 44, 44, 14, 14);

@@ -53,10 +53,14 @@ final class BrowsePage {
             }
             if(cards!=null)Ui.add(page,cards,30);
         }
+        if(route.equals("home")){
+            Ui.add(page,Ui.text("Guide content assembled "+library.bundle.snapshotDate+"  ·  Version "+library.bundle.version+". The app does not update itself.",12,false,Ui.muted(dark)),4);
+            Ui.add(page,Ui.link("Check for a newer version","arrow",dark,()->open.accept(Feedback.RELEASES_URL)),14);
+        }
         Ui.add(page,Ui.text("Independent reference. Check the applicable directions and source edition before acting.",12,false,Ui.muted(dark)),0);
         return page;
     }
-    private static BrowseCard topic(Topic t,boolean dark,float scale,Consumer<String> open){return new BrowseCard(t.title,t.summary,"",null,dark,scale,()->open.accept("topic:"+t.id));}
+    private static BrowseCard topic(Topic t,boolean dark,float scale,Consumer<String> open){return new BrowseCard(t.title,t.summary,t.isScopeOverview()?"OVERVIEW":"",null,dark,scale,()->open.accept("topic:"+t.id));}
     static void heading(JPanel p,String eyebrow,String title,String subtitle,boolean dark){
         Ui.add(p,Ui.overline(eyebrow,Ui.accent(dark)),10);
         Ui.add(p,Ui.text(title,30,true,Ui.foreground(dark)),8);
