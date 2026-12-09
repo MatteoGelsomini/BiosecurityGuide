@@ -301,7 +301,13 @@ public final class MainActivity extends Activity {
     private void category(String id) {
         Category c = library.category(id); if (c == null) { title("Category not found", "Return to the guide."); return; }
         title(c.title, c.description); String group = null;
-        for (Topic t : library.topicsIn(id)) { if (!t.group.equals(group)) { group = t.group; heading(group); } card(t.title, t.summary, "", "topic:" + t.id, null); }
+        for (Topic topic : library.topicsIn(id)) {
+            if (!topic.group.equals(group)) {
+                group = topic.group;
+                heading(group);
+            }
+            topicCard(topic, false);
+        }
     }
     private void topic(String id) {
         Topic t = library.topic(id); if (t == null) { title("Guide not found", "This guide is not in this edition."); return; }
@@ -742,7 +748,13 @@ public final class MainActivity extends Activity {
         view.setMinHeight(dp(48)); view.setGravity(Gravity.CENTER_VERTICAL); view.setOnClickListener(v -> activate(target)); view.setFocusable(true);
         view.setContentDescription(label); return view;
     }
-    private void topicCard(Topic topic) { if (topic != null) card(topic.title, topic.summary, topic.isScopeOverview() ? topic.group + "  ·  Overview" : topic.group, "topic:" + topic.id, null); }
+    private void topicCard(Topic topic) { topicCard(topic, true); }
+    private void topicCard(Topic topic, boolean includeGroup) {
+        if (topic == null) return;
+        String detail = includeGroup ? topic.group : "";
+        if (topic.isScopeOverview()) detail = detail.isEmpty() ? "Overview" : detail + "  ·  Overview";
+        card(topic.title, topic.summary, detail, "topic:" + topic.id, null);
+    }
     private void card(String title, String summary, String detail, String target) { card(title, summary, detail, target, null); }
     private void card(String title, String summary, String detail, String target, String icon) { addCard(content, title, summary, detail, icon, () -> activate(target)); }
     /** With an icon this is a category card; without one, a compact guide row. */
