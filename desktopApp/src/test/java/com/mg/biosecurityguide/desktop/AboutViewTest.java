@@ -77,9 +77,10 @@ public class AboutViewTest {
             SwingUtilities.invokeAndWait(() -> {
                 AboutView view = find(panel.get(), AboutView.class); assertNotNull(view); assertTrue(view.isExpanded("mit"));
                 button(view, "MIT License").doClick(); assertFalse(view.isExpanded("mit"));
-                combo(panel.get(), "Appearance").setSelectedItem("Dark");
-                assertFalse(find(panel.get(), AboutView.class).isExpanded("mit"));
-                combo(panel.get(), "Reading size").setSelectedItem("Larger");
+                button(panel.get(), "Settings").doClick();
+                combo(panel.get(), "Theme mode").setSelectedItem("Dark");
+                combo(panel.get(), "Text size").setSelectedItem("Larger");
+                panel.get().getActionMap().get("back").actionPerformed(null);
                 view = find(panel.get(), AboutView.class); assertFalse(view.isExpanded("mit"));
                 button(view, "Creative Commons Attribution 4.0").doClick();
                 panel.get().navigate("sources"); panel.get().getActionMap().get("back").actionPerformed(null);
@@ -99,7 +100,10 @@ public class AboutViewTest {
             capture(panel.get(),"about-cc-dark-compact",760,700);
             SwingUtilities.invokeAndWait(() -> {
                 button(find(panel.get(),AboutView.class),"Creative Commons Attribution 4.0").doClick();
-                combo(panel.get(),"Appearance").setSelectedItem("Light");combo(panel.get(),"Reading size").setSelectedItem("Default");
+                button(panel.get(), "Settings").doClick();
+                combo(panel.get(), "Theme mode").setSelectedItem("Light");
+                combo(panel.get(), "Text size").setSelectedItem("Default");
+                panel.get().getActionMap().get("back").actionPerformed(null);
                 button(find(panel.get(),AboutView.class),"MIT License").doClick();
             });
             capture(panel.get(),"about-mit-light",1180,820);

@@ -127,7 +127,8 @@ public class DesktopTest {
                 });
             }
             SwingUtilities.invokeAndWait(()->{
-                JComboBox<?> appearance=findNamedCombo(panel.get(),"Appearance");assertNotNull(appearance);appearance.setSelectedItem("Dark");
+                panel.get().navigate("settings");
+                JComboBox<?> appearance=findNamedCombo(panel.get(),"Theme mode");assertNotNull(appearance);appearance.setSelectedItem("Dark");
                 panel.get().navigate("glossary");GlossaryView glossary=find(panel.get(),GlossaryView.class);
                 assertEquals(UIManager.getColor("TextField.background"),glossary.query.getBackground());
                 assertEquals(UIManager.getColor("ComboBox.background"),glossary.groups.getBackground());

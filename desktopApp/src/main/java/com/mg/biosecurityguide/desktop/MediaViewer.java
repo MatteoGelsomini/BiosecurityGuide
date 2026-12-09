@@ -18,27 +18,70 @@ final class MediaViewer {
             BufferedImage bitmap;
             try (InputStream stream = media.open(id)) { bitmap = ImageIO.read(stream); }
             if (bitmap == null) throw new java.io.IOException("Invalid image");
-            JDialog dialog = new JDialog(SwingUtilities.getWindowAncestor(owner), asset.title, Dialog.ModalityType.MODELESS);
-            dialog.setContentPane(content(asset, bitmap, FlatLaf.isLafDark(), dialog::dispose));
+            IllustrationDialog dialog = new IllustrationDialog(owner, asset, bitmap);
             dialog.getRootPane().registerKeyboardAction(e->dialog.dispose(),KeyStroke.getKeyStroke("ESCAPE"),JComponent.WHEN_IN_FOCUSED_WINDOW);
             Dimension screen = Toolkit.getDefaultToolkit().getScreenSize(); dialog.setSize(Math.min(1100,screen.width-80),Math.min(800,screen.height-80));
             dialog.setLocationRelativeTo(owner); dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE); dialog.setVisible(true);
         } catch (java.io.IOException error) { JOptionPane.showMessageDialog(owner,"This bundled illustration could not be loaded.","Illustration unavailable",JOptionPane.ERROR_MESSAGE); }
     }
 
+    static void refreshOwned(Component panel, boolean dark) {
+        Window owner = SwingUtilities.getWindowAncestor(panel);
+        if (owner == null) return;
+        for (Window window : owner.getOwnedWindows()) {
+            if (window instanceof IllustrationDialog dialog && dialog.isDisplayable()) dialog.refresh(dark);
+        }
+    }
+
+    private static final class IllustrationDialog extends JDialog {
+        private final MediaAsset asset;
+        private final BufferedImage bitmap;
+        private ViewerPage page;
+
+        IllustrationDialog(Component owner, MediaAsset asset, BufferedImage bitmap) {
+            super(SwingUtilities.getWindowAncestor(owner), asset.title, Dialog.ModalityType.MODELESS);
+            this.asset = asset;
+            this.bitmap = bitmap;
+            page = content(asset, bitmap, FlatLaf.isLafDark(), this::dispose);
+            setContentPane(page);
+        }
+
+        void refresh(boolean dark) {
+            int zoom = page.zoom.getSelectedIndex();
+            Point position = page.scroll.getViewport().getViewPosition();
+            page = content(asset, bitmap, dark, this::dispose);
+            setContentPane(page);
+            SwingUtilities.updateComponentTreeUI(this);
+            validate();
+            page.zoom.setSelectedIndex(zoom);
+            page.scroll.getViewport().setViewPosition(position);
+            repaint();
+        }
+    }
+
+    static final class ViewerPage extends JPanel {
+        final JComboBox<String> zoom = new JComboBox<>(new String[]{"Fit width", "100%", "150%", "200%"});
+        final JScrollPane scroll;
+        ViewerPage(JLabel image, boolean dark) {
+            super(new BorderLayout());
+            scroll = Ui.scroll(image, dark);
+            setBackground(Ui.background(dark));
+        }
+    }
+
     /**
      * The viewer without its window, so it can also be drawn off screen. Zoom and Close sit in the
      * top bar: however tall the caption or the picture, they stay in view.
      */
-    static JPanel content(MediaAsset asset, BufferedImage bitmap, boolean dark, Runnable close) {
-        JPanel root = new JPanel(new BorderLayout()); root.setBackground(Ui.background(dark));
+    static ViewerPage content(MediaAsset asset, BufferedImage bitmap, boolean dark, Runnable close) {
         JLabel image = new JLabel(new ImageIcon(bitmap)); image.getAccessibleContext().setAccessibleName(asset.title + ". " + asset.caption);
         image.setHorizontalAlignment(SwingConstants.CENTER); image.setVerticalAlignment(SwingConstants.TOP);
         image.setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24)); image.setOpaque(true); image.setBackground(Ui.background(dark));
-        JScrollPane scroll = Ui.scroll(image, dark); scroll.getVerticalScrollBar().setUnitIncrement(32);
+        ViewerPage root = new ViewerPage(image, dark);
+        JScrollPane scroll = root.scroll; scroll.getVerticalScrollBar().setUnitIncrement(32);
         scroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_AS_NEEDED);
 
-        JComboBox<String> zoom = new JComboBox<>(new String[]{"Fit width", "100%", "150%", "200%"});
+        JComboBox<String> zoom = root.zoom;
         zoom.getAccessibleContext().setAccessibleName("Illustration zoom"); zoom.setFont(Ui.font(Font.PLAIN, 13));
         Runnable resize = () -> {
             double scale = zoom.getSelectedIndex() == 0 ? Math.min(1, Math.max(100,scroll.getViewport().getWidth()-48)/(double)bitmap.getWidth())

@@ -50,7 +50,11 @@ public class QuizViewTest {
                     button(panel, correctLabel).doClick();
                     if (questionIndex == 0) {
                         panel.activate("topic:" + q.topics.get(0)); panel.getActionMap().get("back").actionPerformed(null);
-                        combo(panel, "Appearance").setSelectedItem("Dark"); combo(panel, "Reading size").setSelectedItem("Larger");
+                        button(panel, "Settings").doClick();
+                        combo(panel, "Theme mode").setSelectedItem("Dark");
+                        combo(panel, "Colour palette").setSelectedItem("Ocean");
+                        combo(panel, "Text size").setSelectedItem("Larger");
+                        panel.getActionMap().get("back").actionPerformed(null);
                         assertTrue(button(panel, correctLabel).isSelected());
                         assertEquals(order, options(panel).stream().map(b -> b.getAccessibleContext().getAccessibleName()).toList());
                         assertEquals(priorHistory + 1, user.quizHistory().size());
@@ -103,7 +107,7 @@ public class QuizViewTest {
     @Test public void compactQuizChoicesWrapAndRemainReachable() throws Exception {
         Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
         AtomicReference<GuidePanel> panel = new AtomicReference<>();
-        SwingUtilities.invokeAndWait(() -> { panel.set(new GuidePanel(library, user)); panel.get().navigate("quiz"); button(panel.get(), "Start quiz").doClick(); combo(panel.get(), "Reading size").setSelectedItem("Larger"); });
+        SwingUtilities.invokeAndWait(() -> { panel.set(new GuidePanel(library, user)); panel.get().navigate("quiz"); button(panel.get(), "Start quiz").doClick(); button(panel.get(), "Settings").doClick(); combo(panel.get(), "Text size").setSelectedItem("Larger"); panel.get().getActionMap().get("back").actionPerformed(null); });
         try {
             for (int width : new int[]{1180, 760, 1180}) {
                 for (int pass = 0; pass < 3; pass++) SwingUtilities.invokeAndWait(() -> { panel.get().setSize(width, 700); layout(panel.get()); });

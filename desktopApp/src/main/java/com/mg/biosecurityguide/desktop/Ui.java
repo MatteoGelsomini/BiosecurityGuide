@@ -2,6 +2,8 @@ package com.mg.biosecurityguide.desktop;
 
 import com.formdev.flatlaf.*;
 import com.mg.biosecurityguide.design.BrandMark;
+import com.mg.biosecurityguide.data.AppPalette;
+import com.mg.biosecurityguide.data.UserStore;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.font.TextAttribute;
@@ -21,15 +23,32 @@ final class Ui {
     static final int CARD_ARC = 18;
     private static String family;
 
+    private static AppPalette lightColours = AppPalette.resolve(AppPalette.DEFAULT_NAME, null, null, false);
+    private static AppPalette darkColours = AppPalette.resolve(AppPalette.DEFAULT_NAME, null, null, true);
+
     static boolean systemDark() {
         Object light = Toolkit.getDefaultToolkit().getDesktopProperty("win.lightTheme.on");
-        return Boolean.FALSE.equals(light);
+        if (light instanceof Boolean) return Boolean.FALSE.equals(light);
+        String themeName = System.getenv("GTK_THEME");
+        if (themeName == null || themeName.isBlank()) {
+            Object gtkTheme = Toolkit.getDefaultToolkit().getDesktopProperty("gnome.Net/ThemeName");
+            themeName = gtkTheme instanceof String ? (String) gtkTheme : "";
+        }
+        return themeName.toLowerCase(java.util.Locale.ROOT).contains("dark");
     }
     static void theme(boolean dark) {
+        theme(dark, null);
+    }
+    static void theme(boolean dark, UserStore user) {
+        lightColours = user == null ? AppPalette.resolve(AppPalette.DEFAULT_NAME, null, null, false) : user.colours(false);
+        darkColours = user == null ? AppPalette.resolve(AppPalette.DEFAULT_NAME, null, null, true) : user.colours(true);
         Map<String, String> base = new LinkedHashMap<>();
-        base.put("@accentColor", hex(dark ? new Color(0x4fb39c) : ACCENT));
+        base.put("@accentColor", hex(accent(dark)));
         base.put("@background", hex(background(dark)));
         base.put("@foreground", hex(foreground(dark)));
+        base.put("@componentBackground", hex(surface(dark)));
+        base.put("@selectionBackground", hex(tint(dark)));
+        base.put("@selectionForeground", hex(foreground(dark)));
         FlatLaf.setGlobalExtraDefaults(base);
         if (dark) FlatDarkLaf.setup(); else FlatLightLaf.setup();
         UIManager.put("defaultFont", font(Font.PLAIN, 14));
@@ -38,7 +57,7 @@ final class Ui {
         UIManager.put("Component.focusWidth", 2); UIManager.put("Component.innerFocusWidth", 0);
         UIManager.put("Component.focusColor", accent(dark));
         UIManager.put("Component.borderColor", control(dark));
-        UIManager.put("TextComponent.selectionBackground", dark ? new Color(0x245248) : new Color(0xc5e3d8));
+        UIManager.put("TextComponent.selectionBackground", tint(dark));
         UIManager.put("TextComponent.selectionForeground", foreground(dark));
         UIManager.put("ScrollBar.width", 12); UIManager.put("ScrollBar.thumbArc", 999);
         UIManager.put("ScrollBar.thumbInsets", new Insets(2, 3, 2, 3)); UIManager.put("ScrollBar.showButtons", false);
@@ -47,23 +66,25 @@ final class Ui {
         UIManager.put("ProgressBar.foreground", accent(dark));
         // Swing draws HTML labels of disabled buttons with this colour; checked quiz answers must stay readable.
         UIManager.put("textInactiveText", muted(dark));
-        UIManager.put("ToolTip.background", dark ? new Color(0x26322e) : new Color(0x1b2a26));
-        UIManager.put("ToolTip.foreground", dark ? foreground(true) : Color.WHITE);
+        UIManager.put("ToolTip.background", foreground(dark));
+        UIManager.put("ToolTip.foreground", background(dark));
         UIManager.put("ToolTip.border", BorderFactory.createEmptyBorder(6, 10, 6, 10));
     }
 
-    // Warm paper and eucalyptus; every pair below keeps body text at WCAG AA contrast or better.
-    static Color background(boolean dark) { return new Color(dark ? 0x0f1412 : 0xf6f4ee); }
-    static Color sidebar(boolean dark) { return new Color(dark ? 0x0b0f0e : 0xefece3); }
-    static Color surface(boolean dark) { return new Color(dark ? 0x171e1b : 0xffffff); }
-    static Color foreground(boolean dark) { return new Color(dark ? 0xe7edea : 0x1b2a26); }
-    static Color muted(boolean dark) { return new Color(dark ? 0x9fb0aa : 0x56655f); }
-    static Color line(boolean dark) { return new Color(dark ? 0x27322e : 0xe1ddd1); }
-    static Color control(boolean dark) { return new Color(dark ? 0x3d4c46 : 0xc4bfb0); }
-    static Color accent(boolean dark) { return dark ? new Color(0x7fd6be) : ACCENT; }
-    static Color onAccent(boolean dark) { return new Color(dark ? 0x06231c : 0xffffff); }
-    static Color tint(boolean dark) { return new Color(dark ? 0x1b322c : 0xdcebe4); }
-    static Color hover(boolean dark) { return new Color(dark ? 0x1a2320 : 0xe6e2d6); }
+    static AppPalette colours(boolean dark) { return dark ? darkColours : lightColours; }
+    static Color background(boolean dark) { return new Color(colours(dark).background); }
+    static Color sidebar(boolean dark) { return new Color(colours(dark).sidebar); }
+    static Color surface(boolean dark) { return new Color(colours(dark).surface); }
+    static Color foreground(boolean dark) { return new Color(colours(dark).foreground); }
+    static Color muted(boolean dark) { return new Color(colours(dark).muted); }
+    static Color line(boolean dark) { return new Color(colours(dark).line); }
+    static Color control(boolean dark) { return new Color(colours(dark).control); }
+    static Color accent(boolean dark) { return new Color(colours(dark).accent); }
+    static Color onAccent(boolean dark) { return new Color(colours(dark).onAccent); }
+    static Color tint(boolean dark) { return new Color(colours(dark).tint); }
+    static Color hover(boolean dark) { return new Color(colours(dark).hover); }
+    static Color success(boolean dark) { return dark ? new Color(0x7fd6be) : ACCENT; }
+    static Color successTint(boolean dark) { return new Color(dark ? 0x1b322c : 0xdcebe4); }
     static Color amber(boolean dark) { return new Color(dark ? 0xf3b766 : 0x8f4505); }
     static Color amberTint(boolean dark) { return new Color(dark ? 0x33270f : 0xfbeed8); }
     static String hex(Color c) { return String.format("#%06x", c.getRGB() & 0xffffff); }
@@ -256,8 +277,8 @@ final class Ui {
         private Color fill() {
             boolean over = getModel().isRollover() || getModel().isPressed();
             if (kind == Kind.ON_BRAND) return new Color(255, 255, 255, over ? 60 : 34);
-            if (kind == Kind.TONAL) return over ? (dark ? new Color(0x244239) : new Color(0xcde2d8)) : tint(dark);
-            return over ? (dark ? new Color(0x9be4cf) : new Color(0x0b473c)) : accent(dark);
+            if (kind == Kind.TONAL) return over ? hover(dark) : tint(dark);
+            return accent(dark);
         }
         @Override public void setEnabled(boolean enabled) {
             super.setEnabled(enabled);
@@ -271,7 +292,7 @@ final class Ui {
             Graphics2D g = smooth(graphics); int w = getWidth(), h = getHeight();
             g.setColor(isEnabled() ? fill() : line(dark));
             g.fill(new RoundRectangle2D.Float(2, 2, w - 4, h - 4, h - 4, h - 4));
-            if (isFocusOwner()) {
+            if (isFocusOwner() || (kind == Kind.PRIMARY && (getModel().isRollover() || getModel().isPressed()))) {
                 g.setColor(kind == Kind.ON_BRAND ? Color.WHITE : foreground(dark)); g.setStroke(new BasicStroke(2f));
                 g.draw(new RoundRectangle2D.Float(1, 1, w - 2, h - 2, h - 2, h - 2));
             }
@@ -280,7 +301,7 @@ final class Ui {
     }
 
     /** Vertical content follows viewport width; the native layout handles all text wrapping. */
-    static final class Page extends FlowColumn implements Scrollable {
+    static class Page extends FlowColumn implements Scrollable {
         private final boolean gutters;
         Page(boolean dark) { this(dark, true); }
         Page(boolean dark, boolean gutters) {

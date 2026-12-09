@@ -187,7 +187,7 @@ final class QuizView extends JPanel {
         else {
             QuizSession.Answer answer = session.check(current, selections.get(current));
             JTextArea verdict = copy(answer.correct ? "Correct" : "Review this answer", 19, true, false);
-            verdict.setForeground(answer.correct ? Ui.accent(dark) : Ui.amber(dark)); card.add(verdict);
+            verdict.setForeground(answer.correct ? Ui.success(dark) : Ui.amber(dark)); card.add(verdict);
             card.add(copy("Your answer: " + choiceText(q, selections.get(current)), 14, false, true));
             card.add(copy("Correct answer" + (q.multiple ? "s" : "") + ": " + choiceText(q, new LinkedHashSet<>(q.answers)), 14, true, false));
             addExplanation(card, q);
@@ -209,8 +209,8 @@ final class QuizView extends JPanel {
         QuizResult result = QuizResult.of(correct, submitted.length);
         score.add(copy(QuizTrack.find(sessionTrack).title, 16, true, false));
         JTextArea outcome = copy(result.passed ? "SUCCESS" : "NOT YET PASSED", 30, true, false);
-        outcome.setFont(Ui.overlineFont(30 * scale)); outcome.setForeground(result.passed ? Ui.accent(dark) : Ui.amber(dark));
-        score.colors(result.passed ? Ui.tint(dark) : Ui.amberTint(dark), result.passed ? Ui.accent(dark) : Ui.amber(dark));
+        outcome.setFont(Ui.overlineFont(30 * scale)); outcome.setForeground(result.passed ? Ui.success(dark) : Ui.amber(dark));
+        score.colors(result.passed ? Ui.successTint(dark) : Ui.amberTint(dark), result.passed ? Ui.success(dark) : Ui.amber(dark));
         score.add(outcome);
         score.add(copy(String.format(Locale.ROOT, "%.1f%% · %d / %d correct", result.percentage, result.correct, result.total), 23, true, false));
         score.add(copy("Pass mark: at least " + QuizResult.PASS_PERCENT + "%. "
@@ -289,8 +289,8 @@ final class QuizView extends JPanel {
     private void paintOption(AbstractButton option, int verdict, Graphics graphics) {
         Graphics2D g = Ui.smooth(graphics); int w = option.getWidth(), h = option.getHeight();
         boolean chosen = option.isSelected(), over = option.getModel().isRollover() && option.isEnabled();
-        Color fill = verdict == WRONG ? Ui.amberTint(dark) : verdict == CORRECT || chosen && verdict == LIVE ? Ui.tint(dark) : Ui.surface(dark);
-        Color stroke = verdict == WRONG ? Ui.amber(dark) : verdict == CORRECT || chosen && verdict == LIVE ? Ui.accent(dark) : over ? Ui.control(dark) : Ui.line(dark);
+        Color fill = verdict == WRONG ? Ui.amberTint(dark) : verdict == CORRECT ? Ui.successTint(dark) : chosen && verdict == LIVE ? Ui.tint(dark) : Ui.surface(dark);
+        Color stroke = verdict == WRONG ? Ui.amber(dark) : verdict == CORRECT ? Ui.success(dark) : chosen && verdict == LIVE ? Ui.accent(dark) : over ? Ui.control(dark) : Ui.line(dark);
         float weight = verdict == CORRECT || verdict == WRONG || option.isFocusOwner() ? 2f : 1f;
         g.setColor(fill); g.fill(new java.awt.geom.RoundRectangle2D.Float(1, 1, w - 2, h - 2, 14, 14));
         g.setColor(option.isFocusOwner() ? Ui.accent(dark) : stroke); g.setStroke(new BasicStroke(weight));

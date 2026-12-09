@@ -99,7 +99,7 @@ final class BrowsePage {
         protected void paintComponent(Graphics graphics){
             Graphics2D g=Ui.smooth(graphics);int w=getWidth(),h=getHeight(),inner=Math.max(120,w-2*PAD);
             RoundRectangle2D shape=new RoundRectangle2D.Float(0,0,w,h,26,26);
-            g.setPaint(new GradientPaint(0,0,new Color(dark?0x17493e:0x14705e),w,h,new Color(dark?0x0c2721:0x0a3f35)));g.fill(shape);
+            g.setPaint(new GradientPaint(0,0,new Color(Ui.colours(dark).heroStart),w,h,new Color(Ui.colours(dark).heroEnd)));g.fill(shape);
             Shape clip=g.getClip();g.clip(shape);
             // The brand mark as a watermark: shield and leaf only, bleeding off the banner's right edge.
             Graphics2D mark=(Graphics2D)g.create();float side=1.2f*Math.max(200,h+40);

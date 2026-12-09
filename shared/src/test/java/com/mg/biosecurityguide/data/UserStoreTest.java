@@ -18,6 +18,52 @@ public class UserStoreTest {
         assertEquals(Collections.singletonList("customs-depot-licence-s77g"), restarted.recents);
         assertTrue(Files.readString(file).contains("futureField")); assertNull(restarted.error());
     }
+    @Test public void paletteSurvivesRestartSwitchingAndUpgradeFromAnOlderProfile() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("user.json");
+        Files.writeString(file, "{\"theme\":\"Dark\",\"textSize\":\"Large\",\"bookmarks\":[\"a\"],"
+                + "\"recents\":[\"b\"],\"quizHistory\":[\"c\"],\"extra\":42}");
+        UserStore store = new UserStore(file);
+        assertEquals("Eucalyptus", store.palette);
+        store.setCustomColours(" ab00ef ", "#f0F0f0");
+        assertEquals("Custom", new UserStore(file).palette);
+        store.setPalette("Ocean");
+        UserStore reopened = new UserStore(file);
+        assertEquals("Ocean", reopened.palette);
+        reopened.setPalette("Custom");
+        assertEquals("#AB00EF", reopened.customAccent);
+        assertEquals("#F0F0F0", reopened.customBackground);
+        assertEquals("Dark", reopened.theme);
+        assertEquals("Large", reopened.textSize);
+        assertEquals(List.of("a"), reopened.bookmarks);
+        assertEquals(List.of("b"), reopened.recents);
+        assertEquals(List.of("c"), reopened.quizHistory());
+        assertTrue(Files.readString(file).contains("extra"));
+    }
+    @Test public void invalidCustomColourOrPaletteLeavesTheSavedPairIntact() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("user.json");
+        UserStore store = new UserStore(file);
+        store.setCustomColours("113355", "eeeeff");
+        store.setPalette("Plum");
+        byte[] original = Files.readAllBytes(file);
+        assertThrows(IllegalArgumentException.class, () -> store.setCustomColours("123456", "broken"));
+        assertThrows(IllegalArgumentException.class, () -> store.setPalette("missing"));
+        assertArrayEquals(original, Files.readAllBytes(file));
+        assertEquals("Plum", store.palette);
+        assertEquals("#113355", store.customAccent);
+        assertEquals("#EEEEFF", store.customBackground);
+    }
+    @Test public void invalidOptionalPaletteFieldsDoNotPreventSavingOtherPreferences() throws Exception {
+        Path file = folder.getRoot().toPath().resolve("user.json");
+        Files.writeString(file, "{\"palette\":{},\"customAccent\":[],\"customBackground\":null,\"theme\":\"Dark\"}");
+        UserStore store = new UserStore(file);
+        assertNull(store.error());
+        assertEquals("Dark", store.theme);
+        assertEquals("Eucalyptus", store.palette);
+        assertEquals(AppPalette.DEFAULT_ACCENT, store.customAccent);
+        assertEquals(AppPalette.DEFAULT_BACKGROUND, store.customBackground);
+        store.toggleBookmark("a");
+        assertTrue(new UserStore(file).isBookmarked("a"));
+    }
     @Test public void recentsAreDistinctAndLimitedAcrossRestarts() {
         Path file = folder.getRoot().toPath().resolve("new/profile/user.json"); UserStore store = new UserStore(file);
         for (int i = 0; i < 15; i++) store.addRecent("topic-" + i);
