@@ -1,6 +1,7 @@
 package com.mg.biosecurityguide.desktop;
 
 import com.mg.biosecurityguide.data.Library;
+import com.mg.biosecurityguide.data.QuizBank;
 import com.mg.biosecurityguide.data.UserStore;
 import org.junit.Assume;
 import org.junit.Test;
@@ -11,11 +12,16 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.FutureTask;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.Assert.*;
@@ -111,6 +117,86 @@ public class WindowNavigationTest {
         }
     }
 
+    @Test public void keyboardReviewKeepsTheExactSourceLinkVisibleAfterReturning() throws Exception {
+        Main.configureRendering(System.getProperties());
+        Assume.assumeFalse(GraphicsEnvironment.isHeadless());
+        Robot robot = new Robot();
+        robot.setAutoDelay(25);
+        Library library = Library.load();
+        UserStore user = new UserStore(temp.getRoot().toPath().resolve("quiz-review.json"));
+        String topic = "bmsb-seasonal-measures";
+        // Draw questions that cite the same guide so restoring by button label alone cannot pass.
+        user.rememberQuizQuestions(QuizBank.load(library).questions().stream()
+            .filter(q -> !q.topics.contains(topic)).map(q -> q.id).toList());
+        JFrame frame = onEdt(() -> {
+            JFrame window = new JFrame();
+            window.setUndecorated(true);
+            window.setContentPane(new GuidePanel(library, user));
+            window.setBounds(20, 20, 1000, 680);
+            window.setVisible(true);
+            return window;
+        });
+        GuidePanel panel = onEdt(() -> (GuidePanel) frame.getContentPane());
+        try {
+            SwingUtilities.invokeAndWait(() -> {
+                panel.navigate("quiz");
+                button(panel, "Start quiz").doClick(0);
+                for (int i = 1; i <= 10; i++) {
+                    find(panel, JToggleButton.class).doClick(0);
+                    button(panel, "Check answer").doClick(0);
+                    button(panel, i == 10 ? "See results" : "Next question").doClick(0);
+                }
+            });
+            settle(robot);
+            Set<String> visited = new HashSet<>();
+            String label = "Read guide: " + library.topic(topic).title;
+            for (int i = 0; i < 180 && visited.size() < 4; i++) {
+                press(robot, KeyEvent.VK_TAB);
+                Component focus = onEdt(WindowNavigationTest::focusOwner);
+                if (onEdt(() -> focus != null && label.equals(focus.getAccessibleContext().getAccessibleName()))) {
+                    assertTrue("Tab must reveal each source link", onEdt(() -> fullyVisible(focus)));
+                    visited.add(onEdt(focus::getName));
+                }
+            }
+            assertEquals("Reached four different links to the same guide", 4, visited.size());
+            String original = onEdt(() -> focusOwner().getName());
+            int position = onEdt(() -> viewport(focusOwner()).getViewPosition().y);
+            assertTrue("Review has scrolled beyond its first page", position > 0);
+            press(robot, KeyEvent.VK_SPACE);
+            settle(robot);
+            assertTrue("The guide receives keyboard focus", onEdt(() -> focusOwner() instanceof JEditorPane));
+            robot.keyPress(KeyEvent.VK_ALT);
+            press(robot, KeyEvent.VK_LEFT);
+            robot.keyRelease(KeyEvent.VK_ALT);
+            settle(robot);
+            assertEquals(original, onEdt(() -> focusOwner().getName()));
+            assertTrue("Back must show the originating question's link", onEdt(() -> fullyVisible(focusOwner())));
+            assertEquals(position, (int) onEdt(() -> viewport(focusOwner()).getViewPosition().y));
+        } finally {
+            SwingUtilities.invokeAndWait(() -> { panel.close(); frame.dispose(); });
+        }
+    }
+
+    private static void press(Robot robot, int key) {
+        robot.keyPress(key); robot.keyRelease(key); robot.waitForIdle();
+    }
+    private static Component focusOwner() {
+        return KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
+    }
+    private static JViewport viewport(Component c) {
+        return (JViewport) SwingUtilities.getAncestorOfClass(JViewport.class, c);
+    }
+    private static boolean fullyVisible(Component c) {
+        JViewport viewport = viewport(c);
+        Rectangle bounds = SwingUtilities.convertRectangle(c.getParent(), c.getBounds(), viewport);
+        return new Rectangle(viewport.getExtentSize()).contains(bounds);
+    }
+    private static <T> T onEdt(Callable<T> read) throws Exception {
+        FutureTask<T> task = new FutureTask<>(read);
+        SwingUtilities.invokeAndWait(task);
+        return task.get();
+    }
+
     private static void settle(Robot robot) throws Exception {
         robot.waitForIdle();
         Thread.sleep(350);
@@ -120,7 +206,7 @@ public class WindowNavigationTest {
     private static void clickHome(Robot robot, GuidePanel panel) throws Exception {
         AtomicReference<Point> position = new AtomicReference<>();
         SwingUtilities.invokeAndWait(() -> {
-            AbstractButton home = homeButton(panel);
+            AbstractButton home = button(panel, "Home");
             assertNotNull(home);
             Point point = home.getLocationOnScreen();
             point.translate(home.getWidth() / 2, home.getHeight() / 2);
@@ -131,11 +217,11 @@ public class WindowNavigationTest {
         robot.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
     }
 
-    private static AbstractButton homeButton(Container root) {
+    private static AbstractButton button(Container root, String name) {
         for (Component child : root.getComponents()) {
-            if (child instanceof AbstractButton && "Home".equals(((AbstractButton) child).getText())) return (AbstractButton) child;
+            if (child instanceof AbstractButton && name.equals(child.getAccessibleContext().getAccessibleName())) return (AbstractButton) child;
             if (child instanceof Container) {
-                AbstractButton result = homeButton((Container) child);
+                AbstractButton result = button((Container) child, name);
                 if (result != null) return result;
             }
         }

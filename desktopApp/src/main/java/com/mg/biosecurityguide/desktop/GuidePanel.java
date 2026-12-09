@@ -281,7 +281,10 @@ public final class GuidePanel extends JPanel {
         }
         prepareRail();
         if(route.equals("quiz")) {
-            if (quiz == null) quiz = new QuizView(library, user, dark, this::activate);
+            if (quiz == null) quiz = new QuizView(library, user, dark, target -> {
+                activate(target);
+                SwingUtilities.invokeLater(() -> { if (route.equals(target)) reader.requestFocusInWindow(); });
+            });
             else quiz.restyle(dark);
             content.add(quiz);
         } else if(route.equals("about")) {
