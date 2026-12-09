@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "Only the market value of the freight"
+        "text": "Declared customs value of the goods"
       },
       {
         "id": "d",
-        "text": "Only the number of containers"
+        "text": "Number of consignments in the shipment"
       }
     ],
     "answers": [
@@ -44,15 +44,15 @@
       },
       {
         "id": "b",
-        "text": "Eliminate every possible risk"
+        "text": "Balance the risk against the cost of clearance"
       },
       {
         "id": "c",
-        "text": "Accept any risk if duty is paid"
+        "text": "Set the level by the goods' tariff code"
       },
       {
         "id": "d",
-        "text": "Use a separate level for each carrier"
+        "text": "Reduce risk to the carrier's agreed tolerance"
       }
     ],
     "answers": [
@@ -109,15 +109,15 @@
       },
       {
         "id": "b",
-        "text": "Always treat it only as the transporting conveyance"
+        "text": "Classify it under the provisions for the vessel or aircraft carrying it, using that conveyance's arrival status"
       },
       {
         "id": "c",
-        "text": "Assume vehicles are outside the Act"
+        "text": "Start from its road registration and treat it as a conveyance throughout the journey"
       },
       {
         "id": "d",
-        "text": "Apply the ballast-water chapter automatically"
+        "text": "Use the vehicle's tariff classification to decide whether it is subject to the conveyance provisions"
       }
     ],
     "answers": [
@@ -169,11 +169,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "When the truck is booked"
+        "text": "When the carrier first lodges the cargo report"
       },
       {
         "id": "b",
-        "text": "When an importer pays storage"
+        "text": "When the first package is taken off the carrying vessel or aircraft"
       },
       {
         "id": "c",
@@ -181,7 +181,7 @@
       },
       {
         "id": "d",
-        "text": "Only after a failed inspection"
+        "text": "When the operator presents the goods for inspection at the port"
       }
     ],
     "answers": [
@@ -201,11 +201,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "The cargo is automatically released from biosecurity control"
+        "text": "Collection readiness confirms biosecurity release at the terminal"
       },
       {
         "id": "b",
-        "text": "A carrier booking replaces all directions"
+        "text": "A collection slot also records release by the department"
       },
       {
         "id": "c",
@@ -213,7 +213,7 @@
       },
       {
         "id": "d",
-        "text": "An AA holder can release every consignment"
+        "text": "Collection status covers both customs and biosecurity release"
       }
     ],
     "answers": [
@@ -233,11 +233,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "A customer request"
+        "text": "An accreditation record for the operator's trained employee"
       },
       {
         "id": "b",
-        "text": "A customs depot licence alone"
+        "text": "A customs depot licence covering storage of this class of goods"
       },
       {
         "id": "c",
@@ -245,7 +245,7 @@
       },
       {
         "id": "d",
-        "text": "Any accredited employee's verbal agreement"
+        "text": "The carrier's authority to deliver to the consignee"
       }
     ],
     "answers": [
@@ -265,11 +265,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "The latest computer message always wins"
+        "text": "The automated notice supersedes the earlier direction from its issue date"
       },
       {
         "id": "b",
-        "text": "Both instructions become invalid until manually reissued"
+        "text": "Both documents lapse pending a new direction"
       },
       {
         "id": "c",
@@ -277,7 +277,7 @@
       },
       {
         "id": "d",
-        "text": "The earlier direction is cancelled merely by printing the release message"
+        "text": "The earlier direction now applies to goods left off the notice"
       }
     ],
     "answers": [
@@ -305,11 +305,11 @@
       },
       {
         "id": "c",
-        "text": "Payment of the carrier's invoice"
+        "text": "Acceptance of the import declaration"
       },
       {
         "id": "d",
-        "text": "A warehouse booking confirmation"
+        "text": "Transfer to a customs-licensed warehouse"
       }
     ],
     "answers": [
@@ -330,7 +330,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It only affects future movements from the date of revocation"
+        "text": "It takes effect prospectively when the importer receives the revocation notice"
       },
       {
         "id": "b",
@@ -338,11 +338,11 @@
       },
       {
         "id": "c",
-        "text": "The original release remains effective until the next warehouse receipt"
+        "text": "It invalidates the movement booking while preserving the earlier release"
       },
       {
         "id": "d",
-        "text": "It can never affect goods already notified"
+        "text": "It suspends release until the holder lodges a new arrival report"
       }
     ],
     "answers": [
@@ -370,11 +370,11 @@
       },
       {
         "id": "c",
-        "text": "Only the driver's preferred route"
+        "text": "The carrier's standard route and slot"
       },
       {
         "id": "d",
-        "text": "Only the consignee's opening hours"
+        "text": "The consignee's unloading arrangements"
       }
     ],
     "answers": [
@@ -395,11 +395,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Treat the customer email as a new direction"
+        "text": "Record the revised address under the customer's original movement reference"
       },
       {
         "id": "b",
-        "text": "Send the goods wherever the truck has capacity"
+        "text": "Treat the new depot's booking confirmation as authority for the address change"
       },
       {
         "id": "c",
@@ -407,7 +407,7 @@
       },
       {
         "id": "d",
-        "text": "Ignore biosecurity once customs duty is paid"
+        "text": "Ask the carrier to amend the delivery address on its original transport order"
       }
     ],
     "answers": [
@@ -427,7 +427,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only as an optional driver reminder"
+        "text": "As the terminal's internal instruction to reserve space for inspection"
       },
       {
         "id": "b",
@@ -435,11 +435,11 @@
       },
       {
         "id": "c",
-        "text": "As proof of unconditional release"
+        "text": "As confirmation that the goods were assessed and released on arrival"
       },
       {
         "id": "d",
-        "text": "As a customs warehouse invoice"
+        "text": "As the operator's acknowledgement of receipt under its customs licence"
       }
     ],
     "answers": [
@@ -467,11 +467,11 @@
       },
       {
         "id": "c",
-        "text": "Whether the depot name contains the word bond"
+        "text": "The tariff classification used for duty assessment"
       },
       {
         "id": "d",
-        "text": "Whether the carrier has already raised an invoice"
+        "text": "The storage terms in the depot's commercial contract"
       }
     ],
     "answers": [
@@ -492,11 +492,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "All biosecurity classes are approved there"
+        "text": "It confirms approval for storage under the site's approved arrangement"
       },
       {
         "id": "b",
-        "text": "All cargo is released"
+        "text": "It establishes that the site can receive goods directed to a class 1 depot"
       },
       {
         "id": "c",
@@ -504,7 +504,7 @@
       },
       {
         "id": "d",
-        "text": "The premises must have class 19.2"
+        "text": "It identifies the approval class for the site's biosecurity activities"
       }
     ],
     "answers": [
@@ -532,11 +532,11 @@
       },
       {
         "id": "c",
-        "text": "Only the commercial value of imported goods"
+        "text": "The importer's profit margin"
       },
       {
         "id": "d",
-        "text": "Only the physical condition of shipping containers"
+        "text": "The carrier's market share"
       }
     ],
     "answers": [
@@ -565,11 +565,11 @@
       },
       {
         "id": "c",
-        "text": "Only a stamped paper original"
+        "text": "A release generated by a freight booking system"
       },
       {
         "id": "d",
-        "text": "A carrier booking without officer authority"
+        "text": "An importer’s declaration of readiness for collection"
       }
     ],
     "answers": [
@@ -590,7 +590,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Moving from the port to an inland depot"
+        "text": "Delivery to an inland customs depot under bond"
       },
       {
         "id": "b",
@@ -598,11 +598,11 @@
       },
       {
         "id": "c",
-        "text": "Crossing a state border by road"
+        "text": "Completion of an interstate rail movement"
       },
       {
         "id": "d",
-        "text": "A driver departing the collection site"
+        "text": "Departure from the first port of unloading"
       }
     ],
     "answers": [
@@ -622,7 +622,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "All goods leaving any warehouse loading zone"
+        "text": "Goods leaving an area designated by the operator for collection at a customs-licensed warehouse"
       },
       {
         "id": "b",
@@ -630,11 +630,11 @@
       },
       {
         "id": "c",
-        "text": "Any goods leaving a customs-licensed depot"
+        "text": "Imported consignments passing from an international terminal to an approved arrangement site"
       },
       {
         "id": "d",
-        "text": "Any consignment passing a terminal gate"
+        "text": "Goods transferred from a mail centre's inspection area into its ordinary storage area"
       }
     ],
     "answers": [
@@ -654,7 +654,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "A transport booking has become inconvenient"
+        "text": "A release notice refers to a delivery booking that the carrier has since cancelled"
       },
       {
         "id": "b",
@@ -662,11 +662,11 @@
       },
       {
         "id": "c",
-        "text": "A carrier wants to change its invoice"
+        "text": "The importer later changes the customs valuation recorded for the consignment"
       },
       {
         "id": "d",
-        "text": "The goods have a higher commercial value than expected"
+        "text": "The carrier requests a new notice for goods it has assigned to another vessel"
       }
     ],
     "answers": [
@@ -694,11 +694,11 @@
       },
       {
         "id": "c",
-        "text": "Only the price of the storage service"
+        "text": "The depot's storage charges"
       },
       {
         "id": "d",
-        "text": "Only the customer's preferred collection time"
+        "text": "The carrier's place in the queue for collection"
       }
     ],
     "answers": [
@@ -719,7 +719,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The summary itself is the treatment direction"
+        "text": "It confirms the site may use the method if its staff have completed the training"
       },
       {
         "id": "b",
@@ -727,11 +727,11 @@
       },
       {
         "id": "c",
-        "text": "Any driver may perform the method described"
+        "text": "It supplies authority once the importer agrees to treatment"
       },
       {
         "id": "d",
-        "text": "The summary overrides a conflicting notice on the goods"
+        "text": "It authorises treatment for goods described in the summary"
       }
     ],
     "answers": [
@@ -759,11 +759,11 @@
       },
       {
         "id": "c",
-        "text": "An importer's request to avoid storage fees"
+        "text": "Any consent recorded in the importer's delivery instructions"
       },
       {
         "id": "d",
-        "text": "A transport booking made before the notice was attached"
+        "text": "A movement reference issued by the carrier"
       }
     ],
     "answers": [
@@ -784,7 +784,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Every related condition is guaranteed current"
+        "text": "The compilation incorporates site approvals and directions that took effect by the date printed on the cover"
       },
       {
         "id": "b",
@@ -792,11 +792,11 @@
       },
       {
         "id": "c",
-        "text": "All earlier directions have expired"
+        "text": "The date is the common start date for directions issued under the sections quoted in the guide"
       },
       {
         "id": "d",
-        "text": "A source date automatically approves a consignment"
+        "text": "It establishes which version of each related instrument is in force for the consignment"
       }
     ],
     "answers": [

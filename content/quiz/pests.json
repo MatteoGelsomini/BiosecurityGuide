@@ -7,7 +7,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Container gate-in at the export terminal"
+        "text": "Date of receipt recorded on the terminal's gate-in docket"
       },
       {
         "id": "b",
@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "Import invoice date"
+        "text": "The date on the carrier's export booking confirmation"
       },
       {
         "id": "d",
-        "text": "Australian delivery booking date"
+        "text": "Estimated sailing date shown on the shipping instruction"
       }
     ],
     "answers": [
@@ -39,7 +39,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Both are always exempt from inspection"
+        "text": "The groups distinguish selection for inspection before shipment from selection for inspection after arrival"
       },
       {
         "id": "b",
@@ -47,11 +47,11 @@
       },
       {
         "id": "c",
-        "text": "Only the value of the goods matters"
+        "text": "Both groups require treatment, but their supporting certificates are checked at different stages of clearance"
       },
       {
         "id": "d",
-        "text": "Target risk goods always require export"
+        "text": "The groups are inspection priorities that determine whether certification is assessed before or after arrival"
       }
     ],
     "answers": [
@@ -71,7 +71,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Onshore treatment is always an equal option"
+        "text": "Mandatory onshore treatment"
       },
       {
         "id": "b",
@@ -79,11 +79,11 @@
       },
       {
         "id": "c",
-        "text": "Treatment only after delivery to the importer"
+        "text": "Treatment at the receiving depot"
       },
       {
         "id": "d",
-        "text": "Treatment is unnecessary if the cargo is covered"
+        "text": "Treatment at either end of the voyage"
       }
     ],
     "answers": [
@@ -103,7 +103,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Automatic permission to discharge into a depot"
+        "text": "Held for an onshore treatment booking"
       },
       {
         "id": "b",
@@ -111,11 +111,11 @@
       },
       {
         "id": "c",
-        "text": "Release after payment of storage fees"
+        "text": "Referred for inspection on discharge"
       },
       {
         "id": "d",
-        "text": "Conversion to target risk goods"
+        "text": "Transferred pending documentary review"
       }
     ],
     "answers": [
@@ -135,7 +135,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "They must arrive at the Australian destination"
+        "text": "The carrier must issue the final shipped-on-board bill of lading"
       },
       {
         "id": "b",
@@ -143,11 +143,11 @@
       },
       {
         "id": "c",
-        "text": "They must clear Australian customs"
+        "text": "The receiving terminal must record container gate-in"
       },
       {
         "id": "d",
-        "text": "They must be unpacked at the importer's premises"
+        "text": "The exporter must lodge the treatment certificate"
       }
     ],
     "answers": [
@@ -175,11 +175,11 @@
       },
       {
         "id": "c",
-        "text": "Every shipment on a flat rack"
+        "text": "Goods accompanied by a dated packing list"
       },
       {
         "id": "d",
-        "text": "Every container with a seal number"
+        "text": "Shipments booked on a direct sailing"
       }
     ],
     "answers": [
@@ -200,7 +200,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Every current import condition for a new shipment"
+        "text": "Which current import permits apply to a specific consignment"
       },
       {
         "id": "b",
@@ -208,11 +208,11 @@
       },
       {
         "id": "c",
-        "text": "A permanent exemption for rural unpack locations"
+        "text": "The present status of a supplier listed by an importer"
       },
       {
         "id": "d",
-        "text": "The current treatment dose for all commodities"
+        "text": "The conditions governing the next consignment to a rural destination"
       }
     ],
     "answers": [
@@ -240,11 +240,11 @@
       },
       {
         "id": "c",
-        "text": "It establishes a universal deadline for every biosecurity treatment"
+        "text": "It states how long the country list remains in effect before reissue"
       },
       {
         "id": "d",
-        "text": "It replaces the import conditions for particular goods"
+        "text": "It sets the document retention period for a treatment certificate"
       }
     ],
     "answers": [
@@ -265,7 +265,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "1 January to 31 December for all goods"
+        "text": "From 1 September to 31 March inclusive for the targeted goods and countries"
       },
       {
         "id": "b",
@@ -273,11 +273,11 @@
       },
       {
         "id": "c",
-        "text": "Only the calendar month of December"
+        "text": "From 1 October to 30 April for the goods covered by the factsheet"
       },
       {
         "id": "d",
-        "text": "Only the date cargo arrives at the Australian depot"
+        "text": "From 1 September to 30 June for the targeted goods and countries"
       }
     ],
     "answers": [
@@ -297,7 +297,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Any business issuing an invoice"
+        "text": "A provider on the forwarder's network"
       },
       {
         "id": "b",
@@ -305,11 +305,11 @@
       },
       {
         "id": "c",
-        "text": "Any freight forwarder chosen by the exporter"
+        "text": "A provider on the exporter's supplier register"
       },
       {
         "id": "d",
-        "text": "A provider selected solely because it treated the previous shipment"
+        "text": "A provider on the carrier's booking"
       }
     ],
     "answers": [
@@ -329,7 +329,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Arrival at the Australian port"
+        "text": "Gate-in at the export terminal"
       },
       {
         "id": "b",
@@ -337,11 +337,11 @@
       },
       {
         "id": "c",
-        "text": "Delivery to an inland Australian warehouse"
+        "text": "Issue of the ocean bill of lading"
       },
       {
         "id": "d",
-        "text": "Signing of the Australian delivery docket"
+        "text": "Departure of the export vessel"
       }
     ],
     "answers": [
@@ -369,11 +369,11 @@
       },
       {
         "id": "c",
-        "text": "Only the importer's country of residence"
+        "text": "Registered office of the importer"
       },
       {
         "id": "d",
-        "text": "Only the transport company's registered office"
+        "text": "Country where the carrier was incorporated"
       }
     ],
     "answers": [
@@ -394,7 +394,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Offshore treatment only in every case"
+        "text": "The receiving depot's service agreement with the importer determines the treatment location"
       },
       {
         "id": "b",
@@ -402,11 +402,11 @@
       },
       {
         "id": "c",
-        "text": "Treatment at any unapproved delivery address"
+        "text": "It assigns sealed containers to the same offshore treatment category as high risk breakbulk"
       },
       {
         "id": "d",
-        "text": "No treatment because a container has six sides"
+        "text": "The booking's final delivery address determines the treatment location"
       }
     ],
     "answers": [
@@ -426,7 +426,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The country list supplies every treatment dose"
+        "text": "The list identifies where each treatment provider is registered, while the methodology determines the country of origin to declare for the goods"
       },
       {
         "id": "b",
@@ -434,11 +434,11 @@
       },
       {
         "id": "c",
-        "text": "The methodology automatically proves a country is exempt"
+        "text": "The list sets the entry requirements for individual commodities, while the methodology records which exporting countries fall within the measure"
       },
       {
         "id": "d",
-        "text": "Either document replaces every direction for the goods"
+        "text": "The country list certifies a consignment's origin, while the methodology verifies that the provider completed its work"
       }
     ],
     "answers": [
@@ -458,7 +458,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Because the same measure automatically applies to every pathway"
+        "text": "It sorts consignments by declaring office and assigns current import conditions to the office handling each entry"
       },
       {
         "id": "b",
@@ -466,11 +466,11 @@
       },
       {
         "id": "c",
-        "text": "Because rural locations are always exempt"
+        "text": "The categories identify the documents an importer must attach to its next entry"
       },
       {
         "id": "d",
-        "text": "Because all mail is treated as commercial grain"
+        "text": "It gives the current status of individual consignments by destination"
       }
     ],
     "answers": [

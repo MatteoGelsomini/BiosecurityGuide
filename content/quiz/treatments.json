@@ -7,11 +7,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "When the heater is switched on"
+        "text": "At the scheduled start time entered on the treatment booking, using the booking confirmation as the reference for the period shown in the record"
       },
       {
         "id": "b",
-        "text": "When one convenient sensor reaches temperature"
+        "text": "At the time the supplier signs the equipment checklist to confirm that the site is ready to carry out the treatment"
       },
       {
         "id": "c",
@@ -19,7 +19,7 @@
       },
       {
         "id": "d",
-        "text": "When the container reaches the treatment site"
+        "text": "When the operator opens a treatment record for the consignment"
       }
     ],
     "answers": [
@@ -39,7 +39,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "A single warehouse temperature for all commodities"
+        "text": "The carrier's service agreement"
       },
       {
         "id": "b",
@@ -47,11 +47,11 @@
       },
       {
         "id": "c",
-        "text": "The highest temperature displayed on any sensor"
+        "text": "The depot's standard booking schedule"
       },
       {
         "id": "d",
-        "text": "The last schedule used by the same carrier"
+        "text": "The provider's last certified schedule"
       }
     ],
     "answers": [
@@ -71,7 +71,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Extend exposure without further assessment"
+        "text": "The importer can sign a packaging concession"
       },
       {
         "id": "b",
@@ -79,11 +79,11 @@
       },
       {
         "id": "c",
-        "text": "Issue the certificate with a packaging comment"
+        "text": "The coordinator can confirm suitability"
       },
       {
         "id": "d",
-        "text": "Treat only the outside of the wrapping and call the goods treated"
+        "text": "A booking amendment is sufficient"
       }
     ],
     "answers": [
@@ -111,11 +111,11 @@
       },
       {
         "id": "c",
-        "text": "Only the outer container walls"
+        "text": "Packaging listed on the carrier's freight invoice"
       },
       {
         "id": "d",
-        "text": "Only packaging carrying a treatment logo"
+        "text": "Packaging named on the depot booking"
       }
     ],
     "answers": [
@@ -136,7 +136,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It proves all goods of that appearance require fumigation"
+        "text": "Its illustration serves as the treatment requirement for consignments of similar appearance"
       },
       {
         "id": "b",
@@ -144,11 +144,11 @@
       },
       {
         "id": "c",
-        "text": "It replaces the import conditions"
+        "text": "A matching photograph serves as the coordinator's packaging assessment when preparing a booking for goods under the same tariff heading"
       },
       {
         "id": "d",
-        "text": "It authorises unpacking a controlled container"
+        "text": "It sets the exporter's documentation requirements for goods with similar packaging"
       }
     ],
     "answers": [
@@ -176,11 +176,11 @@
       },
       {
         "id": "c",
-        "text": "One tube reading is enough if the dose was calculated correctly"
+        "text": "The booking confirmation establishes that initial monitoring was completed"
       },
       {
         "id": "d",
-        "text": "Discard early readings below the required initial conditions"
+        "text": "The certificate issue time identifies the start point for the monitoring record"
       }
     ],
     "answers": [
@@ -201,7 +201,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, to improve the final reading retrospectively"
+        "text": "Yes, with an amendment to the customer's booking"
       },
       {
         "id": "b",
@@ -209,11 +209,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, whenever the customer requests it"
+        "text": "No, the transport contract determines the decision"
       },
       {
         "id": "d",
-        "text": "Yes, if the original dose was recorded"
+        "text": "Yes, with a revised quotation in the job file"
       }
     ],
     "answers": [
@@ -233,7 +233,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Combine whichever rules are least restrictive"
+        "text": "Use the conditions in the signed customer booking as the authority for selecting the provider's rules"
       },
       {
         "id": "b",
@@ -241,11 +241,11 @@
       },
       {
         "id": "c",
-        "text": "Use the last provider's informal practice"
+        "text": "Select the rules from the last certificate for the same exporter"
       },
       {
         "id": "d",
-        "text": "Skip monitoring because a system is approved"
+        "text": "Use the prescribed schedule's rules for any department-approved service provider"
       }
     ],
     "answers": [
@@ -265,7 +265,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, if no odour is detected"
+        "text": "Yes, the elapsed period stated on the booking is the clearance criterion for that container"
       },
       {
         "id": "b",
@@ -273,11 +273,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if the driver opens one door"
+        "text": "No, the controlling evidence is the issue date on the provider's treatment certificate"
       },
       {
         "id": "d",
-        "text": "Yes, once the treatment certificate is printed"
+        "text": "Yes, a signed record of the end time serves as the clearance decision"
       }
     ],
     "answers": [
@@ -297,7 +297,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It automatically releases the goods from biosecurity control"
+        "text": "It records both releases when the provider and carrier use the same consignment reference for the handover"
       },
       {
         "id": "b",
@@ -305,11 +305,11 @@
       },
       {
         "id": "c",
-        "text": "It cancels every outstanding direction"
+        "text": "It closes the existing direction when the provider sends its treatment certificate to the importer"
       },
       {
         "id": "d",
-        "text": "It authorises delivery to any premises"
+        "text": "The transport docket signed at handover establishes the goods' release under both systems"
       }
     ],
     "answers": [
@@ -337,11 +337,11 @@
       },
       {
         "id": "c",
-        "text": "Reconstruct all readings from memory after delivery"
+        "text": "Date the record from invoice issue"
       },
       {
         "id": "d",
-        "text": "Use the certificate as a substitute for every detailed reading"
+        "text": "Retain the summary certificate in place of the site record"
       }
     ],
     "answers": [
@@ -362,7 +362,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Move it if the driver keeps the doors closed"
+        "text": "Movement depends on the importer's booking"
       },
       {
         "id": "b",
@@ -370,11 +370,11 @@
       },
       {
         "id": "c",
-        "text": "Move it only at walking speed"
+        "text": "The date on the certificate determines dispatch"
       },
       {
         "id": "d",
-        "text": "Move it if the import declaration is lodged"
+        "text": "A collection docket authorises movement"
       }
     ],
     "answers": [

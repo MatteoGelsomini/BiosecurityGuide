@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "Only the vehicle registration against the booking"
+        "text": "The vehicle registration against the depot's arrival booking"
       },
       {
         "id": "d",
-        "text": "Only the carrier seal record, without inspecting the container"
+        "text": "The booking reference against the shipping line's delivery order"
       }
     ],
     "answers": [
@@ -48,11 +48,11 @@
       },
       {
         "id": "c",
-        "text": "Unpack it to check whether its contents match"
+        "text": "Ask dispatch to reissue the delivery docket"
       },
       {
         "id": "d",
-        "text": "Send it to the customer while the paperwork is corrected"
+        "text": "Refer the mismatch to the importer's freight claims team"
       }
     ],
     "answers": [
@@ -73,7 +73,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Finish unloading to make room for the next truck"
+        "text": "Enter it on the tally and submit the discrepancy after the whole consignment has been reconciled"
       },
       {
         "id": "b",
@@ -81,11 +81,11 @@
       },
       {
         "id": "c",
-        "text": "Correct the direction locally to match the labels"
+        "text": "Ask the importer to confirm which description should appear on the depot's receiving documents"
       },
       {
         "id": "d",
-        "text": "Rely on the bill of lading instead of the direction"
+        "text": "Refer the difference between the direction and the labels to the carrier as a consignment claim"
       }
     ],
     "answers": [
@@ -113,11 +113,11 @@
       },
       {
         "id": "c",
-        "text": "Only the shipping line name"
+        "text": "Cargo value declared by the importer"
       },
       {
         "id": "d",
-        "text": "Only the booked delivery time"
+        "text": "Freight reference printed on the carrier's delivery order"
       }
     ],
     "answers": [
@@ -138,7 +138,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Leave the doors open for ventilation"
+        "text": "Make an incident entry in the unpack register ready for the next review by the arrangement manager"
       },
       {
         "id": "b",
@@ -146,11 +146,11 @@
       },
       {
         "id": "c",
-        "text": "Continue unpacking if no live insect is visible"
+        "text": "Refer it to the shipping line as a container-condition claim"
       },
       {
         "id": "d",
-        "text": "Wash the evidence away before recording it"
+        "text": "Submit a discrepancy form with the completed unpack tally"
       }
     ],
     "answers": [
@@ -170,7 +170,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Spray regardless, because knockdown spray is onsite"
+        "text": "Refer the matter to the carrier's claims team as a discrepancy in the condition of the consignment"
       },
       {
         "id": "b",
@@ -178,11 +178,11 @@
       },
       {
         "id": "c",
-        "text": "Move the goods onto a public road"
+        "text": "Treat the depot incident register and the occupier's pest report as the required response"
       },
       {
         "id": "d",
-        "text": "Wait until the next daily monitoring round"
+        "text": "Request a revised delivery instruction from the cargo owner"
       }
     ],
     "answers": [
@@ -210,11 +210,11 @@
       },
       {
         "id": "c",
-        "text": "Treat it as harmless if no animal is visible"
+        "text": "Open a carrier damage claim"
       },
       {
         "id": "d",
-        "text": "Release the dry cartons immediately"
+        "text": "Seek a warehouse condition report"
       }
     ],
     "answers": [
@@ -235,7 +235,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Sweep it onto the yard for normal cleaning"
+        "text": "Obtain a container-condition reference from the shipping line"
       },
       {
         "id": "b",
@@ -243,11 +243,11 @@
       },
       {
         "id": "c",
-        "text": "Mix it with ordinary office waste"
+        "text": "Add the soil to the depot's register of housekeeping jobs"
       },
       {
         "id": "d",
-        "text": "Record it and leave it until the container departs"
+        "text": "Request a credit for cleaning on the container return docket"
       }
     ],
     "answers": [
@@ -275,11 +275,11 @@
       },
       {
         "id": "c",
-        "text": "Only a readable supplier logo"
+        "text": "Grading stamps for the timber's structural strength"
       },
       {
         "id": "d",
-        "text": "Only the number of pallets"
+        "text": "The manufacturer's pallet load rating"
       }
     ],
     "answers": [
@@ -308,11 +308,11 @@
       },
       {
         "id": "c",
-        "text": "Estimate a new tolerance from pallet size"
+        "text": "Seek a concession on the pallet's commercial grading"
       },
       {
         "id": "d",
-        "text": "Send it with the goods for the customer to remove"
+        "text": "Reclassify the packaging on the consignee's outturn report"
       }
     ],
     "answers": [
@@ -333,11 +333,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Once per month"
+        "text": "Once each week"
       },
       {
         "id": "b",
-        "text": "Only when a customer reports a problem"
+        "text": "At each inventory check"
       },
       {
         "id": "c",
@@ -345,7 +345,7 @@
       },
       {
         "id": "d",
-        "text": "Only before the first consignment arrives"
+        "text": "At each monthly site inspection"
       }
     ],
     "answers": [
@@ -365,7 +365,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "None once the goods have left"
+        "text": "Monitor each week for three weeks counted from the site's last receipt of controlled goods"
       },
       {
         "id": "b",
@@ -373,11 +373,11 @@
       },
       {
         "id": "c",
-        "text": "Daily monitoring for exactly one year"
+        "text": "Continue weekly monitoring until the date of the next site stocktake"
       },
       {
         "id": "d",
-        "text": "Monitoring only after rain"
+        "text": "Monitor for three working days after the last controlled consignment has left the site"
       }
     ],
     "answers": [
@@ -397,7 +397,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "One pallet width"
+        "text": "1 metre"
       },
       {
         "id": "b",
@@ -405,11 +405,11 @@
       },
       {
         "id": "c",
-        "text": "600 millimetres"
+        "text": "2 metres"
       },
       {
         "id": "d",
-        "text": "6 metres in every case"
+        "text": "6 metres"
       }
     ],
     "answers": [
@@ -429,11 +429,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Inside the biosecurity area beside the inspection table"
+        "text": "In the reception area separated from stored goods by a painted line"
       },
       {
         "id": "b",
-        "text": "Anywhere if labelled as domestic plants"
+        "text": "In the dispatch office that opens directly onto the biosecurity area"
       },
       {
         "id": "c",
@@ -441,7 +441,7 @@
       },
       {
         "id": "d",
-        "text": "In the same enclosed warehouse whenever no goods are being inspected"
+        "text": "In an open-plan warehouse office directly beside the unpack bay"
       }
     ],
     "answers": [
@@ -461,7 +461,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "No record because nothing was found"
+        "text": "Enter the result in the register when a subsequent check produces a detection"
       },
       {
         "id": "b",
@@ -469,11 +469,11 @@
       },
       {
         "id": "c",
-        "text": "Record only checks performed by departmental officers"
+        "text": "Update the schedule to show the date of the next check"
       },
       {
         "id": "d",
-        "text": "Record only the next check that finds a pest"
+        "text": "Record the negative result in the site's annual summary in place of an entry for this check"
       }
     ],
     "answers": [
@@ -493,7 +493,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Treat uncertainty as release"
+        "text": "Use the customs clearance shown against the shipment as the handling authority"
       },
       {
         "id": "b",
@@ -501,11 +501,11 @@
       },
       {
         "id": "c",
-        "text": "Use customs status as the sole deciding factor"
+        "text": "Apply the storage category recorded on the customer's delivery booking"
       },
       {
         "id": "d",
-        "text": "Let the carrier choose the handling standard"
+        "text": "Determine its handling status from the carrier's proof of delivery"
       }
     ],
     "answers": [
@@ -533,11 +533,11 @@
       },
       {
         "id": "c",
-        "text": "A painted line alone with goods touching"
+        "text": "Distinct storage references"
       },
       {
         "id": "d",
-        "text": "Only separate booking numbers"
+        "text": "Floor markings between stacks that touch"
       }
     ],
     "answers": [
@@ -558,7 +558,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "As soon as it is booked onto another job"
+        "text": "When the daily equipment inspection is signed and the asset is marked available in the depot register"
       },
       {
         "id": "b",
@@ -566,11 +566,11 @@
       },
       {
         "id": "c",
-        "text": "When the current driver signs the delivery docket"
+        "text": "Once the equipment has been transferred on paper to another operator under the same arrangement"
       },
       {
         "id": "d",
-        "text": "When all loose freight has been counted"
+        "text": "After the supervisor records which consignment the equipment was used to handle"
       }
     ],
     "answers": [
@@ -598,11 +598,11 @@
       },
       {
         "id": "c",
-        "text": "A depot licence alone authorises every treatment"
+        "text": "The depot must have the customer's authorisation to charge for the treatment"
       },
       {
         "id": "d",
-        "text": "The customer's purchase order replaces treatment approval"
+        "text": "The depot's customs licence must list the consignment's importer"
       }
     ],
     "answers": [
@@ -623,7 +623,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Permitted if staff wear high-visibility clothing"
+        "text": "The route can be designated as a pedestrian link between the kitchen and the main warehouse"
       },
       {
         "id": "b",
@@ -631,11 +631,11 @@
       },
       {
         "id": "c",
-        "text": "Permitted outside inspection hours"
+        "text": "The manager may approve through traffic for staff on the shift roster"
       },
       {
         "id": "d",
-        "text": "Permitted if the shortest route is marked"
+        "text": "The restriction applies during unloading hours listed on the site plan"
       }
     ],
     "answers": [
@@ -663,11 +663,11 @@
       },
       {
         "id": "c",
-        "text": "Allow an unapproved storage stop if the vehicle stays locked"
+        "text": "Use the receiving site's booking confirmation as the authority for movement"
       },
       {
         "id": "d",
-        "text": "Use any treatment business selected by the importer"
+        "text": "Select the destination listed in the importer's original freight booking"
       }
     ],
     "answers": [
@@ -696,11 +696,11 @@
       },
       {
         "id": "c",
-        "text": "An open top to simplify collection"
+        "text": "A handling label for routine depot waste collection"
       },
       {
         "id": "d",
-        "text": "Only a general recycling label"
+        "text": "A supplier's compliance plate for kerbside collection"
       }
     ],
     "answers": [
@@ -729,11 +729,11 @@
       },
       {
         "id": "c",
-        "text": "Any municipal landfill used for domestic waste"
+        "text": "The site's municipal waste contractor's disposal facility"
       },
       {
         "id": "d",
-        "text": "A transport contractor chosen only on price"
+        "text": "The depot's commercial refuse carrier"
       }
     ],
     "answers": [
@@ -754,7 +754,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Until the truck leaves"
+        "text": "One year"
       },
       {
         "id": "b",
@@ -766,7 +766,7 @@
       },
       {
         "id": "d",
-        "text": "Only until the next stocktake"
+        "text": "Five years"
       }
     ],
     "answers": [
@@ -786,7 +786,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Two copies of each invoice"
+        "text": "Link the inbound and outbound transport references for the consignment"
       },
       {
         "id": "b",
@@ -794,11 +794,11 @@
       },
       {
         "id": "c",
-        "text": "Two different carriers move each container"
+        "text": "Receiving and dispatch staff each retain a separate copy of the same inventory record"
       },
       {
         "id": "d",
-        "text": "Only inbound and outbound vehicle registration numbers"
+        "text": "The carrier and the consignee both sign a receipt for each consignment"
       }
     ],
     "answers": [
@@ -826,11 +826,11 @@
       },
       {
         "id": "c",
-        "text": "Transfer to any customer storage site"
+        "text": "Transfer under the purchaser's commercial storage agreement"
       },
       {
         "id": "d",
-        "text": "Release solely because the site has closed"
+        "text": "Release against the consignee's proof of ownership"
       }
     ],
     "answers": [
@@ -859,11 +859,11 @@
       },
       {
         "id": "c",
-        "text": "Only the public street address"
+        "text": "Customer account numbers"
       },
       {
         "id": "d",
-        "text": "Only the position of office desks"
+        "text": "Parking charges for freight customers"
       }
     ],
     "answers": [
@@ -892,11 +892,11 @@
       },
       {
         "id": "c",
-        "text": "Only changes to customer invoicing"
+        "text": "Loss of a customer's preferred freight rate"
       },
       {
         "id": "d",
-        "text": "Only planned public holidays"
+        "text": "A change in the site's invoicing software"
       }
     ],
     "answers": [
@@ -917,11 +917,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Allowed whenever the carrier asks"
+        "text": "Removal is permitted after the carrier issues its handover record"
       },
       {
         "id": "b",
-        "text": "Allowed after a visual check by reception"
+        "text": "Removal depends on the terminal's inspection of the crate"
       },
       {
         "id": "c",
@@ -929,7 +929,7 @@
       },
       {
         "id": "d",
-        "text": "Allowed if the animal appears healthy"
+        "text": "A terminal supervisor may authorise removal at handover"
       }
     ],
     "answers": [
@@ -949,7 +949,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "As ordinary yard sweepings"
+        "text": "As trade waste"
       },
       {
         "id": "b",
@@ -957,11 +957,11 @@
       },
       {
         "id": "c",
-        "text": "By spreading them on a garden"
+        "text": "As cleaning residue"
       },
       {
         "id": "d",
-        "text": "By flushing them into stormwater"
+        "text": "As sediment for routine collection"
       }
     ],
     "answers": [
@@ -981,7 +981,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only visibly dirty items need to be recorded"
+        "text": "They must be entered in the site's return-to-stores register"
       },
       {
         "id": "b",
@@ -989,11 +989,11 @@
       },
       {
         "id": "c",
-        "text": "They may leave if kept on the same vehicle"
+        "text": "They can be removed on a signed equipment transfer docket"
       },
       {
         "id": "d",
-        "text": "They may leave after a verbal warning"
+        "text": "They must be tagged for cleaning at their next location"
       }
     ],
     "answers": [
@@ -1021,11 +1021,11 @@
       },
       {
         "id": "c",
-        "text": "Use untreated recycled water for final washes"
+        "text": "A water-use entry in the wash log replaces the screening requirement"
       },
       {
         "id": "d",
-        "text": "Use a domestic wash first to test water quality"
+        "text": "Domestic wash records are used to approve recycled water for imported goods"
       }
     ],
     "answers": [
@@ -1046,11 +1046,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Any site visitor wearing safety boots"
+        "text": "Personnel listed on the terminal's shift roster who have completed the general visitor induction"
       },
       {
         "id": "b",
-        "text": "Any driver waiting for a load"
+        "text": "Personnel named on the transport booking while their consignment is being processed"
       },
       {
         "id": "c",
@@ -1058,7 +1058,7 @@
       },
       {
         "id": "d",
-        "text": "All staff because the area is already approved"
+        "text": "Personnel with an access pass for the terminal, including drivers booked to collect treated goods"
       }
     ],
     "answers": [
@@ -1078,7 +1078,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Repair it at the next annual service"
+        "text": "Schedule repair for the next service"
       },
       {
         "id": "b",
@@ -1086,11 +1086,11 @@
       },
       {
         "id": "c",
-        "text": "Record it only if imported goods were present that day"
+        "text": "Obtain approval at the next site inspection"
       },
       {
         "id": "d",
-        "text": "Bypass the filter and continue until the next inspection"
+        "text": "Raise a maintenance order for the next shutdown"
       }
     ],
     "answers": [
@@ -1110,7 +1110,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, any direction containing Tailgate is sufficient"
+        "text": "Yes, Tailgate in the title makes it a participant direction"
       },
       {
         "id": "b",
@@ -1118,11 +1118,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if the driver signs a declaration"
+        "text": "No, it must be reassigned to the importer's accredited broker"
       },
       {
         "id": "d",
-        "text": "Only if the customer gives permission"
+        "text": "Yes, the rural destination is sufficient"
       }
     ],
     "answers": [
@@ -1142,7 +1142,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Inspect it first to save time"
+        "text": "Record the carrier's treatment appointment as confirmation of completion"
       },
       {
         "id": "b",
@@ -1150,11 +1150,11 @@
       },
       {
         "id": "c",
-        "text": "Treat the carrier booking as confirmation"
+        "text": "Refer the booking reference to the consignee for confirmation of completion"
       },
       {
         "id": "d",
-        "text": "Perform the internal inspection only"
+        "text": "Use the importer's instruction as authority to begin inspection"
       }
     ],
     "answers": [
@@ -1174,7 +1174,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Inspect only the visible sides"
+        "text": "File the driver's declaration for the concealed surfaces"
       },
       {
         "id": "b",
@@ -1182,11 +1182,11 @@
       },
       {
         "id": "c",
-        "text": "Accept the driver's verbal assurance"
+        "text": "Accept the loading depot's container-condition report"
       },
       {
         "id": "d",
-        "text": "Record the underside as clean by default"
+        "text": "Accept the loading depot's container-condition report for the underside"
       }
     ],
     "answers": [
@@ -1214,11 +1214,11 @@
       },
       {
         "id": "c",
-        "text": "The external inspection found no contamination"
+        "text": "The booking records the destination as an inland depot"
       },
       {
         "id": "d",
-        "text": "The container is an ordinary dry box with the appropriate full inspection direction"
+        "text": "An intact seal is recorded against a full inspection direction"
       }
     ],
     "answers": [
@@ -1247,11 +1247,11 @@
       },
       {
         "id": "c",
-        "text": "Unpack the goods to locate every affected item without a further direction"
+        "text": "Refer the observation to the consignee for a freight claim"
       },
       {
         "id": "d",
-        "text": "Release the container after taking a photograph"
+        "text": "Log it for the next stocktake"
       }
     ],
     "answers": [
@@ -1272,7 +1272,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Send both portal and PDF submissions for certainty"
+        "text": "Enter one outcome for each consignment in the depot register and include it in the next departmental return, grouping the containers moved under that direction"
       },
       {
         "id": "b",
@@ -1280,11 +1280,11 @@
       },
       {
         "id": "c",
-        "text": "Send a hand-written scan whenever convenient"
+        "text": "Lodge the portal record on release and submit a matching PDF as confirmation within two business days"
       },
       {
         "id": "d",
-        "text": "Report only containers with detected risk material"
+        "text": "Count from the importer's acknowledgement and consolidate the containers on the booking into one return"
       }
     ],
     "answers": [
