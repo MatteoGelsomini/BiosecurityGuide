@@ -3,7 +3,7 @@
   "id": "aa-class-12-2",
   "title": "Class 12.2 — Sulfuryl fluoride fumigation",
   "category": "aa-classes",
-  "group": "12 — Fumigation",
+  "group": "12 — Treatment providers",
   "order": 122,
   "summary": "Department-directed sulfuryl fluoride fumigation of goods under biosecurity control at an approved arrangement site.",
   "keywords": [

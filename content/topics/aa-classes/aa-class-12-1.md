@@ -3,7 +3,7 @@
   "id": "aa-class-12-1",
   "title": "Class 12.1 — Methyl bromide fumigation",
   "category": "aa-classes",
-  "group": "12 — Fumigation",
+  "group": "12 — Treatment providers",
   "order": 121,
   "summary": "Department-directed methyl bromide fumigation of goods under biosecurity control at an approved arrangement site.",
   "keywords": [

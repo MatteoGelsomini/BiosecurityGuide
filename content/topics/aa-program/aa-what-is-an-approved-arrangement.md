@@ -6,7 +6,7 @@
   "group": "Start here",
   "order": 10,
   "summary": "How approved arrangements let industry carry out biosecurity activities, which classes each part of the general policies covers, and how the department regulates them.",
-  "keywords": ["AA", "approved arrangement", "BIP", "biosecurity industry participant", "Chapter 7", "general policies", "scope", "compliance approach", "classes 1 to 14", "class 19", "class 43.1"],
+  "keywords": ["AA", "approved arrangement", "BIP", "biosecurity industry participant", "Chapter 7", "general policies", "class 6.7", "class 8.4", "class 12.4", "Plant Process Management System", "other treatments for biosecurity waste", "ethyl formate fumigation", "scope", "compliance approach", "classes 1 to 14", "class 19", "class 43.1"],
   "sources": [
     {
       "title": "Approved arrangements general policies",
@@ -81,6 +81,18 @@ Part 3 does not apply to (section 3.1.2):
 - determination of the fit and proper person status of applicants for an approved arrangement
 - classes 1 to 14 (see Part 1)
 - approved arrangement class 19 (see Part 2).
+
+## Finding class conditions
+
+The [department's class directory](https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements) lists three classes without dedicated guides in this edition. Check the entry for the class on your approval.
+
+| Class | Activity in the directory | Where to check |
+| --- | --- | --- |
+| 6.7 | Plant Process Management System | The entry gives Plant Import Operations as the contact for applications. |
+| 8.4 | Other treatments for biosecurity waste | The entry directs applicants to Approved Arrangements. |
+| 12.4 | Ethyl formate fumigation | The entry links to the version 1.0 conditions. |
+
+The directory checked on 9 December 2026 had no separate entry for [class 6.1](topic:aa-class-6-1) or [class 7.2](topic:aa-class-7-2). The guides identify the editions held in this collection. Ask the department which conditions apply to a particular approval.
 
 ## Scope of a single arrangement
 

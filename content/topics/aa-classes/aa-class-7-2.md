@@ -19,7 +19,7 @@
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.0",
       "date": "16 June 2016",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/7.2-requirements.pdf",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.2-requirements.pdf"
     }
@@ -31,6 +31,8 @@
 ---
 
 ## At a glance
+
+> **Note:** The [department's class directory](https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements) had no separate class 7.2 entry on 9 December 2026. Its [approved arrangements page](https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements) still mentions the class. Confirm which conditions apply to your site before relying on the cited 2016 edition.
 
 | Item | Detail |
 | --- | --- |

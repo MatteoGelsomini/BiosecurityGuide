@@ -3,7 +3,7 @@
   "id": "aa-class-12-3",
   "title": "Class 12.3 — Heat treatment",
   "category": "aa-classes",
-  "group": "12 — Fumigation",
+  "group": "12 — Treatment providers",
   "order": 123,
   "summary": "Department-directed heat treatment of goods under biosecurity control at a class 4.1 site.",
   "keywords": [
