@@ -13,7 +13,7 @@
       "publisher": "Australian Border Force",
       "version": "No. 2022/46",
       "date": "01 November 2022",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2022-46.pdf",
       "licence": "© Commonwealth of Australia — the document prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/2022-46.pdf"
     },
@@ -22,7 +22,7 @@
       "publisher": "Australian Border Force",
       "version": "B1555 (Design date 07/24)",
       "date": "07/24",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/form-listing/forms/b1555.pdf",
       "licence": "© Commonwealth of Australia — the form prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/b1555.pdf"
     }

@@ -20,7 +20,8 @@
       "publisher": "Department of Agriculture (Australian Government) and Ministry for Primary Industries (New Zealand)",
       "version": "2.9",
       "date": "March 2021",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/general-info/qtfp/heat-treatment-methodology.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/FUMO/heat-treatment-methodology.pdf"
     }

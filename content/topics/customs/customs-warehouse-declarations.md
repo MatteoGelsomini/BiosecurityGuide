@@ -26,7 +26,8 @@
       "publisher": "Australian Border Force",
       "version": "",
       "date": "",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/trade-and-goods-compliance-subsite/files/correct-use-warehouse-declarations.pdf",
+      "currentUrl": "https://www.abf.gov.au/importing-exporting-and-manufacturing/trade-and-goods-compliance",
       "licence": "© Commonwealth of Australia — the document prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/correct-use-warehouse-declarations.pdf"
     },
@@ -35,7 +36,8 @@
       "publisher": "Commonwealth of Australia, Federal Register of Legislation",
       "version": "Compilation No. 195",
       "date": "27 October 2026",
-      "url": "https://www.legislation.gov.au",
+      "url": "https://www.legislation.gov.au/C1901A00006/2026-10-27/2026-10-27/text/original/pdf/1",
+      "currentUrl": "https://www.legislation.gov.au/C1901A00006/latest/text",
       "licence": "CC BY 4.0",
       "file": "Section 77G and 79/ca1901124.rtf"
     }

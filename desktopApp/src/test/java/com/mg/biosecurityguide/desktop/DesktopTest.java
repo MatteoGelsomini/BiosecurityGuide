@@ -31,6 +31,14 @@ public class DesktopTest {
         String html = renderer.render("topic:aa-class-1-1", null, false, Collections.singletonList("depot"));
         assertTrue(html.contains("action:bookmark:aa-class-1-1")); assertTrue(html.contains("name='b0'"));
         assertTrue(html.contains("Sources and attribution")); assertTrue(html.contains("background-color:#ffe08a"));
+        Source source = library.topic("aa-class-1-1").sources.get(0);
+        assertFalse(source.currentUrl.isEmpty());
+        assertNotEquals(source.url, source.currentUrl);
+        for (String route : Arrays.asList("topic:aa-class-1-1", "sources")) {
+            String page = renderer.render(route, null, false, Collections.emptyList());
+            assertTrue(page.contains(Html.action(source.url, "Open cited edition")));
+            assertTrue(page.contains(Html.action(source.currentUrl, "Check current official information")));
+        }
         assertEquals("&lt;script&gt;&amp;&quot;", Html.escape("<script>&\""));
         assertFalse(Html.inline("<img src='https://example.invalid/tracker'>", Collections.emptyList(), false).contains("<img"));
     }

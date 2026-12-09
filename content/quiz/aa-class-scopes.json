@@ -1,0 +1,713 @@
+[
+  {
+    "id": "vehicle-cargo-documents",
+    "category": "aa-classes",
+    "prompt": "A customer has booked imported machinery arriving as containerised sea cargo for a class 2.1 site. Which documentation requirements does the cited scope identify?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Compliant commodity documents where the import conditions specify them"
+      },
+      {
+        "id": "b",
+        "text": "An import permit for each machine regardless of its import conditions"
+      },
+      {
+        "id": "c",
+        "text": "Compliant non-commodity documentation"
+      },
+      {
+        "id": "d",
+        "text": "A copy of the site's customs depot licence attached to the delivery docket"
+      }
+    ],
+    "answers": [
+      "a",
+      "c"
+    ],
+    "explanation": "Class 2.1 distinguishes documents about the commodity from non-commodity documents. Check the requirements applicable to the machinery as well as compliance of the non-commodity documentation.",
+    "topics": [
+      "aa-class-2-1"
+    ],
+    "reference": "Approved arrangement 2.1 — Non-agricultural products v5.0 — Scope"
+  },
+  {
+    "id": "agricultural-cargo-product-examples",
+    "category": "aa-classes",
+    "prompt": "An importer is choosing a receiving site. Which goods are expressly listed as examples in the class 2.2 agricultural products scope?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Fresh cut flowers"
+      },
+      {
+        "id": "b",
+        "text": "Rice and pulses"
+      },
+      {
+        "id": "c",
+        "text": "Used harvesting equipment"
+      },
+      {
+        "id": "d",
+        "text": "Seeds for sowing"
+      }
+    ],
+    "answers": [
+      "b",
+      "d"
+    ],
+    "explanation": "The examples include plant-based foods such as rice and pulses as well as seeds for sowing. The mode of arrival and applicable documentation must also fit the class.",
+    "topics": [
+      "aa-class-2-2"
+    ],
+    "reference": "Approved arrangement 2.2 — Agricultural products v6.0 — Scope"
+  },
+  {
+    "id": "bulk-commodity-booking",
+    "category": "aa-classes",
+    "prompt": "A supplier quotes its class 2.3 approval for a bulk grain consignment. Which line on the quotation matches the activity described in requirement 1.1?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Milling the imported wheat into flour"
+      },
+      {
+        "id": "b",
+        "text": "Cleaning the seed lots for sowing"
+      },
+      {
+        "id": "c",
+        "text": "Storing and handling the imported wheat"
+      },
+      {
+        "id": "d",
+        "text": "Assessing packaging for airfreight perishables"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The cited purpose covers storage and handling of bulk imported grains such as wheat. A quote to mill the wheat describes a different activity.",
+    "topics": [
+      "aa-class-2-3"
+    ],
+    "reference": "Approved arrangement 2.3 — Bulk stockfeed/fertiliser v3.0 — requirement 1.1"
+  },
+  {
+    "id": "fresh-produce-treatment-request",
+    "category": "aa-classes",
+    "prompt": "A class 2.4 site will receive a load of cut flowers. The importer adds a request for treatment other than devitalisation. What authority does the class scope require for that addition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Written authorisation from the importer who booked the work"
+      },
+      {
+        "id": "b",
+        "text": "Departmental approval for the additional treatment"
+      },
+      {
+        "id": "c",
+        "text": "An amendment signed by the site's transport coordinator"
+      },
+      {
+        "id": "d",
+        "text": "A confirmation from the exporter naming the treatment provider"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The class 2.4 scope limits treatment to devitalisation. The department must approve other treatment, for example under the relevant arrangement class.",
+    "topics": [
+      "aa-class-2-4-0"
+    ],
+    "reference": "Approved arrangement 2.4 — Fresh produce, nursery stock and cut flowers v3.0 — Scope"
+  },
+  {
+    "id": "perishable-packaging-direction",
+    "category": "aa-classes",
+    "prompt": "A direction calls for packaging verification of airfreight perishables. Which details belong on the class 2.41 booking?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The approved arrangement site named in the direction"
+      },
+      {
+        "id": "b",
+        "text": "The delivery location from the sales invoice as the verification site"
+      },
+      {
+        "id": "c",
+        "text": "A slot for packaging verification after the departmental inspection"
+      },
+      {
+        "id": "d",
+        "text": "A verification slot before onward movement for biosecurity intervention"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "explanation": "The department directs the consignment for packaging verification before biosecurity inspection. The arrangement ties the activity to the site on the direction and places it before onward movement for intervention.",
+    "topics": [
+      "aa-class-2-4-1"
+    ],
+    "reference": "Approved arrangement 2.41 — Verification of packaging for airfreight perishables v1.1 — requirements 2.1–2.2"
+  },
+  {
+    "id": "cold-store-cheese",
+    "category": "aa-classes",
+    "prompt": "A customer wants an approved arrangement for imported cheese that needs cold storage while awaiting inspection. Which description matches the class 2.5 purpose?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Cold storage pending further processing of imported salmonid product"
+      },
+      {
+        "id": "b",
+        "text": "Temporary holding of refrigerated containers that carry imported pig meat"
+      },
+      {
+        "id": "c",
+        "text": "Receipt, storage and inspection of temperature-sensitive commodities"
+      },
+      {
+        "id": "d",
+        "text": "Storage and inspection of the specified species of baitfish"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The source gives imported cheese as an example for the general temperature-controlled storage class. A matching commodity and activity are a starting point for checking the receiving site's approval.",
+    "topics": [
+      "aa-class-2-5-0"
+    ],
+    "reference": "Approved arrangement 2.5 — Temperature controlled storage v4.0 — requirement 1.1"
+  },
+  {
+    "id": "baitfish-booking-scope",
+    "category": "aa-classes",
+    "prompt": "A receiving site lists class 2.5.1. A booking describes the freight simply as “frozen fish”. Which detail would establish whether it fits the commodity scope of that class?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The carrier has a vehicle booked for temperature-controlled freight"
+      },
+      {
+        "id": "b",
+        "text": "The consignee has used the same cold store for seafood deliveries"
+      },
+      {
+        "id": "c",
+        "text": "The commercial invoice describes the goods as frozen seafood"
+      },
+      {
+        "id": "d",
+        "text": "The goods are baitfish covered by the site’s specified scope"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "Class 2.5.1 is specific to the baitfish named by the arrangement. The freight temperature and the general description “frozen fish” do not identify that commodity.",
+    "topics": [
+      "aa-class-2-5-1"
+    ],
+    "reference": "Approved arrangement 2.5.1 — Temperature controlled storage of specified baitfish v3.0 — requirement 1.1"
+  },
+  {
+    "id": "pig-meat-site-roles",
+    "category": "aa-classes",
+    "prompt": "A job lists a class 2.5.2 site and a class 3.2 site for imported pig meat. How should the coordinator distinguish the two bookings?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Cold storage and handling at 2.5.2, followed by processing at 3.2"
+      },
+      {
+        "id": "b",
+        "text": "Processing at 2.5.2, followed by refrigerated storage at 3.2"
+      },
+      {
+        "id": "c",
+        "text": "Temporary container storage at both sites, with processing at the buyer's premises"
+      },
+      {
+        "id": "d",
+        "text": "Processing at either site, according to the customer's delivery instructions"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Class 2.5.2 covers temperature-controlled storage and handling before movement to class 3.2 for processing. A storage approval by itself does not authorise processing.",
+    "topics": [
+      "aa-class-2-5-2"
+    ],
+    "reference": "Approved arrangement 2.5.2 — Temperature-controlled storage of imported pig meat v3.2 — conditions 1.1 and 2.1–2.2"
+  },
+  {
+    "id": "empty-park-return",
+    "category": "aa-classes",
+    "prompt": "A carrier wants to book work at an empty shipping container park. Which job falls within the inspection scope described for class 2.6?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Checking the cargo labels inside a loaded import container"
+      },
+      {
+        "id": "b",
+        "text": "Inspecting the inside of an internationally repositioned empty container"
+      },
+      {
+        "id": "c",
+        "text": "Verifying the packaging on airfreight transferred from a container"
+      },
+      {
+        "id": "d",
+        "text": "Conducting a tailgate inspection of loaded cargo for a rural destination"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 2.6 covers empty shipping containers. Its scope specifically includes internal inspection of internationally repositioned empties.",
+    "topics": [
+      "aa-class-2-6"
+    ],
+    "reference": "Approved arrangement 2.6 — Empty shipping container parks v5.0 — Scope"
+  },
+  {
+    "id": "grain-storage-onward-processing",
+    "category": "aa-classes",
+    "prompt": "A class 2.7 grain store offers to receive bulk imported barley and mill it on site. Which points should the coordinator verify against the approvals?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A class 2.7 storage approval includes milling the same grain"
+      },
+      {
+        "id": "b",
+        "text": "Storage and handling of the imported grain fit the class 2.7 purpose"
+      },
+      {
+        "id": "c",
+        "text": "An importer’s milling order extends the storage site’s approval"
+      },
+      {
+        "id": "d",
+        "text": "Grain processing requires the relevant separate approval"
+      }
+    ],
+    "answers": [
+      "b",
+      "d"
+    ],
+    "explanation": "The class 2.7 purpose describes storage and handling before class 3.1 processing. Another biosecurity operation at the storage site requires a separate approval.",
+    "topics": [
+      "aa-class-2-7"
+    ],
+    "reference": "Approved arrangement 2.7 — Imported grain storage v5.1 — conditions 1.1 and 2.1"
+  },
+  {
+    "id": "temporary-reefer-booking",
+    "category": "aa-classes",
+    "prompt": "An importer requests a seven-working-day stay at its class 2.8 site for a refrigerated container of imported pig meat. How should the coordinator assess that request?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Count the seven days from the next scheduled inspection of the container"
+      },
+      {
+        "id": "b",
+        "text": "Accept the booking if the receiving processor confirms its delivery slot"
+      },
+      {
+        "id": "c",
+        "text": "Treat seven working days as the standard allowance for a refrigerated container"
+      },
+      {
+        "id": "d",
+        "text": "Flag that the requested stay exceeds the ordinary five-working-day limit"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "If additional time is needed, the nominated senior manager must apply in writing to the department and give reasons. A revised delivery slot does not itself grant an extension.",
+    "topics": [
+      "aa-class-2-8"
+    ],
+    "reference": "Approved arrangement 2.8 — Temporary storage of containerised refrigerated pig meat v3.0 — requirements 1.1–1.2"
+  },
+  {
+    "id": "processing-site-direction",
+    "category": "aa-classes",
+    "prompt": "Imported hides are booked for tanning at a class 3.0 processing site. Which document provides the authority required by the class scope to process those goods there?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A departmental biosecurity direction for processing at the site"
+      },
+      {
+        "id": "b",
+        "text": "A purchase order accepting the tannery's processing quotation"
+      },
+      {
+        "id": "c",
+        "text": "A transport order naming the tannery as the delivery address"
+      },
+      {
+        "id": "d",
+        "text": "The broker's cargo report showing the site as the consignee"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Hides for tanning are an example in the scope. The processing activity at the class 3.0 site requires a departmental direction.",
+    "topics": [
+      "aa-class-3-0"
+    ],
+    "reference": "Approved arrangement 3.0 — Processing v4.0 — Scope"
+  },
+  {
+    "id": "grain-processor-application",
+    "category": "aa-classes",
+    "prompt": "A proposed class 3.1 grain processor is compiling its application. Which supporting items are explicitly required?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Approval of the proposed location from Plant Import Operations"
+      },
+      {
+        "id": "b",
+        "text": "An endorsement of the grain buyer from its customs broker"
+      },
+      {
+        "id": "c",
+        "text": "A register of accredited persons intended to carry out biosecurity activities"
+      },
+      {
+        "id": "d",
+        "text": "A register of freight customers expected to use the proposed site"
+      }
+    ],
+    "answers": [
+      "a",
+      "c"
+    ],
+    "explanation": "The class 3.1 prerequisites include Plant Import Operations approval of the location and the accredited-person register. The application also requires a site operations manual and a site plan.",
+    "topics": [
+      "aa-class-3-1"
+    ],
+    "reference": "Approved arrangement 3.1 — Grain processing v5.0 — conditions 3.1–3.4"
+  },
+  {
+    "id": "processing-pig-meat-permit",
+    "category": "aa-classes",
+    "prompt": "The buyer's product specification and the import paperwork are in a class 3.2 processing file. Which document sets the consignment-specific conditions for processing the imported pig meat?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The buyer's product acceptance specification"
+      },
+      {
+        "id": "b",
+        "text": "The transport operator’s refrigerated delivery docket"
+      },
+      {
+        "id": "c",
+        "text": "The applicable import permit for the pig meat"
+      },
+      {
+        "id": "d",
+        "text": "The processor's written confirmation of the production booking"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Condition 2.1 places the processing of imported pig meat under the applicable import permit conditions.",
+    "topics": [
+      "aa-class-3-2"
+    ],
+    "reference": "Approved arrangement 3.2 — Imported pig meat processing v6.0 — condition 2.1"
+  },
+  {
+    "id": "prawn-processor-work-order",
+    "category": "aa-classes",
+    "prompt": "A processor proposes using its class 3.3 approval. Which work order matches the purpose described in the cited prawn product requirements?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Packing imported salmonid portions for sale as a consumer-ready product"
+      },
+      {
+        "id": "b",
+        "text": "Refrigerated storage of specified baitfish pending inspection"
+      },
+      {
+        "id": "c",
+        "text": "Holding refrigerated containers of imported pig meat in temporary storage"
+      },
+      {
+        "id": "d",
+        "text": "Cooking imported prawn product for human consumption at the approved site"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "Class 3.3 concerns processing imported prawn product by cooking for human consumption. Requirement 2.1 identifies the approved processing site and the associated handling activities.",
+    "topics": [
+      "aa-class-3-3"
+    ],
+    "reference": "Approved arrangement 3.3 — Imported uncooked prawn product processing v1.0 — Purpose and requirement 2.1"
+  },
+  {
+    "id": "salmonid-processor-handover",
+    "category": "aa-classes",
+    "prompt": "A salmonid consignment is directed to a class 3.4 site for further processing after offshore preparation. Which job should appear on the handover?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Hold the product until the buyer confirms the overseas processing invoice"
+      },
+      {
+        "id": "b",
+        "text": "Process the product into a consumer-ready form under the direction"
+      },
+      {
+        "id": "c",
+        "text": "Transfer the product into retail cartons against the sales order for collection"
+      },
+      {
+        "id": "d",
+        "text": "Store the product until its cold-chain records are accepted by the customer"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The cited scope addresses further processing of directed salmonid product into a consumer-ready form. A commercial handover or cold-storage record alone does not establish that outcome.",
+    "topics": [
+      "aa-class-3-4"
+    ],
+    "reference": "Approved arrangement 3.4 — Imported salmonid product processing v1.0 — Scope"
+  },
+  {
+    "id": "heat-site-waste-pickup",
+    "category": "aa-classes",
+    "prompt": "The haulier has collected biosecurity waste from a class 4.1 site. Which entries belong in the site's waste pickup record?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The registration of the collection vehicle"
+      },
+      {
+        "id": "b",
+        "text": "The carrier's public liability policy number"
+      },
+      {
+        "id": "c",
+        "text": "The name and signature of the accredited person supervising pickup"
+      },
+      {
+        "id": "d",
+        "text": "The next service date for the vehicle used for the collection"
+      }
+    ],
+    "answers": [
+      "a",
+      "c"
+    ],
+    "explanation": "The pickup record identifies the vehicle and the accredited person who supervised collection. The condition also calls for pickup details such as the date, time and destination.",
+    "topics": [
+      "aa-class-4-1"
+    ],
+    "reference": "Approved arrangement 4.1 – heat treatment site: Conditions v3.1 — condition 6.5"
+  },
+  {
+    "id": "rawhide-booking-purpose",
+    "category": "aa-classes",
+    "prompt": "The department requires gamma irradiation for a consignment of rawhide articles. What is the purpose of the class 4.2 booking?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Inspect the imported animal products for retail release"
+      },
+      {
+        "id": "b",
+        "text": "Carry out the specified treatment of the goods or packaging"
+      },
+      {
+        "id": "c",
+        "text": "Issue a general clearance for other goods on the same entry"
+      },
+      {
+        "id": "d",
+        "text": "Verify the commercial description supplied by the exporter"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Requirement 1.1 describes gamma irradiation of goods and packaging as required by the department. It gives rawhide articles as a commodity example.",
+    "topics": [
+      "aa-class-4-2"
+    ],
+    "reference": "Approved arrangement 4.2 — Gamma irradiation v3.0 — requirement 1.1"
+  },
+  {
+    "id": "cleaning-scope-on-booking",
+    "category": "aa-classes",
+    "prompt": "A department-required cleaning job covers imported equipment and its packaging. Which entries fall within the stated class 4.3 purpose?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Authorising release of the entire shipment"
+      },
+      {
+        "id": "b",
+        "text": "Cleaning the imported goods"
+      },
+      {
+        "id": "c",
+        "text": "Cleaning the packaging"
+      },
+      {
+        "id": "d",
+        "text": "Verifying packaging for airfreight perishables"
+      }
+    ],
+    "answers": [
+      "b",
+      "c"
+    ],
+    "explanation": "The class 4.3 purpose covers cleaning of goods, containers and packaging as required by the department. Packaging verification for airfreight perishables is a separate activity.",
+    "topics": [
+      "aa-class-4-3"
+    ],
+    "reference": "Approved arrangement 4.3 — Cleaning v5 — requirement 1.1"
+  },
+  {
+    "id": "seed-cleaning-instruction",
+    "category": "aa-classes",
+    "prompt": "A permitted seed import has a cleaning requirement. Which description belongs on the class 4.4 work order?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Cleaning the seed consignment to remove restricted seed contamination"
+      },
+      {
+        "id": "b",
+        "text": "Cleaning the empty container after delivery of the seed consignment"
+      },
+      {
+        "id": "c",
+        "text": "Processing the seed consignment into finished stockfeed for the importer"
+      },
+      {
+        "id": "d",
+        "text": "Inspecting the packaging used to carry the seed consignment by air"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "The class covers cleaning the imported seed itself. Its purpose includes removing prohibited or restricted contaminant seeds and plant or soil contamination from permitted seed imports.",
+    "topics": [
+      "aa-class-4-4"
+    ],
+    "reference": "Approved arrangement 4.4 — Seed cleaning v3.0 — requirement 1.1"
+  },
+  {
+    "id": "fumigation-premises-vs-provider",
+    "category": "aa-classes",
+    "prompt": "A provider quotes the premises' class 4.6 approval as evidence that its own staff can do the fumigation. What else should the coordinator verify under the cited conditions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "That the carrier has named the premises on its delivery instruction"
+      },
+      {
+        "id": "b",
+        "text": "That the consignee has countersigned the provider's service quotation"
+      },
+      {
+        "id": "c",
+        "text": "That the site manager has accepted the job in the booking system"
+      },
+      {
+        "id": "d",
+        "text": "That the fumigator is accredited and works under the applicable class 12 arrangement"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "Class 4.6 identifies an approved site. The conditions also address the accreditation and arrangement under which the fumigator works. Check both when arranging the job.",
+    "topics": [
+      "aa-class-4-6"
+    ],
+    "reference": "Approved arrangement 4.6 — Fumigation site v6.0 — Scope and condition 1.8"
+  },
+  {
+    "id": "secure-unpack-authority",
+    "category": "aa-classes",
+    "prompt": "A treatment provider advises that container-level treatment cannot proceed and the importer asks for secure unpack. Which document authorises unpack under class 4.7?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The treatment provider's notice to the department describing the issue"
+      },
+      {
+        "id": "b",
+        "text": "A departmental biosecurity direction authorising secure unpack at a class 4.7 site"
+      },
+      {
+        "id": "c",
+        "text": "The importer's work order naming the approved site and the affected container"
+      },
+      {
+        "id": "d",
+        "text": "The site's booking confirmation reserving an unpack slot for the container"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The class is limited to resolving an issue that prevented container-level treatment for seasonal pest management. The provider's report and the importer's request do not replace the required direction.",
+    "topics": [
+      "aa-class-4-7"
+    ],
+    "reference": "Approved arrangement 4.7 — Secure unpack for treatment of seasonal hitchhiker biosecurity pests v3.0 — Scope"
+  }
+]

@@ -36,7 +36,11 @@ The final result is **SUCCESS** at 80% or above and **NOT YET PASSED** below 80%
 
 Recent question history is stored locally. Only questions actually displayed enter that history. There is no online exam, submitted result or qualification. An attempt can survive in-app navigation while the desktop app remains open; Android also restores it after activity recreation. Do not rely on an unfinished attempt surviving every application restart.
 
+On desktop, use Tab to move through the guide links in your results. Press Space to open a guide and Alt+Left to return to the question you were reviewing.
+
 ## Editions and updates
+
+In a guide or the source directory, **Open cited edition** opens the document used for the explanation. Where available, **Check current official information** opens the publisher’s current guidance. Both links use your browser and need an internet connection. The guide, citations and practice questions remain available offline.
 
 Desktop downloads are published on the project's [GitHub releases page](https://github.com/MatteoGelsomini/BiosecurityGuide/releases). To ask about joining the Google Play test for Android, email support@matteogelsomini.com. Use only these sources.
 

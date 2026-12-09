@@ -13,7 +13,8 @@
       "publisher": "Department of Agriculture",
       "version": "3.1",
       "date": "27 August 2019",
-      "url": "https://agriculture.gov.au/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/4.1-requirements-revised.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/4.1-requirements-revised.pdf"
     }

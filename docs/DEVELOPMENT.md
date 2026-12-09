@@ -106,6 +106,6 @@ Keep Java package names under `com.mg.biosecurityguide`. The Android installatio
 
 Headless desktop tests and generated screenshots catch rendering/layout regressions; they do not replace a real GUI review. Android needs device/emulator checks. Native packaging success does not prove install/uninstall or upgrade behaviour. Record the platform, version/commit, exact checks and remaining gaps.
 
-The opt-in `:desktopApp:windowTest` task requires a graphical display (an explicit `DISPLAY` on Linux). It opens a temporary-profile test window and drives the mouse to check Home navigation using actual screen pixels. The normal headless test task skips this check. An isolated Xvfb run cannot establish that a platform-specific rendering problem is absent on the affected desktop.
+The opt-in `:desktopApp:windowTest` task requires a graphical display (an explicit `DISPLAY` on Linux). It opens temporary-profile windows to check Home repainting and keyboard navigation from quiz results to a guide and back. The keyboard test also checks that the focused link scrolls into view. The headless test task skips these window checks. An isolated Xvfb run cannot establish that a platform-specific rendering problem is absent on the affected desktop.
 
 The public repository uses only standard GitHub-hosted CI runners. Android signing credentials and Play delivery are outside these jobs. See [RELEASING.md](RELEASING.md).

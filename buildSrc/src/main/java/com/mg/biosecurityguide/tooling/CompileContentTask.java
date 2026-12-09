@@ -72,16 +72,23 @@ public abstract class CompileContentTask extends DefaultTask {
             List<Map<String, Object>> sources = new ArrayList<>();
             for (Map<String, Object> source : CompileContentTask.<Map<String, Object>>list(meta.get("sources"))) {
                 Map<String, Object> clean = new LinkedHashMap<>();
-                for (String key : List.of("title", "publisher", "version", "date", "url", "licence", "file")) clean.put(key, str(source, key));
+                for (String key : List.of("title", "publisher", "version", "date", "url", "currentUrl", "licence", "file")) clean.put(key, str(source, key));
                 sources.add(clean);
                 for (String key : List.of("title", "publisher", "licence")) if (str(source, key).isEmpty()) errors.add(rel + ": source " + key + " required");
                 String path = str(source, "file");
                 boolean unsafe = Arrays.stream(path.replace('\\', '/').split("/")).anyMatch(s -> s.equals("..") || s.equalsIgnoreCase("certs") || s.equalsIgnoreCase("certificates"));
                 if (!publicSources.contains(path) || path.startsWith("/") || path.contains(":") || unsafe) errors.add(rel + ": source must name a public manifest entry, never a certificate");
-                String url = str(source, "url");
-                if (!url.isEmpty()) {
-                    try { URI uri = URI.create(url); if (!"https".equals(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null) throw new IllegalArgumentException(); }
-                    catch (IllegalArgumentException e) { errors.add(rel + ": invalid HTTPS source URL"); }
+                for (String key : List.of("url", "currentUrl")) {
+                    String url = str(source, key);
+                    if (url.isEmpty()) continue;
+                    try {
+                        URI uri = URI.create(url);
+                        if (!"https".equals(uri.getScheme()) || uri.getHost() == null || uri.getUserInfo() != null) {
+                            throw new IllegalArgumentException();
+                        }
+                    } catch (IllegalArgumentException e) {
+                        errors.add(rel + ": invalid HTTPS source " + key);
+                    }
                 }
             }
             if (sources.isEmpty()) errors.add(rel + ": at least one source required");

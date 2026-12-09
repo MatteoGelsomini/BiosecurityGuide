@@ -25,7 +25,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "7.0",
       "date": "December 2025",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/class-1.3-sea-air-freight-depot-restricted-conditions-v7.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/1.3-class-sea-air-freight-depot-restricted-conditions-v7.0.pdf"
     },
@@ -34,7 +35,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
       "date": "December 2025",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/class-1.1-sea-air-freight-depot-unrestricted-conditions-v6.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/1.1-class-sea-air-freight-depot-unrestricted-conditions-v6.0.pdf"
     }

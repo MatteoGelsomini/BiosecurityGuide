@@ -14,6 +14,7 @@
       "version": "4.0",
       "date": "16 Jun 2016",
       "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/6.1-requirements.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence",
       "file": "AA Classes/6.1-requirements.pdf"
     }

@@ -19,7 +19,8 @@
       "publisher": "Department of Agriculture",
       "version": "1.0",
       "date": "18 January 2021",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/biosecurity-containment-level-2-bc2-conditions.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/5.2-biosecurity-containment-level-2-bc2-conditions.pdf"
     }

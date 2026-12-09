@@ -13,7 +13,8 @@
       "publisher": "Commonwealth of Australia, Federal Register of Legislation",
       "version": "Compilation No. 195",
       "date": "27 October 2026",
-      "url": "https://www.legislation.gov.au",
+      "url": "https://www.legislation.gov.au/C1901A00006/2026-10-27/2026-10-27/text/original/pdf/1",
+      "currentUrl": "https://www.legislation.gov.au/C1901A00006/latest/text",
       "licence": "CC BY 4.0",
       "file": "Section 77G and 79/ca1901124.rtf"
     },
@@ -22,7 +23,7 @@
       "publisher": "Australian Border Force",
       "version": "B301 (Design date 07/21)",
       "date": "07/21",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/form-listing/forms/b301.pdf",
       "licence": "© Commonwealth of Australia — the form prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/b301.pdf"
     },
@@ -31,7 +32,7 @@
       "publisher": "Australian Border Force",
       "version": "B1555 (Design date 07/24)",
       "date": "07/24",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/form-listing/forms/b1555.pdf",
       "licence": "© Commonwealth of Australia — the form prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/b1555.pdf"
     },
@@ -40,7 +41,7 @@
       "publisher": "Australian Border Force",
       "version": "No. 2022/46",
       "date": "01 November 2022",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/CustomsNotices/2022-46.pdf",
       "licence": "© Commonwealth of Australia — the document prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/2022-46.pdf"
     },
@@ -49,7 +50,8 @@
       "publisher": "Department of Immigration and Border Protection",
       "version": "",
       "date": "1NOV2016",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/licensing-subsite/files/depot-application-guidelines.pdf",
+      "currentUrl": "https://www.abf.gov.au/licensing/depots",
       "licence": "© Commonwealth of Australia — the document prints no copyright or licence notice; no CC licence stated",
       "file": "Section 77G and 79/depot-application-guidelines.pdf"
     }

@@ -3,6 +3,7 @@ package com.mg.biosecurityguide.desktop;
 import com.mg.biosecurityguide.data.*;
 import javax.swing.*;
 import java.awt.*;
+import java.beans.PropertyChangeListener;
 import java.io.IOException;
 import java.util.*;
 import java.util.List;
@@ -31,6 +32,26 @@ final class QuizView extends JPanel {
     private float scale;
     private Page page;
     private JComponent preferredFocus;
+    private String returnLink;
+    private int returnScroll;
+    private final PropertyChangeListener followFocus = event -> {
+        if (event.getNewValue() instanceof JComponent target && SwingUtilities.isDescendingFrom(target, this)) {
+            Rectangle visible = new Rectangle(0, 0, target.getWidth(), target.getHeight());
+            JViewport viewport = (JViewport) SwingUtilities.getAncestorOfClass(JViewport.class, target);
+            if (viewport != null) visible.height = Math.min(visible.height, viewport.getHeight());
+            target.scrollRectToVisible(visible);
+        }
+    };
+
+    @Override public void addNotify() {
+        super.addNotify();
+        KeyboardFocusManager.getCurrentKeyboardFocusManager().addPropertyChangeListener("focusOwner", followFocus);
+    }
+
+    @Override public void removeNotify() {
+        KeyboardFocusManager.getCurrentKeyboardFocusManager().removePropertyChangeListener("focusOwner", followFocus);
+        super.removeNotify();
+    }
 
     QuizView(Library library, UserStore user, boolean dark, Consumer<String> open) {
         super(new BorderLayout());
@@ -50,11 +71,11 @@ final class QuizView extends JPanel {
     }
 
     private void render(boolean preservePosition) {
-        int y = scroll.getVerticalScrollBar().getValue();
+        int y = returnLink == null ? scroll.getVerticalScrollBar().getValue() : returnScroll;
         Component previousFocus = KeyboardFocusManager.getCurrentKeyboardFocusManager().getFocusOwner();
         boolean hadFocus = previousFocus != null && SwingUtilities.isDescendingFrom(previousFocus, this);
-        String focusName = hadFocus && previousFocus.getAccessibleContext() != null
-            ? previousFocus.getAccessibleContext().getAccessibleName() : null;
+        String focusName = returnLink != null ? returnLink : (hadFocus ? focusKey(previousFocus) : null);
+        returnLink = null;
         preferredFocus = null;
         scale = user.scale();
         page = new Page();
@@ -71,7 +92,7 @@ final class QuizView extends JPanel {
         revalidate(); repaint();
         SwingUtilities.invokeLater(() -> {
             scroll.getVerticalScrollBar().setValue(preservePosition ? y : 0);
-            if (!preservePosition || hadFocus) {
+            if (!preservePosition || hadFocus || focusName != null) {
                 JComponent target = preservePosition && focusName != null ? findFocus(page, focusName) : null;
                 if (target == null || !target.isEnabled()) target = preferredFocus;
                 if (target != null && target.requestFocusInWindow()) target.scrollRectToVisible(new Rectangle(0, 0, target.getWidth(), target.getHeight()));
@@ -215,17 +236,29 @@ final class QuizView extends JPanel {
     private void addExplanation(FlowColumn target, QuizQuestion q) {
         target.add(copy(q.explanation, 15, false, false));
         target.add(copy("Source: " + q.reference, 12, false, true));
-        for (String id : q.topics) target.add(button("Read guide: " + library.topic(id).title, "book", () -> open.accept("topic:" + id)));
+        for (String id : q.topics) {
+            String key = q.id + "/" + id;
+            JButton link = button("Read guide: " + library.topic(id).title, "book", () -> {
+                returnLink = key;
+                returnScroll = scroll.getVerticalScrollBar().getValue();
+                open.accept("topic:" + id);
+            });
+            link.setName(key);
+            target.add(link);
+        }
     }
     private static String choiceText(QuizQuestion question, Set<String> ids) {
         List<String> labels = new ArrayList<>();
         for (QuizQuestion.Choice choice : question.choices) if (ids.contains(choice.id)) labels.add(choice.text);
         return labels.isEmpty() ? "No selection" : String.join("; ", labels);
     }
+    private static String focusKey(Component component) {
+        if (component.getName() != null) return component.getName();
+        return component.getAccessibleContext() == null ? null : component.getAccessibleContext().getAccessibleName();
+    }
     private static JComponent findFocus(Container root, String name) {
         for (Component child : root.getComponents()) {
-            if (child instanceof JComponent && child.getAccessibleContext() != null
-                && name.equals(child.getAccessibleContext().getAccessibleName())) return (JComponent) child;
+            if (child instanceof JComponent && name.equals(focusKey(child))) return (JComponent) child;
             if (child instanceof Container) { JComponent found = findFocus((Container) child, name); if (found != null) return found; }
         }
         return null;

@@ -20,7 +20,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "4.0",
       "date": "October 2026",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/guide-to-packaging-suitability-for-fumigation-treatments-v4.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "CC BY 4.0",
       "file": "AA Classes/guide-to-packaging-suitability-for-fumigation-treatments-v4.0.pdf"
     }

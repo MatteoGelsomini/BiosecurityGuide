@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa14.4-rtg-container-inspection-record-f1-5.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/14.4-rtg-container-inspection-record-f1-5.pdf"
     }

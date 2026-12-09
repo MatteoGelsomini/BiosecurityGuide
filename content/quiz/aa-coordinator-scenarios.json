@@ -1,0 +1,1013 @@
+[
+  {
+    "id": "depot-general-sea-scope",
+    "category": "aa-classes",
+    "prompt": "A planner compares the general cargo scope of classes 1.1 and 1.3 before quoting for non-containerised sea freight. Which reading fits the two approvals?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Both classes include general non-containerised sea cargo if a shipping line books the inspection."
+      },
+      {
+        "id": "b",
+        "text": "Class 1.1 expressly includes non-containerised sea cargo in its general scope."
+      },
+      {
+        "id": "c",
+        "text": "Class 1.3 includes general break bulk once its commodity documents are complete."
+      },
+      {
+        "id": "d",
+        "text": "Either class covers general break bulk when it is booked through an airfreight depot."
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The 1.1 scope expressly includes containerised and non-containerised sea cargo. Class 1.3 describes containerised sea cargo and air cargo, with specified activities for particular goods. Check the actual site approval and direction for the job.",
+    "topics": [
+      "aa-class-1-1",
+      "aa-class-1-3"
+    ],
+    "reference": "Class 1.1: sea and air freight depot (unrestricted) approved arrangement, version 6.0 (December 2025), Scope / Class 1.3: sea and air freight depot (restricted) approved arrangement, version 7.0 (December 2025), Scope"
+  },
+  {
+    "id": "terminal-customs-licence",
+    "category": "aa-classes",
+    "prompt": "During a class 1.2 air terminal audit, the auditor asks for the premises licence required under Table 13. Which document answers that request?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A current section 79 warehouse licence for the terminal"
+      },
+      {
+        "id": "b",
+        "text": "The carrier’s authority to operate international air services"
+      },
+      {
+        "id": "c",
+        "text": "The customs broker licence held by the terminal's agent"
+      },
+      {
+        "id": "d",
+        "text": "A current ABF section 77G depot licence"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "The class 1.2 administration requirements identify the depot licence held by the site. An air service or brokerage authority serves a different purpose.",
+    "topics": [
+      "aa-class-1-2",
+      "aa-class-1-2-waste-records-general"
+    ],
+    "reference": "Approved Arrangements For 1.2—Air cargo terminals: Requirements, version 5.0 (cover prints 4.1) (18 November 2021), Table 13, requirement 13.1"
+  },
+  {
+    "id": "restricted-depot-shift-cover",
+    "category": "aa-classes",
+    "prompt": "A new team member at a class 1.3 depot has no accreditation for the class. Which staffing arrangement covers their physical handling of controlled goods?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "An accredited person directly supervises their work"
+      },
+      {
+        "id": "b",
+        "text": "A supervisor signs the shift log after they finish"
+      },
+      {
+        "id": "c",
+        "text": "The dispatch manager checks photographs after unloading"
+      },
+      {
+        "id": "d",
+        "text": "The training provider books them onto the next course"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "An accredited person for the relevant class must personally carry out or directly supervise activities involving physical handling of the goods.",
+    "topics": [
+      "aa-class-1-3-site-and-security"
+    ],
+    "reference": "Class 1.3: sea and air freight depot (restricted) approved arrangement, version 7.0 (December 2025), Table 1, conditions 1.1–1.3"
+  },
+  {
+    "id": "restricted-depot-surveillance-access",
+    "category": "aa-classes",
+    "prompt": "The department returns to a class 1.3 site to monitor traps it installed. Which two responsibilities apply to the depot?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Send its own pest control invoice in place of providing access"
+      },
+      {
+        "id": "b",
+        "text": "Give the department access for surveillance"
+      },
+      {
+        "id": "c",
+        "text": "Reposition departmental traps to match the site's inspection roster"
+      },
+      {
+        "id": "d",
+        "text": "Leave departmental traps undisturbed"
+      }
+    ],
+    "answers": [
+      "b",
+      "d"
+    ],
+    "explanation": "The site must provide access for departmental surveillance. Staff must not interfere with or damage the department’s traps.",
+    "topics": [
+      "aa-class-1-3-hygiene-and-monitoring"
+    ],
+    "reference": "Class 1.3: sea and air freight depot (restricted) approved arrangement, version 7.0 (December 2025), Table 7, conditions 7.9–7.10"
+  },
+  {
+    "id": "restricted-depot-dispatch-change",
+    "category": "aa-classes",
+    "prompt": "A class 1.3 depot discovers that goods under biosecurity control have left without prior written direction or approval. Who must it notify immediately under its class conditions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The dispatching freight forwarder"
+      },
+      {
+        "id": "b",
+        "text": "The contracted transport operator"
+      },
+      {
+        "id": "c",
+        "text": "The department responsible for biosecurity"
+      },
+      {
+        "id": "d",
+        "text": "The receiving site’s operations supervisor"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "Condition 18.9 requires immediate notification to the department on discovery. Contacting the carrier to follow up the delivery does not fulfil that obligation.",
+    "topics": [
+      "aa-class-1-3-waste-records-compliance"
+    ],
+    "reference": "Class 1.3: sea and air freight depot (restricted) approved arrangement, version 7.0 (December 2025), Table 18, condition 18.9"
+  },
+  {
+    "id": "containment-approval-classifications",
+    "category": "aa-classes",
+    "prompt": "A customer gives a coordinator a facility's containment level. What else should they check in the approval before confirming that the requested activity is covered?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The carrier’s risk rating for the customer"
+      },
+      {
+        "id": "b",
+        "text": "The type classifications and activities approved for the facility"
+      },
+      {
+        "id": "c",
+        "text": "The transport category printed on the customer's invoice"
+      },
+      {
+        "id": "d",
+        "text": "The most recent delivery booked by the same customer"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The generic conditions apply across types. The classification or classifications on the approval determine which additional conditions apply to its goods and activities.",
+    "topics": [
+      "aa-class-5-1",
+      "aa-class-5-2"
+    ],
+    "reference": "Approved arrangement 5.1 — Biosecurity containment level 1 (BC1), version 1.1 (18 December 2017), Purpose and Scope / Approved arrangement 5.2 — Biosecurity containment level 2 (BC2), version 1.0 (18 January 2021), Scope, Generic and specific conditions"
+  },
+  {
+    "id": "facility-separate-commercial-activity",
+    "category": "aa-classes",
+    "prompt": "A facility cites its class 5.3 or 5.4 approval when quoting for a separate commercial fumigation service. What evidence addresses the scope of that additional service?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "An audit report for the facility’s existing containment work"
+      },
+      {
+        "id": "b",
+        "text": "Membership of an industry association for treatment businesses"
+      },
+      {
+        "id": "c",
+        "text": "A signed quotation from a qualified treatment contractor"
+      },
+      {
+        "id": "d",
+        "text": "A separate class approval covering the additional operation"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "The cited class conditions limit the operations authorised at the site. A separate operation such as commercial fumigation needs the applicable approval.",
+    "topics": [
+      "aa-class-5-3",
+      "aa-class-5-4"
+    ],
+    "reference": "Approved arrangement 5.3 — Biosecurity containment level 3 (BC3), version 3.1 (4 July 2016), requirement 2.2 / Approved arrangement 5.4 — Biosecurity containment level 4 (BC4), version 3.1 (4 July 2016), requirement 2.5"
+  },
+  {
+    "id": "historic-class-directory",
+    "category": "aa-classes",
+    "prompt": "A file contains the 2016 class 6.1 or 7.2 requirements. There was no separate entry for that class in the departmental directory checked on 9 December 2026. What should the coordinator do before relying on the file?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Confirm with the department which conditions apply to the site's approval"
+      },
+      {
+        "id": "b",
+        "text": "Record the PDF publication date as the expiry date for the site's approval"
+      },
+      {
+        "id": "c",
+        "text": "Treat the downloadable 2016 edition as evidence of the site's current approval"
+      },
+      {
+        "id": "d",
+        "text": "Record the class as revoked because it has no separate directory heading"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "The dated directory check and the source edition establish what was published. Neither establishes the status or conditions of an individual approval. See the directory notes in both guides.",
+    "topics": [
+      "aa-class-6-1",
+      "aa-class-7-2",
+      "aa-what-is-an-approved-arrangement"
+    ],
+    "reference": "Approved Arrangements For 6.1—Medium risk nursery stock: Requirements, version 4.0 (16 Jun 2016), Guide to using this document / Approved arrangement 7.2 — Biosecurity insectary containment level 2, version 3.0 (16 June 2016), Guide to using this document / DAFF, Conditions for operating approved arrangements, directory checked 9 December 2026"
+  },
+  {
+    "id": "bulb-inspection-responsibility",
+    "category": "aa-classes",
+    "prompt": "The booking records distinguish certified bulb plantings from non-certified bulbs. Which two statements reflect the inspection responsibilities in class 6.11?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The consignor may inspect non-certified bulbs on the department’s behalf"
+      },
+      {
+        "id": "b",
+        "text": "The department must inspect the non-certified bulbs"
+      },
+      {
+        "id": "c",
+        "text": "The participant may inspect certified bulb plantings for symptoms before release"
+      },
+      {
+        "id": "d",
+        "text": "The customs broker must sign the inspection of each certified planting"
+      }
+    ],
+    "answers": [
+      "b",
+      "c"
+    ],
+    "explanation": "The class assigns inspection of non-certified bulbs to the department. It permits the biosecurity industry participant to inspect certified plantings for disease symptoms before release.",
+    "topics": [
+      "aa-class-6-11"
+    ],
+    "reference": "Approved arrangement 6.11 — Bulbs, version 4.0 (25 November 2021), Table 1, requirement 1.1"
+  },
+  {
+    "id": "fish-consignment-permit",
+    "category": "aa-classes",
+    "prompt": "An importer books live aquarium fish into a class 7.1 site. Which consignment document sets the holding and isolation requirements alongside the site conditions?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The airline's live-animal booking"
+      },
+      {
+        "id": "b",
+        "text": "The wholesaler’s livestock inventory"
+      },
+      {
+        "id": "c",
+        "text": "The import permit for the consignment"
+      },
+      {
+        "id": "d",
+        "text": "The transporter’s delivery manifest"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The class scope covers holding and isolation as required by import permit conditions. The class approval and the consignment’s permit must both be considered.",
+    "topics": [
+      "aa-class-7-1"
+    ],
+    "reference": "Approved arrangement 7.1 — Aquarium fish, version 6.0 (5 March 2025), Scope and condition 1.1"
+  },
+  {
+    "id": "animal-booking-active-service",
+    "category": "aa-classes",
+    "prompt": "A defence unit is reviewing dog transport bookings. Which dog falls within the class 7.8 scope?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A privately owned pet returning with a defence employee after an overseas posting"
+      },
+      {
+        "id": "b",
+        "text": "An Australian defence dog returning from deployment while still in active service"
+      },
+      {
+        "id": "c",
+        "text": "A retired service dog returning to live with a former handler"
+      },
+      {
+        "id": "d",
+        "text": "A privately owned dog travelling with the unit’s equipment"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The class covers returning Australian defence and police dogs in active service. It excludes personnel’s pets and dogs no longer in active service.",
+    "topics": [
+      "aa-class-7-8"
+    ],
+    "reference": "Approved arrangement 7.8 — Defence and police dogs, version 3.0 (25 November 2021), requirements 1.1–1.3"
+  },
+  {
+    "id": "zoo-receiving-approval",
+    "category": "aa-classes",
+    "prompt": "A registered zoo offers to receive an imported animal under class 7.9. Which two details should the coordinator verify for the proposed arrival?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The zoo’s state or territory registration covers the species on the import permit"
+      },
+      {
+        "id": "b",
+        "text": "The carrier has made a previous delivery of the same species to that zoo"
+      },
+      {
+        "id": "c",
+        "text": "The species appears on the zoo’s public list of current or planned exhibits"
+      },
+      {
+        "id": "d",
+        "text": "The receiving biosecurity area is within the registered zoo or wildlife park"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "explanation": "Check the species on the departmental import permit against the zoo or wildlife park’s state or territory registration. The biosecurity area must also be within those registered premises.",
+    "topics": [
+      "aa-class-7-9"
+    ],
+    "reference": "Approved arrangement 7.9 — Zoo animals, version 3.0 (1 December 2021), requirements 1.1–1.2 and 1.5"
+  },
+  {
+    "id": "rabbit-receiving-scope",
+    "category": "aa-classes",
+    "prompt": "A shipment of laboratory rabbits is offered to a site holding class 7.11. What should the coordinator record about that approval?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "It covers these rabbits if the exporter is a commercial supplier"
+      },
+      {
+        "id": "b",
+        "text": "It covers these rabbits when the carrier books them as commercial cargo"
+      },
+      {
+        "id": "c",
+        "text": "Laboratory rabbits fall outside its commercial rabbit scope"
+      },
+      {
+        "id": "d",
+        "text": "Laboratory rabbits are in scope if the consignee pays a storage fee"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The class specifically excludes laboratory and non-commercial rabbits. A sale, a freight charge or the shipper's business status does not change that exclusion.",
+    "topics": [
+      "aa-class-7-11"
+    ],
+    "reference": "Approved arrangement 7.11 — Commercial rabbits, version 3.0 (1 December 2021), requirements 1.1–1.3"
+  },
+  {
+    "id": "horse-site-companion-approval",
+    "category": "aa-classes",
+    "prompt": "A class 7.12 participant is being checked for a horse transport booking. Which companion approval does the class require for cleaning and disinfecting the transport vehicles?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Class 2.6 for empty container parks"
+      },
+      {
+        "id": "b",
+        "text": "Class 4.3 for cleaning"
+      },
+      {
+        "id": "c",
+        "text": "Class 2.1 for non-agricultural products"
+      },
+      {
+        "id": "d",
+        "text": "Class 10.6 for waste transport"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 7.12 lists class 4.3 approval for cleaning and disinfecting vehicles used to transport horses as a prerequisite.",
+    "topics": [
+      "aa-class-7-12"
+    ],
+    "reference": "Approved arrangement 7.12 — Horses, version 6.0 (1 December 2021), Scope and Pre-requisites"
+  },
+  {
+    "id": "waste-roles-on-booking",
+    "category": "aa-classes",
+    "prompt": "A waste booking lists three services: collection, storage, and transport. Which mapping should the coordinator use when checking each operator’s class?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "10.2 collection, 10.5 storage, 10.6 transport"
+      },
+      {
+        "id": "b",
+        "text": "10.2 storage, 10.5 transport, 10.6 collection"
+      },
+      {
+        "id": "c",
+        "text": "10.2 transport, 10.5 collection, 10.6 storage"
+      },
+      {
+        "id": "d",
+        "text": "10.2 collection, 10.5 transport, 10.6 storage"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Collection, storage and transport have separate class scopes. Check that each operator's approval covers the particular service booked.",
+    "topics": [
+      "aa-class-10-2",
+      "aa-class-10-5",
+      "aa-class-10-6"
+    ],
+    "reference": "Approved arrangement 10.2 — Biosecurity waste collection, version 5.0 (6 December 2021), requirement 1.1 / Approved arrangement 10.5 — Biosecurity waste storage, version 5.0 (6 December 2021), requirement 1.1 / Approved arrangement 10.6 — Biosecurity waste transport, version 5.0 (6 December 2021), requirements 1.1 and 2.1"
+  },
+  {
+    "id": "storage-extension-authority",
+    "category": "aa-classes",
+    "prompt": "A class 10.5 site expects to hold biosecurity waste beyond the period allowed by requirement 3.10. Whose agreement permits a longer storage period?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The site’s waste collection contractor"
+      },
+      {
+        "id": "b",
+        "text": "The owner of the goods producing the waste"
+      },
+      {
+        "id": "c",
+        "text": "The transport company nominated for pickup"
+      },
+      {
+        "id": "d",
+        "text": "The department responsible for biosecurity"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "Requirement 3.10 limits storage to 48 hours unless the department agrees otherwise. A changed collection booking does not vary the condition.",
+    "topics": [
+      "aa-class-10-5"
+    ],
+    "reference": "Approved arrangement 10.5 — Biosecurity waste storage, version 5.0 (6 December 2021), requirement 3.10"
+  },
+  {
+    "id": "disposal-services-scope",
+    "category": "aa-classes",
+    "prompt": "Two approved waste disposal sites quote for different services. Which service descriptions match the approvals the coordinator needs to check?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "8.2 for transport and 8.3 for disposal by burial"
+      },
+      {
+        "id": "b",
+        "text": "8.2 for disposal by burial and 8.3 for autoclaving"
+      },
+      {
+        "id": "c",
+        "text": "8.2 for autoclaving and 8.3 for waste collection"
+      },
+      {
+        "id": "d",
+        "text": "8.2 for storage and 8.3 for disposal by incineration"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The class numbers identify different disposal activities. Neither approval by itself covers unrelated biosecurity operations.",
+    "topics": [
+      "aa-class-8-2",
+      "aa-class-8-3"
+    ],
+    "reference": "Approved arrangement 8.2 — Burial of biosecurity waste, version 4.0 (1 December 2021), requirements 1.1 and 2.1 / Approved arrangement 8.3 — Autoclave, version 5.0 (1 December 2021), requirements 1.1 and 2.1"
+  },
+  {
+    "id": "waste-delivery-traceability",
+    "category": "aa-classes",
+    "prompt": "Which two identifiers of a waste delivery does requirement 11.1 specify for the class 8.1 cycle record?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The delivery company's name"
+      },
+      {
+        "id": "b",
+        "text": "The carrier’s insurance policy number"
+      },
+      {
+        "id": "c",
+        "text": "The delivering truck’s registration number"
+      },
+      {
+        "id": "d",
+        "text": "The driver’s personnel number"
+      }
+    ],
+    "answers": [
+      "a",
+      "c"
+    ],
+    "explanation": "The transport details recorded for a cycle include the delivery company and truck registration. They let the operator trace the load back to its delivery.",
+    "topics": [
+      "aa-class-8-1"
+    ],
+    "reference": "Approved Arrangement 8.1 - incineration requirements, version 4.0 (1 December 2021), requirement 11.1"
+  },
+  {
+    "id": "external-cleaning-evidence",
+    "category": "aa-classes",
+    "prompt": "A biosecurity officer asks a class 11.2 site for the original evidence used to decide that an external container cleaning job was within scope. Which record should the site produce?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The original departmental treatment direction"
+      },
+      {
+        "id": "b",
+        "text": "The freight forwarder's request for a wash slot"
+      },
+      {
+        "id": "c",
+        "text": "The transport booking showing the port of collection"
+      },
+      {
+        "id": "d",
+        "text": "The invoice issued for the completed container cleaning"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Requirement 4.1 requires the original treatment direction used to determine scope to be available on request. Each container also has a separate assessment record.",
+    "topics": [
+      "aa-class-11-2"
+    ],
+    "reference": "Approved Arrangements For 11.2—External container treatments Requirements, version 1.0 (6 December 2021), requirements 4.1–4.2"
+  },
+  {
+    "id": "provider-approval-type",
+    "category": "aa-classes",
+    "prompt": "A coordinator has separate departmental directions naming methyl bromide and sulfuryl fluoride. Which pairing identifies the provider class to check for each booking?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "12.1 for both bookings when the work is done at one approved site"
+      },
+      {
+        "id": "b",
+        "text": "12.2 for both bookings when they share an accredited contact"
+      },
+      {
+        "id": "c",
+        "text": "12.1 for methyl bromide and 12.2 for sulfuryl fluoride"
+      },
+      {
+        "id": "d",
+        "text": "12.2 for methyl bromide and 12.1 for sulfuryl fluoride"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The provider classes identify different authorised treatments. Match the provider’s approval to the one named in the direction.",
+    "topics": [
+      "aa-class-12-1",
+      "aa-class-12-2"
+    ],
+    "reference": "Approved arrangement 12.1 — Methyl bromide fumigation, version 4.0 (1 May 2025), Scope / Approved arrangement 12.2 – sulfuryl fluoride fumigation – Conditions, version 2.0 (26 August 2022), Scope"
+  },
+  {
+    "id": "heat-provider-site-roles",
+    "category": "aa-classes",
+    "prompt": "The cited class 12.3 edition distinguishes the heat treatment provider from the treatment site. Which pairing should appear in a booking under that edition?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Class 4.1 provider at a class 12.3 site"
+      },
+      {
+        "id": "b",
+        "text": "Class 12.3 provider at a class 4.1 site"
+      },
+      {
+        "id": "c",
+        "text": "Class 12.3 provider at a class 2.6 site"
+      },
+      {
+        "id": "d",
+        "text": "Class 4.1 provider at a class 4.3 site"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The scope describes a class 12.3 provider carrying out directed heat treatment at a class 4.1 site. The supplied document is marked draft final, so confirm the edition applying to the approval.",
+    "topics": [
+      "aa-class-12-3"
+    ],
+    "reference": "Approved arrangement 12.3 — Heat treatment, version 1.0 (27 August 2019), Scope"
+  },
+  {
+    "id": "offshore-conveyance-status-record",
+    "category": "aa-classes",
+    "prompt": "An offshore operator needs to show the status of a second conveyance under class 13.1. Which two entries belong in its status record?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Dates of the low-risk determinations"
+      },
+      {
+        "id": "b",
+        "text": "Dates the catering contracts were renewed"
+      },
+      {
+        "id": "c",
+        "text": "Dates the agent changed the vessel's billing address"
+      },
+      {
+        "id": "d",
+        "text": "Dates when the conveyance operated under the arrangement"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "explanation": "The record identifies each low-risk determination, periods operating or not operating under the arrangement, and movements and locations.",
+    "topics": [
+      "aa-class-13-1"
+    ],
+    "reference": "Approved Arrangements For 13.1—Second conveyance Requirements, version 3.3 (6 December 2021), requirement 7.5"
+  },
+  {
+    "id": "rural-depot-site-eligibility",
+    "category": "aa-classes",
+    "prompt": "A depot already holds class 1.3 and is applying for rural tailgate inspections under class 14.4. Which other approval is named in the site prerequisites?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Class 4.6 for the fumigation site"
+      },
+      {
+        "id": "b",
+        "text": "Class 12.3 for the heat treatment provider"
+      },
+      {
+        "id": "c",
+        "text": "Class 4.3 for cleaning"
+      },
+      {
+        "id": "d",
+        "text": "Class 10.5 for waste storage"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The listed approval combination is class 1.1 or 1.3 together with class 4.3. The site must also meet the facility requirements specified for its depot class.",
+    "topics": [
+      "aa-class-14-4"
+    ],
+    "reference": "Class 14.4: rural tailgate inspection approved arrangement, version 4.0 (Nov 2025), Site requirements"
+  },
+  {
+    "id": "document-assessment-work-allocation",
+    "category": "aa-classes",
+    "prompt": "A broker allocates two files: non-commodity documentation for containerised sea freight and commodity documentation for goods in scope of class 19.2. Which allocation fits those two tasks?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Class 19.2 for both files if one declaration covers the goods"
+      },
+      {
+        "id": "b",
+        "text": "Class 19.1 for both files if one container holds the goods"
+      },
+      {
+        "id": "c",
+        "text": "19.2 for the non-commodity file and 19.1 for the commodity file"
+      },
+      {
+        "id": "d",
+        "text": "19.1 for the non-commodity file and 19.2 for the commodity file"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "explanation": "Class 19.1 addresses non-commodity concerns for containerised sea freight. Class 19.2 covers commodity documentation for in-scope goods. A consignment may need both assessments.",
+    "topics": [
+      "aa-class-19-1",
+      "aa-class-19-2"
+    ],
+    "reference": "Requirements and conditions for approved arrangement class 19.1: non-commodity for containerised cargo clearance, version 6.2 (18/11/2026), Scope / Requirements and conditions for approved arrangement class 19.2: automatic entry processing for commodities, version 9.3 (30/05/2024), Scope"
+  },
+  {
+    "id": "class19-two-accreditations",
+    "category": "aa-classes",
+    "prompt": "A business with a current class 19.1 arrangement applies for class 19.2 under the cited edition. Which two staffing requirements must it satisfy?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Have at least one person accredited to undertake class 19.1 activities"
+      },
+      {
+        "id": "b",
+        "text": "Employ a separate full-time manager for each class"
+      },
+      {
+        "id": "c",
+        "text": "Employ or contract at least one person accredited for class 19.2 activities"
+      },
+      {
+        "id": "d",
+        "text": "Hold an individual customs broker licence for every transport dispatcher"
+      }
+    ],
+    "answers": [
+      "a",
+      "c"
+    ],
+    "explanation": "The participant must meet the accreditation requirement for each class. Requirement 2 allows the class 19.2 person to be employed or contracted.",
+    "topics": [
+      "aa-class-19-2"
+    ],
+    "reference": "Requirements and conditions for approved arrangement class 19.2: automatic entry processing for commodities, version 9.3 (30/05/2024), Class 19.2 requirements 1–2"
+  },
+  {
+    "id": "contracted-aircraft-work-audit",
+    "category": "aa-classes",
+    "prompt": "An aircraft operator contracts out class 43.1 disinsection. Which evidence should the participant keep to show oversight of its contracted provider?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The provider's aircraft allocation schedule for each season"
+      },
+      {
+        "id": "b",
+        "text": "Audit records adequate to confirm the work performed on its behalf"
+      },
+      {
+        "id": "c",
+        "text": "Passenger manifests for flights covered by the service agreement"
+      },
+      {
+        "id": "d",
+        "text": "Copies of the contractor's monthly accounts payable statements"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "The participant must audit a contracted provider at least once per calendar year and keep adequate records of its activities for the department on request.",
+    "topics": [
+      "aa-class-43-1"
+    ],
+    "reference": "Approved Arrangement for 43.1 – Disinsection treatments Requirements, version 2.0 (15 June 2017), requirements 4.4–4.5"
+  },
+  {
+    "id": "inspection-stand-certifier",
+    "category": "aa-classes",
+    "prompt": "A depot is putting a new purpose-built sea container inspection stand into service. Who must certify it before its first use?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "The depot operator who performs the pre-start check"
+      },
+      {
+        "id": "b",
+        "text": "The structural inspector who conducts routine visual checks"
+      },
+      {
+        "id": "c",
+        "text": "A qualified engineer as defined in the specifications"
+      },
+      {
+        "id": "d",
+        "text": "The installation supervisor who signs the handover record"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "The schedule assigns initial certification of a purpose-built stand to a qualified engineer. A routine visual inspection serves a different purpose.",
+    "topics": [
+      "container-inspection-stands"
+    ],
+    "reference": "Specifications for sea freight container inspection stands: Design, construction and safe operation, version 6.0 (September 2022), section 6.2.1, Table 2"
+  },
+  {
+    "id": "restricted-depot-missing-consignment",
+    "category": "aa-classes",
+    "prompt": "A class 1.3 depot establishes that goods expected under a biosecurity direction have failed to arrive. As well as following up with the carrier, what action is required?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Notify the department immediately"
+      },
+      {
+        "id": "b",
+        "text": "Reconcile the next scheduled stocktake first"
+      },
+      {
+        "id": "c",
+        "text": "Ask the consignee to amend its purchase order"
+      },
+      {
+        "id": "d",
+        "text": "Add the short delivery to the monthly depot return"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "explanation": "Condition 8.3 expressly includes expected goods that fail to arrive at the site. Following up a delivery with a carrier does not satisfy the departmental notification requirement.",
+    "topics": [
+      "aa-class-1-3-receiving-goods"
+    ],
+    "reference": "Class 1.3: sea and air freight depot (restricted) approved arrangement, version 7.0 (December 2025), Table 8, condition 8.3"
+  },
+  {
+    "id": "broker-doubtful-document-referral",
+    "category": "aa-classes",
+    "prompt": "A broker doubts the authenticity of a commodity document. Under the cited class 19.1 reporting guide, which outcome does the BCOM referral request?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "A revised quotation from the freight forwarder"
+      },
+      {
+        "id": "b",
+        "text": "Confirmation of storage capacity from the depot"
+      },
+      {
+        "id": "c",
+        "text": "Document assessment by the department"
+      },
+      {
+        "id": "d",
+        "text": "A replacement invoice from the supplier"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "explanation": "BCOM refers commodity concerns, including doubts about documentary authenticity, for departmental assessment.",
+    "topics": [
+      "aa-class-19-1-reporting-guide"
+    ],
+    "reference": "Requirements and conditions for approved arrangement class 19.1: non-commodity for containerised cargo clearance, version 6.2 (18/11/2026), Appendix 1, Reporting guide, section A, BCOM"
+  },
+  {
+    "id": "hatching-egg-booking",
+    "category": "aa-classes",
+    "prompt": "Four consignments are described as poultry products. Which booking belongs in a review of class 7.10 post-arrival quarantine requirements?",
+    "multiple": false,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Shell eggs sold for use in commercial kitchens"
+      },
+      {
+        "id": "b",
+        "text": "Fertile poultry eggs imported for hatching"
+      },
+      {
+        "id": "c",
+        "text": "Packaged liquid egg for food manufacturing"
+      },
+      {
+        "id": "d",
+        "text": "Powdered egg supplied to a bakery"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "explanation": "Class 7.10 concerns fertile hatching eggs and the associated birds under the import permit. Check the intended use and permit when reviewing a booking.",
+    "topics": [
+      "aa-class-7-10"
+    ],
+    "reference": "Approved arrangement 7.10 — Fertile poultry hatching eggs, version 5.0 (1 December 2021), sections 1–2, Purpose and Scope"
+  },
+  {
+    "id": "document-trail-for-insectary-audit",
+    "category": "aa-classes",
+    "prompt": "An auditor reviewing class 7.3 and 7.4 records needs evidence linking an item to its biosecurity paperwork. Which two examples does requirement 10.1 give?",
+    "multiple": true,
+    "choices": [
+      {
+        "id": "a",
+        "text": "Copies of the relevant import permits"
+      },
+      {
+        "id": "b",
+        "text": "Annual insurance schedules for the premises"
+      },
+      {
+        "id": "c",
+        "text": "The site’s roster of contracted drivers"
+      },
+      {
+        "id": "d",
+        "text": "The biosecurity entries or directions for the goods"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "explanation": "Both editions describe retaining originals or copies of consignment documents. The records can be electronic or manual and must let the department verify the link to the goods.",
+    "topics": [
+      "aa-class-7-3",
+      "aa-class-7-4"
+    ],
+    "reference": "Approved arrangement 7.3 — Biosecurity insectary containment level 3, version 3 (16 June 2016), Table 10A, requirement 10.1 / Approved arrangement 7.4 — Biosecurity insectary containment level 4, version 3.0 (16 June 2016), Table 10A, requirement 10.1"
+  }
+]

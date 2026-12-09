@@ -21,7 +21,8 @@
       "publisher": "Commonwealth of Australia, Federal Register of Legislation",
       "version": "Compilation No. 21",
       "date": "16 September 2026",
-      "url": "https://www.legislation.gov.au/C2015A00061/latest/text",
+      "url": "https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/pdf/1",
+      "currentUrl": "https://www.legislation.gov.au/C2015A00061/latest/text",
       "licence": "CC BY 4.0",
       "file": "C2026C00403VOL01.pdf"
     }

@@ -20,12 +20,12 @@ Forms and records cover field groups for the BRM record, rural-tailgate record, 
 
 ## Practice questions
 
-The bank has 198 authored questions: 148 single-answer and 50 multiple-answer questions.
+The bank has 251 authored questions, including 187 single-answer and 64 multiple-answer questions. The AA track links to all 68 guides in the AA classes category.
 
 | Quiz | Questions |
 | --- | ---: |
 | General Biosecurity Awareness | 40 |
-| AA Classes | 108 |
+| AA Classes | 161 |
 | Sections 77G & 79 | 50 |
 
 Each track has a separate pool. Questions and choices are shuffled once per round; later rounds prefer unseen questions before the least recently seen. Only displayed questions enter local history, so unseen questions from an abandoned round remain eligible. A finite bank cannot guarantee unique questions forever. See the [user guide](USER_GUIDE.md#practise-your-knowledge) for scoring and session behaviour.

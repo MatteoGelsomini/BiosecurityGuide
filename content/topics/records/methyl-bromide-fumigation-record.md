@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/fact-sheet-how-to-complete-record-of-fumigation.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/fact-sheet-how-to-complete-record-of-fumigation.pdf"
     },
@@ -30,7 +31,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/fact-sheet-how-to-complete-mb-fumigation-certificate.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/fact-sheet-how-to-complete-mb-fumigation-certificate.pdf"
     }

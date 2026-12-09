@@ -21,7 +21,8 @@
       "publisher": "Australian Customs Service",
       "version": "V1.0",
       "date": "23/07/2008",
-      "url": "https://www.abf.gov.au",
+      "url": "https://www.abf.gov.au/help-and-support-subsite/Manuals/import-cargo-reporting-module-12.pdf",
+      "currentUrl": "https://www.abf.gov.au/help-and-support/ics/integrated-cargo-system-%28ics%29/resources-and-guides/manuals",
       "licence": "© Commonwealth of Australia 2005; all rights reserved (explained in our own words)",
       "file": "Section 77G and 79/import-cargo-reporting-module-12.pdf"
     }

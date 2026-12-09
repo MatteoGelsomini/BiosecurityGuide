@@ -28,7 +28,8 @@
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0 (cover prints 4.1)",
       "date": "18 November 2021",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/1.2-requirements.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence, save for content supplied by third parties, logos and the Commonwealth Coat of Arms",
       "file": "AA Classes/1.2-requirements.pdf"
     }

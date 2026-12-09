@@ -22,7 +22,8 @@
       "publisher": "Commonwealth of Australia, Federal Register of Legislation",
       "version": "Compilation No. 21",
       "date": "16 September 2026",
-      "url": "https://www.legislation.gov.au/C2015A00061/latest/text",
+      "url": "https://www.legislation.gov.au/C2015A00061/2026-09-16/2026-09-16/text/original/pdf/1",
+      "currentUrl": "https://www.legislation.gov.au/C2015A00061/latest/text",
       "licence": "CC BY 4.0",
       "file": "C2026C00403VOL01.pdf"
     },
@@ -31,7 +32,8 @@
       "publisher": "Commonwealth of Australia, Federal Register of Legislation",
       "version": "Compilation No. 195",
       "date": "27 October 2026",
-      "url": "https://www.legislation.gov.au",
+      "url": "https://www.legislation.gov.au/C1901A00006/2026-10-27/2026-10-27/text/original/pdf/1",
+      "currentUrl": "https://www.legislation.gov.au/C1901A00006/latest/text",
       "licence": "CC BY 4.0",
       "file": "Section 77G and 79/ca1901124.rtf"
     },
@@ -40,7 +42,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "7.4",
       "date": "June 2026",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/general-policies",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/general-policies-version-7.4.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/general-policies",
       "licence": "CC BY 4.0",
       "file": "AA-general-policies-version-7.4.pdf"
     }

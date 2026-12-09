@@ -19,7 +19,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "2.0",
       "date": "26 August 2022",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa-for-sulfuryl-fluoride-fumigation-conditions-version-2.0_0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.2-for-sulfuryl-fluoride-fumigation-conditions-version-2.0_0.pdf"
     }
