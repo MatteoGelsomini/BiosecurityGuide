@@ -65,6 +65,12 @@ public class SearchIndexTest {
         assertEquals(Arrays.asList("aa-class-1-1", "cargo", "khapra"), ids("airfreight").stream().sorted().collect(Collectors.toList()));
         assertEquals(ids("air freight").stream().sorted().collect(Collectors.toList()), ids("airfreight").stream().sorted().collect(Collectors.toList()));
     }
+    @Test public void independentCompoundsCombineWithoutDroppingOtherQueryWords() {
+        assertEquals(Collections.singletonList("cargo"), ids("out turn under bond"));
+        assertEquals(Collections.singletonList("cargo"), ids("under bond out turn"));
+        assertTrue(ids("out turn under bond aquarium").isEmpty());
+    }
+
     @Test public void aMisspeltQueryIsCorrectedOnlyWhenNothingMatches() {
         SearchIndex.Results corrected = index().search("containr");
         assertEquals("container", corrected.corrected); assertEquals("containr", corrected.query);

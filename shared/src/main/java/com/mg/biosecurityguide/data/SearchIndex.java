@@ -73,9 +73,15 @@ public final class SearchIndex {
     }
     /** An alternative reading of the query: the words as typed, or with a compound or synonym replaced. */
     private static final class Variant {
-        final List<Term> terms = new ArrayList<>(); final String phrase; final int percent;
-        Variant(List<String> words, int percent, SearchIndex index) {
-            phrase = String.join(" ", words); this.percent = percent;
+        final List<Term> terms = new ArrayList<>();
+        final List<String> words;
+        final String phrase;
+        final int percent, nextWord;
+        Variant(List<String> words, int percent, int nextWord, SearchIndex index) {
+            this.words = words;
+            this.phrase = String.join(" ", words);
+            this.percent = percent;
+            this.nextWord = nextWord;
             for (String word : words) terms.add(index.term(word));
         }
     }
@@ -104,6 +110,7 @@ public final class SearchIndex {
     private final List<GlossaryEntry> glossary;
     /** Every word of the guide and glossary with its number of occurrences. */
     private final Map<String, Integer> vocabulary = new HashMap<>();
+    private final int longestWord;
     public SearchIndex(Library library) {
         GuideMedia media = null;
         try { media = GuideMedia.load(); } catch (java.io.IOException ignored) { }
@@ -114,6 +121,7 @@ public final class SearchIndex {
         }
         glossary = library.bundle.glossary;
         for (GlossaryEntry entry : glossary) { learn(normalize(entry.term)); learn(normalize(entry.abbr)); }
+        longestWord = vocabulary.keySet().stream().mapToInt(String::length).max().orElse(0);
     }
     private void learn(String normalized) {
         for (String word : normalized.split(" +")) if (!word.isEmpty()) vocabulary.merge(word, 1, Integer::sum);
@@ -165,33 +173,53 @@ public final class SearchIndex {
         for (Variant variant : variants) for (Term t : variant.terms) for (Form f : t.forms) highlights.add(f.text);
         return new Results(query, corrected, new ArrayList<>(highlights), new ArrayList<>(hits.subList(0, Math.min(40, hits.size()))), new ArrayList<>(entries.subList(0, Math.min(8, entries.size()))));
     }
-    /** The typed words first, then readings with a compound joined or split, or a trade synonym replaced. */
+    private static final int MAX_VARIANTS = 24;
+
+    /** Try the original query first, then combinations of independent rewrites from left to right. */
     private List<Variant> variants(List<String> words) {
-        List<Variant> out = new ArrayList<>(); out.add(new Variant(words, 100, this));
-        Set<String> seen = new HashSet<>(); seen.add(String.join(" ", words));
-        for (int i = 0; i < words.size() && out.size() < 5; i++) {
-            String word = words.get(i); List<List<String>> replacements = new ArrayList<>();
-            if (i + 1 < words.size() && vocabulary.containsKey(word + words.get(i + 1))) {
-                List<String> joined = new ArrayList<>(words.subList(0, i)); joined.add(word + words.get(i + 1)); joined.addAll(words.subList(i + 2, words.size()));
-                replacements.add(joined);
-            }
-            String synonym = SYNONYMS.get(word); String[] split = synonym == null ? compound(word) : synonym.split(" ");
-            if (split != null) {
-                List<String> replaced = new ArrayList<>(words.subList(0, i)); replaced.addAll(Arrays.asList(split)); replaced.addAll(words.subList(i + 1, words.size()));
-                replacements.add(replaced);
-            }
-            for (List<String> replacement : replacements) if (seen.add(String.join(" ", replacement)) && out.size() < 5) out.add(new Variant(replacement, 90, this));
-            String spelling = spelling(word);
-            if (spelling != null && words.size() > 1 && out.size() < 5) {
-                List<String> respelt = new ArrayList<>(words); respelt.set(i, spelling);
-                if (seen.add(String.join(" ", respelt))) out.add(new Variant(respelt, 97, this));
+        List<Variant> variants = new ArrayList<>();
+        Variant original = new Variant(words, 100, 0, this);
+        variants.add(original);
+        Set<String> seen = new HashSet<>();
+        seen.add(original.phrase);
+        for (int v = 0; v < variants.size() && variants.size() < MAX_VARIANTS; v++) {
+            Variant current = variants.get(v);
+            for (int i = current.nextWord; i < current.words.size() && variants.size() < MAX_VARIANTS; i++) {
+                String word = current.words.get(i);
+                if (i + 1 < current.words.size()) {
+                    String joined = word + current.words.get(i + 1);
+                    if (vocabulary.containsKey(joined)) {
+                        addVariant(variants, seen, current, i, 2, Collections.singletonList(joined), 90);
+                    }
+                }
+                String synonym = SYNONYMS.get(word);
+                String[] split = synonym == null ? compound(word) : synonym.split(" ");
+                if (split != null) addVariant(variants, seen, current, i, 1, Arrays.asList(split), 90);
+                String spelling = spelling(word);
+                if (spelling != null && current.words.size() > 1) {
+                    addVariant(variants, seen, current, i, 1, Collections.singletonList(spelling), 97);
+                }
             }
         }
-        return out;
+        return variants;
     }
+
+    private void addVariant(List<Variant> variants, Set<String> seen, Variant current, int at, int consumed,
+                            List<String> replacement, int weight) {
+        if (variants.size() >= MAX_VARIANTS) return;
+        List<String> words = new ArrayList<>(current.words.subList(0, at));
+        words.addAll(replacement);
+        words.addAll(current.words.subList(at + consumed, current.words.size()));
+        if (seen.add(String.join(" ", words))) {
+            variants.add(new Variant(words, current.percent * weight / 100, at + replacement.size(), this));
+        }
+    }
+
     /** Splits a word such as "airfreight" when the guide writes the two parts next to each other. */
     private String[] compound(String word) {
-        for (int cut = 3; cut <= word.length() - 3; cut++) {
+        int first = Math.max(3, word.length() - longestWord);
+        int last = Math.min(word.length() - 3, longestWord);
+        for (int cut = first; cut <= last; cut++) {
             String left = word.substring(0, cut), right = word.substring(cut);
             if (!vocabulary.containsKey(left) || !vocabulary.containsKey(right)) continue;
             String phrase = left + " " + right;
