@@ -447,7 +447,8 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); parent.addView(card, params);
     }
     private void searchResults() {
-        title("Search the guide", results == null ? "Searching…" : "Results for “" + results.query + "”");
+        title("Search the guide", results == null ? "Searching…" : results.corrected == null ? "Results for “" + results.query + "”"
+            : "No results for “" + results.query + "”. Showing results for “" + results.corrected + "”.");
         if (results == null) return;
         if (results.terms.isEmpty()) { paragraph("Enter a topic, class number or term, such as s77g, fumigation or class 2.4.1."); return; }
         if (results.isEmpty()) { paragraph("No matches. Try fewer words or another abbreviation."); return; }
