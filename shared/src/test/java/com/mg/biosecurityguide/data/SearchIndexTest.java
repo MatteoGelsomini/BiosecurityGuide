@@ -37,6 +37,51 @@ public class SearchIndexTest {
         SearchIndex.Hit hit = index().search("dunnage 48 hours").topics.get(0);
         assertEquals("Waste", hit.sectionTitle); assertEquals(2, hit.blockIndex); assertTrue(hit.snippet.contains("48 hours"));
     }
+    private static final String TABLE = "## At a glance\n| Item | Detail |\n|---|---|\n| Class | 12.1 |\n| Subject | Methyl bromide fumigation |\n"
+        + "| Source edition | Version 4.0 |\n| Notes | |\n| Coverage here | Scope overview. |\n| Records | Kept two years |\n";
+    private SearchIndex tableIndex() {
+        ContentBundle bundle = new ContentBundle(); Category category = new Category(); category.id = "aa-classes"; category.title = "AA classes";
+        bundle.categories.add(category);
+        bundle.topics = Arrays.asList(topic("aa-class-12-1", "Class 12.1 — Methyl bromide fumigation", TABLE),
+            topic("prose", "Fumigation in prose", "## Notes\nSubject to conditions, methyl bromide fumigation is recorded (see page 3) and re-checked."));
+        return new SearchIndex(new Library(bundle));
+    }
+    @Test public void aTableSnippetShowsItsCellsAndRows() {
+        SearchIndex.Hit hit = tableIndex().search("bromide").topics.stream().filter(h -> h.topic.id.equals("aa-class-12-1")).findFirst().get();
+        assertEquals("At a glance", hit.sectionTitle);
+        // Cells of a row are set apart, rows are set apart by a bar, and an empty cell adds no separator of its own.
+        assertEquals("Item · Detail | Class · 12.1 | Subject · Methyl bromide fumigation | Source edition · Version 4.0 | Notes | Coverage here · Scope overview. | Records · Kept two years",
+            hit.snippet.replace("\u00A0", " "));
+        // A separator stays on the line of the cell it closes when the snippet wraps.
+        assertTrue(hit.snippet, hit.snippet.contains("Item\u00A0· Detail\u00A0| Class"));
+        for (char c : hit.snippet.toCharArray()) assertTrue("A table marker reached the reader", c != SearchIndex.CELL_GAP && c != SearchIndex.ROW_GAP);
+        // Ordinary text is cut and shown exactly as before.
+        SearchIndex.Hit prose = tableIndex().search("conditions").topics.get(0);
+        assertEquals("Subject to conditions, methyl bromide fumigation is recorded (see page 3) and re-checked.", prose.snippet);
+    }
+    @Test public void tablesAreMatchedExactlyAsWhenTheirCellsWereJoinedBySpaces() throws Exception {
+        // A phrase that runs from one cell into the next still matches, and its order against prose is unchanged.
+        assertEquals(Arrays.asList("aa-class-12-1", "prose"), tableIndex().search("subject methyl").topics.stream().map(h -> h.topic.id).collect(Collectors.toList()));
+        assertEquals(Collections.singletonList("aa-class-12-1"), tableIndex().search("detail class 12.1").topics.stream().map(h -> h.topic.id).collect(Collectors.toList()));
+        // In every bundled guide the text the index matches against is the text it had before tables were marked.
+        int tables = 0;
+        for (Topic topic : Library.load().bundle.topics) for (Markdown.Block block : Markdown.parse(topic.body)) {
+            String before = block.plainText(), marked = block.plainText(SearchIndex.CELL_GAP, SearchIndex.ROW_GAP);
+            assertEquals(topic.id, SearchIndex.normalize(before), SearchIndex.normalize(marked));
+            assertEquals(topic.id, before, marked.replace(SearchIndex.CELL_GAP, ' ').replace(SearchIndex.ROW_GAP, ' '));
+            if (!before.equals(marked)) tables++;
+        }
+        assertTrue("The bundled guides contain tables to check: " + tables, tables > 100);
+    }
+    @Test public void aTableSnippetCutInTheMiddleStartsAndEndsOnWholeCells() {
+        StringBuilder body = new StringBuilder("## Fields\n| Field | Meaning |\n|---|---|\n");
+        for (int i = 1; i <= 12; i++) body.append("| Field ").append(i).append(" | Meaning of entry ").append(i).append(i == 7 ? " with ventilation" : "").append(" |\n");
+        ContentBundle bundle = new ContentBundle(); Category category = new Category(); category.id = "aa-classes"; category.title = "AA classes";
+        bundle.categories.add(category); bundle.topics = Collections.singletonList(topic("record", "Record fields", body.toString()));
+        String snippet = new SearchIndex(new Library(bundle)).search("ventilation").topics.get(0).snippet.replace("\u00A0", " ");
+        assertTrue(snippet, snippet.startsWith("…") && snippet.endsWith("…") && snippet.contains("Field 7 · Meaning of entry 7 with ventilation | Field 8 · Meaning of entry 8"));
+        assertFalse(snippet, snippet.contains(" ·…") || snippet.contains(" |…") || snippet.startsWith("…·") || snippet.startsWith("…|"));
+    }
     @Test public void sectionShorthandAndKeywordsMatch() {
         assertEquals("aa-class-1-1", ids("cfs").get(0)); assertEquals("customs-depot", ids("s77g").get(0));
         assertEquals("customs-depot", ids("depot licence").get(0));
