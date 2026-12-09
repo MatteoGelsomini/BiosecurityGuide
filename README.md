@@ -26,7 +26,7 @@ Desktop downloads include Java. To update an installed copy, close the app and r
 </table>
 
 - **129 guides** cover biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs storage, and forms and records. Illustrations and fictional examples explain how to read documents such as the Biosecurity Risk Material Record.
-- **194 glossary entries** can be searched as you type or filtered by category and topic. Save guides for your next shift and adjust the theme or text size.
+- **194 glossary entries** can be searched as you type or filtered by category and topic. Save guides for your next shift. In Settings, choose a colour palette, set your own accent and background, or increase the reading size.
 - **251 practice questions** are split across General Biosecurity Awareness, AA Classes, and Sections 77G & 79. Choose a round of 10 or 20, answer single or multiple choice questions, and review the explanation. The pass mark is 80%. Questions and choices are shuffled, and recent history helps reduce repeats between rounds.
 
 The guide, glossary and quizzes work offline without an account. External source links open in your browser. Read the full [Android privacy policy](https://matteogelsomini.com/apps/biosecurity-guide-au/privacy) online or in the app under **About → Read privacy policy**.

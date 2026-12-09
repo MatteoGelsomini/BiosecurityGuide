@@ -6,13 +6,23 @@ Biosecurity Guide AU is a free, independent reference for Australian imported-go
 
 Type in search to see matching topics and sections, or browse the guide by category and topic group. Search matches word forms ("fumigate" finds "fumigation"), American spellings such as "license", and compounds written either way ("air freight" and "airfreight"). A complete word is not matched inside a different word. When nothing matches, search retries once with likely typing errors corrected and says which words it used. Use the glossary for definitions, either within a category/group or across the whole glossary. Some terms belong to several categories, so counts can overlap.
 
-On desktop, **Ctrl+F** or **Ctrl+K** focuses search. **Escape** or **Alt+Left** goes back. Use **Save guide** to keep useful pages under **Saved guides** (Saved in Android navigation), and use recent pages to return to earlier reading. Light/dark appearance and text size are adjustable.
+On desktop, **Ctrl+F** or **Ctrl+K** focuses search. **Escape** or **Alt+Left** goes back. Use **Save guide** to keep useful pages under **Saved guides** (Saved in Android navigation), and use recent pages to return to earlier reading.
 
 Guide images are available offline; select one for a larger view. Captions identify official extracts, original diagrams and generated illustrations. Illustrations are not species-identification evidence or a substitute for the cited procedure.
 
 Read the source title, edition and condition/section references on a page. Some AA pages are scope overviews, and older source editions remain identified. The assembly date shown in About is not a certification of current law. Opening an external source link uses your device's browser and may require internet access.
 
 See [content scope](CONTENT_SCOPE.md) for the current page, glossary and question counts, specific form guides and known coverage gaps.
+
+## Settings
+
+Open **Settings** in the desktop sidebar or **More → Settings** on Android.
+
+- Under **Appearance**, choose **System**, **Light** or **Dark**. The **Eucalyptus**, **Ocean** and **Plum** palettes each support both light and dark mode.
+- Choose **Custom** to set the accent and background. Use the colour picker or enter a six-digit value such as `#275A84`. Check the preview, then select **Apply colours**. The app adjusts the displayed colours as needed to keep text readable in the current mode. **Cancel** discards the draft. Choosing another palette keeps your custom colours for next time.
+- Under **Reading**, choose **Default**, **Large** or **Larger** text.
+
+Changes are saved on this device. Existing profiles keep their theme mode and text size and start with the Eucalyptus palette.
 
 ## Forms and records
 

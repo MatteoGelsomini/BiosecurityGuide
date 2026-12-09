@@ -13,6 +13,8 @@ public final class UserStore {
     public final List<String> bookmarks = new ArrayList<>(), recents = new ArrayList<>();
     private final List<String> quizRecent = new ArrayList<>();
     public String theme = "System", textSize = "Default";
+    public String palette = AppPalette.DEFAULT_NAME;
+    public String customAccent = AppPalette.DEFAULT_ACCENT, customBackground = AppPalette.DEFAULT_BACKGROUND;
     private String error;
     private boolean writable = true;
     public UserStore(Path file) {
@@ -23,12 +25,42 @@ public final class UserStore {
             readList("bookmarks", bookmarks); readList("recents", recents); readList("quizHistory", quizRecent);
             while (quizRecent.size() > 500) quizRecent.remove(quizRecent.size() - 1);
             while (recents.size() > 12) recents.remove(recents.size() - 1);
-            if (data.has("theme") && Arrays.asList("System", "Light", "Dark").contains(data.get("theme").getAsString())) theme = data.get("theme").getAsString();
-            if (data.has("textSize") && Arrays.asList("Default", "Large", "Larger").contains(data.get("textSize").getAsString())) textSize = data.get("textSize").getAsString();
+            String mode = readString("theme"), size = readString("textSize");
+            if (Arrays.asList("System", "Light", "Dark").contains(mode)) theme = mode;
+            if (Arrays.asList("Default", "Large", "Larger").contains(size)) textSize = size;
+            String storedPalette = readString("palette");
+            if (knownPalette(storedPalette)) palette = storedPalette;
+            String accent = readString("customAccent"), background = readString("customBackground");
+            if (AppPalette.isHexColour(accent)) customAccent = AppPalette.canonicalHex(accent);
+            if (AppPalette.isHexColour(background)) customBackground = AppPalette.canonicalHex(background);
         } catch (IOException | RuntimeException e) {
             error = "Could not read preferences. The original file has been preserved.";
             writable = false;
         }
+    }
+    private String readString(String key) {
+        JsonElement entry = data.get(key);
+        return entry != null && entry.isJsonPrimitive() && entry.getAsJsonPrimitive().isString()
+                ? entry.getAsString() : null;
+    }
+    private static boolean knownPalette(String name) {
+        return AppPalette.CUSTOM.equals(name) || AppPalette.PRESETS.contains(name);
+    }
+    public AppPalette colours(boolean dark) {
+        return AppPalette.resolve(palette, customAccent, customBackground, dark);
+    }
+    public void setPalette(String value) {
+        if (!knownPalette(value)) throw new IllegalArgumentException("Unknown palette");
+        palette = value;
+        save();
+    }
+    public void setCustomColours(String accent, String background) {
+        String validAccent = AppPalette.canonicalHex(accent);
+        String validBackground = AppPalette.canonicalHex(background);
+        customAccent = validAccent;
+        customBackground = validBackground;
+        palette = AppPalette.CUSTOM;
+        save();
     }
     private void readList(String key, List<String> into) {
         if (!data.has(key) || !data.get(key).isJsonArray()) return;
@@ -76,6 +108,9 @@ public final class UserStore {
         data.add("bookmarks", gson.toJsonTree(bookmarks)); data.add("recents", gson.toJsonTree(recents));
         data.add("quizHistory", gson.toJsonTree(quizRecent));
         data.addProperty("theme", theme); data.addProperty("textSize", textSize);
+        data.addProperty("palette", palette);
+        data.addProperty("customAccent", customAccent);
+        data.addProperty("customBackground", customBackground);
         Path temporary = null;
         try {
             Files.createDirectories(file.toAbsolutePath().getParent());
