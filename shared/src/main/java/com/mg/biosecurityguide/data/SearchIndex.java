@@ -29,6 +29,11 @@ public final class SearchIndex {
         }
         public boolean isEmpty() { return topics.isEmpty() && glossary.isEmpty(); }
     }
+    /**
+     * Stand in for the space between two cells of a table row, and between two rows, in a section's text. Matching
+     * reads them as spaces, so tables are found exactly as before; a snippet shows them as separators.
+     */
+    static final char CELL_GAP = '\uE000', ROW_GAP = '\uE001';
     private static final class Section {
         final int blockIndex;
         final String title, titleNorm, text, textNorm;
@@ -54,7 +59,7 @@ public final class SearchIndex {
                     if (sectionTitle != null || text.length() > 0) sections.add(new Section(heading, sectionTitle, text.toString().trim()));
                     text.setLength(0); sectionTitle = Markdown.stripInline(b.text); heading = i;
                 } else {
-                    text.append(b.plainText()).append("  ");
+                    text.append(b.plainText(CELL_GAP, ROW_GAP)).append("  ");
                     appendIllustrationText(text, b, media);
                 }
             }
@@ -325,10 +330,31 @@ public final class SearchIndex {
                 if (q >= 85) break;
             }
         int start = at == Integer.MAX_VALUE ? 0 : Math.max(0, at - 50);
-        if (start > 0) { int space = section.text.indexOf(' ', start); if (space >= 0 && space < at) start = space + 1; }
-        int end = Math.min(section.text.length(), start + 150);
-        if (end < section.text.length()) { int space = section.text.lastIndexOf(' ', end); if (space > at) end = space; }
-        return (start > 0 ? "…" : "") + section.text.substring(start, end).trim() + (end < section.text.length() ? "…" : "");
+        // Cut at the same word gaps as before: textNorm cannot be used here, as it also has spaces for punctuation.
+        String gaps = section.text.replace(CELL_GAP, ' ').replace(ROW_GAP, ' ');
+        if (start > 0) { int space = gaps.indexOf(' ', start); if (space >= 0 && space < at) start = space + 1; }
+        int end = Math.min(gaps.length(), start + 150);
+        if (end < gaps.length()) { int space = gaps.lastIndexOf(' ', end); if (space > at) end = space; }
+        return (start > 0 ? "…" : "") + readable(section.text.substring(start, end)).trim() + (end < gaps.length() ? "…" : "");
+    }
+    /**
+     * Writes table cells as "a · b" and rows as "a · b | c · d", so a table does not read as one run of words.
+     * The bar cannot be mistaken for the table's own text, which often has semicolons and dashes.
+     */
+    static String readable(String text) {
+        if (text.indexOf(CELL_GAP) < 0 && text.indexOf(ROW_GAP) < 0) return text;
+        StringBuilder out = new StringBuilder(text.length() + 24);
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c != CELL_GAP && c != ROW_GAP) { out.append(c); continue; }
+            // Empty cells leave several gaps in a row: they show as one separator, a row break if any of them is one.
+            boolean row = c == ROW_GAP;
+            for (char next; i + 1 < text.length() && ((next = text.charAt(i + 1)) == CELL_GAP || next == ROW_GAP || next == ' '); i++) row |= next == ROW_GAP;
+            while (out.length() > 0 && out.charAt(out.length() - 1) == ' ') out.setLength(out.length() - 1);
+            // The no-break space keeps a separator on the line of the cell it closes.
+            if (out.length() > 0 && i + 1 < text.length()) out.append(row ? "\u00A0| " : "\u00A0· ");
+        }
+        return out.toString();
     }
     public static String normalize(String text) {
         char[] out = new char[text.length()];

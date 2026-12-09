@@ -17,16 +17,28 @@ public final class Markdown {
         public final List<List<String>> rows = new ArrayList<>();
         public final List<Block> children = new ArrayList<>();
         Block(Kind kind, String text) { this.kind = kind; this.text = text; }
-        public String plainText() {
+        public String plainText() { return plainText(' ', ' '); }
+        /**
+         * The same text with one chosen character between the cells of a table row and another between its rows,
+         * where {@link #plainText()} has a space. Both results have the same length, so a position in one is a
+         * position in the other.
+         */
+        public String plainText(char cellGap, char rowGap) {
             StringBuilder out = new StringBuilder(stripInline(text));
             for (Item item : items) {
                 out.append(' ').append(stripInline(item.text));
                 for (Item child : item.children) out.append(' ').append(stripInline(child.text));
             }
-            for (List<String> row : rows) for (String cell : row) out.append(' ').append(stripInline(cell));
-            for (Block b : children) out.append(' ').append(b.plainText());
-            return out.toString().trim();
+            for (int r = 0; r < rows.size(); r++) for (int c = 0; c < rows.get(r).size(); c++)
+                out.append(c > 0 ? cellGap : r > 0 ? rowGap : ' ').append(stripInline(rows.get(r).get(c)));
+            for (Block b : children) out.append(' ').append(b.plainText(cellGap, rowGap));
+            // An empty first or last cell leaves a gap at an end: it is trimmed like the space it stands for.
+            int start = 0, end = out.length();
+            while (start < end && blank(out.charAt(start), cellGap, rowGap)) start++;
+            while (end > start && blank(out.charAt(end - 1), cellGap, rowGap)) end--;
+            return out.substring(start, end);
         }
+        private static boolean blank(char c, char cellGap, char rowGap) { return c <= ' ' || c == cellGap || c == rowGap; }
     }
     public static final class Item {
         public String text;
