@@ -15,6 +15,25 @@ public final class AppPalette {
     public static final List<String> PRESETS = Collections.unmodifiableList(
             Arrays.asList(DEFAULT_NAME, "Ocean", "Plum"));
 
+    /** Ready-made accents and backgrounds offered beside the hexadecimal fields: name, then colour. */
+    public static final List<String[]> ACCENT_SWATCHES = swatches("Eucalyptus", DEFAULT_ACCENT, "Ocean", "#175B82",
+            "Plum", "#743D71", "Ochre", "#88500F", "Teal", "#007A80", "Slate", "#475569");
+    public static final List<String[]> BACKGROUND_SWATCHES = swatches("Warm paper", DEFAULT_BACKGROUND, "Mist blue", "#E0ECF6",
+            "Soft plum", "#EEE1EF", "Pale sage", "#E1ECDF", "Sand", "#F2E4CD", "Charcoal", "#374151");
+
+    private static List<String[]> swatches(String... pairs) {
+        String[][] list = new String[pairs.length / 2][];
+        for (int i = 0; i < list.length; i++) list[i] = new String[]{pairs[2 * i], pairs[2 * i + 1]};
+        return Collections.unmodifiableList(Arrays.asList(list));
+    }
+
+    /** The colour that stands for a palette in a list of palettes. */
+    public static String emblem(String name, String customAccent) {
+        if ("Ocean".equals(name)) return "#175B82";
+        if ("Plum".equals(name)) return "#743D71";
+        return CUSTOM.equals(name) && isHexColour(customAccent) ? canonicalHex(customAccent) : DEFAULT_ACCENT;
+    }
+
     private static final Pattern HEX = Pattern.compile("#?[0-9A-Fa-f]{6}");
     private static final int BLACK = 0xff000000, WHITE = 0xffffffff;
     public final int background, sidebar, surface, foreground, muted, line, control;
@@ -77,7 +96,11 @@ public final class AppPalette {
         int ink = dark ? WHITE : BLACK;
         int canvas = dark ? BLACK : WHITE;
         // Bound the surface brightness for this mode; keep the chosen paper colour where possible.
-        int background = ensureContrast(paper, ink, canvas, dark ? 14.0 : 16.0);
+        int background;
+        if (dark && contrast(paper, ink) < 14.0) {
+            // A light paper has to be replaced at night: go as deep as the Eucalyptus night and keep a trace of the accent.
+            background = ensureContrast(mix(paper, seed, .30), ink, canvas, 17.5);
+        } else background = ensureContrast(paper, ink, canvas, dark ? 14.0 : 16.0);
         int sidebar = mix(background, BLACK, dark ? .22 : .035);
         int surface = mix(background, WHITE, dark ? .045 : .50);
         int tint = mix(background, seed, dark ? .18 : .11);

@@ -221,8 +221,11 @@ public final class MainActivity extends Activity {
             }));
         List<String> palettes = new ArrayList<>(AppPalette.PRESETS);
         palettes.add(AppPalette.CUSTOM);
+        // Each palette is listed with the colour that stands for it, as the swatches are.
+        String[] emblems = new String[palettes.size()];
+        for (int i = 0; i < emblems.length; i++) emblems[i] = AppPalette.emblem(palettes.get(i), user.customAccent);
         setting(appearance, "Colour palette", user.palette, () ->
-            menu("Colour palette", palettes.toArray(new String[0]), palettes.indexOf(user.palette), which -> {
+            menu("Colour palette", palettes.toArray(new String[0]), palettes.indexOf(user.palette), emblems, which -> {
                 String palette = palettes.get(which);
                 if (AppPalette.CUSTOM.equals(palette)) {
                     draftAccent = user.customAccent; draftBackground = user.customBackground;
@@ -252,12 +255,8 @@ public final class MainActivity extends Activity {
     private void customColours() {
         title("Custom colours", "Choose a swatch or enter a six-digit hex colour, for example #245C83.");
         LinearLayout editor = informationCard("Colours", "layers");
-        EditText accent = colourField(editor, "Accent colour", draftAccent == null ? user.customAccent : draftAccent,
-            new String[]{"Eucalyptus", "Ocean", "Plum", "Ochre", "Teal", "Slate"},
-            new String[]{"#0F5C4D", "#175B82", "#743D71", "#88500F", "#007A80", "#475569"});
-        EditText background = colourField(editor, "Background colour", draftBackground == null ? user.customBackground : draftBackground,
-            new String[]{"Warm paper", "Mist blue", "Soft plum", "Pale sage", "Sand", "Charcoal"},
-            new String[]{"#F6F4EE", "#E0ECF6", "#EEE1EF", "#E1ECDF", "#F2E4CD", "#374151"});
+        EditText accent = colourField(editor, "Accent colour", draftAccent == null ? user.customAccent : draftAccent, AppPalette.ACCENT_SWATCHES);
+        EditText background = colourField(editor, "Background colour", draftBackground == null ? user.customBackground : draftBackground, AppPalette.BACKGROUND_SWATCHES);
         background.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_DONE);
         LinearLayout preview = vertical(); preview.setPadding(dp(18), dp(15), dp(18), dp(15)); editor.addView(preview);
         TextView sample = text(preview, "Guide preview", 18, true);
@@ -292,7 +291,9 @@ public final class MainActivity extends Activity {
         accent.addTextChangedListener(watcher); background.addTextChangedListener(watcher); update.run();
     }
 
-    private EditText colourField(LinearLayout parent, String label, String value, String[] names, String[] colours) {
+    private EditText colourField(LinearLayout parent, String label, String value, List<String[]> swatches) {
+        String[] names = new String[swatches.size()], colours = new String[swatches.size()];
+        for (int i = 0; i < names.length; i++) { names[i] = swatches.get(i)[0]; colours[i] = swatches.get(i)[1]; }
         TextView caption = text(parent, label, 15, true);
         EditText field = new EditText(this); field.setId(View.generateViewId()); caption.setLabelFor(field.getId());
         field.setSingleLine(true); field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS);

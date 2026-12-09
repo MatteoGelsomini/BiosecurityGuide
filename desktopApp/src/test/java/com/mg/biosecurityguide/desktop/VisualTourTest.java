@@ -31,6 +31,29 @@ public class VisualTourTest {
         } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
     }
 
+    @Test public void paletteNightsAndTheCustomColourEditorRender() throws Exception {
+        Library library = Library.load(); int profile = 0;
+        for (String palette : new String[]{"Ocean", "Plum"}) {
+            UserStore user = new UserStore(temp.getRoot().toPath().resolve("palette-" + profile++ + ".json"));
+            user.setTheme("Dark"); user.setPalette(palette); AtomicReference<GuidePanel> panel = new AtomicReference<>();
+            SwingUtilities.invokeAndWait(() -> panel.set(new GuidePanel(library, user)));
+            try { capture(panel.get(), "tour-home-" + palette.toLowerCase() + "-dark", 1180, 820); }
+            finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
+        }
+        for (String appearance : new String[]{"Light", "Dark"}) {
+            UserStore user = new UserStore(temp.getRoot().toPath().resolve("palette-" + profile++ + ".json"));
+            user.setTheme(appearance); user.setCustomColours("#88500F", "#F2E4CD"); AtomicReference<GuidePanel> panel = new AtomicReference<>();
+            SwingUtilities.invokeAndWait(() -> panel.set(new GuidePanel(library, user)));
+            try {
+                SwingUtilities.invokeAndWait(() -> { panel.get().navigate("settings"); button(panel.get(), "Edit custom colours").doClick(); });
+                String suffix = "-" + appearance.toLowerCase();
+                capture(panel.get(), "tour-settings-custom" + suffix, 1180, 820);
+                // The narrowest window: the colour rows must wrap instead of widening the page.
+                capture(panel.get(), "tour-settings-custom-narrow" + suffix, 760, 760);
+            } finally { SwingUtilities.invokeAndWait(() -> panel.get().close()); }
+        }
+    }
+
     @Test public void everyScreenRendersInBothAppearancesAndAtWindowExtremes() throws Exception {
         Library library = Library.load(); UserStore user = new UserStore(temp.getRoot().toPath().resolve("user.json"));
         for (String appearance : new String[]{"Light", "Dark"}) {
