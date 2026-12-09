@@ -24,6 +24,10 @@ Open **Settings** in the desktop sidebar or **More → Settings** on Android.
 
 Changes are saved on this device. Existing profiles keep their theme mode and text size and start with the Eucalyptus palette.
 
+| Desktop · Eucalyptus in dark mode | Android · Ocean in light mode |
+| --- | --- |
+| <img src="images/desktop-settings-dark.png" width="550" alt="Desktop Settings with Appearance and Reading controls"> | <img src="images/android-settings-ocean.png" width="200" alt="Android Settings with the Ocean palette and Larger text selected"> |
+
 ## Forms and records
 
 The forms/records section explains field groups and supporting information for selected inspection and treatment records. Examples are fictional training notes. They are not completed certificates, official submissions or a substitute for an authorised person's work.
