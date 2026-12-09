@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/insecticide-treatment-certificate-guide.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/insecticide-treatment-certificate-guide.pdf"
     }

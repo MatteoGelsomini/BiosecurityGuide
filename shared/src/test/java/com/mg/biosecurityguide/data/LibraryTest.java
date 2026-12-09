@@ -22,6 +22,18 @@ public class LibraryTest {
         }
         assertEquals(library.sources().size(), library.sources().keySet().stream().map(Source::identity).distinct().count());
     }
+    @Test public void citedSourcesIdentifyTheDocumentAndDisplayMissingEditionDates() throws Exception {
+        for (Source source : Library.load().sources().keySet()) {
+            if (!source.url.isEmpty()) {
+                java.net.URI link = java.net.URI.create(source.url);
+                assertTrue(source.file, link.getPath().length() > 1 || link.getQuery() != null);
+                assertNotEquals(source.file, source.url, source.currentUrl);
+            }
+            if (source.date.isEmpty()) assertTrue(source.file, source.edition().contains("Edition date unavailable"));
+            else assertTrue(source.file, source.edition().contains(source.date));
+        }
+    }
+
     @Test public void licenceNoticesAreBundled() throws Exception {
         assertTrue(Library.notice("LICENSE.txt").contains("MIT"));
         assertTrue(Library.notice("CONTENT-LICENSE.txt").contains("4.0"));

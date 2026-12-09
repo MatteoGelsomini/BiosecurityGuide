@@ -13,7 +13,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "4.0",
       "date": "Nov 2025",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa-rural-tailgate-inspections-conditions-version-4.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/14.4-rural-tailgate-inspections-conditions-version-4.pdf"
     },
@@ -22,7 +23,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "1.0",
       "date": "26 July 2023",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/class-14.4-Informative-text.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/14.4-class-Informative-text.pdf"
     },
@@ -31,7 +33,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa14.4-rtg-container-inspection-record-f1-5.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "© Commonwealth of Australia (no licence notice printed on the form)",
       "file": "AA Classes/14.4-rtg-container-inspection-record-f1-5.pdf"
     }

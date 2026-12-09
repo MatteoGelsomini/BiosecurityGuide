@@ -20,7 +20,8 @@
       "publisher": "Department of Agriculture and Water Resources",
       "version": "1.1",
       "date": "November 2018",
-      "url": "https://agriculture.gov.au/publications",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/general-info/qtfp/sf-fumigation-methodology.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "CC BY 4.0",
       "file": "AA Classes/sf-fumigation-methodology.pdf"
     }

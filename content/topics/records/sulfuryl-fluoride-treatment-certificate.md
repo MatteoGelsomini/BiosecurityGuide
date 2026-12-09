@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/general-info/qtfp/how-to-sulfuryl-fluoride-treatment-certificate.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/how-to-sulfuryl-fluoride-treatment-certificate.pdf"
     }

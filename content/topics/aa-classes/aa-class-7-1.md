@@ -19,7 +19,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
       "date": "5 March 2025",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa-conditions-for-class-7.1-aquarium-fish-version%206.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/7.1-conditions-for-class-aquarium-fish-version 6.0.pdf"
     }

@@ -19,7 +19,8 @@
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.0",
       "date": "16 June 2016",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/7.4-requirements.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.4-requirements.pdf"
     }
@@ -46,6 +47,8 @@ Insectary containment where spread of insects, pests or disease would create sig
 ## Scope and boundaries
 
 The source specifies PC4 design and construction standards, with the containment level applying to the whole approved space (requirements 1.1–1.3).
+
+For an audit, the records must link the goods to their biosecurity paperwork. Requirement 10.1 gives examples including import permits, biosecurity entries or directions, and transfer approvals. Records can be electronic or paper (Table 10A).
 
 > **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
 

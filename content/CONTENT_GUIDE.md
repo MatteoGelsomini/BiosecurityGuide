@@ -112,9 +112,10 @@ Field rules:
 - `keywords`: 5–15 search terms a worker would actually type, including acronyms, synonyms
   and common names not already in the title (e.g. "CFS", "stink bug", "bond store").
 - `sources`: every document the page relies on. `version` and `date` exactly as printed in
-  the document (use `""` if not printed). `url` only if it is printed in the document or is
-  the publisher's site root (`https://www.agriculture.gov.au`, `https://www.abf.gov.au`,
-  `https://www.legislation.gov.au`); never invent a deep link. `licence` is `CC BY 4.0` only
+  the document (use `""` if not printed). Use `url` for the verified official copy of the cited
+  edition. Compare its file hash or, for a different format, its title, volume, compilation
+  and edition date. An optional `currentUrl` points readers to current official information
+  about the same subject. Omit an unavailable link. `licence` is `CC BY 4.0` only
   if the document says so, otherwise `© Commonwealth of Australia` plus what the notice says.
   `file` is the original file path relative to the source folder.
 - `related`: ids of other topics worth reading next. Only ids that exist or are listed in

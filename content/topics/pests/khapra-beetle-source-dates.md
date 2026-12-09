@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/khapra-beetle-phases.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/pests-diseases-weeds/plant/identify/khapra-beetle/urgent-actions",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/khapra-beetle-phases.pdf"
     },
@@ -30,7 +31,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "30 April 2026",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/list-of-target-risk-countries-for-host-of-khapra-beetle-30-april-2026.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/policy/legislation/list-target-risk-countries-host-khapra-beetle",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/list-of-target-risk-countries-for-host-of-khapra-beetle-30-april-2026.pdf"
     }

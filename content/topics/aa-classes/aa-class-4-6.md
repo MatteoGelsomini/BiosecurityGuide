@@ -20,7 +20,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
       "date": "10 August 2026",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/aa-class-4.6-fumigation-site-v6.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/4.6-class-fumigation-site-v6.0.pdf"
     }

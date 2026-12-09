@@ -334,7 +334,8 @@ public final class MainActivity extends Activity {
         text(card, source.title, 17, true);
         text(card, source.publisher + "\n" + source.edition() + "\n" + source.licence, 14, false);
         TextView file = text(card, source.file, 12, false); file.setTextColor(muted);
-        if (!source.url.isEmpty()) link(card, "Open official source ↗", source.url);
+        if (!source.url.isEmpty()) link(card, "Open cited edition ↗", source.url);
+        if (!source.currentUrl.isEmpty()) link(card, "Check current official information ↗", source.currentUrl);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(4); params.bottomMargin = dp(8); content.addView(card, params);
     }
     private void glossaryScreen() {

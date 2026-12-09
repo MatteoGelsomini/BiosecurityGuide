@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/ethyl-formate-treatment-certificate.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/ethyl-formate-treatment-certificate.pdf"
     },
@@ -30,7 +31,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "1.0",
       "date": "2025",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/ethyl-formate-fumigation-methodology-v1.0.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/treatments/treatments-fumigants",
       "licence": "CC BY 4.0",
       "file": "AA Classes/ethyl-formate-fumigation-methodology-v1.0.pdf"
     }

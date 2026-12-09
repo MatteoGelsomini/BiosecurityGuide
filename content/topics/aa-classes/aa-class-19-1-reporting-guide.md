@@ -13,7 +13,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.2",
       "date": "18/11/2026",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements#class-19",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/19.1-requirements-conditions.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/19.1-requirements-conditions.pdf"
     }

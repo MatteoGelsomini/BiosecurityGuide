@@ -13,7 +13,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "7.4",
       "date": "June 2026",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/general-policies",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/general-policies-version-7.4.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/general-policies",
       "licence": "CC BY 4.0",
       "file": "AA-general-policies-version-7.4.pdf"
     }

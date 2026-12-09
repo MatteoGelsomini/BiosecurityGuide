@@ -13,7 +13,8 @@
       "publisher": "Department of Agriculture and Water Resources",
       "version": "2.0",
       "date": "15 June 2017",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/43.1-requirements.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence",
       "file": "AA Classes/43.1-requirements.pdf"
     }

@@ -20,7 +20,8 @@
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "3.0",
       "date": "15 December 2021",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/2.4-conditions-revised.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/2.4.0-conditions-revised.pdf"
     }

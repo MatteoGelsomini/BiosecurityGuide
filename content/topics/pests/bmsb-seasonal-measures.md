@@ -21,7 +21,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/documents/factsheet2-bmsb-seasonal-measures.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/before/brown-marmorated-stink-bugs",
       "licence": "© Commonwealth of Australia; no licence notice printed in this source",
       "file": "AA Classes/factsheet2-bmsb-seasonal-measures.pdf"
     }

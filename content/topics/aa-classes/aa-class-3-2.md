@@ -19,7 +19,8 @@
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
       "date": "8 March 2024",
-      "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/3.2-requirements.pdf",
+      "currentUrl": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/3.2-requirements.pdf"
     }

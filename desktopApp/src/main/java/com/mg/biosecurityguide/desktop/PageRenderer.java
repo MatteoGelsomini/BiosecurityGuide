@@ -147,10 +147,15 @@ final class PageRenderer {
         out.append("<div class='box'><p class='tight'><b>").append(Html.escape(s.title)).append("</b></p><p class='tight'>").append(Html.escape(s.publisher)).append("<br>")
             .append(Html.escape(s.edition())).append("<br>").append(Html.escape(s.licence)).append("</p><p class='small' style='margin-top:4px;margin-bottom:0'>")
             .append(Html.escape(s.file)).append("</p>");
-        if (!s.url.isEmpty()) out.append("<p style='margin-top:8px;margin-bottom:0'>").append(Html.action(s.url, "Open official source"))
+        sourceLink(out, s.url, "Open cited edition");
+        sourceLink(out, s.currentUrl, "Check current official information");
+        out.append("</div><p class='gap'>&nbsp;</p>");
+    }
+    private void sourceLink(StringBuilder out, String url, String label) {
+        if (url.isEmpty()) return;
+        out.append("<p style='margin-top:8px;margin-bottom:0'>").append(Html.action(url, label))
             // The arrow is not in the bundled typeface, so it is set in the system one.
             .append(" <font face='SansSerif' color='").append(Ui.hex(Ui.accent(dark))).append("'>↗</font></p>");
-        out.append("</div><p class='gap'>&nbsp;</p>");
     }
     private void glossaryCard(StringBuilder out, GlossaryEntry e) {
         out.append("<div class='box'>"); glossary(out, e); out.append("</div><p class='gap'>&nbsp;</p>");
