@@ -3,10 +3,8 @@ package com.mg.biosecurityguide.desktop;
 import com.mg.biosecurityguide.data.AppPalette;
 import com.mg.biosecurityguide.data.UserStore;
 import java.awt.*;
-import java.awt.event.ActionEvent;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
-import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.RoundRectangle2D;
@@ -283,90 +281,81 @@ final class SettingsView extends Ui.Page {
         }
     }
 
-    /** A row of ready-made colours that is one stop in the focus order: arrow keys move, Space or Enter chooses. */
-    private final class Swatches extends JComponent {
-        private static final int DOT = 24, STEP = 36, EDGE = 6;
-        private final List<String[]> options;
+    /**
+     * A row of ready-made colours: a standard list, so assistive technology finds every named colour, the one in
+     * use and the one the keyboard is on. One stop in the focus order; arrow keys choose, as in a group of options.
+     */
+    private final class Swatches extends JList<String[]> {
+        private static final int DOT = 24, CELL = 36;
         private final JTextField target;
-        private final String name;
-        private int cursor;
         Swatches(String name, List<String[]> options, JTextField target) {
-            this.name = name; this.options = options; this.target = target;
-            setFocusable(true); setOpaque(false); setToolTipText(name);
+            super(options.toArray(new String[0][]));
+            this.target = target;
+            setLayoutOrientation(JList.HORIZONTAL_WRAP); setVisibleRowCount(1); setFixedCellWidth(CELL); setFixedCellHeight(CELL);
+            setSelectionMode(ListSelectionModel.SINGLE_SELECTION); setOpaque(false);
             setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
-            cursor = Math.max(0, chosen());
-            addMouseListener(new MouseAdapter() {
-                @Override public void mousePressed(MouseEvent event) {
-                    int index = at(event.getX()); requestFocusInWindow();
-                    if (index >= 0) { cursor = index; choose(); }
-                }
+            getAccessibleContext().setAccessibleName(name + " swatches");
+            getAccessibleContext().setAccessibleDescription("Ready-made colours. Arrow keys choose one.");
+            setCellRenderer(new Swatch());
+            follow();
+            addListSelectionListener(event -> {
+                String[] picked = getSelectedValue();
+                // Typing a swatch's value selects it here; only a choice made in the row writes to the field.
+                if (!event.getValueIsAdjusting() && picked != null && getSelectedIndex() != held()) target.setText(picked[1]);
+            });
+            target.getDocument().addDocumentListener(new DocumentListener() {
+                public void insertUpdate(DocumentEvent event) { follow(); }
+                public void removeUpdate(DocumentEvent event) { follow(); }
+                public void changedUpdate(DocumentEvent event) { follow(); }
             });
             addFocusListener(new FocusAdapter() {
-                @Override public void focusGained(FocusEvent event) { if (chosen() >= 0) cursor = chosen(); repaint(); }
+                // With no swatch in use the keyboard starts on the first one, so the focus is always visible.
+                @Override public void focusGained(FocusEvent event) {
+                    if (getLeadSelectionIndex() < 0) ((DefaultListSelectionModel) getSelectionModel()).moveLeadSelectionIndex(0);
+                    repaint();
+                }
                 @Override public void focusLost(FocusEvent event) { repaint(); }
             });
-            bind("LEFT", -1); bind("RIGHT", 1); bind("UP", -1); bind("DOWN", 1);
-            for (String key : new String[]{"SPACE", "ENTER"}) {
-                getInputMap().put(KeyStroke.getKeyStroke(key), "choose");
-            }
-            getActionMap().put("choose", new AbstractAction() { public void actionPerformed(ActionEvent event) { choose(); } });
-            target.getDocument().addDocumentListener(new DocumentListener() {
-                public void insertUpdate(DocumentEvent event) { repaint(); }
-                public void removeUpdate(DocumentEvent event) { repaint(); }
-                public void changedUpdate(DocumentEvent event) { repaint(); }
-            });
         }
-        private void bind(String key, int step) {
-            getInputMap().put(KeyStroke.getKeyStroke(key), key);
-            getActionMap().put(key, new AbstractAction() {
-                public void actionPerformed(ActionEvent event) { cursor = Math.floorMod(cursor + step, options.size()); repaint(); }
-            });
-        }
-        private int at(int x) {
-            int index = (x - EDGE + (STEP - DOT) / 2) / STEP;
-            return x >= 0 && index >= 0 && index < options.size() ? index : -1;
-        }
-        /** Index of the swatch the field currently holds, or -1 for any other colour. */
-        private int chosen() {
+        /** Index of the swatch the field holds, or -1 for any other colour. */
+        private int held() {
             if (!AppPalette.isHexColour(target.getText())) return -1;
             String current = AppPalette.canonicalHex(target.getText());
-            for (int i = 0; i < options.size(); i++) if (options.get(i)[1].equals(current)) return i;
+            for (int i = 0; i < getModel().getSize(); i++) if (getModel().getElementAt(i)[1].equals(current)) return i;
             return -1;
         }
-        private void choose() { target.setText(options.get(cursor)[1]); repaint(); }
-        @Override public Dimension getPreferredSize() { return new Dimension(2 * EDGE + STEP * (options.size() - 1) + DOT, DOT + 2 * EDGE); }
-        @Override public String getToolTipText(MouseEvent event) { int index = at(event.getX()); return index < 0 ? null : options.get(index)[0]; }
-        @Override protected void paintComponent(Graphics graphics) {
-            Graphics2D g = Ui.smooth(graphics); int chosen = chosen();
-            for (int i = 0; i < options.size(); i++) {
-                int x = EDGE + i * STEP, y = EDGE;
-                g.setColor(Color.decode(options.get(i)[1])); g.fill(new Ellipse2D.Float(x, y, DOT, DOT));
+        private void follow() {
+            int held = held();
+            if (held < 0) clearSelection(); else if (held != getSelectedIndex()) setSelectedIndex(held);
+        }
+        @Override public String getToolTipText(MouseEvent event) {
+            int index = locationToIndex(event.getPoint());
+            return index >= 0 && getCellBounds(index, index).contains(event.getPoint()) ? getModel().getElementAt(index)[0] : null;
+        }
+
+        /** One colour: its name is what a screen reader says; the rings show the one in use and the keyboard position. */
+        private final class Swatch extends JLabel implements ListCellRenderer<String[]> {
+            private Color colour; private boolean chosen, focused;
+            public Component getListCellRendererComponent(JList<? extends String[]> list, String[] value, int index, boolean selected, boolean focus) {
+                colour = Color.decode(value[1]); chosen = selected; focused = focus && list.isFocusOwner();
+                getAccessibleContext().setAccessibleName(value[0]); return this;
+            }
+            @Override protected void paintComponent(Graphics graphics) {
+                Graphics2D g = Ui.smooth(graphics); float x = (getWidth() - DOT) / 2f, y = (getHeight() - DOT) / 2f;
+                g.setColor(colour); g.fill(new Ellipse2D.Float(x, y, DOT, DOT));
                 g.setColor(Ui.control(dark)); g.setStroke(new BasicStroke(1f)); g.draw(new Ellipse2D.Float(x + .5f, y + .5f, DOT - 1, DOT - 1));
-                boolean focused = isFocusOwner() && i == cursor;
-                if (i == chosen || focused) {
-                    // The chosen colour wears the accent ring; the keyboard position wears the text colour.
+                if (chosen || focused) {
+                    // The colour in use wears the accent ring; the keyboard position wears the text colour.
                     g.setColor(focused ? Ui.foreground(dark) : Ui.accent(dark)); g.setStroke(new BasicStroke(2f));
                     g.draw(new Ellipse2D.Float(x - 4, y - 4, DOT + 8, DOT + 8));
                 }
+                g.dispose();
             }
-            g.dispose();
-        }
-        @Override public AccessibleContext getAccessibleContext() {
-            if (accessibleContext == null) {
-                accessibleContext = new AccessibleJComponent() {
-                    @Override public AccessibleRole getAccessibleRole() { return AccessibleRole.LIST; }
-                    @Override public String getAccessibleDescription() {
-                        return options.get(cursor)[0] + (chosen() == cursor ? ", selected" : "") + ". Arrow keys move, Space chooses.";
-                    }
-                };
-                accessibleContext.setAccessibleName(name + " swatches");
-            }
-            return accessibleContext;
         }
     }
 
     /** Shows guide text, a link and both kinds of action in the colours being edited. */
-    private final class Preview extends JComponent implements FlowColumn.WidthAware {
+    private final class Preview extends JComponent implements FlowColumn.WidthAware, javax.accessibility.Accessible {
         private AppPalette draft;
         Preview() { setOpaque(false); getAccessibleContext(); }
         public int heightForWidth(int width) { return 126; }
@@ -391,8 +380,11 @@ final class SettingsView extends Ui.Page {
         }
         @Override public AccessibleContext getAccessibleContext() {
             if (accessibleContext == null) {
-                accessibleContext = new AccessibleJComponent() { };
+                accessibleContext = new AccessibleJComponent() {
+                    @Override public AccessibleRole getAccessibleRole() { return AccessibleRole.CANVAS; }
+                };
                 accessibleContext.setAccessibleName("Preview of the custom colours");
+                accessibleContext.setAccessibleDescription("Guide text, a link and two actions in the colours being edited.");
             }
             return accessibleContext;
         }
