@@ -34,11 +34,11 @@ REVIEWED_BINARIES = {
     'content/media/brm-record-field-groups.png': '38514ba5316b4dac3e40a3a20ab3178db7dcd3b61a223cedbd9945edb6b2d942',
     'content/media/treatment-document-workflow.png': 'edb32e97e0a0229ee49d974f20d0495fd435ab502252dba506036b491a0fdf5f',
     # Public product artwork and screenshots, reviewed before first publication.
-    "docs/images/android-glossary.png": "3ab9b6deec1d8d15f03d583e5d53ae2c79adb215a665890e9bfee20dc50ee892",
+    "docs/images/android-glossary.png": "0abb1943484d1051cee20ae3cce30dabe8d2d27371d3035ab5934f31cd84346d",
     "docs/images/biosecurity-guide-au.png": "be3f66c5167a91b2a133bb90d5e5b030c82a898265aa1d37ca8394a9b9d55c8b",
     "docs/images/desktop-home.png": "7af3109f85234b7d951316458f06beff65010ae662209d88098c7a63d56684c1",
     "docs/images/desktop-settings-dark.png": "cb6a254aa39dd234631696c5d7bd4ed186b47dab80456eb4f8f4f4ee9d6914c9",
-    "docs/images/android-settings-ocean.png": "c578b37ce65a833187bbc58fd71c39106fb5e8bf44fd098abc23f25e9c0c6a78",
+    "docs/images/android-settings-ocean.png": "e73dc6648ac38c6f093a85aab3bf09e63b76c835c771896adc0baf7cd90857d5",
     # Roboto 3.016, SIL OFL 1.1, unchanged from the official release; see licenses/Roboto.provenance.json.
     'desktopApp/src/main/resources/fonts/Roboto-Regular.ttf': 'a6ec0ffaad7339c18c90c6a9728465e9003ae725a8769401af356a8afe523690',
     'desktopApp/src/main/resources/fonts/Roboto-Bold.ttf': '07ee011e62fd0dd0639f730fe20f6a49e325ecc1110134fadfb0062acdee3772',

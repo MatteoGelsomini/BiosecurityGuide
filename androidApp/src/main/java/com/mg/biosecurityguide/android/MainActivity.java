@@ -163,11 +163,17 @@ public final class MainActivity extends Activity {
         view.setSystemUiVisibility(dark ? 0 : View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
     private void more() {
-        menu("Biosecurity Guide AU", new String[]{"Settings", "About & licences", "Source documents", "Clear recent history"}, -1, which -> {
+        String[] icons = {"settings", "info", "book", "close"};
+        android.graphics.drawable.Drawable[] leading = new android.graphics.drawable.Drawable[icons.length];
+        for (int i = 0; i < icons.length; i++) leading[i] = new GuideIcon(icons[i], primary, dp(22));
+        menu("More", new String[]{"Settings", "About & licences", "Source documents", "Clear recent history"}, -1, leading, which -> {
             if (which == 0) navigate("settings");
             if (which == 1) navigate("about");
             if (which == 2) navigate("sources");
-            if (which == 3) { user.clearRecents(); render(); }
+            if (which == 3) {
+                user.clearRecents(); render();
+                android.widget.Toast.makeText(this, "Recent history cleared", android.widget.Toast.LENGTH_SHORT).show();
+            }
         });
     }
     private AlertDialog.Builder dialog() {
@@ -184,10 +190,18 @@ public final class MainActivity extends Activity {
     }
     /** A list of choices in the application's own style; {@code selected} is -1 for a plain menu. */
     private void menu(String title, String[] labels, int selected, java.util.function.IntConsumer pick) {
-        menu(title, labels, selected, null, pick);
+        menu(title, labels, selected, (android.graphics.drawable.Drawable[]) null, pick);
     }
-
+    /** A list of choices that each show a colour. */
     private void menu(String title, String[] labels, int selected, String[] colours, java.util.function.IntConsumer pick) {
+        android.graphics.drawable.Drawable[] dots = new android.graphics.drawable.Drawable[colours.length];
+        for (int i = 0; i < dots.length; i++) {
+            GradientDrawable dot = skin.shape(Skin.color(colours[i]), skin.control, Skin.PILL); dot.setSize(dp(24), dp(24)); dots[i] = dot;
+        }
+        menu(title, labels, selected, dots, pick);
+    }
+    /** {@code leading} is what each row shows before its label, or null for text alone. */
+    private void menu(String title, String[] labels, int selected, android.graphics.drawable.Drawable[] leading, java.util.function.IntConsumer pick) {
         LinearLayout list = vertical(); list.setPadding(dp(8), dp(18), dp(8), dp(10));
         TextView heading = makeText(title, 19, true); heading.setTextIsSelectable(false); heading.setMovementMethod(null);
         heading.setPadding(dp(16), 0, dp(16), dp(10)); if (Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true); list.addView(heading);
@@ -198,13 +212,9 @@ public final class MainActivity extends Activity {
             TextView row = makeText(labels[i], 16, current); row.setTextIsSelectable(false); row.setMovementMethod(null);
             row.setMinHeight(dp(52)); row.setGravity(Gravity.CENTER_VERTICAL); row.setPadding(dp(16), dp(8), dp(16), dp(8)); row.setFocusable(true);
             row.setBackground(skin.pressable(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT, Skin.CONTROL));
-            GradientDrawable swatch = null;
-            if (colours != null) {
-                swatch = skin.shape(Skin.color(colours[i]), skin.control, Skin.PILL);
-                swatch.setSize(dp(24), dp(24)); row.setCompoundDrawablePadding(dp(12));
-            }
+            if (leading != null) row.setCompoundDrawablePadding(dp(14));
             if (current) row.setTextColor(primary);
-            row.setCompoundDrawablesRelativeWithIntrinsicBounds(swatch, null, current ? new GuideIcon("check", primary, dp(20)) : null, null);
+            row.setCompoundDrawablesRelativeWithIntrinsicBounds(leading == null ? null : leading[i], null, current ? new GuideIcon("check", primary, dp(20)) : null, null);
             if (selected >= 0) row.setContentDescription(labels[i] + (current ? ", selected" : ""));
             row.setOnClickListener(view -> { dialog.dismiss(); pick.accept(index); });
             list.addView(row, new LinearLayout.LayoutParams(-1, -2));
@@ -212,7 +222,7 @@ public final class MainActivity extends Activity {
         present(dialog);
     }
     private void settings() {
-        title("Settings", "Preferences are saved on this device.");
+        title("APPEARANCE & READING", "Settings", "Preferences are saved on this device.");
         LinearLayout appearance = informationCard("Appearance", "settings");
         String[] modes = {"System", "Light", "Dark"};
         setting(appearance, "Theme mode", user.theme, () ->
@@ -253,7 +263,7 @@ public final class MainActivity extends Activity {
     }
 
     private void customColours() {
-        title("Custom colours", "Choose a swatch or enter a six-digit hex colour, for example #245C83.");
+        title("COLOUR PALETTE", "Custom colours", "Choose a swatch or enter a six-digit hex colour, for example #245C83.");
         LinearLayout editor = informationCard("Colours", "layers");
         EditText accent = colourField(editor, "Accent colour", draftAccent == null ? user.customAccent : draftAccent, AppPalette.ACCENT_SWATCHES);
         EditText background = colourField(editor, "Background colour", draftBackground == null ? user.customBackground : draftBackground, AppPalette.BACKGROUND_SWATCHES);
@@ -369,8 +379,11 @@ public final class MainActivity extends Activity {
         else if (route.startsWith("topic:")) topic(route.substring(6).split("#")[0]);
         else if (route.equals("search")) searchResults();
         else if (route.equals("bookmarks")) {
-            title("Saved guides", "Saved guides stay on this device, ready when you need them.");
-            if (user.bookmarks.isEmpty()) paragraph("No saved guides yet. Open a guide and choose Save guide to keep it here.");
+            title("YOUR LIBRARY", "Saved guides", "Saved guides stay on this device, ready when you need them.");
+            if (user.bookmarks.isEmpty()) {
+                LinearLayout empty = informationCard("No saved guides yet", "bookmark");
+                text(empty, "Open a guide and choose Save guide to keep it here.", 14, false).setTextColor(muted);
+            }
             for (String id : user.bookmarks) topicCard(library.topic(id));
         } else if (route.equals("glossary")) {
             glossaryScreen();
@@ -404,12 +417,14 @@ public final class MainActivity extends Activity {
         stats.setTextColor(muted); stats.setPadding(0, 0, 0, dp(10));
         for (Category c : library.bundle.categories) card(c.title, c.description, library.topicsIn(c.id).size() + " guides", "category:" + c.id, c.icon);
         if (!user.recents.isEmpty()) { heading("Recently viewed"); for (String id : user.recents) topicCard(library.topic(id)); }
-        paragraph("Guide content assembled " + library.bundle.snapshotDate + "  ·  Version " + library.bundle.version + ". Install a newer version to update the guide.");
-        paragraph("Independent reference. Check the applicable directions and source edition before acting.");
+        TextView edition = text(content, "Guide content assembled " + library.bundle.snapshotDate + "  ·  Version " + library.bundle.version + ". Install a newer version to update the guide.", 13, false);
+        edition.setTextColor(muted); edition.setPadding(0, dp(12), 0, dp(4));
+        text(content, "Independent reference. Check the applicable directions and source edition before acting.", 13, false).setTextColor(muted);
     }
     private void category(String id) {
-        Category c = library.category(id); if (c == null) { title("Category not found", "Return to the guide."); return; }
-        title(c.title, c.description); String group = null;
+        Category c = library.category(id); if (c == null) { title("GUIDE", "Category not found", "Return to the guide."); return; }
+        int guides = library.topicsIn(id).size();
+        title("GUIDE LIBRARY · " + guides + (guides == 1 ? " GUIDE" : " GUIDES"), c.title, c.description); String group = null;
         for (Topic topic : library.topicsIn(id)) {
             if (!topic.group.equals(group)) {
                 group = topic.group;
@@ -419,8 +434,9 @@ public final class MainActivity extends Activity {
         }
     }
     private void topic(String id) {
-        Topic t = library.topic(id); if (t == null) { title("Guide not found", "This guide is not in this edition."); return; }
-        title(t.title, t.summary); Category c = library.category(t.category);
+        Topic t = library.topic(id); if (t == null) { title("GUIDE", "Guide not found", "This guide is not in this edition."); return; }
+        Category c = library.category(t.category);
+        title((c == null ? "" : c.title + " · ").toUpperCase(Locale.ROOT) + t.group.toUpperCase(Locale.ROOT), t.title, t.summary);
         if (c != null) link(content, c.title, "category:" + c.id);
         Button bookmark = button(user.isBookmarked(id) ? "Remove from saved" : "Save guide", () -> { user.toggleBookmark(id); int y = scroll.getScrollY(); render(); scroll.post(() -> scroll.scrollTo(0, y)); }); content.addView(bookmark);
         List<Markdown.Block> blocks = Markdown.parse(t.body);
@@ -436,19 +452,19 @@ public final class MainActivity extends Activity {
         renderBlocks(content, blocks, true);
         if (!t.related.isEmpty()) { heading("Related guides"); for (String related : t.related) topicCard(library.topic(related)); }
         heading("Sources and attribution"); for (Source s : t.sources) source(s);
-        paragraph(Feedback.REPORT_HINT); link(content, Feedback.REPORT_LABEL + " ↗", Feedback.REPORT_URL);
+        paragraph(Feedback.REPORT_HINT); external(content, Feedback.REPORT_LABEL, Feedback.REPORT_URL);
     }
     private void source(Source source) {
         LinearLayout card = vertical(); card.setPadding(dp(18), dp(12), dp(18), dp(8)); card.setBackground(box(surface, border));
         text(card, source.title, 17, true);
         text(card, source.publisher + "\n" + source.edition() + "\n" + source.licence, 14, false);
         TextView file = text(card, source.file, 12, false); file.setTextColor(muted);
-        if (!source.url.isEmpty()) link(card, "Open cited edition ↗", source.url);
-        if (!source.currentUrl.isEmpty()) link(card, "Check current official information ↗", source.currentUrl);
+        if (!source.url.isEmpty()) external(card, "Open cited edition", source.url);
+        if (!source.currentUrl.isEmpty()) external(card, "Check current official information", source.currentUrl);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.topMargin = dp(4); params.bottomMargin = dp(8); content.addView(card, params);
     }
     private void glossaryScreen() {
-        title("Glossary", "Find a definition, then follow it into the guide.");
+        title("TERMS & ABBREVIATIONS", "Glossary", "Find a definition, then follow it into the guide.");
         EditText glossarySearch = searchField("Search terms…", "Search glossary terms and definitions");
         glossarySearch.setText(glossaryQuery);
         LinearLayout searchRow = horizontal(); searchRow.addView(searchBox(glossarySearch, "Clear glossary search"), new LinearLayout.LayoutParams(0, dp(52), 1));
@@ -460,8 +476,12 @@ public final class MainActivity extends Activity {
             if (choiceCount++ % 2 == 0) { choices = horizontal(); choices.setPadding(0, 0, 0, dp(8)); content.addView(choices); }
             categoryChip(choices, shortCategory(category), category.icon, category.id, category.id.equals(glossaryCategory));
         }
+        if (choiceCount % 2 == 1) {
+            // An odd last chip keeps the width of the others instead of stretching across the row.
+            LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(0, -1, 1); gap.leftMargin = dp(4); gap.rightMargin = dp(4); choices.addView(new View(this), gap);
+        }
         if (!glossaryCategory.isEmpty()) {
-            TextView groupLabel = text(content, "TOPIC GROUP", 11, true); groupLabel.setTextColor(muted); groupLabel.setPadding(0, dp(18), 0, dp(6));
+            TextView groupLabel = text(content, "TOPIC GROUP", 11, true); groupLabel.setTextColor(muted); groupLabel.setLetterSpacing(0.12f); groupLabel.setPadding(0, dp(18), 0, dp(6));
             List<String> groups = new ArrayList<>(); groups.add("All topic groups"); groups.addAll(glossaryIndex.groups(glossaryCategory));
             Spinner group = new Spinner(this); group.setBackground(box(surface, skin.control)); group.setPadding(dp(10), 0, dp(10), 0);
             ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, groups) {
@@ -496,15 +516,19 @@ public final class MainActivity extends Activity {
         });
     }
     private void categoryChip(LinearLayout parent, String label, String icon, String category, boolean selected) {
-        TextView chip = makeText(label, 13, true); chip.setTextIsSelectable(false); chip.setMovementMethod(null);
-        chip.setPadding(dp(13), dp(12), dp(13), dp(12)); chip.setMinHeight(dp(48)); chip.setGravity(Gravity.CENTER);
-        chip.setTextColor(selected ? skin.onPrimary : primary); chip.setBackground(skin.pressable(selected ? primary : surface, selected ? primary : skin.control, Skin.PILL));
-        chip.setCompoundDrawablesWithIntrinsicBounds(new GuideIcon(icon, selected ? skin.onPrimary : primary, dp(18)), null, null, null); chip.setCompoundDrawablePadding(dp(7));
+        // The icon and its label stay together in the middle of the chip; both chips of a row take the taller one's height.
+        int ink = selected ? skin.onPrimary : primary;
+        LinearLayout chip = horizontal(); chip.setGravity(Gravity.CENTER); chip.setPadding(dp(12), dp(8), dp(12), dp(8)); chip.setMinimumHeight(dp(48));
+        chip.setBackground(skin.pressable(selected ? primary : surface, selected ? primary : skin.control, Skin.PILL));
+        chip.addView(iconView(icon, ink, 18), new LinearLayout.LayoutParams(dp(18), dp(18)));
+        TextView name = makeText(label, 13, true); name.setTextIsSelectable(false); name.setMovementMethod(null); name.setTextColor(ink);
+        name.setPadding(dp(8), 0, 0, 0); name.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        chip.addView(name, new LinearLayout.LayoutParams(-2, -2));
         chip.setContentDescription(category.isEmpty() ? "All terms" : library.category(category).title);
         chip.setFocusable(true); chip.setSelected(selected); chip.setOnClickListener(view -> {
             glossaryCategory = category; glossaryGroup = ""; glossaryBrowseAll = true; hideKeyboard(); render();
         });
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1); params.rightMargin = dp(4); params.leftMargin = dp(4); parent.addView(chip, params);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1); params.rightMargin = dp(4); params.leftMargin = dp(4); parent.addView(chip, params);
     }
     private String shortCategory(Category category) {
         if (category.id.equals("aa-program")) return "AA program";
@@ -557,8 +581,11 @@ public final class MainActivity extends Activity {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2); params.bottomMargin = dp(12); parent.addView(card, params);
     }
     private void searchResults() {
+        // The query is not a match of itself: the header is written without the search highlight.
+        List<String> found = highlights; highlights = Collections.emptyList();
         title("Search the guide", results == null ? "Searching…" : results.corrected == null ? "Results for “" + results.query + "”"
             : "No results for “" + results.query + "”. Showing results for “" + results.corrected + "”.");
+        highlights = found;
         if (results == null) return;
         if (results.terms.isEmpty()) { paragraph("Enter a topic, class number or term, such as s77g, fumigation or class 2.4.1."); return; }
         if (results.isEmpty()) { paragraph("No matches. Try fewer words or another abbreviation."); return; }
@@ -591,7 +618,7 @@ public final class MainActivity extends Activity {
 
         LinearLayout feedback = informationCard("Corrections", "clipboard");
         text(feedback, Feedback.REPORT_HINT, 14, false);
-        link(feedback, Feedback.REPORT_LABEL + " ↗", Feedback.REPORT_URL);
+        external(feedback, Feedback.REPORT_LABEL, Feedback.REPORT_URL);
 
         LinearLayout privacy = informationCard("Offline and private", "shield");
         text(privacy, "No account, server, telemetry or background updates. Bookmarks and preferences stay on this device.", 14, false);
@@ -614,7 +641,7 @@ public final class MainActivity extends Activity {
             policyBody.setVisibility(View.GONE); readPolicy.requestFocus();
             scroll.post(() -> scroll.smoothScrollTo(0, privacy.getTop()));
         }), new LinearLayout.LayoutParams(-1, -2));
-        link(privacy, "Open privacy policy online", PrivacyPolicy.ONLINE_URL);
+        external(privacy, "Open privacy policy online", PrivacyPolicy.ONLINE_URL);
 
         LinearLayout scope = informationCard("Sources and scope", "book");
         text(scope, "This is not an official government product. Some AA pages are scope overviews, not complete operational checklists.", 14, false);
@@ -847,8 +874,9 @@ public final class MainActivity extends Activity {
         value.setSpan(new LeadingMarginSpan.Standard(0, Math.round(item.getPaint().measureText(marker))), 0, value.length(), 0); item.setText(value);
     }
     private TextView text(LinearLayout parent, String value, int size, boolean bold) { TextView view = makeText(value, size, bold); parent.addView(view); return view; }
-    private void title(String title, String subtitle) {
-        TextView label = text(content, "OFFLINE REFERENCE / AUSTRALIA", 11, true); label.setTextColor(primary); label.setLetterSpacing(0.12f);
+    private void title(String title, String subtitle) { title("AUSTRALIA · OFFLINE REFERENCE", title, subtitle); }
+    private void title(String overline, String title, String subtitle) {
+        TextView label = text(content, overline, 11, true); label.setTextColor(primary); label.setLetterSpacing(0.12f);
         TextView h = text(content, title, 28, true); if (Build.VERSION.SDK_INT >= 28) h.setAccessibilityHeading(true);
         TextView sub = text(content, subtitle, 16, false); sub.setTextColor(muted);
     }
@@ -858,6 +886,12 @@ public final class MainActivity extends Activity {
         TextView view = text(parent, label, 15, false); view.setTextColor(primary); view.setTextIsSelectable(false);
         view.setMinHeight(dp(48)); view.setGravity(Gravity.CENTER_VERTICAL); view.setOnClickListener(v -> activate(target)); view.setFocusable(true);
         view.setContentDescription(label); return view;
+    }
+    /** A link that leaves the app: the arrow follows the label, and the spoken label says where it opens. */
+    private TextView external(LinearLayout parent, String label, String url) {
+        TextView view = link(parent, label, url); view.setLayoutParams(new LinearLayout.LayoutParams(-2, -2));
+        view.setCompoundDrawablesRelativeWithIntrinsicBounds(null, null, new GuideIcon("external", primary, dp(16)), null); view.setCompoundDrawablePadding(dp(6));
+        view.setContentDescription(label + ", opens in your browser"); return view;
     }
     private void topicCard(Topic topic) { topicCard(topic, true); }
     private void topicCard(Topic topic, boolean includeGroup) {

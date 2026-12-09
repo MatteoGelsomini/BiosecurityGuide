@@ -45,6 +45,7 @@ public final class IconShapes {
         SHAPES.put("chevron-back", "M15 5.5 L8.5 12 L15 18.5");
         SHAPES.put("down", "M5.5 9 L12 15.5 L18.5 9");
         SHAPES.put("up", "M5.5 15 L12 8.5 L18.5 15");
+        SHAPES.put("external", "M7 17 L17 7 M9.5 7 L17 7 L17 14.5");
         SHAPES.put("check", "M4.5 12.5 L9.5 17.5 L19.5 6.5");
         SHAPES.put("dot", "D 12 12 5");
     }
