@@ -41,7 +41,7 @@ public final class Main {
         }
         UserStore user = new UserStore(preferences);
         SwingUtilities.invokeLater(() -> {
-            Ui.theme(user.theme.equals("Dark") || user.theme.equals("System") && Ui.systemDark());
+            Ui.theme(user.theme.equals("Dark") || user.theme.equals("System") && Ui.systemDark(), user);
             JFrame window = new JFrame("Biosecurity Guide AU");
             java.net.URL icon = Main.class.getResource("/icon.png");
             if (icon != null) window.setIconImage(new ImageIcon(icon).getImage());

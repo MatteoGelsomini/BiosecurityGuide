@@ -191,6 +191,67 @@ public class WindowNavigationTest {
         Rectangle bounds = SwingUtilities.convertRectangle(c.getParent(), c.getBounds(), viewport);
         return new Rectangle(viewport.getExtentSize()).contains(bounds);
     }
+    @Test public void settingsKeepKeyboardControlsVisibleAtMinimumWindowSize() throws Exception {
+        Assume.assumeFalse(GraphicsEnvironment.isHeadless());
+        Main.configureRendering(System.getProperties());
+        Library library = Library.load();
+        UserStore user = new UserStore(temp.getRoot().toPath().resolve("settings.json"));
+        user.setTheme("Light");
+        JFrame frame = onEdt(() -> {
+            JFrame window = new JFrame("Settings");
+            window.setUndecorated(true);
+            window.setContentPane(new GuidePanel(library, user));
+            window.setSize(760, 560);
+            window.setVisible(true);
+            window.toFront();
+            return window;
+        });
+        try {
+            Robot robot = new Robot();
+            GuidePanel panel = (GuidePanel) frame.getContentPane();
+            onEdt(() -> { button(panel, "Settings").doClick(); return null; });
+            settle(robot);
+            assertEquals("Theme mode", onEdt(() -> focusOwner().getAccessibleContext().getAccessibleName()));
+            onEdt(() -> { SettingsViewTest.select(panel, "Colour palette", "Custom"); return null; });
+            settle(robot);
+            assertEquals("Accent colour", onEdt(() -> focusOwner().getAccessibleContext().getAccessibleName()));
+            onEdt(() -> {
+                SettingsViewTest.named(panel, "Accent colour", JTextField.class).setText("#763650");
+                SettingsViewTest.named(panel, "Background colour", JTextField.class).setText("#F4EBEF");
+                return null;
+            });
+            for (int step = 0; step < 7; step++) {
+                if ("Apply colours".equals(onEdt(() -> focusOwner().getAccessibleContext().getAccessibleName()))) break;
+                robot.keyPress(KeyEvent.VK_TAB); robot.keyRelease(KeyEvent.VK_TAB); settle(robot);
+            }
+            assertEquals("Apply colours", onEdt(() -> focusOwner().getAccessibleContext().getAccessibleName()));
+            assertTrue(onEdt(() -> fullyVisible(focusOwner())));
+            Path screenshots = Path.of(System.getProperty("screenshots.dir", temp.getRoot().toString()));
+            Files.createDirectories(screenshots);
+            ImageIO.write(robot.createScreenCapture(onEdt(frame::getBounds)), "png", screenshots.resolve("settings-custom-compact.png").toFile());
+            robot.keyPress(KeyEvent.VK_SPACE); robot.keyRelease(KeyEvent.VK_SPACE); settle(robot);
+            assertEquals("Custom", new UserStore(temp.getRoot().toPath().resolve("settings.json")).palette);
+            assertEquals("Colour palette", onEdt(() -> focusOwner().getAccessibleContext().getAccessibleName()));
+            onEdt(() -> {
+                panel.activate("media:treatment-document-workflow");
+                JDialog viewer = null;
+                for (Window window : frame.getOwnedWindows()) {
+                    if (window instanceof JDialog dialog && dialog.isShowing()) viewer = dialog;
+                }
+                assertNotNull("The illustration opened as a modeless window", viewer);
+                MediaViewer.ViewerPage previous = (MediaViewer.ViewerPage) viewer.getContentPane();
+                previous.zoom.setSelectedIndex(2);
+                SettingsViewTest.select(panel, "Colour palette", "Ocean");
+                MediaViewer.ViewerPage current = (MediaViewer.ViewerPage) viewer.getContentPane();
+                assertEquals(2, current.zoom.getSelectedIndex());
+                assertEquals(new Color(user.colours(false).background), current.getBackground());
+                return null;
+            });
+        } finally {
+            onEdt(() -> { ((GuidePanel) frame.getContentPane()).close(); frame.dispose(); return null; });
+        }
+    }
+
     private static <T> T onEdt(Callable<T> read) throws Exception {
         FutureTask<T> task = new FutureTask<>(read);
         SwingUtilities.invokeAndWait(task);

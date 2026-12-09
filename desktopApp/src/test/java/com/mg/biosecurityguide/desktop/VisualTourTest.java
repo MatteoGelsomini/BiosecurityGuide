@@ -38,7 +38,7 @@ public class VisualTourTest {
             AtomicReference<GuidePanel> panel = new AtomicReference<>();
             SwingUtilities.invokeAndWait(() -> panel.set(new GuidePanel(library, user)));
             try {
-                for (String route : new String[]{"home", "category:customs", "topic:customs-depot-licence-s77g", "bookmarks", "glossary", "about", "sources", "quiz"}) {
+                for (String route : new String[]{"home", "category:customs", "topic:customs-depot-licence-s77g", "bookmarks", "glossary", "about", "sources", "quiz", "settings"}) {
                     SwingUtilities.invokeAndWait(() -> panel.get().navigate(route));
                     capture(panel.get(), "tour-" + route.replace(':', '-') + suffix, 1180, 820);
                 }
