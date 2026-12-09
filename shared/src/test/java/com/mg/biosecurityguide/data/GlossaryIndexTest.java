@@ -42,18 +42,38 @@ public class GlossaryIndexTest {
     @Test public void realGlossaryRetainsEveryDefinitionAndAllItsCategoryLinks() throws Exception {
         Library library = Library.load();
         GlossaryIndex index = new GlossaryIndex(library);
-        assertEquals(186, index.count(null));
+        assertEquals(194, index.count(null));
         assertEquals(new HashSet<>(library.bundle.glossary), new HashSet<>(index.entries("", "", "")));
-        assertEquals(Arrays.asList("aa-program", "aa-classes", "customs"), index.categories().stream().map(c -> c.id).collect(Collectors.toList()));
+        assertEquals(Arrays.asList("aa-program", "aa-classes", "pests", "treatments", "customs", "records"), index.categories().stream().map(c -> c.id).collect(Collectors.toList()));
         assertEquals(59, index.count("aa-program"));
-        assertEquals(79, index.count("aa-classes"));
-        assertEquals(57, index.count("customs"));
+        assertEquals(83, index.count("aa-classes"));
+        assertEquals(2, index.count("pests"));
+        assertEquals(2, index.count("treatments"));
+        assertEquals(58, index.count("customs"));
+        assertEquals(3, index.count("records"));
         for (GlossaryEntry entry : library.bundle.glossary) {
             for (String topicId : entry.topics) {
                 Topic topic = library.topic(topicId);
                 assertTrue(entry.term, index.entries(topic.category, topic.group, "").contains(entry));
             }
         }
+    }
+
+    @Test public void cargoHandlingTermsCanBeFoundByTheWordsUsedOnTheFloor() throws Exception {
+        GlossaryIndex index = new GlossaryIndex(Library.load());
+        assertFindsTerm(index, "BMSB", "pests", "Brown marmorated stink bug");
+        assertFindsTerm(index, "khapra", "pests", "Khapra beetle");
+        assertFindsTerm(index, "fumigation", "treatments", "Fumigation");
+        assertFindsTerm(index, "methyl bromide", "records", "Methyl bromide");
+        assertFindsTerm(index, "ISPM 15", "aa-classes", "International Standard for Phytosanitary Measures No. 15");
+        assertFindsTerm(index, "dunnage", "aa-classes", "Dunnage");
+        assertFindsTerm(index, "outturn", "customs", "Outturn");
+        assertFindsTerm(index, "seal", "aa-classes", "Container seal");
+    }
+
+    private static void assertFindsTerm(GlossaryIndex index, String query, String category, String term) {
+        assertTrue(query, terms(index.entries(null, null, query)).contains(term));
+        assertTrue(category + " / " + query, terms(index.entries(category, null, query)).contains(term));
     }
 
     private static List<String> terms(List<GlossaryEntry> entries) {

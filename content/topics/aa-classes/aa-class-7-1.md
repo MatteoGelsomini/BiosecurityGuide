@@ -18,7 +18,7 @@
       "title": "Approved arrangement 7.1 — Aquarium fish",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
-      "date": "",
+      "date": "5 March 2025",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/7.1-conditions-for-class-aquarium-fish-version 6.0.pdf"

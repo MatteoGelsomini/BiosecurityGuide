@@ -7,7 +7,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "One row per truck for every contaminant"
+        "text": "Separate rows for each delivery docket, with bark and container contamination grouped under the delivery reference"
       },
       {
         "id": "b",
@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "One combined monthly row"
+        "text": "Container contaminants per consignment and bark on packaging or dunnage per container"
       },
       {
         "id": "d",
-        "text": "Every observation only per importer"
+        "text": "One entry per depot movement, linked to the carrier's booking for the entire shipment"
       }
     ],
     "answers": [
@@ -39,7 +39,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It automatically notifies the department"
+        "text": "A signed row is the immediate notification for the department"
       },
       {
         "id": "b",
@@ -47,11 +47,11 @@
       },
       {
         "id": "c",
-        "text": "It replaces notification if the row is signed"
+        "text": "Signing the record gives the notification a departmental reference"
       },
       {
         "id": "d",
-        "text": "Notification can wait until the form is inspected"
+        "text": "The row completes the notification when endorsed by the accredited person"
       }
     ],
     "answers": [
@@ -71,7 +71,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The detection need not be recorded anywhere"
+        "text": "The officer must endorse a separate departmental copy of the BRM form"
       },
       {
         "id": "b",
@@ -79,11 +79,11 @@
       },
       {
         "id": "c",
-        "text": "The container may automatically leave"
+        "text": "Enter the officer's case reference on a duplicate BRM form"
       },
       {
         "id": "d",
-        "text": "All future detections at the site are exempt"
+        "text": "The depot must obtain the officer's signature on its own BRM row"
       }
     ],
     "answers": [
@@ -103,7 +103,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Discard the failed record and keep only the repeat treatment"
+        "text": "Record the failed attempt on the repeat certificate"
       },
       {
         "id": "b",
@@ -111,11 +111,11 @@
       },
       {
         "id": "c",
-        "text": "Change the result to match the intended outcome"
+        "text": "Use the corrective action register as the treatment record"
       },
       {
         "id": "d",
-        "text": "Record only the certificate number"
+        "text": "Substitute the booking log entry for a failed treatment record"
       }
     ],
     "answers": [
@@ -135,7 +135,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Always Operator A's"
+        "text": "Operator A's, as the person in charge of the treatment"
       },
       {
         "id": "b",
@@ -143,11 +143,11 @@
       },
       {
         "id": "c",
-        "text": "The client's initials"
+        "text": "The initials of the person who transcribes the readings into the final record"
       },
       {
         "id": "d",
-        "text": "The transport coordinator's initials"
+        "text": "The initials of the person signing the treatment certificate"
       }
     ],
     "answers": [
@@ -175,11 +175,11 @@
       },
       {
         "id": "c",
-        "text": "Destroy the originals once the copy looks complete"
+        "text": "Reclassify them as working papers once copied"
       },
       {
         "id": "d",
-        "text": "Replace actual instrument readings with rounded values"
+        "text": "File the certificate in place of the notes"
       }
     ],
     "answers": [
@@ -200,7 +200,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The required temperature proves the actual minimum"
+        "text": "The target on the signed certificate provides evidence of both temperatures"
       },
       {
         "id": "b",
@@ -208,11 +208,11 @@
       },
       {
         "id": "c",
-        "text": "Copy the required value to complete the form"
+        "text": "The schedule reference fills the gap in the evidence of the actual minimum"
       },
       {
         "id": "d",
-        "text": "Use the outdoor forecast for every treatment"
+        "text": "A single entry covers both checks when it carries the certificate number"
       }
     ],
     "answers": [
@@ -240,11 +240,11 @@
       },
       {
         "id": "c",
-        "text": "Use the certificate number as a replacement for all sensor readings"
+        "text": "Match the target to the warehouse booking reference"
       },
       {
         "id": "d",
-        "text": "Treat a company stamp as automatic proof of current provider approval"
+        "text": "Derive the exposure unit from the certificate date"
       }
     ],
     "answers": [
@@ -265,7 +265,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Combine both into one unlabelled value"
+        "text": "Group the readings by operator as a single series"
       },
       {
         "id": "b",
@@ -273,11 +273,11 @@
       },
       {
         "id": "c",
-        "text": "Record only the gas with the larger reading"
+        "text": "Use the booking heading as the label for both sets of readings"
       },
       {
         "id": "d",
-        "text": "Use the mixture percentage instead of measured location readings"
+        "text": "Combine the gas readings by location and list both gases on the certificate cover"
       }
     ],
     "answers": [
@@ -297,7 +297,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "All numbers use the same unit"
+        "text": "Both the monitoring field and the final threshold field use ppm"
       },
       {
         "id": "b",
@@ -305,11 +305,11 @@
       },
       {
         "id": "c",
-        "text": "Exposure duration is a gas concentration"
+        "text": "Use the unit in the equipment register in place of the heading on the treatment record"
       },
       {
         "id": "d",
-        "text": "The serial number supplies the measurement unit"
+        "text": "For both fields, apply the unit that appears in the first monitoring column"
       }
     ],
     "answers": [
@@ -329,7 +329,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, they are two names for the same field"
+        "text": "Yes, the provider's signature makes the applied dose the recorded result"
       },
       {
         "id": "b",
@@ -337,11 +337,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if the company stamp is present"
+        "text": "No, the booking form's requested schedule provides the achieved result"
       },
       {
         "id": "d",
-        "text": "Yes, if the container number matches"
+        "text": "Yes, the two fields represent the same certificate evidence if the consignment reference matches"
       }
     ],
     "answers": [
@@ -369,11 +369,11 @@
       },
       {
         "id": "c",
-        "text": "Only the invoice date and booking date"
+        "text": "Time of booking and time of certificate issue"
       },
       {
         "id": "d",
-        "text": "Only the date the goods reached the importer"
+        "text": "Time of freight handover and time of arrival at the depot"
       }
     ],
     "answers": [

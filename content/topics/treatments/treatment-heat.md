@@ -17,7 +17,7 @@
   "sources": [
     {
       "title": "Heat treatment methodology",
-      "publisher": "Department of Agriculture, Fisheries and Forestry",
+      "publisher": "Department of Agriculture (Australian Government) and Ministry for Primary Industries (New Zealand)",
       "version": "2.9",
       "date": "March 2021",
       "url": "https://www.agriculture.gov.au",

@@ -77,7 +77,7 @@
 | Container parks | 49 | Ensure goods stored in containers under customs control are stacked door-to-door |
 | Post | 50 | Ensure all international mail is available to be presented to the ABF for screening |
 | Post | 51 | Ensure international mail is not delivered into home consumption until the ABF has approved it for delivery |
-| Off-airport cargo terminal operators (CTOs) | 52 | Hold a current contract with an international airline to provide CTO services at the specified airport. For freighters, a minimum of one entire fortnightly flight must be serviced; for below deck freight on a passenger aircraft, a minimum of one entire weekly flight |
+| Off-airport cargo terminal operators (CTOs) | 52 | Hold a current contract with an international airline to provide CTO services at the specified airport. For a shared contract, the applicant must show that it will service at least one whole freighter flight per fortnight, or all below-deck freight on at least one passenger flight per week |
 | Off-airport CTOs | 53 | Ensure all cargo discharged at the airport is reported at master air waybill level before it moves from the airport, electronically through the ICS |
 | Off-airport CTOs | 54 | Have contingency arrangements for ICS cargo reporting and status acceptance if information technology systems fail |
 | Off-airport CTOs | 55 | Have a procedure to check the condition and quantity of cargo, and make an accountable record, on receipt and before the cargo departs the airport |

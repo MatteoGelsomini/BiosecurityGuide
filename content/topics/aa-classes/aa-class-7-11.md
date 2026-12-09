@@ -18,7 +18,7 @@
       "title": "Approved arrangement 7.11 — Commercial rabbits",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "3.0",
-      "date": "",
+      "date": "1 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/7.11-requirements.pdf"

@@ -16,9 +16,9 @@
   "sources": [
     {
       "title": "Approved arrangement 3.2 — Imported pig meat processing",
-      "publisher": "Department of Agriculture",
+      "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "6.0",
-      "date": "",
+      "date": "8 March 2024",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/3.2-requirements.pdf"

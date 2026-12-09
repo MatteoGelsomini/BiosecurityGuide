@@ -5,7 +5,7 @@
   "category": "aa-classes",
   "group": "7 — Animals and insectaries",
   "order": 712,
-  "summary": "The class conditions for horses also apply to equids such as donkeys and mules.",
+  "summary": "This class covers imported horses subject to isolation, examination and treatment under an import permit. The term “horse” includes all equids, including donkeys and mules.",
   "keywords": [
     "horse",
     "equid",
@@ -19,7 +19,7 @@
       "title": "Approved arrangement 7.12 — Horses",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "6.0",
-      "date": "",
+      "date": "1 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/7.12-conditions.pdf"
@@ -42,7 +42,7 @@
 
 ## What this class is for
 
-The class conditions for horses also apply to equids such as donkeys and mules. (Source: Purpose and/or Scope.)
+This class covers imported horses subject to isolation, examination and treatment under an import permit. The term “horse” includes all equids, including donkeys and mules. (Source: Purpose and/or Scope.)
 
 ## Scope and boundaries
 

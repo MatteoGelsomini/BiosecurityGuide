@@ -1,7 +1,7 @@
 ---
 {
   "id": "aa-class-4-7",
-  "title": "Class 4.7 — Secure unpack for treatment of seasonal hitchhiker pests",
+  "title": "Class 4.7 — Secure unpack for treatment of seasonal hitchhiker biosecurity pests",
   "category": "aa-classes",
   "group": "4 — Treatment and cleaning",
   "order": 470,
@@ -15,10 +15,10 @@
   ],
   "sources": [
     {
-      "title": "Approved arrangement 4.7 — Secure unpack for treatment of seasonal hitchhiker pests",
-      "publisher": "Department of Agriculture",
+      "title": "Approved arrangement 4.7 — Secure unpack for treatment of seasonal hitchhiker biosecurity pests",
+      "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "3.0",
-      "date": "",
+      "date": "10 August 2026",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/4.7-class-secure-unpack-treatment-seasonal-hitchhikers-v3.0.pdf"
@@ -35,7 +35,7 @@
 | Item | Detail |
 | --- | --- |
 | Class | 4.7 |
-| Subject | Secure unpack for treatment of seasonal hitchhiker pests |
+| Subject | Secure unpack for treatment of seasonal hitchhiker biosecurity pests |
 | Source edition | Version 3.0 |
 | Coverage here | Scope overview |
 

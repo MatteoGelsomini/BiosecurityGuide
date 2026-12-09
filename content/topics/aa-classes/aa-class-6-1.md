@@ -13,7 +13,7 @@
       "publisher": "Department of Agriculture and Water Resources",
       "version": "4.0",
       "date": "16 Jun 2016",
-      "url": "https://www.agriculture.gov.au",
+      "url": "https://www.agriculture.gov.au/sites/default/files/sitecollectiondocuments/biosecurity/import/arrival/approved-arrangements/6.1-requirements.pdf",
       "licence": "© Commonwealth of Australia; Creative Commons Attribution 3.0 Australia Licence",
       "file": "AA Classes/6.1-requirements.pdf"
     }
@@ -32,7 +32,7 @@
 | Typical sites or operators | Sites with an insect-proof glasshouse, polyhouse or approved tunnel house (requirement 3.6) |
 | Prerequisite or companion classes | None stated |
 
-> **Note:** This document is dated 2016. It names the Department of Agriculture and Water Resources, which has since been superseded, and requirement 7.22 still refers to the *Quarantine Act 1908*. Check the department's website for the current version.
+> **Note:** This document is dated 2016. It names the Department of Agriculture and Water Resources, which has since been superseded, and requirement 7.22 still refers to the *Quarantine Act 1908*. The [department's class directory](https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements) had no separate class 6.1 entry on 9 December 2026. Confirm the applicable conditions with the department before relying on this edition.
 
 ## What this class is for
 

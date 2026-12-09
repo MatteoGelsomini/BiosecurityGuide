@@ -1,12 +1,12 @@
 # Content scope and source limitations
 
-This snapshot contains 129 guide pages and 186 glossary entries across seven categories: biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs depots and warehouses under sections 77G and 79, and forms and records.
+This snapshot contains 129 guide pages and 194 glossary entries across seven categories: biosecurity basics, approved arrangements, AA classes, pests and seasonal measures, treatments, customs depots and warehouses under sections 77G and 79, and forms and records.
 
-The glossary groups terms under approved arrangements, AA classes and customs, with topic filters and its own search. Definitions can belong to more than one category, so category counts overlap.
+The glossary groups terms under approved arrangements, AA classes, pests and seasonal measures, treatments and fumigation, customs depots and warehouses, and forms and records, with topic filters and its own search. Definitions can belong to more than one category, so category counts overlap.
 
 ## Coverage and editions
 
-Coverage varies. Forty-three AA class pages are explicitly labelled **scope overviews**, not complete operating checklists; other pages provide more detailed explanations. The collection does not cover every current AA class or every source document. For example, class 12.4 is mentioned in a source, but its conditions were not supplied for this collection.
+Coverage varies. Forty-three AA class pages are explicitly labelled **scope overviews**, not complete operating checklists; other pages provide more detailed explanations. The collection does not cover every current AA class or every source document. The [department's class directory](https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements), checked on 9 December 2026, lists classes 6.7, 8.4 and 12.4. The introductory guide identifies the activity and official contact or conditions for each. The collection has no standalone guide to these three classes. The 2016 source editions for 6.1 and 7.2 remain available with a note explaining their status in the directory.
 
 The application bundles authored guide text and source metadata, not the original source PDFs. Personal certificates and completed records are excluded. Source editions vary, including customs manuals dated 2008. The content snapshot date is an assembly date, not evidence that every rule was checked for current legal effect.
 

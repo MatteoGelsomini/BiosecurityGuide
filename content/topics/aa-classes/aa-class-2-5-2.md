@@ -18,7 +18,7 @@
       "title": "Approved arrangement 2.5.2 — Temperature-controlled storage of imported pig meat",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "3.2",
-      "date": "",
+      "date": "18 March 2024",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/2.5.2-requirements.pdf"

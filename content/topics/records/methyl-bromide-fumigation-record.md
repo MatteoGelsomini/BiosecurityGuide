@@ -65,7 +65,7 @@
 | Consignment identification | Container, bill of lading, silo/shed or another clear identification | PDF page 3 |
 | Description and target | What is present and what the fumigation targets | PDF page 4 |
 
-For multiple containers under one sheet, the record needs the consignment description and target details for each container. Goods may be present while only their timber packaging is the target; keep those descriptions distinct (PDF page 4).
+When sea containers treated under one sheet have different contents or targets, record the consignment description and treatment target for each container. Goods may be present while only their timber packaging is the target; keep those descriptions distinct (PDF page 4).
 
 ## Section C: planned requirement and treatment preparation
 

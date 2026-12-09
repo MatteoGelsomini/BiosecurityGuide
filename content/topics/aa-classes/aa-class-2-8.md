@@ -18,7 +18,7 @@
       "title": "Approved arrangement 2.8 — Temporary storage of containerised refrigerated pig meat",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "3.0",
-      "date": "",
+      "date": "22 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/2.8-requirements.pdf"

@@ -7,7 +7,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "All five purposes are automatically authorised"
+        "text": "The activities and classes of goods listed in the original application"
       },
       {
         "id": "b",
@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "The services advertised on the depot website"
+        "text": "The cargo-handling operations listed in the depot's licence renewal application"
       },
       {
         "id": "d",
-        "text": "The carrier's preferred operating procedure"
+        "text": "The handling activities specified for the goods in their import declarations"
       }
     ],
     "answers": [
@@ -39,7 +39,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The licence remains fully active until 30 July"
+        "text": "The licence continues in force to 30 July to give the holder time to pay"
       },
       {
         "id": "b",
@@ -47,11 +47,11 @@
       },
       {
         "id": "c",
-        "text": "It automatically renews without charge"
+        "text": "It expires on 1 July and a fresh application is needed to resume operations"
       },
       {
         "id": "d",
-        "text": "It immediately converts into a warehouse licence"
+        "text": "It is suspended for the whole of July even if payment is made earlier"
       }
     ],
     "answers": [
@@ -71,7 +71,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Update the address after the move"
+        "text": "Record the move in the next renewal application"
       },
       {
         "id": "b",
@@ -79,11 +79,11 @@
       },
       {
         "id": "c",
-        "text": "Use the same licence at any address under the same company"
+        "text": "Notify the licensing office of the new address on the first operating day"
       },
       {
         "id": "d",
-        "text": "Only notify the carrier"
+        "text": "Move once the application for a change of premises is lodged"
       }
     ],
     "answers": [
@@ -103,7 +103,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "One licence automatically covers both"
+        "text": "One licence covers both premises under the same operator"
       },
       {
         "id": "b",
@@ -111,11 +111,11 @@
       },
       {
         "id": "c",
-        "text": "The second site is covered if it uses the same staff"
+        "text": "The first licence extends to sites in the same port precinct"
       },
       {
         "id": "d",
-        "text": "The warehouse licence of a customer covers both"
+        "text": "A second site is recorded on the first site's annual return"
       }
     ],
     "answers": [
@@ -143,11 +143,11 @@
       },
       {
         "id": "c",
-        "text": "Every activity without any licence limitation"
+        "text": "Assessing import duty on warehoused goods"
       },
       {
         "id": "d",
-        "text": "Warehousing tobacco products through a new application"
+        "text": "Issuing customs movement permissions for stored goods"
       }
     ],
     "answers": [
@@ -168,7 +168,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Both always cover unlimited places"
+        "text": "Either type of licence may cover several places if they are operated by the same holder"
       },
       {
         "id": "b",
@@ -176,11 +176,11 @@
       },
       {
         "id": "c",
-        "text": "An ordinary licence must cover at least two"
+        "text": "An ordinary licence may cover several places and an excise-equivalent licence covers one"
       },
       {
         "id": "d",
-        "text": "Only the trading name determines the places"
+        "text": "Both types cover one place and require separate licences for each additional warehouse"
       }
     ],
     "answers": [
@@ -200,7 +200,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Automatic approval"
+        "text": "Provisional approval takes effect"
       },
       {
         "id": "b",
@@ -208,11 +208,11 @@
       },
       {
         "id": "c",
-        "text": "Unlimited provisional warehousing authority"
+        "text": "The application remains under assessment"
       },
       {
         "id": "d",
-        "text": "A depot licence is issued instead"
+        "text": "A further sixty-day review period begins"
       }
     ],
     "answers": [
@@ -232,7 +232,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only until the next 30 June in every case"
+        "text": "Until the next 30 June"
       },
       {
         "id": "b",
@@ -240,11 +240,11 @@
       },
       {
         "id": "c",
-        "text": "Exactly 90 days"
+        "text": "For five years"
       },
       {
         "id": "d",
-        "text": "Until the next container is delivered"
+        "text": "For twelve months"
       }
     ],
     "answers": [
@@ -264,7 +264,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "That the broker expects goods to arrive"
+        "text": "The package count expected from the carrier's cargo report"
       },
       {
         "id": "b",
@@ -272,11 +272,11 @@
       },
       {
         "id": "c",
-        "text": "That biosecurity release has automatically occurred"
+        "text": "Which consignments can be delivered after entry clearance"
       },
       {
         "id": "d",
-        "text": "That all duty has been paid"
+        "text": "The difference between the booking forecast and the carrier's final cargo report"
       }
     ],
     "answers": [
@@ -296,7 +296,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The bureau alone"
+        "text": "The bureau transmitting the report"
       },
       {
         "id": "b",
@@ -304,11 +304,11 @@
       },
       {
         "id": "c",
-        "text": "The driver alone"
+        "text": "The original cargo reporter"
       },
       {
         "id": "d",
-        "text": "The consignee automatically"
+        "text": "The importer named as consignee"
       }
     ],
     "answers": [
@@ -328,7 +328,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "No report is needed"
+        "text": "Report NIL with zero packages"
       },
       {
         "id": "b",
@@ -336,11 +336,11 @@
       },
       {
         "id": "c",
-        "text": "Report NIL because nothing was received"
+        "text": "Report SC for non-arrival"
       },
       {
         "id": "d",
-        "text": "Report SC because the consignment is absent"
+        "text": "Leave the report pending until the first package arrives"
       }
     ],
     "answers": [
@@ -360,11 +360,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "SC for an entirely unreported consignment"
+        "text": "SC, reporting the two extra cartons as a new consignment"
       },
       {
         "id": "b",
-        "text": "SH for shortage"
+        "text": "NIL, recording the ten cartons on the cargo report"
       },
       {
         "id": "c",
@@ -372,7 +372,7 @@
       },
       {
         "id": "d",
-        "text": "NIL because the original ten arrived"
+        "text": "SU, reporting the difference of two as the quantity received"
       }
     ],
     "answers": [
@@ -392,7 +392,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The cargo is automatically available for delivery"
+        "text": "The matching cargo has been authorised for delivery from the depot"
       },
       {
         "id": "b",
@@ -400,11 +400,11 @@
       },
       {
         "id": "c",
-        "text": "The container passed biosecurity inspection"
+        "text": "The report has been matched to a finalised import declaration"
       },
       {
         "id": "d",
-        "text": "All related import declarations have been released"
+        "text": "The related consignments have received a clear cargo status"
       }
     ],
     "answers": [
@@ -424,7 +424,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Assume it has been stored with a warning"
+        "text": "Amend the rejected document held in ICS"
       },
       {
         "id": "b",
@@ -432,11 +432,11 @@
       },
       {
         "id": "c",
-        "text": "Wait for the consignee to release it"
+        "text": "Lodge a withdrawal before correcting the report"
       },
       {
         "id": "d",
-        "text": "Create a warehouse declaration instead"
+        "text": "Request revalidation of the original data"
       }
     ],
     "answers": [
@@ -456,7 +456,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Edit the locked header directly"
+        "text": "Amend the existing header in ICS"
       },
       {
         "id": "b",
@@ -464,11 +464,11 @@
       },
       {
         "id": "c",
-        "text": "Ask any unrelated cargo reporter to overwrite it"
+        "text": "Withdraw and replace the affected line"
       },
       {
         "id": "d",
-        "text": "Add a line that contradicts the header"
+        "text": "Amend the corresponding cargo report"
       }
     ],
     "answers": [
@@ -488,7 +488,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It is permitted if no home-consumption delivery occurs"
+        "text": "Export is permitted while the cargo remains in bond"
       },
       {
         "id": "b",
@@ -496,11 +496,11 @@
       },
       {
         "id": "c",
-        "text": "It is automatically permitted under any carrier booking"
+        "text": "The restriction covers export while allowing transhipment to a foreign destination"
       },
       {
         "id": "d",
-        "text": "Only the consignee needs to agree"
+        "text": "The restriction begins after both the declaration and cargo report show held"
       }
     ],
     "answers": [
@@ -520,7 +520,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Both at the end of the month"
+        "text": "Submit each notice within three hours of the corresponding transport booking"
       },
       {
         "id": "b",
@@ -528,11 +528,11 @@
       },
       {
         "id": "c",
-        "text": "Both within 24 hours of vessel arrival"
+        "text": "Lodge both notices within three hours after the goods leave the depot"
       },
       {
         "id": "d",
-        "text": "Only one notice when the goods are finally exported"
+        "text": "Submit a single notice covering receipt and release within three hours after dispatch"
       }
     ],
     "answers": [
@@ -552,7 +552,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Within 24 hours of the original cargo booking regardless of the outage"
+        "text": "Within 24 hours of the declared outage"
       },
       {
         "id": "b",
@@ -560,11 +560,11 @@
       },
       {
         "id": "c",
-        "text": "At the next annual stocktake"
+        "text": "By the end of the shift when service resumes"
       },
       {
         "id": "d",
-        "text": "Only if a customer asks for it"
+        "text": "Within 24 hours after the operator's first successful post-outage transaction"
       }
     ],
     "answers": [
@@ -584,7 +584,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, if the container is on a truck"
+        "text": "Yes, once the operator has lodged a receival notice"
       },
       {
         "id": "b",
@@ -592,11 +592,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if the seal is intact"
+        "text": "No, unless the container park also holds an underbond movement permission for the load"
       },
       {
         "id": "d",
-        "text": "Yes, provided the importer emails a request"
+        "text": "Yes, for containers nominated for unpack on the cargo report"
       }
     ],
     "answers": [
@@ -616,7 +616,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only at the next licence renewal"
+        "text": "Within 24 hours after the original cargo report is lodged"
       },
       {
         "id": "b",
@@ -624,11 +624,11 @@
       },
       {
         "id": "c",
-        "text": "Within three hours of vessel departure"
+        "text": "At the first business-day reconciliation following release of the goods"
       },
       {
         "id": "d",
-        "text": "Only when the goods are released"
+        "text": "No later than three hours after the goods are checked in"
       }
     ],
     "answers": [
@@ -648,7 +648,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, owner abandonment cancels customs control"
+        "text": "Yes, if the owner confirms abandonment in writing"
       },
       {
         "id": "b",
@@ -656,11 +656,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, once the customer stops answering calls"
+        "text": "No, the original cargo reporter must authorise disposal"
       },
       {
         "id": "d",
-        "text": "Yes, if storage charges exceed the cargo value"
+        "text": "Yes, after the operator's contractual storage period ends"
       }
     ],
     "answers": [
@@ -688,11 +688,11 @@
       },
       {
         "id": "c",
-        "text": "A transport booking alone"
+        "text": "The carrier has confirmed a collection booking"
       },
       {
         "id": "d",
-        "text": "Only a paid storage invoice"
+        "text": "The warehouse has issued its own dispatch docket"
       }
     ],
     "answers": [
@@ -713,7 +713,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Invent the missing details from similar consignments"
+        "text": "Inform the cargo reporter on receipt"
       },
       {
         "id": "b",
@@ -721,11 +721,11 @@
       },
       {
         "id": "c",
-        "text": "Wait seven days in every case before reporting"
+        "text": "Notify a Collector seven days later"
       },
       {
         "id": "d",
-        "text": "Treat the missing paperwork as release authority"
+        "text": "Wait for replacement documents"
       }
     ],
     "answers": [
@@ -745,7 +745,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Permitted whenever the trailer remains sealed"
+        "text": "The N20 covers overnight storage at the carrier's yard if the same vehicle completes the journey"
       },
       {
         "id": "b",
@@ -753,11 +753,11 @@
       },
       {
         "id": "c",
-        "text": "Permitted if the yard is closer to the port"
+        "text": "The N20 covers the stop if the carrier records each leg against the same declaration"
       },
       {
         "id": "d",
-        "text": "Permitted once half the consignment has arrived"
+        "text": "The nominated warehouse can authorise the stop by recording the unapproved yard on its copy of the N20"
       }
     ],
     "answers": [
@@ -777,7 +777,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only when renewing the licence"
+        "text": "Complete a full stocktake at each licence renewal"
       },
       {
         "id": "b",
@@ -785,11 +785,11 @@
       },
       {
         "id": "c",
-        "text": "Only when a customer reports a loss"
+        "text": "Count each product group on a rolling basis over the life of the licence"
       },
       {
         "id": "d",
-        "text": "A sample count once every five years"
+        "text": "Conduct a full stocktake when requested by the ABF and reconcile a sample at each financial year end"
       }
     ],
     "answers": [
@@ -809,7 +809,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Remote direction is automatically outside their scope"
+        "text": "Remote direction counts once the person also takes part at the licensed premises"
       },
       {
         "id": "b",
@@ -817,11 +817,11 @@
       },
       {
         "id": "c",
-        "text": "Only forklift operators participate"
+        "text": "Participation follows physical access to controlled goods, regardless of the role offsite"
       },
       {
         "id": "d",
-        "text": "Only the company's named licence holder participates"
+        "text": "A remote manager comes within the conditions when named as the holder's onsite representative"
       }
     ],
     "answers": [
@@ -849,11 +849,11 @@
       },
       {
         "id": "c",
-        "text": "Wait until the next annual review to obtain consent"
+        "text": "Issue the WADSIC within seven days of commencement regardless of verification date"
       },
       {
         "id": "d",
-        "text": "Use a visitor pass as a permanent substitute for checks"
+        "text": "Lodge a B301 for each new operational participant"
       }
     ],
     "answers": [
@@ -874,7 +874,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The end of the financial year"
+        "text": "The date the participant starts work at the premises"
       },
       {
         "id": "b",
@@ -882,11 +882,11 @@
       },
       {
         "id": "c",
-        "text": "The date the first container arrives"
+        "text": "The date the signed consent form is received"
       },
       {
         "id": "d",
-        "text": "The date the participant first requests a card"
+        "text": "The date the police check result is received"
       }
     ],
     "answers": [
@@ -906,7 +906,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Let them continue if supervised by a colleague"
+        "text": "Assign duties under direct supervision"
       },
       {
         "id": "b",
@@ -914,11 +914,11 @@
       },
       {
         "id": "c",
-        "text": "Accept a carrier booking as consent"
+        "text": "Allow remote participation pending the next review"
       },
       {
         "id": "d",
-        "text": "Wait until the licence renewal before acting"
+        "text": "Retain the participant on the roster until the ABF issues a direction"
       }
     ],
     "answers": [
@@ -938,7 +938,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Until the identity card is printed"
+        "text": "Five years after the participant leaves"
       },
       {
         "id": "b",
@@ -946,11 +946,11 @@
       },
       {
         "id": "c",
-        "text": "Only until the employee's next shift"
+        "text": "Two years from the date the identity check is completed"
       },
       {
         "id": "d",
-        "text": "One year from the first cargo receipt"
+        "text": "Seven years from the participant's commencement date"
       }
     ],
     "answers": [
@@ -978,11 +978,11 @@
       },
       {
         "id": "c",
-        "text": "Carried inside a closed wallet"
+        "text": "Shown at entry and then carried in a pocket"
       },
       {
         "id": "d",
-        "text": "Covered so that the photograph cannot be seen"
+        "text": "Attached to outer clothing with the reverse side facing out"
       }
     ],
     "answers": [
@@ -1003,7 +1003,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Leave the declaration blank and sign it anyway"
+        "text": "Attach a copy of the police check in place of a statutory declaration"
       },
       {
         "id": "b",
@@ -1011,11 +1011,11 @@
       },
       {
         "id": "c",
-        "text": "Automatically invent a clean declaration"
+        "text": "Have the licence holder sign an explanation on the participant's behalf"
       },
       {
         "id": "d",
-        "text": "Use a colleague's completed declaration"
+        "text": "Advise the ABF of the conviction in the holder's next annual personnel return"
       }
     ],
     "answers": [
@@ -1035,7 +1035,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only one check chosen by the participant"
+        "text": "Both documents within seven days"
       },
       {
         "id": "b",
@@ -1043,11 +1043,11 @@
       },
       {
         "id": "c",
-        "text": "Both documents only after licence renewal"
+        "text": "The police check within fourteen days and the work check at renewal"
       },
       {
         "id": "d",
-        "text": "A signed delivery docket instead"
+        "text": "Both documents within twenty-eight days"
       }
     ],
     "answers": [
@@ -1067,7 +1067,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "At the next stocktake"
+        "text": "Notify the Comptroller-General within seven days"
       },
       {
         "id": "b",
@@ -1075,11 +1075,11 @@
       },
       {
         "id": "c",
-        "text": "Only after the participant leaves employment"
+        "text": "Notify the Comptroller-General within fourteen days"
       },
       {
         "id": "d",
-        "text": "Only if a shipment was lost"
+        "text": "Submit the change in the next personnel return"
       }
     ],
     "answers": [
@@ -1099,7 +1099,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "A cargo outturn report"
+        "text": "B1555, sent to the ABF within fourteen days of assuming the management role"
       },
       {
         "id": "b",
@@ -1107,11 +1107,11 @@
       },
       {
         "id": "c",
-        "text": "A biosecurity risk material record"
+        "text": "B301, retained onsite for submission with the next licence renewal"
       },
       {
         "id": "d",
-        "text": "A carrier's proof of delivery"
+        "text": "B1555, lodged within seven days of the change of management"
       }
     ],
     "answers": [
@@ -1131,7 +1131,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only visitors who handle a container"
+        "text": "The first entry and final exit each day"
       },
       {
         "id": "b",
@@ -1139,11 +1139,11 @@
       },
       {
         "id": "c",
-        "text": "Only the first visit each year"
+        "text": "The entry time for each visit and the name of the staff member responsible"
       },
       {
         "id": "d",
-        "text": "Only visitors staying overnight"
+        "text": "The booked times in the appointment register"
       }
     ],
     "answers": [
@@ -1163,7 +1163,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Thirty days in every case"
+        "text": "At least five years, with a shorter period available on the licence holder's written approval"
       },
       {
         "id": "b",
@@ -1171,11 +1171,11 @@
       },
       {
         "id": "c",
-        "text": "Until each visitor leaves"
+        "text": "At least two years, with an extension where the ABF requests one in writing"
       },
       {
         "id": "d",
-        "text": "Until the next shift handover"
+        "text": "For the current licence period and one year after its next renewal"
       }
     ],
     "answers": [
@@ -1195,7 +1195,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "A verbal comment at the next audit"
+        "text": "Give verbal notice to the ABF, then send written particulars within seven days"
       },
       {
         "id": "b",
@@ -1203,11 +1203,11 @@
       },
       {
         "id": "c",
-        "text": "Only a private note to the carrier"
+        "text": "Write to the ABF within twenty-four hours of the loss being confirmed in the accounts"
       },
       {
         "id": "d",
-        "text": "Reporting only if the goods were inside the building"
+        "text": "Include written particulars in the next scheduled discrepancy return to the ABF"
       }
     ],
     "answers": [
@@ -1227,7 +1227,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Leave the premises unsecured until the alarm supplier attends"
+        "text": "Record the outage for the next audit"
       },
       {
         "id": "b",
@@ -1235,11 +1235,11 @@
       },
       {
         "id": "c",
-        "text": "Suspend all incident reporting"
+        "text": "Rely on the repair booking until service resumes"
       },
       {
         "id": "d",
-        "text": "Assume CCTV removes the alarm requirement permanently"
+        "text": "Defer the required security review until the repair report is received"
       }
     ],
     "answers": [
@@ -1259,7 +1259,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Seven days unless a customer asks otherwise"
+        "text": "Ninety days unless the ABF authorises a shorter period"
       },
       {
         "id": "b",
@@ -1267,11 +1267,11 @@
       },
       {
         "id": "c",
-        "text": "Until the next container leaves"
+        "text": "Thirty days, with extensions set in the depot's internal audit plan"
       },
       {
         "id": "d",
-        "text": "Indefinitely with no stated minimum"
+        "text": "Retain footage for a minimum of sixty days, extendible by written direction to ninety"
       }
     ],
     "answers": [
@@ -1291,7 +1291,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Throughout business hours"
+        "text": "For the full shift in which a delivery is scheduled"
       },
       {
         "id": "b",
@@ -1299,11 +1299,11 @@
       },
       {
         "id": "c",
-        "text": "Whenever the yard gate is closed"
+        "text": "During the opening hours recorded on the depot licence"
       },
       {
         "id": "d",
-        "text": "Whenever only familiar staff are onsite"
+        "text": "For the period covered by a rostered stock-handling shift"
       }
     ],
     "answers": [
@@ -1323,7 +1323,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Store the excess anywhere without further measures"
+        "text": "Request an amended stock capacity on the depot's next annual return"
       },
       {
         "id": "b",
@@ -1331,11 +1331,11 @@
       },
       {
         "id": "c",
-        "text": "Reclassify the excess as ordinary cargo"
+        "text": "Apply the ordinary cargo storage conditions to that day's surplus"
       },
       {
         "id": "d",
-        "text": "Release the goods solely to free space"
+        "text": "Record the overflow in the stock register as the complete interim response"
       }
     ],
     "answers": [
@@ -1355,7 +1355,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The contractor's verbal agreement"
+        "text": "Written notice to the ABF after relocation"
       },
       {
         "id": "b",
@@ -1363,11 +1363,11 @@
       },
       {
         "id": "c",
-        "text": "No approval if the sign remains onsite"
+        "text": "Prior verbal approval recorded in the contractor's log"
       },
       {
         "id": "d",
-        "text": "Only a photograph after moving it"
+        "text": "Written approval from the depot operator's facilities manager"
       }
     ],
     "answers": [
@@ -1387,7 +1387,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Within thirty days regardless of request type"
+        "text": "Within seven days for both written and onsite requests"
       },
       {
         "id": "b",
@@ -1395,11 +1395,11 @@
       },
       {
         "id": "c",
-        "text": "Only at the next audit"
+        "text": "Within fourteen days in writing or seven days onsite"
       },
       {
         "id": "d",
-        "text": "Only after all goods are released"
+        "text": "At the next monthly reconciliation following the request"
       }
     ],
     "answers": [
@@ -1419,7 +1419,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Intermixed if their booking references differ"
+        "text": "In shared numbered bays with customs status on the inventory record"
       },
       {
         "id": "b",
@@ -1427,11 +1427,11 @@
       },
       {
         "id": "c",
-        "text": "Only separated by the delivery date in a spreadsheet"
+        "text": "In general storage with separate stock codes for controlled goods"
       },
       {
         "id": "d",
-        "text": "Wherever vacant floor space is available"
+        "text": "In bays allocated by consignee, with the status of each consignment marked on its paperwork"
       }
     ],
     "answers": [
@@ -1459,11 +1459,11 @@
       },
       {
         "id": "c",
-        "text": "Only a customer-facing reception desk"
+        "text": "A permanently staffed customs counter at each public entrance"
       },
       {
         "id": "d",
-        "text": "Only a list of goods without physical access"
+        "text": "Dedicated loading bays and a separate inspection office for each visiting customs broker"
       }
     ],
     "answers": [
@@ -1484,7 +1484,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "They may be warehoused under every ordinary licence"
+        "text": "The ban applies to unpackaged tobacco"
       },
       {
         "id": "b",
@@ -1492,11 +1492,11 @@
       },
       {
         "id": "c",
-        "text": "They may be warehoused if kept in the deadhouse"
+        "text": "Tobacco may be warehoused under an excise-equivalent licence"
       },
       {
         "id": "d",
-        "text": "Only unpacked tobacco is excluded"
+        "text": "The warehouse may accept tobacco if the importer has entered it for warehousing"
       }
     ],
     "answers": [
@@ -1516,7 +1516,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "By a phone call at the next renewal"
+        "text": "In writing within seven days after the holder acknowledges the cancellation notice"
       },
       {
         "id": "b",
@@ -1524,11 +1524,11 @@
       },
       {
         "id": "c",
-        "text": "Only after the licence has already been cancelled"
+        "text": "In writing within fourteen days after the day the notice is given"
       },
       {
         "id": "d",
-        "text": "By notifying the carrier instead of Customs"
+        "text": "At a meeting with a Collector within seven days after receiving the notice"
       }
     ],
     "answers": [
@@ -1548,7 +1548,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only the whole licence in every case"
+        "text": "Each licensed place, even if one warehouse is named"
       },
       {
         "id": "b",
@@ -1556,11 +1556,11 @@
       },
       {
         "id": "c",
-        "text": "Only the warehouse selected by the carrier"
+        "text": "The notice covers a single warehouse and a separate licence-wide process is required in every case"
       },
       {
         "id": "d",
-        "text": "No warehouse until the holder agrees"
+        "text": "The holder's warehouses in the state where the grounds arose"
       }
     ],
     "answers": [
@@ -1580,7 +1580,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Treat the goods as physically received"
+        "text": "Notify the cargo reporter on day seven"
       },
       {
         "id": "b",
@@ -1588,11 +1588,11 @@
       },
       {
         "id": "c",
-        "text": "Delete the documents without reporting"
+        "text": "Notify a Collector after a further week"
       },
       {
         "id": "d",
-        "text": "Wait until the annual stocktake"
+        "text": "Hold the documents until the warehouse receives a non-delivery advice"
       }
     ],
     "answers": [

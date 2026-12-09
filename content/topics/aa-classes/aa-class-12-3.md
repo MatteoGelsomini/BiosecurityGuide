@@ -3,7 +3,7 @@
   "id": "aa-class-12-3",
   "title": "Class 12.3 — Heat treatment",
   "category": "aa-classes",
-  "group": "12 — Fumigation",
+  "group": "12 — Treatment providers",
   "order": 123,
   "summary": "Department-directed heat treatment of goods under biosecurity control at a class 4.1 site.",
   "keywords": [
@@ -18,7 +18,7 @@
       "title": "Approved arrangement 12.3 — Heat treatment",
       "publisher": "Department of Agriculture",
       "version": "1.0",
-      "date": "",
+      "date": "27 August 2019",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.3-requirements.pdf"

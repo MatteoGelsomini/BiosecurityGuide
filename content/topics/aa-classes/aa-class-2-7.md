@@ -18,7 +18,7 @@
       "title": "Approved arrangement 2.7 — Imported grain storage",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.1",
-      "date": "",
+      "date": "22 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/2.7-conditions.pdf"

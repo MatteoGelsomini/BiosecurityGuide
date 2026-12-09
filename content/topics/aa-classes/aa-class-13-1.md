@@ -124,7 +124,9 @@ The document calls these "requirements" and gives a nonconformity classification
 
 ### General (Table 9)
 
-- Notify in writing as soon as practicable within 15 working days of becoming aware of a change of status of the biosecurity industry participant or its associates: a conviction or pecuniary penalty, a debt to the Commonwealth more than 28 days overdue, or a refusal or involuntary suspension, revocation/cancelation or variation of a permit or arrangement (requirement 9.1, critical).
+- Notify in writing as soon as practicable within 15 working days of becoming aware of a previously unreported change of status of the biosecurity industry participant or its associates that is relevant to the operation of the arrangement (requirement 9.1, critical). Report the following changes.
+  - A conviction, an order to pay a pecuniary penalty, or a Commonwealth debt overdue by more than 28 days under the *Biosecurity Act 2015*, *Quarantine Act 1908*, *Customs Act 1901*, Criminal Code or *Crimes Act 1914*.
+  - Refusal, involuntary suspension, involuntary revocation or cancellation, or involuntary variation of an import permit, quarantine approved premises, compliance agreement or approved arrangement under the *Quarantine Act 1908* or *Biosecurity Act 2015*.
 - Provide auditors with facilities, assistance, documents, records or things as requested (requirement 9.2, critical) and let them collect evidence by copying documents and taking photographs (requirement 9.3, critical).
 - An accredited person must personally conduct or directly supervise activities involving physical contact with, or handling of, items subject to biosecurity control (requirement 9.4, major).
 - Persons performing the function of an accredited person must have completed the department's approved training (requirement 9.5, minor). Records of accredited persons must be maintained (requirement 9.6, major).
@@ -145,7 +147,7 @@ Records must be made available to the department within two business days, upon 
 
 1. Inspect goods and containers as soon as they come aboard, including tyne pockets and twist locks (requirements 4.1 and 4.2).
 2. Open container doors and inspect what is visible (requirement 4.3).
-3. If you see live or dead animals or live insects, close the doors, spray insecticide and contact the department (requirement 4.4).
+3. If you see live or dead animals or live insects, immediately close the doors and contact the department immediately. Follow the other instructions in requirement 4.4.
 4. Check timber packaging and dunnage for insects, frass holes and bark (requirement 4.8).
 5. Keep ship's stores apart from domestic stores (requirement 4.23).
 6. Keep biosecurity waste in a primary container with 1.2m separation, or in a primary and secondary container (requirement 6.1).

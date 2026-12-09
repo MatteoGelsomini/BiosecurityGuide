@@ -18,7 +18,7 @@
       "title": "Approved arrangement 8.3 — Autoclave",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "1 December 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/8.3-requirements.pdf"

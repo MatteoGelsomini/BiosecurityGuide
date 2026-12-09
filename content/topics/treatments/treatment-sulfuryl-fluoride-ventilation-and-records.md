@@ -25,10 +25,10 @@
       "file": "AA Classes/sf-fumigation-methodology.pdf"
     },
     {
-      "title": "Approved arrangement 12.2 — Sulfuryl fluoride fumigation",
+      "title": "Approved arrangement 12.2 – sulfuryl fluoride fumigation – Conditions",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "2.0",
-      "date": "",
+      "date": "26 August 2022",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.2-for-sulfuryl-fluoride-fumigation-conditions-version-2.0_0.pdf"

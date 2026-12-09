@@ -18,7 +18,7 @@
       "title": "Approved arrangement 3.0 — Processing",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "4.0",
-      "date": "",
+      "date": "22 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/3.0-class-processing-version-4.0.pdf"

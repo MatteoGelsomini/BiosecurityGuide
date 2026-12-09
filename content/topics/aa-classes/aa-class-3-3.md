@@ -18,7 +18,7 @@
       "title": "Approved arrangement 3.3 — Imported uncooked prawn product processing",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "1.0",
-      "date": "",
+      "date": "22 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/3.3-requirements.pdf"

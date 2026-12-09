@@ -5,7 +5,7 @@
   "category": "aa-classes",
   "group": "5 — Containment facilities",
   "order": 540,
-  "summary": "Containment of goods posing significant risks and economic impacts if associated pests or diseases spread outside the site.",
+  "summary": "The class covers goods whose associated pests or diseases pose risks to animals, plants or humans and could cause significant economic harm.",
   "keywords": [
     "BC4",
     "PC4",
@@ -18,7 +18,7 @@
       "title": "Approved arrangement 5.4 — Biosecurity containment level 4 (BC4)",
       "publisher": "Department of Agriculture and Water Resources",
       "version": "3.1",
-      "date": "",
+      "date": "4 July 2016",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/5.4-class.pdf"
@@ -41,7 +41,7 @@
 
 ## What this class is for
 
-Containment of goods posing significant risks and economic impacts if associated pests or diseases spread outside the site. (Source: Purpose and/or Scope.)
+The class covers goods whose associated pests or diseases pose risks to animals, plants or humans and could cause significant economic harm. (Source: Purpose and/or Scope.)
 
 ## Scope and boundaries
 

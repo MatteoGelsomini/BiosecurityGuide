@@ -19,7 +19,7 @@
       "title": "Approved arrangement 2.5 — Temperature controlled storage",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "4.0",
-      "date": "",
+      "date": "18 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/2.5.0-requirements.pdf"

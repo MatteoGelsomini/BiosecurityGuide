@@ -130,7 +130,9 @@ The record is the release under the *Biosecurity Act 2015* and your permission f
 - Notify any reportable biosecurity incident as soon as practicable (condition 9.8, major or critical).
 - Give biosecurity officers all reasonable facilities, assistance and information, including moving, lifting and sampling goods as directed (condition 9.9).
 - Information given to the department must be accurate (condition 9.10, major or critical).
-- Notify by email to aa.canberra@aff.gov.au within 15 business days of becoming aware of a change of status of the BIP or its associates: a conviction or pecuniary penalty, a debt to the Commonwealth more than 28 days overdue, or a refusal or involuntary suspension, revocation/cancelation or variation of a permit or arrangement (condition 9.12, critical).
+- Notify by email to aa.canberra@aff.gov.au within 15 business days of becoming aware of a previously unreported change of status of the BIP or its associates that is relevant to the operation of the arrangement (condition 9.12, critical). Report the following changes.
+  - A conviction, an order to pay a pecuniary penalty, or a Commonwealth debt overdue by more than 28 days under the *Biosecurity Act 2015*, *Quarantine Act 1908*, *Customs Act 1901*, Criminal Code or *Crimes Act 1914*.
+  - Refusal, involuntary suspension, involuntary revocation or cancellation, or involuntary variation of an import permit, quarantine approved premises, compliance agreement or approved arrangement under the *Quarantine Act 1908* or *Biosecurity Act 2015*.
 - Notify by email within 15 business days of any change in the persons who control, direct, enforce or monitor people performing biosecurity activities, or in the BIP's entity name, Australian business number or Australian company number, postal address, email address or telephone number. Where functionality exists, you may use the Approved Arrangement Management Product (AAMP) (condition 9.13, major or critical).
 
 ## Records to keep
@@ -153,7 +155,7 @@ There must be two-way traceability, from the records to the physical goods and b
 2. Match the container number and type to the direction (condition 2.3.3).
 3. Keep all inspection activity inside the biosecurity area (condition 2.1.1).
 4. Have an accredited person conduct or directly supervise the work (condition 1.2).
-5. Close the doors, stop and notify the department if you find anything inside (conditions 4.4.1 and 4.4.2).
+5. If you find any of the material listed in condition 4.4.1 inside the container, stop the inspection, close the doors and notify the department, all immediately (conditions 4.4.1 and 4.4.2).
 6. Create the record of release before the container leaves (conditions 5.1.1 and 5.2.2).
 7. Submit the inspection outcome within 2 business days (condition 6.2.1).
 8. Keep the container records for a minimum of two years (conditions 7.1.1 and 7.2.3).

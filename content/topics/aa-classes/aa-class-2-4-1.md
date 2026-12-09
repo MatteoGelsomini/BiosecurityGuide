@@ -18,7 +18,7 @@
       "title": "Approved arrangement 2.41 — Verification of packaging for airfreight perishables",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "1.1",
-      "date": "",
+      "date": "18 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 3.0 Australia",
       "file": "AA Classes/2.4.1-requirements.pdf"

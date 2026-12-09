@@ -67,7 +67,7 @@ AA class pages use `aa-class-<number with dots as dashes>`, e.g. `aa-class-1-1`,
 `1 — Depots and terminals`, `2 — Storage`, `3 — Processing`, `4 — Treatment and cleaning`,
 `5 — Containment facilities`, `6 — Plants`, `7 — Animals and insectaries`,
 `8 — Waste disposal`, `10 — Biosecurity waste`, `11–14 — Containers and inspections`,
-`12 — Fumigation`, `19 — Document assessment`, `43 — Other`.
+`12 — Treatment providers`, `19 — Document assessment`, `43 — Other`.
 For other categories choose short, reusable group names (2–4 words).
 
 ## Topic file format

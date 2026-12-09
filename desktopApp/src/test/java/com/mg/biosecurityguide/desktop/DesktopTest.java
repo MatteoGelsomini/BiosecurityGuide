@@ -92,7 +92,7 @@ public class DesktopTest {
             SwingUtilities.invokeAndWait(() -> {
                 assertTrue(glossary.get().definitions.getText().contains("No matching terms"));
                 glossary.get().query.setText(""); glossary.get().select("");
-                assertEquals("186 terms · A–Z", glossary.get().count.getText());
+                assertEquals("194 terms · A–Z", glossary.get().count.getText());
                 user.setTextSize("Larger"); panel.get().navigate("home");
             });
             capture(panel.get(), "home-compact-large", 760, 700);
@@ -123,7 +123,7 @@ public class DesktopTest {
                 panel.get().navigate("glossary");GlossaryView glossary=find(panel.get(),GlossaryView.class);
                 assertEquals(UIManager.getColor("TextField.background"),glossary.query.getBackground());
                 assertEquals(UIManager.getColor("ComboBox.background"),glossary.groups.getBackground());
-                glossary.select("customs");assertEquals("57 terms · A–Z",glossary.count.getText());
+                glossary.select("customs");assertEquals("58 terms · A–Z",glossary.count.getText());
             });
             capture(panel.get(),"glossary-dark",1120,820);
         } finally { SwingUtilities.invokeAndWait(()->panel.get().close()); }

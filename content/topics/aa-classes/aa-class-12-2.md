@@ -3,7 +3,7 @@
   "id": "aa-class-12-2",
   "title": "Class 12.2 — Sulfuryl fluoride fumigation",
   "category": "aa-classes",
-  "group": "12 — Fumigation",
+  "group": "12 — Treatment providers",
   "order": 122,
   "summary": "Department-directed sulfuryl fluoride fumigation of goods under biosecurity control at an approved arrangement site.",
   "keywords": [
@@ -15,10 +15,10 @@
   ],
   "sources": [
     {
-      "title": "Approved arrangement 12.2 — Sulfuryl fluoride fumigation",
+      "title": "Approved arrangement 12.2 – sulfuryl fluoride fumigation – Conditions",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "2.0",
-      "date": "",
+      "date": "26 August 2022",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/12.2-for-sulfuryl-fluoride-fumigation-conditions-version-2.0_0.pdf"

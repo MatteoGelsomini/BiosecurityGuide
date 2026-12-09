@@ -17,7 +17,7 @@
   ],
   "sources": [
     {
-      "title": "Khapra beetle urgent actions — implementation phases",
+      "title": "Khapra beetle urgent actions",
       "publisher": "Department of Agriculture, Fisheries and Forestry",
       "version": "",
       "date": "",

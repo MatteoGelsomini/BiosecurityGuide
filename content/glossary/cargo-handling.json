@@ -1,0 +1,77 @@
+[
+  {
+    "term": "Brown marmorated stink bug",
+    "abbr": "BMSB",
+    "definition": "A pest of fruit and other crops that can arrive with cargo. Its initials appear in Australian seasonal measures for imported goods and vessels.",
+    "source": "Department of Agriculture, Fisheries and Forestry, BMSB Seasonal Measures and Hitchhiker pests: Brown marmorated stink bugs",
+    "topics": [
+      "bmsb-seasonal-measures"
+    ]
+  },
+  {
+    "term": "Container seal",
+    "definition": "A numbered device fitted to a freight container's doors to show whether they have been opened. A biosecurity direction may list the seal number separately from the container number.",
+    "source": "Department of Agriculture, Fisheries and Forestry, Class 1.1 approved arrangement v6.0 and Class 1.3 approved arrangement v7.0, Table 8",
+    "topics": [
+      "aa-class-1-1-receiving-goods",
+      "aa-class-1-3-receiving-goods"
+    ]
+  },
+  {
+    "term": "Dunnage",
+    "definition": "Material used to support or secure cargo during transport. Timber blocks that keep a load from shifting are one example.",
+    "source": "Department of Agriculture, Fisheries and Forestry, Class 1.1 approved arrangement v6.0, Table 10; ISPM 15: The international standard for solid wood packaging material",
+    "topics": [
+      "aa-class-1-1-receiving-goods",
+      "aa-class-1-3-receiving-goods",
+      "biosecurity-risk-material-record"
+    ]
+  },
+  {
+    "term": "Fumigation",
+    "definition": "A treatment that uses a gas, called a fumigant, to control pests. A fumigation record documents the treatment for a particular consignment.",
+    "source": "Department of Agriculture, Fisheries and Forestry, Guide to packaging suitability for fumigation treatments v4.0 and Completing a Record of Fumigation factsheet",
+    "topics": [
+      "treatment-packaging-suitability",
+      "methyl-bromide-fumigation-record"
+    ]
+  },
+  {
+    "term": "International Standard for Phytosanitary Measures No. 15",
+    "abbr": "ISPM 15",
+    "definition": "The international standard for solid wood packaging used in trade, including pallets, crates and timber dunnage. Its mark identifies wood packaging treated under the standard.",
+    "source": "Department of Agriculture, Fisheries and Forestry, ISPM 15: The international standard for solid wood packaging material; Class 1.1 approved arrangement v6.0, Table 10",
+    "topics": [
+      "aa-class-1-1-receiving-goods",
+      "aa-class-1-3-receiving-goods"
+    ]
+  },
+  {
+    "term": "Khapra beetle",
+    "definition": "A beetle that damages stored grain and other dried foods. Australian import documents may name it as a biosecurity risk for goods or sea containers.",
+    "source": "Department of Agriculture, Fisheries and Forestry, Khapra beetle (plant pest profile) and Khapra beetle urgent actions — implementation phases",
+    "topics": [
+      "khapra-beetle-source-dates"
+    ]
+  },
+  {
+    "term": "Methyl bromide",
+    "definition": "A fumigant used in some biosecurity treatments. On a treatment certificate, ‘methyl bromide’ names the chemical used for that consignment.",
+    "source": "Department of Agriculture, Fisheries and Forestry, Approved arrangement 12.1 — Methyl bromide fumigation and Completing a treatment certificate factsheet",
+    "topics": [
+      "aa-class-12-1",
+      "treatment-packaging-suitability",
+      "methyl-bromide-treatment-certificate"
+    ]
+  },
+  {
+    "term": "Outturn",
+    "definition": "In cargo reporting, the account of what was actually discharged, received or unpacked. It can show a shortage or surplus compared with the cargo originally reported.",
+    "source": "Australian Customs Service, Import Cargo Reporting Manual (Air), Module 5 and Import Cargo Reporting Manual (Sea), Module 12",
+    "topics": [
+      "customs-cargo-reporting-outturns",
+      "customs-air-waybill-outturn-reports",
+      "customs-sea-cargo-outturns"
+    ]
+  }
+]

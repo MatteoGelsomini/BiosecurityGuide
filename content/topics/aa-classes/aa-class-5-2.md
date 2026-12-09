@@ -18,7 +18,7 @@
       "title": "Approved arrangement 5.2 — Biosecurity containment level 2 (BC2)",
       "publisher": "Department of Agriculture",
       "version": "1.0",
-      "date": "",
+      "date": "18 January 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/5.2-biosecurity-containment-level-2-bc2-conditions.pdf"
@@ -45,7 +45,7 @@ Containment facilities for goods posing a moderate biosecurity risk. (Source: Pu
 
 ## Scope and boundaries
 
-An arrangement has one or more type classifications based on the goods and permitted activities. Use the conditions applicable to each classification; a containment level alone does not describe every permitted activity (Scope).
+An arrangement has one or more type classifications based on the goods and permitted activities. See Part 1 for the general conditions and the relevant sections of Parts 2–6 for each type classification on the approval (Scope, “Generic and specific conditions”).
 
 > **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
 

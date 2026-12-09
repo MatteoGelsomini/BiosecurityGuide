@@ -7,7 +7,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Any activity requested by a customer"
+        "text": "The activities recorded on a consignment's import declaration"
       },
       {
         "id": "b",
@@ -15,11 +15,11 @@
       },
       {
         "id": "c",
-        "text": "All customs clearance functions"
+        "text": "The customs functions assigned to the participant's licensed broker"
       },
       {
         "id": "d",
-        "text": "Only freight invoicing"
+        "text": "Tasks named in the service contract with the importer"
       }
     ],
     "answers": [
@@ -39,7 +39,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Part 1 for classes 1–14"
+        "text": "Part 1 for brokers"
       },
       {
         "id": "b",
@@ -47,11 +47,11 @@
       },
       {
         "id": "c",
-        "text": "Part 3 for disinsection"
+        "text": "Part 3 for brokers"
       },
       {
         "id": "d",
-        "text": "All parts apply identically"
+        "text": "Parts 1 and 3"
       }
     ],
     "answers": [
@@ -71,7 +71,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Every site always receives identical intervention"
+        "text": "Compliance history sets the order of site visits, while all participants remain on the same audit schedule"
       },
       {
         "id": "b",
@@ -79,11 +79,11 @@
       },
       {
         "id": "c",
-        "text": "Audit frequency depends only on company size"
+        "text": "The department allocates intervention according to the number of consignments each site handles"
       },
       {
         "id": "d",
-        "text": "Complaints automatically revoke an arrangement"
+        "text": "A participant moves to a higher level of intervention when its arrangement expands to another class"
       }
     ],
     "answers": [
@@ -111,11 +111,11 @@
       },
       {
         "id": "c",
-        "text": "Classes 1 through 14"
+        "text": "Class 1 depots"
       },
       {
         "id": "d",
-        "text": "Compliance monitoring for classes 1 through 14"
+        "text": "Compliance monitoring for class 1–14 sites"
       }
     ],
     "answers": [
@@ -136,11 +136,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "It automatically transfers to every employer"
+        "text": "The new participant can recognise it by adding the person to its training register"
       },
       {
         "id": "b",
-        "text": "It transfers if the job title is unchanged"
+        "text": "It remains valid at another participant until the original training expires"
       },
       {
         "id": "c",
@@ -148,7 +148,7 @@
       },
       {
         "id": "d",
-        "text": "It replaces every specialist qualification"
+        "text": "The accreditation follows the person if they continue in the same role"
       }
     ],
     "answers": [
@@ -168,7 +168,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, for every class"
+        "text": "No, the site also needs a customs depot licence"
       },
       {
         "id": "b",
@@ -176,11 +176,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if another employee is qualified"
+        "text": "Yes, completing the general assessment meets the class qualification"
       },
       {
         "id": "d",
-        "text": "Only the customer decides"
+        "text": "Yes, if another person on the shift holds the specialist qualification"
       }
     ],
     "answers": [
@@ -208,11 +208,11 @@
       },
       {
         "id": "c",
-        "text": "Sales commission calculations"
+        "text": "Freight rates"
       },
       {
         "id": "d",
-        "text": "Vessel charter pricing"
+        "text": "Tariff codes"
       }
     ],
     "answers": [
@@ -233,7 +233,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only a verbal statement that training occurred"
+        "text": "Send a copy of the course syllabus and its assessment criteria"
       },
       {
         "id": "b",
@@ -241,11 +241,11 @@
       },
       {
         "id": "c",
-        "text": "Destroy the records after accreditation"
+        "text": "Provide a copy of the site's general training policy"
       },
       {
         "id": "d",
-        "text": "Replace them with customs invoices"
+        "text": "Submit the trainer's qualifications"
       }
     ],
     "answers": [
@@ -273,11 +273,11 @@
       },
       {
         "id": "c",
-        "text": "A routine change in a customer's trading name alone"
+        "text": "A new invoice format"
       },
       {
         "id": "d",
-        "text": "A driver choosing a different rest break"
+        "text": "Renewal of a customer's freight contract"
       }
     ],
     "answers": [
@@ -306,11 +306,11 @@
       },
       {
         "id": "c",
-        "text": "The same freight forwarder but different operating entities"
+        "text": "A common transport contractor"
       },
       {
         "id": "d",
-        "text": "Only similar site names"
+        "text": "A shared trading name for the sites"
       }
     ],
     "answers": [
@@ -331,11 +331,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, because the ABN matches"
+        "text": "Yes, the university holds both leases under one entity"
       },
       {
         "id": "b",
-        "text": "Yes, if they share a manager"
+        "text": "Yes, if the same arrangement manager is responsible for both laboratories"
       },
       {
         "id": "c",
@@ -343,7 +343,7 @@
       },
       {
         "id": "d",
-        "text": "Yes, if the movement is short"
+        "text": "Yes, if the site boundaries form part of one campus"
       }
     ],
     "answers": [
@@ -363,7 +363,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The destination only needs empty floor space"
+        "text": "The destination must be entered on the freight contract as the consignee's preferred delivery site"
       },
       {
         "id": "b",
@@ -371,11 +371,11 @@
       },
       {
         "id": "c",
-        "text": "Any destination with the same postcode is suitable"
+        "text": "The goods must be assigned to the destination that originally booked their arrival"
       },
       {
         "id": "d",
-        "text": "All class conditions cease to apply"
+        "text": "The destination must share its inventory software with the site dispatching the consignment"
       }
     ],
     "answers": [
@@ -395,7 +395,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "All sites become one audited site"
+        "text": "Audit results are pooled across the network"
       },
       {
         "id": "b",
@@ -403,11 +403,11 @@
       },
       {
         "id": "c",
-        "text": "The other sites no longer need audits"
+        "text": "The network receives a single audit rating"
       },
       {
         "id": "d",
-        "text": "Co-location exempts all sites from sanctions"
+        "text": "The managing office is audited in place of the sites"
       }
     ],
     "answers": [
@@ -427,7 +427,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "As optional administration"
+        "text": "As a discrepancy on the broker's customs registration"
       },
       {
         "id": "b",
@@ -435,11 +435,11 @@
       },
       {
         "id": "c",
-        "text": "As a customs-only matter"
+        "text": "As a change to report at the next routine renewal"
       },
       {
         "id": "d",
-        "text": "As automatic cancellation of every approval"
+        "text": "As a variation to each broker's accreditation"
       }
     ],
     "answers": [
@@ -459,11 +459,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Any contracted driver"
+        "text": "The broker who lodged the last entry"
       },
       {
         "id": "b",
-        "text": "Any customer"
+        "text": "The branch contact for the importer"
       },
       {
         "id": "c",
@@ -471,7 +471,7 @@
       },
       {
         "id": "d",
-        "text": "Only the terminal booking clerk"
+        "text": "The broker's nominated contact for the customer"
       }
     ],
     "answers": [
@@ -491,7 +491,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Resume because the calendar date has arrived"
+        "text": "Resume once the action plan is lodged with the department"
       },
       {
         "id": "b",
@@ -499,11 +499,11 @@
       },
       {
         "id": "c",
-        "text": "Resume if no goods are expected that day"
+        "text": "The participant can resume once its internal audit records a target completion date"
       },
       {
         "id": "d",
-        "text": "Replace the arrangement number on the invoice"
+        "text": "The notice date ends suspension and the outstanding work moves to probation"
       }
     ],
     "answers": [
@@ -523,11 +523,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "An audit is never needed"
+        "text": "The participant's internal review can close the suspension"
       },
       {
         "id": "b",
-        "text": "Only a customer audit is needed"
+        "text": "An external certification audit replaces a departmental audit"
       },
       {
         "id": "c",
@@ -535,7 +535,7 @@
       },
       {
         "id": "d",
-        "text": "The participant chooses whether to be audited"
+        "text": "The last regular audit counts as the closing audit"
       }
     ],
     "answers": [
@@ -555,7 +555,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, without exception"
+        "text": "Yes, the department schedules a closing audit for every voluntary suspension"
       },
       {
         "id": "b",
@@ -563,11 +563,11 @@
       },
       {
         "id": "c",
-        "text": "No, and compliance evidence is never needed"
+        "text": "No, the participant's written notice completes the return to operation"
       },
       {
         "id": "d",
-        "text": "Only the carrier decides"
+        "text": "Yes, the site must submit an internal audit before other evidence is considered"
       }
     ],
     "answers": [
@@ -587,11 +587,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only the suspended activity"
+        "text": "Only those activities listed in the relevant part of the suspension notice"
       },
       {
         "id": "b",
-        "text": "Only the goods currently on site"
+        "text": "Activities taking place on the day of the audit"
       },
       {
         "id": "c",
@@ -599,7 +599,7 @@
       },
       {
         "id": "d",
-        "text": "Only the participant's accounts"
+        "text": "Activities covered by corrective action requests"
       }
     ],
     "answers": [
@@ -651,7 +651,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only after two failed audits"
+        "text": "No, audits require prior notice during probation"
       },
       {
         "id": "b",
@@ -659,11 +659,11 @@
       },
       {
         "id": "c",
-        "text": "Only if the manager agrees"
+        "text": "Yes, if the manager signs a consent form before each visit"
       },
       {
         "id": "d",
-        "text": "Never at a co-located site"
+        "text": "Yes, provided the participant has already received a critical finding in the audit cycle"
       }
     ],
     "answers": [
@@ -683,7 +683,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "One audit every 365 days"
+        "text": "At least one probation audit within 180 days"
       },
       {
         "id": "b",
@@ -691,11 +691,11 @@
       },
       {
         "id": "c",
-        "text": "One audit every five years"
+        "text": "At least two probation audits within 365 days"
       },
       {
         "id": "d",
-        "text": "Two audits only when requested"
+        "text": "One probation audit in each calendar year"
       }
     ],
     "answers": [
@@ -719,15 +719,15 @@
       },
       {
         "id": "b",
-        "text": "One every 180 days without exception"
+        "text": "At least one in each 180-day period"
       },
       {
         "id": "c",
-        "text": "Only when goods arrive"
+        "text": "Two regular audits within any 365-day period"
       },
       {
         "id": "d",
-        "text": "Only before approval"
+        "text": "One regular audit per two-year approval cycle"
       }
     ],
     "answers": [
@@ -747,7 +747,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "By choosing which conditions are useful"
+        "text": "By meeting the service targets in the customer's contract"
       },
       {
         "id": "b",
@@ -755,11 +755,11 @@
       },
       {
         "id": "c",
-        "text": "By substituting a customer service standard"
+        "text": "By satisfying the operating conditions of the customs depot licence"
       },
       {
         "id": "d",
-        "text": "By holding any customs licence"
+        "text": "By reporting performance against targets in the site audit plan"
       }
     ],
     "answers": [
@@ -821,11 +821,11 @@
       },
       {
         "id": "c",
-        "text": "Automatic treatment as a minor issue"
+        "text": "The existing audit rate"
       },
       {
         "id": "d",
-        "text": "No action until three critical findings"
+        "text": "A pass with corrective action requested"
       }
     ],
     "answers": [
@@ -846,7 +846,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "In the next carrier booking"
+        "text": "In the site's internal audit report"
       },
       {
         "id": "b",
@@ -854,11 +854,11 @@
       },
       {
         "id": "c",
-        "text": "Always 365 days after discovery"
+        "text": "On the schedule for the next inspection"
       },
       {
         "id": "d",
-        "text": "Only in the customer contract"
+        "text": "In the participant's annual plan"
       }
     ],
     "answers": [
@@ -878,7 +878,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only at the next annual audit"
+        "text": "At the end of the shift"
       },
       {
         "id": "b",
@@ -886,11 +886,11 @@
       },
       {
         "id": "c",
-        "text": "Only after the customer pays"
+        "text": "In the site's monthly report"
       },
       {
         "id": "d",
-        "text": "Always after the consignment leaves"
+        "text": "On completion of the internal review"
       }
     ],
     "answers": [
@@ -918,11 +918,11 @@
       },
       {
         "id": "c",
-        "text": "Only the total freight charge"
+        "text": "The customer's billing reference"
       },
       {
         "id": "d",
-        "text": "Only the carrier's annual turnover"
+        "text": "The carrier's agreed freight rate"
       }
     ],
     "answers": [
@@ -943,7 +943,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Nothing because the oral report can never need follow-up"
+        "text": "File the request for the participant's next site audit"
       },
       {
         "id": "b",
@@ -951,11 +951,11 @@
       },
       {
         "id": "c",
-        "text": "Wait until the next audit"
+        "text": "Acknowledge receipt and retain the report on site"
       },
       {
         "id": "d",
-        "text": "Ask the customer to cancel the original report"
+        "text": "Defer the report until the investigation closes"
       }
     ],
     "answers": [
@@ -983,11 +983,11 @@
       },
       {
         "id": "c",
-        "text": "It must always be an oral request"
+        "text": "It must be lodged by the broker"
       },
       {
         "id": "d",
-        "text": "It must omit the decision being challenged"
+        "text": "It must include the site's audit certificate"
       }
     ],
     "answers": [
@@ -1008,7 +1008,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "15 business days before the decision"
+        "text": "Within 30 days of the date on the department's decision"
       },
       {
         "id": "b",
@@ -1016,11 +1016,11 @@
       },
       {
         "id": "c",
-        "text": "Within any 365-day period"
+        "text": "Within 30 business days after receiving the decision"
       },
       {
         "id": "d",
-        "text": "No time limit"
+        "text": "Within 15 business days of the next audit"
       }
     ],
     "answers": [
@@ -1040,11 +1040,11 @@
     "choices": [
       {
         "id": "a",
-        "text": "As soon as the application is emailed"
+        "text": "When the department acknowledges receipt of the application for variation"
       },
       {
         "id": "b",
-        "text": "When a carrier agrees"
+        "text": "When the proposed change is entered in the site's approved operating procedures"
       },
       {
         "id": "c",
@@ -1052,7 +1052,7 @@
       },
       {
         "id": "d",
-        "text": "After paying any unrelated invoice"
+        "text": "When the next audit of the existing arrangement has been booked"
       }
     ],
     "answers": [
@@ -1072,7 +1072,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, if the premises stay the same"
+        "text": "Yes, if the vendor lists the arrangement in the sale documents"
       },
       {
         "id": "b",
@@ -1080,11 +1080,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, if all staff stay"
+        "text": "No, the purchaser must first register the transfer with the carrier"
       },
       {
         "id": "d",
-        "text": "Yes, by changing the invoice header"
+        "text": "Yes, provided the purchaser keeps the existing staff and the same manager"
       }
     ],
     "answers": [
@@ -1104,7 +1104,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Physically fumigating every container"
+        "text": "Booking inspections for a licensed customs depot"
       },
       {
         "id": "b",
@@ -1112,11 +1112,11 @@
       },
       {
         "id": "c",
-        "text": "Issuing every customs depot licence"
+        "text": "Assessing whether a depot qualifies for a customs licence"
       },
       {
         "id": "d",
-        "text": "Replacing all officer inspections"
+        "text": "Deciding which treatment providers may operate under an arrangement"
       }
     ],
     "answers": [
@@ -1136,7 +1136,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "19.1 probation; 19.2 low"
+        "text": "19.1 probation for each branch; 19.2 standard for all commodity groups"
       },
       {
         "id": "b",
@@ -1144,11 +1144,11 @@
       },
       {
         "id": "c",
-        "text": "Both always census"
+        "text": "19.1 standard; 19.2 low for all commodity groups"
       },
       {
         "id": "d",
-        "text": "Both exempt until the first failure"
+        "text": "19.1 census; 19.2 standard for each commodity group"
       }
     ],
     "answers": [
@@ -1168,7 +1168,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Only individual accredited persons, without branch assessment"
+        "text": "Individual accredited person"
       },
       {
         "id": "b",
@@ -1176,11 +1176,11 @@
       },
       {
         "id": "c",
-        "text": "Only the national entity as a whole, without branch assessment"
+        "text": "National reporting entity"
       },
       {
         "id": "d",
-        "text": "Only individual importers, without considering the branch"
+        "text": "Individual importer account"
       }
     ],
     "answers": [
@@ -1208,11 +1208,11 @@
       },
       {
         "id": "c",
-        "text": "Automatic unrestricted release authority"
+        "text": "A move to probation review"
       },
       {
         "id": "d",
-        "text": "Immediate removal from all monitoring"
+        "text": "An exemption from review until the closing audit"
       }
     ],
     "answers": [
@@ -1233,7 +1233,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "The same day in every case"
+        "text": "At least 15 calendar days after the department receives the suspension request"
       },
       {
         "id": "b",
@@ -1241,11 +1241,11 @@
       },
       {
         "id": "c",
-        "text": "Exactly 365 days after receipt"
+        "text": "Within 15 business days of the participant sending its request"
       },
       {
         "id": "d",
-        "text": "Any time selected by the carrier"
+        "text": "On the first business day after the department acknowledges the request"
       }
     ],
     "answers": [
@@ -1273,11 +1273,11 @@
       },
       {
         "id": "c",
-        "text": "Only a desk review of records is permitted"
+        "text": "Accredit personnel"
       },
       {
         "id": "d",
-        "text": "Only announced audits may observe the process"
+        "text": "Set the participant's service fee"
       }
     ],
     "answers": [
@@ -1298,7 +1298,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Automatic deletion of the finding"
+        "text": "A renewal notice"
       },
       {
         "id": "b",
@@ -1306,11 +1306,11 @@
       },
       {
         "id": "c",
-        "text": "A guaranteed low audit rate"
+        "text": "A routine audit notice"
       },
       {
         "id": "d",
-        "text": "Transfer to class 19"
+        "text": "A change of class"
       }
     ],
     "answers": [
@@ -1330,7 +1330,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Wait until the next licence renewal"
+        "text": "Notify at the next renewal and include evidence of when the change occurred"
       },
       {
         "id": "b",
@@ -1338,11 +1338,11 @@
       },
       {
         "id": "c",
-        "text": "Notify only if the change concerns customs"
+        "text": "Update the internal register within 15 days and present it at audit"
       },
       {
         "id": "d",
-        "text": "Make a note for the next driver"
+        "text": "Notify in the next quarterly report to the department"
       }
     ],
     "answers": [
@@ -1362,7 +1362,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "It is irrelevant to approval"
+        "text": "The first audit is deferred until payment"
       },
       {
         "id": "b",
@@ -1370,11 +1370,11 @@
       },
       {
         "id": "c",
-        "text": "It automatically creates a new subclass"
+        "text": "It triggers probationary review"
       },
       {
         "id": "d",
-        "text": "Only the debt of individual drivers matters"
+        "text": "The debt reduces the term of the approval"
       }
     ],
     "answers": [
@@ -1394,7 +1394,7 @@
     "choices": [
       {
         "id": "a",
-        "text": "Yes, automatically"
+        "text": "No, unless the participant also requests a waiver"
       },
       {
         "id": "b",
@@ -1402,11 +1402,11 @@
       },
       {
         "id": "c",
-        "text": "Yes, but only for a voluntary suspension"
+        "text": "Yes, from the effective date of suspension"
       },
       {
         "id": "d",
-        "text": "Yes, but only for a department-imposed suspension"
+        "text": "Yes, the amount is credited on resumption"
       }
     ],
     "answers": [

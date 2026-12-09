@@ -29,7 +29,7 @@
 - The risk area must not be less than 3 metres from the enclosure outdoors, or 6 metres inside a building or structure (2.2.3).
 - Untreated timber products must have at least one full physical dimension which is less than 200mm thick (1.4.1).
 - A fumigation chamber must pass a pressure test at least every six months: the fall from 200 Pa to 100 Pa must take 10 seconds or more (3.4.1, 3.5.1).
-- The dose rate, minimum temperature and exposure period come from the treatment schedule prescribed by the relevant authority. The methodology does not print them in its text (1.1.1, 5.1.1).
+- The dose rate, minimum temperature and exposure period come from the treatment schedule prescribed by the relevant authority. Appendix 3 contains monitoring tables. Refer to the prescribed schedule for the applicable treatment requirements (1.1.1, 5.1.1 and 7.3.5).
 
 > **Note:** This document is dated November 2018 and names the Department of Agriculture and Water Resources, a superseded department. Requirement numbers below are copied as printed, including the source's own numbering slips: there is no 1.1.4, the site suitability requirement is printed as "1.61", and the requirements under headings 5.2, 5.3 and 5.4 are printed as 5.3.1, 5.4.1–5.4.2 and 5.5.1–5.5.2.
 

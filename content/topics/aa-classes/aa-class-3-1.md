@@ -18,7 +18,7 @@
       "title": "Approved arrangement 3.1 — Grain processing",
       "publisher": "Department of Agriculture, Water and the Environment",
       "version": "5.0",
-      "date": "",
+      "date": "22 November 2021",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/3.1-conditions.pdf"
@@ -45,7 +45,7 @@ Storage, handling and processing of bulk imported grain. (Source: Purpose and/or
 
 ## Scope and boundaries
 
-Examples include maize, wheat, barley and sorghum. Other biosecurity operations require separate class approval. The application requires the specified operations manual and site plan (conditions 1.1, 2.1, 3.1–3.2).
+Examples include maize, wheat, barley and sorghum. Other biosecurity operations require separate class approval. The application requires a site operations manual, a site plan, approval of the site location by Plant Import Operations, and a register of accredited persons (conditions 1.1, 2.1 and 3.1–3.4).
 
 > **Note:** This is an orientation page, not a complete checklist of this class’s conditions. The source contains additional site, operational and compliance requirements. Use the edition attached to your approved arrangement and any specific directions before undertaking work.
 

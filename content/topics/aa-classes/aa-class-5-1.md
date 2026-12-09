@@ -18,7 +18,7 @@
       "title": "Approved arrangement 5.1 — Biosecurity containment level 1 (BC1)",
       "publisher": "Department of Agriculture and Water Resources",
       "version": "1.1",
-      "date": "",
+      "date": "18 December 2017",
       "url": "https://www.agriculture.gov.au/biosecurity-trade/import/arrival/arrangements/requirements",
       "licence": "CC BY 4.0",
       "file": "AA Classes/5.1-class-requirements.pdf"
